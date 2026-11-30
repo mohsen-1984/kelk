@@ -11,7 +11,7 @@
  *   node tools/check-storage.js
  */
 'use strict';
-/* global window, document, Kelk, localStorage, sessionStorage, File, fetch -- the functions passed to the page run there */
+/* global window, document, Kelk -- the functions passed to the page run there */
 const path = require('path');
 const { chromium } = require('playwright');
 

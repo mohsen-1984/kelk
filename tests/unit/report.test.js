@@ -603,8 +603,9 @@ test('a document too large to keep: the browser refuses its pictures, the report
   try {
     const K = w.Kelk, d = w.document;
     K.store.saveImages = function () { return false; };
+    // (3.7: the imported text names its picture — a text with none needs no storage, and that write succeeds)
     fakePdf(w, function (opts) {
-      return { markdown: 'x\n', notes: [], messages: [], report: { mode: 'auto', summary: { pages: 1, full: 1 }, pages: [], flags: [], ocr: [], notes: [] } };
+      return { markdown: '![a](a)\n', notes: [], messages: [], report: { mode: 'auto', summary: { pages: 1, full: 1 }, pages: [], flags: [], ocr: [], notes: [] } };
     });
     const r = await K.images.add(new w.File([new Uint8Array([137, 80, 78, 71])], 'a.png', { type: 'image/png' }));
     assert.ok(r);
