@@ -284,16 +284,27 @@ check's margin):
    picture may differ from 3.6's in its pixels, never in a lower quality (the owner, 2026-11-24). Done in the second
    pull request (`_scanCut`, `options.pageCache`). Left: a page OCR reads is still decoded twice (once read, once for
    OCR's pixels at 300 dpi) — keeping its pixels from the reading until OCR runs would cost about 4 MB a page, 1.2 GB
-   for a whole book read with OCR; OCR's own time (about 2.6 s a page) is most of it anyway.
+   for a whole book read with OCR; OCR's own time (about 2.6 s a page) is most of it anyway. With Settings → Scanned
+   pages «Read with OCR» the cost is the same: OCR runs as one pass after every page is read (`_ladOcrRead`), so a
+   page's pixels would wait for it there too — reading each page with OCR as it is read would remove it (4.0 below).
 3. **Large documents kept**: pictures as files (Blobs) and the OCR cache in IndexedDB instead of base64 text in
    `localStorage`. The logo stays in `localStorage`. The move from `localStorage` deletes the old copy only once the
    new one is stored and read back; any failure keeps the user's document (the owner, 2026-11-24). Where IndexedDB
    does not work from `file://` (`tests/storage-check.html`, run by the owner in Chrome, Edge and Firefox), 3.6's
-   one-line notice stays.
+   one-line notice stays. The owner's check (2026-11-30): IndexedDB, 80 Blobs of 1 MB stored and read back, kept after a
+   reload, SHA-256 and BroadcastChannel all work from `file://` in Chrome 158, Edge 158 and Firefox 161. Done in the
+   third pull request (`scripts/idbstore.js`, loaded on first use; `tools/check-storage.js` in CI's site job): our long
+   scan's 285 pictures come back after a reload (3.6: none), and a file's OCR pages are kept by its SHA-256 and the
+   importer's version (`config.ocrKeepFiles`, 20 files). Kept for later: the text still in `localStorage` (Medium,
+   «Text kept safe»). Seen in the check's own runs: now and then Chromium gave a page reloaded by the test an empty
+   `localStorage` (the text, the settings, the pictures' flag), while IndexedDB kept the pictures — the browser's, not
+   Kelk's; the check runs that case again once.
 4. **The stress check's margin**: `_toHtml` pauses between blocks, if it fits (dropped if a lab file or the stress
    check gets worse). Done in the second pull request: no task inside `_toHtml` is long any more (about 1.05 s on a slow
    machine before). The stress check's longest hold hardly moves (1.08 s → 1.06 s there, three runs each): another step
-   now holds as long — not yet told apart (opening the file is counted on its own).
+   now holds as long: `_approxGarbled`, the approximate reading of a font no other reading recovers (3.2; inside
+   `_fontApprox`), about 1.1 s there (named 2026-11-30, each long task against the importer's step running in it); next
+   `_lostOut` at the layout's end, about 0.5 s. CI's runs stayed under the 1,000 ms limit (490 and 460 ms on #116).
 
 **How memory is measured from 3.7 on**: the renderer process's peak resident memory *during* the import (Linux `ps`,
 every 250 ms; the largest renderer), Settings → Scanned pages «Ask», as `run-longscan.js` measures it. Not the JS heap
@@ -365,6 +376,8 @@ belong to it:
   together; a part printed sideways read turned; a drawing's label on the drawing's own pixel rows; a paragraph's line
   read a size smaller; a dash at a line's start inside a paragraph.
 - «Open from 3.4»: the whole real scan crashing the headless browser's tab now and then.
+- A page read with OCR as it is read (3.7, item 2 above): its pixels serve OCR and the picture and are freed at once — no
+  second decode, no pixels waiting for the OCR pass.
 - «Optional, later»: Arabic and English OCR (each model about 10 MB with `best`), once Persian OCR is stable and its
   quality checked.
 
@@ -455,7 +468,8 @@ belong to it:
   browser-default style loses quotes and code in fa / ar while the text is right
 - PDF import: wkhtmltopdf Persian, its ZWNJs and lines — «Left from 3.1» above
 - Release: GitHub Pages served from the app's set (`tools/build-release.sh`) rather than from the whole repository
-  (no `.nojekyll`, no cache-busting today)
+  (no `.nojekyll`, no cache-busting today). Seen 2026-11-30: the site serves `main` (no Pages workflow: Pages is set to
+  deploy from the branch), so it showed 3.6 with #115's report frames before 3.7 was released
 
 **Medium**
 
