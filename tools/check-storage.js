@@ -116,8 +116,12 @@ const idbNames = (page) => page.evaluate(async () => Object.keys(await (await Ke
       await Kelk.images.settled();
       return n;
     }, PNG);
-    await c.waitForFunction((n) => !!Kelk.images.get(n), name, { timeout: 10000 }).catch(() => null);
-    check(await c.evaluate((n) => !!Kelk.images.get(n), name), '4. the other tab has the picture');
+    // (the other tab in front: a background tab of headless Chromium takes its storage event, but may run its work late)
+    await c.bringToFront();
+    await c.waitForFunction((n) => !!Kelk.images.get(n), name, { timeout: 20000 }).catch(() => null);
+    const has = await c.evaluate((n) => !!Kelk.images.get(n), name);
+    check(has, '4. the other tab has the picture');
+    if (!has) console.log('     ' + JSON.stringify(await c.evaluate(async (n) => ({ where: Kelk.store.imagesIn(), rev: Kelk.store.get ? localStorage.getItem('kelk.imagesRev') : '', text: Kelk.editor.value(), map: Object.keys(Kelk.images.all()), idb: Object.keys(await (await Kelk.libs.need('idbstore')).images()) }), name)));
     await ctx.close();
   }
 
