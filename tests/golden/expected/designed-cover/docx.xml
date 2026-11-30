@@ -94,50 +94,50 @@
       <w:pPr><w:bidi/><w:jc w:val="left"/></w:pPr>
     </w:p>
     <w:tbl>
-      <w:tblPr><w:bidiVisual/><w:tblW w:type="dxa" w:w="8559"/><w:jc w:val="center"/><w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="nil"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr>
+      <w:tblPr><w:bidiVisual/><w:tblW w:type="dxa" w:w="10205"/><w:jc w:val="center"/><w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="nil"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr>
       <w:tblGrid>
-        <w:gridCol w:w="1904"/>
-        <w:gridCol w:w="6655"/>
+        <w:gridCol w:w="3572"/>
+        <w:gridCol w:w="6633"/>
       </w:tblGrid>
       <w:tr>
         <w:tc>
-          <w:tcPr><w:tcW w:type="dxa" w:w="8559"/><w:gridSpan w:val="2"/><w:tcBorders><w:top w:val="single" w:color="A9B5C4" w:sz="4"/><w:left w:val="single" w:color="A9B5C4" w:sz="4"/><w:bottom w:val="single" w:color="A9B5C4" w:sz="4"/><w:right w:val="single" w:color="A9B5C4" w:sz="4"/></w:tcBorders><w:tcMar><w:top w:type="dxa" w:w="20"/><w:left w:type="dxa" w:w="108"/><w:bottom w:type="dxa" w:w="20"/><w:right w:type="dxa" w:w="108"/></w:tcMar><w:vAlign w:val="center"/></w:tcPr>
+          <w:tcPr><w:tcW w:type="dxa" w:w="10205"/><w:gridSpan w:val="2"/><w:tcBorders><w:top w:val="single" w:color="1F3864" w:sz="12"/><w:left w:val="single" w:color="1F3864" w:sz="12"/><w:bottom w:val="nil"/><w:right w:val="single" w:color="1F3864" w:sz="12"/></w:tcBorders><w:shd w:fill="1F3864" w:color="auto" w:val="clear"/><w:tcMar><w:top w:type="dxa" w:w="240"/><w:left w:type="dxa" w:w="240"/><w:bottom w:type="dxa" w:w="240"/><w:right w:type="dxa" w:w="240"/></w:tcMar><w:vAlign w:val="top"/></w:tcPr>
           <w:p>
             <w:pPr><w:pStyle w:val="TableParagraph"/><w:bidi/><w:jc w:val="center"/></w:pPr>
-            <w:r><w:rPr><w:rtl/></w:rPr><w:t xml:space="preserve">کتاب نمونهٔ کلک</w:t></w:r>
+            <w:r><w:rPr><w:b/><w:bCs/><w:color w:val="FFFFFF"/><w:sz w:val="40"/><w:szCs w:val="40"/><w:rtl/></w:rPr><w:t xml:space="preserve">کتاب نمونهٔ کلک</w:t></w:r>
           </w:p>
           <w:p>
             <w:pPr><w:pStyle w:val="TableParagraph"/><w:bidi w:val="false"/><w:jc w:val="center"/></w:pPr>
-            <w:r><w:t xml:space="preserve">The Kelk Sample Handbook</w:t></w:r>
+            <w:r><w:rPr><w:color w:val="FFFFFF"/></w:rPr><w:t xml:space="preserve">The Kelk Sample Handbook</w:t></w:r>
           </w:p>
         </w:tc>
       </w:tr>
       <w:tr>
         <w:tc>
-          <w:tcPr><w:tcW w:type="dxa" w:w="1904"/><w:tcBorders><w:top w:val="single" w:color="A9B5C4" w:sz="4"/><w:left w:val="single" w:color="A9B5C4" w:sz="4"/><w:bottom w:val="single" w:color="A9B5C4" w:sz="4"/><w:right w:val="single" w:color="A9B5C4" w:sz="4"/></w:tcBorders><w:shd w:fill="F5F7FA" w:color="auto" w:val="clear"/><w:tcMar><w:top w:type="dxa" w:w="20"/><w:left w:type="dxa" w:w="108"/><w:bottom w:type="dxa" w:w="20"/><w:right w:type="dxa" w:w="108"/></w:tcMar><w:vAlign w:val="center"/></w:tcPr>
+          <w:tcPr><w:tcW w:type="dxa" w:w="3572"/><w:tcBorders><w:top w:val="nil"/><w:left w:val="single" w:color="1F3864" w:sz="12"/><w:bottom w:val="nil"/><w:right w:val="nil"/></w:tcBorders><w:shd w:fill="DEEAF6" w:color="auto" w:val="clear"/><w:tcMar><w:top w:type="dxa" w:w="20"/><w:left w:type="dxa" w:w="108"/><w:bottom w:type="dxa" w:w="20"/><w:right w:type="dxa" w:w="108"/></w:tcMar><w:vAlign w:val="center"/></w:tcPr>
           <w:p>
             <w:pPr><w:pStyle w:val="TableParagraph"/><w:bidi w:val="false"/><w:jc w:val="center"/></w:pPr>
             <w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="914400" cy="914400"/><wp:effectExtent t="0" r="0" b="0" l="0"/><wp:docPr id="1" name="نشان" descr="نشان" title="نشان"/><wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="0" name="" descr=""/><pic:cNvPicPr><a:picLocks noChangeAspect="1" noChangeArrowheads="1"/></pic:cNvPicPr></pic:nvPicPr><pic:blipFill><a:blip r:embed="rId7" cstate="none"/><a:srcRect/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr bwMode="auto"><a:xfrm><a:off x="0" y="0"/><a:ext cx="914400" cy="914400"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>
           </w:p>
         </w:tc>
         <w:tc>
-          <w:tcPr><w:tcW w:type="dxa" w:w="6655"/><w:tcBorders><w:top w:val="single" w:color="A9B5C4" w:sz="4"/><w:left w:val="single" w:color="A9B5C4" w:sz="4"/><w:bottom w:val="single" w:color="A9B5C4" w:sz="4"/><w:right w:val="single" w:color="A9B5C4" w:sz="4"/></w:tcBorders><w:shd w:fill="F5F7FA" w:color="auto" w:val="clear"/><w:tcMar><w:top w:type="dxa" w:w="20"/><w:left w:type="dxa" w:w="108"/><w:bottom w:type="dxa" w:w="20"/><w:right w:type="dxa" w:w="108"/></w:tcMar><w:vAlign w:val="center"/></w:tcPr>
+          <w:tcPr><w:tcW w:type="dxa" w:w="6633"/><w:tcBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="single" w:color="1F3864" w:sz="12"/></w:tcBorders><w:tcMar><w:top w:type="dxa" w:w="160"/><w:left w:type="dxa" w:w="160"/><w:bottom w:type="dxa" w:w="160"/><w:right w:type="dxa" w:w="160"/></w:tcMar><w:vAlign w:val="center"/></w:tcPr>
           <w:p>
             <w:pPr><w:pStyle w:val="TableParagraph"/><w:bidi/><w:jc w:val="left"/></w:pPr>
-            <w:r><w:rPr><w:color w:val="000000"/><w:rtl/></w:rPr><w:t xml:space="preserve">دفترچهٔ تمرین — سطح </w:t></w:r>
-            <w:r><w:rPr><w:color w:val="000000"/></w:rPr><w:t xml:space="preserve">A1</w:t></w:r>
-            <w:r><w:rPr><w:color w:val="000000"/><w:rtl/></w:rPr><w:t xml:space="preserve"> تا </w:t></w:r>
-            <w:r><w:rPr><w:color w:val="000000"/></w:rPr><w:t xml:space="preserve">A2</w:t></w:r>
+            <w:r><w:rPr><w:rtl/></w:rPr><w:t xml:space="preserve">دفترچهٔ تمرین — سطح </w:t></w:r>
+            <w:r><w:t xml:space="preserve">A1</w:t></w:r>
+            <w:r><w:rPr><w:rtl/></w:rPr><w:t xml:space="preserve"> تا </w:t></w:r>
+            <w:r><w:t xml:space="preserve">A2</w:t></w:r>
           </w:p>
           <w:p>
             <w:pPr><w:pStyle w:val="TableParagraph"/><w:bidi w:val="false"/><w:jc w:val="left"/></w:pPr>
-            <w:r><w:rPr><w:color w:val="000000"/></w:rPr><w:t xml:space="preserve">Workbook for levels A1 to A2</w:t></w:r>
+            <w:r><w:t xml:space="preserve">Workbook for levels A1 to A2</w:t></w:r>
           </w:p>
           <w:p>
             <w:pPr><w:pStyle w:val="TableParagraph"/><w:bidi/><w:jc w:val="left"/></w:pPr>
-            <w:r><w:rPr><w:color w:val="000000"/><w:rtl/></w:rPr><w:t xml:space="preserve">این دفترچه </w:t></w:r>
-            <w:r><w:rPr><w:color w:val="000000"/></w:rPr><w:t xml:space="preserve">Handbook 2 of 5</w:t></w:r>
-            <w:r><w:rPr><w:color w:val="000000"/><w:rtl/></w:rPr><w:t xml:space="preserve"> از مجموعه است.</w:t></w:r>
+            <w:r><w:rPr><w:rtl/></w:rPr><w:t xml:space="preserve">این دفترچه </w:t></w:r>
+            <w:r><w:t xml:space="preserve">Handbook 2 of 5</w:t></w:r>
+            <w:r><w:rPr><w:rtl/></w:rPr><w:t xml:space="preserve"> از مجموعه است.</w:t></w:r>
           </w:p>
           <w:p>
             <w:pPr><w:pStyle w:val="TableParagraph"/><w:bidi/><w:jc w:val="left"/></w:pPr>
@@ -147,17 +147,17 @@
       </w:tr>
       <w:tr>
         <w:tc>
-          <w:tcPr><w:tcW w:type="dxa" w:w="1904"/><w:tcBorders><w:top w:val="single" w:color="A9B5C4" w:sz="4"/><w:left w:val="single" w:color="A9B5C4" w:sz="4"/><w:bottom w:val="single" w:color="A9B5C4" w:sz="4"/><w:right w:val="single" w:color="A9B5C4" w:sz="4"/></w:tcBorders><w:tcMar><w:top w:type="dxa" w:w="20"/><w:left w:type="dxa" w:w="108"/><w:bottom w:type="dxa" w:w="20"/><w:right w:type="dxa" w:w="108"/></w:tcMar><w:vAlign w:val="center"/></w:tcPr>
+          <w:tcPr><w:tcW w:type="dxa" w:w="3572"/><w:tcBorders><w:top w:val="dashed" w:color="888888" w:sz="8"/><w:left w:val="single" w:color="1F3864" w:sz="12"/><w:bottom w:val="single" w:color="1F3864" w:sz="12"/><w:right w:val="nil"/></w:tcBorders><w:tcMar><w:top w:type="dxa" w:w="20"/><w:left w:type="dxa" w:w="108"/><w:bottom w:type="dxa" w:w="20"/><w:right w:type="dxa" w:w="108"/></w:tcMar><w:vAlign w:val="top"/></w:tcPr>
           <w:p>
             <w:pPr><w:pStyle w:val="TableParagraph"/><w:bidi/><w:jc w:val="left"/></w:pPr>
-            <w:r><w:rPr><w:rtl/></w:rPr><w:t xml:space="preserve">نسخهٔ 1405</w:t></w:r>
+            <w:r><w:rPr><w:color w:val="555555"/><w:sz w:val="18"/><w:szCs w:val="18"/><w:rtl/></w:rPr><w:t xml:space="preserve">نسخهٔ 1405</w:t></w:r>
           </w:p>
         </w:tc>
         <w:tc>
-          <w:tcPr><w:tcW w:type="dxa" w:w="6655"/><w:tcBorders><w:top w:val="single" w:color="A9B5C4" w:sz="4"/><w:left w:val="single" w:color="A9B5C4" w:sz="4"/><w:bottom w:val="single" w:color="A9B5C4" w:sz="4"/><w:right w:val="single" w:color="A9B5C4" w:sz="4"/></w:tcBorders><w:tcMar><w:top w:type="dxa" w:w="20"/><w:left w:type="dxa" w:w="108"/><w:bottom w:type="dxa" w:w="20"/><w:right w:type="dxa" w:w="108"/></w:tcMar><w:vAlign w:val="center"/></w:tcPr>
+          <w:tcPr><w:tcW w:type="dxa" w:w="6633"/><w:tcBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="single" w:color="1F3864" w:sz="12"/><w:right w:val="single" w:color="1F3864" w:sz="12"/></w:tcBorders><w:tcMar><w:top w:type="dxa" w:w="20"/><w:left w:type="dxa" w:w="108"/><w:bottom w:type="dxa" w:w="20"/><w:right w:type="dxa" w:w="108"/></w:tcMar><w:vAlign w:val="top"/></w:tcPr>
           <w:p>
             <w:pPr><w:pStyle w:val="TableParagraph"/><w:bidi w:val="false"/><w:jc w:val="left"/></w:pPr>
-            <w:r><w:t xml:space="preserve">Edition 2026</w:t></w:r>
+            <w:r><w:rPr><w:i/><w:iCs/><w:sz w:val="18"/><w:szCs w:val="18"/></w:rPr><w:t xml:space="preserve">Edition 2026</w:t></w:r>
           </w:p>
         </w:tc>
       </w:tr>

@@ -272,11 +272,13 @@ Found with the scan report PR (a real scan in the app, 2026-11-24), left for lat
   others come from the session's cache): reading the new pages and putting them in place would take seconds.
 - **The OCR cache lives in memory**, for the session: a reload reads the pages again.
 
-**3.8.0: designed tables and page breaks** (the owner's scope and decisions, 2026-11-30; five pull requests: the
-golden cases and the version tooling → page breaks, the shared style subset and the setting → designed cells in DOCX,
-PDF and DOC → the header/footer on the planner, only after the owner has read #3's report → release). HTML inside the
-Markdown — a table with a `style` on itself or its cells, and a page break — comes out the same in the preview and
-every export. The first release with three-part versions (`docs/RELEASING.md`). Decided:
+**3.8.0: designed tables and page breaks** (the owner's scope and decisions, 2026-11-30; six pull requests: the
+golden cases and the version tooling (#119) → page breaks, the shared style subset and the setting (#120) → designed
+cells in DOCX, PDF and DOC → the cover section and the cover prompt → the header/footer on the planner, only if the
+owner approves it after #3's report → release). HTML inside the Markdown — a table with a `style` on itself or its
+cells, and a page break — comes out the same in the preview and every export. The first release with three-part
+versions (`docs/RELEASING.md`). The release notes list the startup budget raise: 1,096,000 bytes (+14 KB, approved
+2026-11-30, #120). Decided:
 
 - **One CSS subset** (`BidiCore`, widened from the header/footer's `HF_STYLE_KEYS`): text-align, vertical-align,
   color, background(-color), font-size, font-weight, font-style, padding(-*), border(-*), width, break-before /
@@ -297,14 +299,43 @@ every export. The first release with three-part versions (`docs/RELEASING.md`). 
   المصمَّمة وفواصل الصفحات». Off: tables are drawn like GFM tables and page breaks are ignored, in the preview and
   every export. The library's option `designedTables`, default true. The PDF honored page breaks before: the release
   notes say the setting now governs them.
-- **The header/footer on the planner** (PR 4, after #3's report lists every golden difference): a line with no strong
+- **The header/footer on the planner** (PR 5, only if the owner approves it after #3's report): a line with no strong
   letter ({page}/{pages}, dates, digits) keeps its container's direction (the cell, else the header/footer's own)
   and never turns LTR by itself; page numbers never move sides; a Latin-only line becoming LTR is acceptable.
 - **Tests**: golden cases `designed-cover` and `designed-cover-off` (a bilingual cover page: Persian, English and mixed
   lines, coloured cells, colspan, an SVG image, a page break after it); the suite counts the PDF's pages and the
   DOCX's page-break `w:br`. Every other golden unchanged except the version.
-- The about-and-samples documents are checked for a style the subset drops; a startup-size raise is asked with the
-  measured size.
+- The about-and-samples documents are checked for a style the subset drops (none uses a style); a startup-size raise
+  is asked with the measured size.
+- **Settled in PRs 1–3**: a designed cell's lines follow their cell's alignment, else their own; vertical alignment is
+  top unless the cell says otherwise (as the HTML export); a th is bold unless it says otherwise; the table's own
+  border draws the outer edges a cell says nothing about. PPTX flattens spans with empty filler cells; XLSX reads only
+  Markdown (GFM) tables, so an HTML table — designed or not — stays out of a workbook, as before. A Persian line ending
+  in a whole English sentence keeps its period outside the English run in every output (`endPunctuation`; the exports
+  agree); the import's reading of it is the PDF import's item `kelk--fa-end-punct` below.
+- **The cover section** (PR 4; a second setting in App → Markdown, on by default; its words in fa, en, ar). A cover:
+  the document opens with a designed table, and a page break follows before any GFM content; everything up to that
+  first break is the cover (it may run to two pages). No new marker unless needed.
+  - DOCX: a next-page section break after the cover. Section 1 has no header/footer; section 2 has its own (not linked
+    to the previous) and its page numbers restart at 1 (`w:pgNumType w:start="1"`); there {page} is PAGE and {pages}
+    SECTIONPAGES.
+  - DOC (MHTML): the same with Word HTML sections — an mso section break and a second WordSection with its own
+    header/footer.
+  - PDF: no header/footer on the cover's pages; numbering restarts at 1 after the cover; {pages} counts only the pages
+    after it; the table of contents' page numbers follow the restarted numbering.
+  - HTML, PPTX, XLSX: nothing beyond the page break.
+  - Off: the break stays a plain page break; the header/footer and the numbering run through the whole document as
+    today.
+  - Goldens: the cover cases with the setting on and off, and a check of the DOCX section properties (2 sections,
+    section 2's headers, `pgNumType start=1`, SECTIONPAGES).
+- **«Copy prompt» for a cover** (PR 4), like the Slides prompt, in App → Markdown; the prompt is English only. The
+  convention lives in one new document, `lib/DESIGNED.md` (the subset, designed tables, page breaks, the cover rule);
+  the prompt and that document must say the same — a line in `docs/RELEASING.md`'s checklist, like the Slides prompt and
+  `lib/SLIDES.md`. The prompt: the cover at the very start as one or more HTML tables with inline style, then the
+  page-break div, then plain GFM; the allowed CSS properties; what is ignored — font-family (fonts come from Kelk's
+  settings), direction (Kelk decides it), position, url(), styles on tr, styles of a table nested in another; one
+  <p> per line, Persian and English as separate lines, colspan / rowspan allowed, widths in %, colours as hex, pictures
+  as <img> with a width; the cover within one page (two at most). Short: models follow short prompts better.
 
 **Left from 3.7** (released 2026-11-30; the owner, 2026-11-30):
 
@@ -739,6 +770,13 @@ mixed-direction lists and tables)
 - Nested numbered lists mixing directions: levels can be off by one
 
 **From the right-to-left corpus** (`make-rtl.js`, `chrome-rtl-*`, `wk-rtl`, `lohtml-rtl`, `kelk`, `kelkdocx-lo`)
+- A Persian sentence followed by a whole English sentence (`kelk--fa-end-punct`, 3.8.0; lines 3 and 4): the
+  period stays outside the English run (`endPunctuation`), at the line's left end — HTML, DOCX, DOC and PDF all
+  draw it so, the standard Unicode BiDi result — and the import reads the line back English first, the period in
+  front («.A short English sentence … one نخستین صفحهٔ پس از جلد.»). Line 2, the same pattern, reads right: the
+  misreading depends on the line. An import fix; the exports agree and stay as they are. (Whether a whole English
+  sentence should keep its own period, unlike a Persian sentence ending in an English word, would be a new BiDi rule
+  for every output and the preview: not planned.)
 
 - LibreOffice (from .docx and from HTML): brackets mirrored (`brackets` 0 — probably Vazirmatn's RTL bracket
   glyphs, outside the cmap: read them by their outline), a nested numbered list read as a table, list markers
