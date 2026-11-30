@@ -81,7 +81,7 @@ async function buildCase(page, name, kinds) {
         for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
         return btoa(s);
       };
-      const out = { source: html }; // the case's input HTML (its pictures: normalize.js hashes those carried unchanged)
+      const out = { source: html, pages: c.pages || null }; // c.pages: the case's expected page count and page breaks // the case's input HTML (its pictures: normalize.js hashes those carried unchanged)
       const attempt = async (key, fn) => {
         try {
           out[key] = await fn();
@@ -107,6 +107,10 @@ async function buildCase(page, name, kinds) {
       if (kinds.includes('pdf')) {
         await attempt('pdfMd', async () => {
           const blob = await make(PdfBuilder, 'pdf').toBlob();
+          // the page count, for a case's `pages` check (jsPDF writes its page tree uncompressed)
+          const raw = new TextDecoder('latin1').decode(new Uint8Array(await blob.arrayBuffer()));
+          const count = /\/Type\s*\/Pages\b[\s\S]*?\/Count\s+(\d+)/.exec(raw);
+          out.pdfPages = count ? +count[1] : null;
           const r = await PdfImporter.create({ images: 'drop', asciiNumbers: false, persianLetters: false }).fromArrayBuffer(
             await blob.arrayBuffer()
           );

@@ -760,7 +760,7 @@ An inline picture ![green bar](${PNG}) inside a sentence.
 <div style="page-break-before:always"></div>
 <p>The second page, after a page-break-before.</p>
 <p style="break-after:page">The last paragraph of the second page.</p>
-<p>The third page.</p>` });
+<p>The third page.</p>`, pages: { pdf: 3, docx: 2, doc: 2 } });
 
   CORPUS.push({ name: 'hr-in-list-and-cell', html: `<p>A rule at the top level:</p>
 <hr>
@@ -801,6 +801,8 @@ An inline picture ![green bar](${PNG}) inside a sentence.
 
 نخستین صفحهٔ پس از جلد. A short English sentence follows the Persian one.
 `;
-  CORPUS.push({ name: 'designed-cover', md: designedCover });
-  CORPUS.push({ name: 'designed-cover-off', md: designedCover, setup: function (b) { b.setDesignedTables(false); } });
+  // pages (tests/golden/run.js): the PDF's page count, and the Word page breaks in the DOCX and the DOC
+  CORPUS.push({ name: 'designed-cover', md: designedCover, pages: { pdf: 2, docx: 1, doc: 1 } });
+  CORPUS.push({ name: 'designed-cover-off', md: designedCover, pages: { pdf: 1, docx: 0, doc: 0 },
+    setup: function (b) { b.setDesignedTables(false); } });
 })();
