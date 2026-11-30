@@ -217,6 +217,7 @@
             pdfBuilder: { src: 'lib/PdfBuilder.js', global: 'PdfBuilder' },
             docBuilder: { src: 'lib/WordHtmlBuilder.js', global: 'WordHtmlBuilder' },
             fileinfo: { src: 'scripts/fileinfo.js', global: 'KelkFileInfo' },          // the import report's file information
+            coverprompt: { src: 'scripts/coverprompt.js', global: 'KelkCoverPrompt' }, // Settings → App → Markdown's cover prompt (3.8.0)
             // OCR in the import report (3.4): its section, «Read with OCR» and its page range, their words — with the PDF importer
             ocrreport: { src: 'scripts/ocrreport.js', global: 'KelkOcrReport' },
             // IndexedDB (3.7): the pictures of the text and the pages OCR read — the first picture saved, pictures kept from

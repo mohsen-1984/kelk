@@ -175,6 +175,8 @@
             imagesDrop: 'حذف',
 
             gMarkdown: 'مارک‌داون',
+            coverPrompt: 'کپی پرامپت جلد',
+            coverPromptHint: 'پرامپتی کوتاه (به انگلیسی) برای مدل هوش مصنوعی: جلد را با جدول طراحی‌شده و شکست صفحه در ابتدای سند بسازد و بقیه را مارک‌داون ساده بنویسد.',
             coverSection: 'جلد: بخشی جداگانه بی‌سربرگ و پانویس، شمارهٔ صفحه از پس از جلد',
             coverSectionHint: 'جلد یعنی سندی که با یک جدول طراحی‌شده شروع شود و پیش از هر محتوای دیگری شکست صفحه بیاید. در DOCX، DOC و PDF صفحه‌های جلد سربرگ و پانویس ندارند و شمارهٔ صفحه از 1 پس از جلد شروع می‌شود. خاموش: شکست صفحهٔ ساده.',
             designedTables: 'پذیرش سبک‌های HTML: جدول طراحی‌شده و شکست صفحه',
@@ -682,6 +684,8 @@
             imagesDrop: 'Drop',
 
             gMarkdown: 'Markdown',
+            coverPrompt: 'Copy the cover prompt',
+            coverPromptHint: 'A short prompt for an AI model: it puts a cover of designed tables and a page break at the document\'s start, and writes the rest as plain Markdown.',
             coverSection: 'Cover: a section of its own, no header/footer, page numbers from after the cover',
             coverSectionHint: 'A cover is a document that opens with a designed table, followed by a page break before any other content. In DOCX, DOC and PDF its pages have no header/footer and page numbers start at 1 after it. Off: a plain page break.',
             designedTables: 'Accept HTML styling: designed tables and page breaks',
@@ -1181,6 +1185,8 @@
             imagesHtml: 'HTML',
             imagesDrop: 'حذف',
             gMarkdown: 'ماركداون',
+            coverPrompt: 'نسخ موجّه الغلاف',
+            coverPromptHint: 'موجّه قصير (بالإنجليزية) لنموذج ذكاء اصطناعي: يضع في بداية المستند غلافًا من جداول مصمَّمة وفاصل صفحة، ويكتب الباقي بماركداون بسيط.',
             coverSection: 'الغلاف: قسم مستقل بلا رأس ولا تذييل، وترقيم الصفحات من بعد الغلاف',
             coverSectionHint: 'الغلاف مستند يبدأ بجدول مصمَّم يليه فاصل صفحة قبل أي محتوى آخر. في DOCX وDOC وPDF لا رأس ولا تذييل في صفحاته، ويبدأ ترقيم الصفحات من 1 بعده. عند الإيقاف: فاصل صفحة عادي.',
             designedTables: 'قبول تنسيق HTML: الجداول المصمَّمة وفواصل الصفحات',

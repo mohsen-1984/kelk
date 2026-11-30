@@ -88,3 +88,27 @@ test('planner: an English line in a Persian cell is LTR, a Persian line in an En
   assert.equal(plan.dir.get(ps[1]), 'ltr');
   assert.equal(plan.dir.get(ps[3]), 'rtl');
 });
+
+test('the cover prompt and lib/DESIGNED.md say the same: the prompt word for word in its section «The prompt»', function () {
+  const sandbox = {};
+  new Function('window', fs.readFileSync(path.join(ROOT, 'scripts', 'coverprompt.js'), 'utf8'))(sandbox);
+  const text = sandbox.KelkCoverPrompt.text;
+  const doc = fs.readFileSync(path.join(ROOT, 'lib', 'DESIGNED.md'), 'utf8');
+  const m = /## The prompt[\s\S]*?```text\n([\s\S]*?)\n```/.exec(doc);
+  assert.ok(m, 'lib/DESIGNED.md has a «The prompt» section with a text block');
+  assert.equal(m[1], text);
+});
+
+test('coverOf: a designed table, then a page break before any other content', function () {
+  const cover = '<table style="width:100%"><tr><td style="background:#eee">جلد</td></tr></table>';
+  let root = design(cover + '<div style="page-break-after:always"></div><h1>Body</h1>');
+  assert.equal(root.querySelector('table').getAttribute('data-kelk-cover'), 'end');
+  root = design(cover + '<table style="width:50%"><tr><td>second</td></tr></table><h1 style="page-break-before:always">Body</h1>');
+  assert.equal(root.querySelectorAll('[data-kelk-cover]').length, 1);
+  assert.equal(root.querySelectorAll('table')[1].getAttribute('data-kelk-cover'), 'end', 'two cover tables, the break before the body');
+  assert.equal(design(cover + '<p>text</p><div style="page-break-after:always"></div>').querySelector('[data-kelk-cover]'), null, 'content before the break');
+  assert.equal(design('<p>x</p>' + cover + '<div style="page-break-after:always"></div>').querySelector('[data-kelk-cover]'), null, 'not at the start');
+  assert.equal(design(cover + '<h1>Body</h1>').querySelector('[data-kelk-cover]'), null, 'no break');
+  assert.equal(design(cover + '<div style="page-break-after:always"></div>', { coverSection: false }).querySelector('[data-kelk-cover]'), null, 'off');
+  assert.equal(design(cover + '<div style="page-break-after:always"></div>', { designedTables: false }).querySelector('[data-kelk-cover]'), null, 'no designed tables');
+});

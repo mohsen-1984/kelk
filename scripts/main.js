@@ -256,6 +256,12 @@
             navigator.clipboard.writeText(text).then(function () { K.ui.toast(K.i18n.t('copied')); },
                 function (e) { K.ui.toast(K.i18n.t('failed', e && e.message || ''), 'error'); });
         });
+        on('#btn-cover-prompt', 'click', function () {           // Settings → App → Markdown: lib/DESIGNED.md as a prompt (3.8.0)
+            if (!navigator.clipboard || !navigator.clipboard.writeText) return;
+            K.libs.need('coverprompt').then(function (p) { return navigator.clipboard.writeText(p.text); })
+                .then(function () { K.ui.toast(K.i18n.t('promptCopied')); },
+                    function (e) { K.ui.toast(K.i18n.t('failed', e && e.message || ''), 'error'); });
+        });
         on('#btn-slides-prompt', 'click', function () {          // Settings → Slides: the convention as a prompt for AI models
             if (!navigator.clipboard || !navigator.clipboard.writeText) return;
             navigator.clipboard.writeText(K.slides.prompt).then(function () { K.ui.toast(K.i18n.t('promptCopied')); },
