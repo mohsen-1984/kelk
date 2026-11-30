@@ -272,6 +272,40 @@ Found with the scan report PR (a real scan in the app, 2026-11-24), left for lat
   others come from the session's cache): reading the new pages and putting them in place would take seconds.
 - **The OCR cache lives in memory**, for the session: a reload reads the pages again.
 
+**3.8.0: designed tables and page breaks** (the owner's scope and decisions, 2026-11-30; five pull requests: the
+golden cases and the version tooling → page breaks, the shared style subset and the setting → designed cells in DOCX,
+PDF and DOC → the header/footer on the planner, only after the owner has read #3's report → release). HTML inside the
+Markdown — a table with a `style` on itself or its cells, and a page break — comes out the same in the preview and
+every export. The first release with three-part versions (`docs/RELEASING.md`). Decided:
+
+- **One CSS subset** (`BidiCore`, widened from the header/footer's `HF_STYLE_KEYS`): text-align, vertical-align,
+  color, background(-color), font-size, font-weight, font-style, padding(-*), border(-*), width, break-before /
+  break-after (and the legacy page-break-*). Never font-family (fonts come only from Settings), direction (the
+  planner decides, as everywhere), position, or any url(). It applies to **every** element's style, in the preview and
+  in the library, and is idempotent: the preview's sanitizer, the builder suite and golden harness, and each builder
+  on its own input run the same helper. The header/footer uses it too.
+- **A designed table**: a `style` on the table or a cell. Its own styles win; the table presets do not apply. GFM
+  tables never carry a style: their output and goldens stay byte-identical. colspan / rowspan allowed; no `tr`
+  styles in 3.8.0; a table nested in a designed table keeps its content and loses its styles. A `div` inside a
+  designed cell becomes a `p`. Lines inside a cell are planned one by one (the quote's rule, no new BiDi logic);
+  runs inside a line come from `findIsolateRanges`. The dark preview translates designed fills and text.
+- **Page breaks** on top-level blocks only, in every output: DOCX (new), PDF (as before), HTML (print), DOC (Word's
+  page-break `br`). PPTX and XLSX: a designed table becomes a plain table (spans flattened with filler cells), page
+  breaks ignored. The PDF builder's own `addPageBreak()` breaks are kept whatever the setting.
+- **The setting**: App settings, a sub-group «Markdown» after Import, ticked by default: «پذیرش سبک‌های HTML: جدول
+  طراحی‌شده و شکست صفحه» / «Accept HTML styling: designed tables and page breaks» / «قبول تنسيق HTML: الجداول
+  المصمَّمة وفواصل الصفحات». Off: tables are drawn like GFM tables and page breaks are ignored, in the preview and
+  every export. The library's option `designedTables`, default true. The PDF honored page breaks before: the release
+  notes say the setting now governs them.
+- **The header/footer on the planner** (PR 4, after #3's report lists every golden difference): a line with no strong
+  letter ({page}/{pages}, dates, digits) keeps its container's direction (the cell, else the header/footer's own)
+  and never turns LTR by itself; page numbers never move sides; a Latin-only line becoming LTR is acceptable.
+- **Tests**: golden cases `designed-cover` and `designed-cover-off` (a bilingual cover page: Persian, English and mixed
+  lines, coloured cells, colspan, an SVG image, a page break after it); the suite counts the PDF's pages and the
+  DOCX's page-break `w:br`. Every other golden unchanged except the version.
+- The about-and-samples documents are checked for a style the subset drops; a startup-size raise is asked with the
+  measured size.
+
 **Left from 3.7** (released 2026-11-30; the owner, 2026-11-30):
 
 - **Pictures left in IndexedDB that no text names.** When the browser gives the page an empty localStorage (seen in
@@ -282,7 +316,7 @@ Found with the scan report PR (a real scan in the app, 2026-11-24), left for lat
   localStorage): count them in CI's summary, to see how often it happens.
 - **Firefox's slower store**: the storage check stored its 80 MB in 4.5 s once (1 s before) — noted, nothing more.
 - **OCR's confidence on a phone against a desktop** for the same file (a real one-page receipt: 81 % on a phone, 78 % on
-  a desktop, different enough to cross a check's limits) — 4.0.
+  a desktop, different enough to cross a check's limits) — 3.11.0.
 - **GitHub Pages** still serves `main` (High below).
 
 **3.7: the app and large documents** (the owner's scope, 2026-11-24; four pull requests: the report's actions and the
@@ -299,7 +333,7 @@ check's margin):
    OCR's pixels at 300 dpi) — keeping its pixels from the reading until OCR runs would cost about 4 MB a page, 1.2 GB
    for a whole book read with OCR; OCR's own time (about 2.6 s a page) is most of it anyway. With Settings → Scanned
    pages «Read with OCR» the cost is the same: OCR runs as one pass after every page is read (`_ladOcrRead`), so a
-   page's pixels would wait for it there too — reading each page with OCR as it is read would remove it (4.0 below).
+   page's pixels would wait for it there too — reading each page with OCR as it is read would remove it (3.11.0 below).
 3. **Large documents kept**: pictures as files (Blobs) and the OCR cache in IndexedDB instead of base64 text in
    `localStorage`. The logo stays in `localStorage`. The move from `localStorage` deletes the old copy only once the
    new one is stored and read back; any failure keeps the user's document (the owner, 2026-11-24). Where IndexedDB
@@ -344,7 +378,7 @@ arithmetic coder, template 0) in the lab's tools, writing a long book of our tex
 
 **A session of its own: real Arabic PDFs and Arabic fonts** (the owner's request, 2026-11-18) — «Left from 3.1» below.
 
-**3.8: tables in digitally born PDFs** (a session of its own, with the owner's samples; proposed 2026-11-24). The items
+**3.9.0: tables in digitally born PDFs** (a session of its own, with the owner's samples; proposed 2026-11-24, renumbered from 3.8 on 2026-11-30). The items
 that belong to it:
 
 - «Left from 3.1»: a table row cut by the page break is dropped (`chrome-cutrow--cut-row`).
@@ -363,7 +397,7 @@ that belong to it:
 - «Infrastructure» below: two columns — the rows at a table's ends, small headings beside a table's rows; the fuzz
   files' two-column tables (a zebra table cut by the column break, a wrapped row cut by a page break).
 
-**3.9: fonts, with old Persian PDFs** (a session of its own, with the owner's samples; proposed 2026-11-24). Real
+**3.10.0: fonts, with old Persian PDFs** (a session of its own, with the owner's samples; proposed 2026-11-24, renumbered from 3.9 on 2026-11-30). Real
 Arabic fonts keep their own session (above). The items that belong to it:
 
 - «Left from 3.2»: short fonts alone (`word-cover--glyph-index-fa` stays reported garbled unless the owner decides
@@ -380,7 +414,7 @@ Arabic fonts keep their own session (above). The items that belong to it:
 - «Digits and form boxes» and «Medium»: Persian digits that share a glyph with Arabic-Indic ones come back
   Arabic-Indic; fonts with no ToUnicode at all in Type 3 programs.
 
-**4.0: OCR** (the owner, 2026-11-24): the layout quality of scanned pages, then Arabic and English OCR. The items that
+**3.11.0: OCR** (the owner, 2026-11-24; renumbered from 4.0 on 2026-11-30 — not breaking, so a minor): the layout quality of scanned pages, then Arabic and English OCR. The items that
 belong to it:
 
 - «Open from 3.6» above: a bold title in the body's size (its stroke width would tell bold from regular); running heads
@@ -504,7 +538,7 @@ belong to it:
 **Optional, later**
 
 - A layout model as an optional download (http(s) only, never from `file://`), as a second opinion on headings and tables
-- **Arabic and English OCR** (placed in 4.0 above, the owner, 2026-11-24; lower priority, 2026-11-22): Persian OCR done in 3.4 and laid
+- **Arabic and English OCR** (placed in 3.11.0 above, the owner, 2026-11-24; lower priority, 2026-11-22): Persian OCR done in 3.4 and laid
   out in 3.6. Arabic and English models (each about 10 MB with `best`) come only once Persian OCR is stable and its
   quality is checked.
 
