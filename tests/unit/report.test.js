@@ -591,6 +591,9 @@ test('once the user reaches into the panel (pointer, touch, focus, a key) it no 
   K.ui.report(clone(SAMPLE), { name: 'a.pdf' });
   await wait(90);
   assert.ok(box.classList.contains('collapsed'), 'a new report: collapsed after reportOpenMs');
+  // Copy report: no bidi isolates, though the panel shows them around its percentages
+  assert.ok(/[\u2066-\u2069]/.test(box.textContent), 'the panel isolates its numbers');
+  assert.ok(!/[\u2066-\u2069]/.test(K.ui.report.text()), 'Copy report carries none');
   assert.deepEqual(errors, []);
   w.close();
 });

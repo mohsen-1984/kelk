@@ -510,7 +510,8 @@
     report.refresh = function () { if (state.entries.length) render(); };
     report.collapse = collapse;
     report.follow = follow;
-    report.text = function () { return state.view ? (state.view.copy ? state.view.copy() : '') : text(state.entries); };
+    // (no bidi isolates on the clipboard, whichever view wrote the text — the panel shows them around numbers, 3.7)
+    report.text = function () { return (state.view ? (state.view.copy ? state.view.copy() : '') : text(state.entries)).replace(/[\u2066-\u2069]/g, ''); };
 
     function copy() {
         const s = report.text();
