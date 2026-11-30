@@ -19,6 +19,8 @@
  *                                        case's folder, unused shared sections and folders of removed cases go
  *   options: --cases a,b (only these; with --update only these are rewritten)
  *            --out DIR   also write every actual snapshot there (CI uploads it; default: none)
+ * A case with `pages` ({ pdf, docx, doc }) is also checked for the PDF's page count and the number of Word page breaks
+ * in its DOCX (w:br w:type="page") and its DOC (Word's page-break br).
  * Exit 1 on a difference, a builder that throws, a case without a snapshot, a snapshot without a case, a stray
  * file in a snapshot folder, or a shared section whose content does not match its name.
  */
@@ -155,6 +157,20 @@ const readText = (f) => fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
         : key === 'docx' ? await norm.docx(Buffer.from(v, 'base64'), ctx)
         : key === 'doc' ? norm.mhtml(v, ctx)
         : norm.markdown(v, ctx);
+    }
+    // a case's `pages` (3.8.0): the PDF's page count and the Word page breaks in the DOCX and the DOC
+    if (out.pages) {
+      const got = {
+        pdf: out.pdfPages,
+        docx: snap.docx ? (snap.docx.match(/<w:br w:type="page"\/>/g) || []).length : null,
+        doc: snap.doc ? (snap.doc.match(/mso-special-character:line-break;page-break-before:always/g) || []).length : null
+      };
+      Object.keys(out.pages).forEach((k) => {
+        if (got[k] !== out.pages[k]) {
+          console.log('FAIL  ' + name + ' pages: ' + k + ' ' + got[k] + ', expected ' + out.pages[k]);
+          fail++;
+        }
+      });
     }
     const dir = dirOf(name);
     if (o.out) {

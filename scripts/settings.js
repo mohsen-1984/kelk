@@ -73,7 +73,8 @@
         'tableStyle.lines': 'PHFW', 'tableStyle.fill': 'PHFW', 'tableStyle.total': 'PHFW', 'tableStyle.headerCenter': 'PHFW', 'tableStyle.headerBold': 'PHFW', 'tableStyle.headerColor': 'PHFW', 'tableStyle.stripeColor': 'PHFW', 'tableStyle.borderColor': 'PHFW',
         'code.showLanguage': 'PHFW', 'code.rtlFont': 'PHFW', 'code.font': 'PHFW', 'code.wordFont': 'W', 'code.size': 'PHFW',
         'code.bg': 'PHFW', 'code.headerBg': 'PHFW', 'code.border': 'PHFW', 'quote.border': 'PHFW', 'quote.width': 'PHFW', 'quote.bg': 'PHFW', 'quote.text': 'PHFW',
-        'math.html': 'PH', 'math.word': 'W'
+        'math.html': 'PH', 'math.word': 'W',
+        'ui.markdown.designedTables': 'PHFW'      // App → Markdown (3.8.0): designed tables and page breaks
     };
     // Settings → Slides reach the slides preview and the .pptx only; Settings → Excel and the XLSX fonts (X), the Excel
     // view's preview and the .xlsx / CSV only

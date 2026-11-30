@@ -98,12 +98,20 @@
       <w:r><w:t xml:space="preserve">The first page.</w:t></w:r>
     </w:p>
     <w:p>
+      <w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:before="0"/></w:pPr>
+      <w:r><w:br w:type="page"/></w:r>
+    </w:p>
+    <w:p>
       <w:pPr><w:bidi w:val="false"/></w:pPr>
       <w:r><w:t xml:space="preserve">The second page, after a page-break-before.</w:t></w:r>
     </w:p>
     <w:p>
       <w:pPr><w:bidi w:val="false"/></w:pPr>
       <w:r><w:t xml:space="preserve">The last paragraph of the second page.</w:t></w:r>
+    </w:p>
+    <w:p>
+      <w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:before="0"/></w:pPr>
+      <w:r><w:br w:type="page"/></w:r>
     </w:p>
     <w:p>
       <w:pPr><w:bidi w:val="false"/></w:pPr>

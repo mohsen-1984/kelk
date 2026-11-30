@@ -79,6 +79,8 @@
         // ![…](placeholder) was requested as a file named placeholder on every render)
         const box = document.implementation.createHTMLDocument('').createElement('div');
         box.innerHTML = typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(r.html, { ADD_ATTR: ['target', 'dir', 'align', 'data-kelk-comment'] }) : r.html;
+        // the CSS subset; a designed table drawn as a plain one and no page breaks, as in the .pptx (3.8.0)
+        if (typeof BidiCore !== 'undefined') BidiCore.designHtml(box, { designedTables: false });
         if (typeof hljs !== 'undefined') {
             K.$$('pre code', box).forEach(function (code) {
                 const declared = /(?:^|\s)language-\S/.test(code.className);

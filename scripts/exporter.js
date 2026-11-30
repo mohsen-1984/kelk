@@ -128,6 +128,7 @@
             tableMinWidth: s.page.tableMinWidth || '50%',     // with 'auto': Settings → Tables → Minimum width
             tableAlign: s.page.tableAlign || 'center',
             tableStyle: tableStyleOf(s),                     // Settings → Tables → Table style
+            designedTables: K.store.getUi('markdown.designedTables') !== false,   // App → Markdown (3.8.0)
             template: colorTemplate(s),                      // Settings → Code / Quotes: colors
             codeBlock: { showLanguage: !!s.code.showLanguage, rtlFont: s.code.rtlFont },
             math: { mode: (s.math && s.math.html) || 'svg', word: (s.math && s.math.word) || 'native', textFont: s.fonts.bidi },   // HTML: svg | mathml; Word/PDF: images (RTL \text in the web font)

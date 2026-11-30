@@ -107,8 +107,8 @@
             <w:r><w:rPr><w:rtl/></w:rPr><w:t xml:space="preserve">کتاب نمونهٔ کلک</w:t></w:r>
           </w:p>
           <w:p>
-            <w:pPr><w:pStyle w:val="TableParagraph"/><w:bidi/><w:jc w:val="center"/></w:pPr>
-            <w:r><w:rPr><w:rtl/></w:rPr><w:t xml:space="preserve">The Kelk Sample Handbook</w:t></w:r>
+            <w:pPr><w:pStyle w:val="TableParagraph"/><w:bidi w:val="false"/><w:jc w:val="center"/></w:pPr>
+            <w:r><w:t xml:space="preserve">The Kelk Sample Handbook</w:t></w:r>
           </w:p>
         </w:tc>
       </w:tr>
@@ -130,8 +130,8 @@
             <w:r><w:rPr><w:color w:val="000000"/></w:rPr><w:t xml:space="preserve">A2</w:t></w:r>
           </w:p>
           <w:p>
-            <w:pPr><w:pStyle w:val="TableParagraph"/><w:bidi/><w:jc w:val="left"/></w:pPr>
-            <w:r><w:rPr><w:color w:val="000000"/><w:rtl/></w:rPr><w:t xml:space="preserve">Workbook for levels A1 to A2</w:t></w:r>
+            <w:pPr><w:pStyle w:val="TableParagraph"/><w:bidi w:val="false"/><w:jc w:val="left"/></w:pPr>
+            <w:r><w:rPr><w:color w:val="000000"/></w:rPr><w:t xml:space="preserve">Workbook for levels A1 to A2</w:t></w:r>
           </w:p>
           <w:p>
             <w:pPr><w:pStyle w:val="TableParagraph"/><w:bidi/><w:jc w:val="left"/></w:pPr>
@@ -162,6 +162,10 @@
         </w:tc>
       </w:tr>
     </w:tbl>
+    <w:p>
+      <w:pPr><w:bidi/><w:spacing w:after="0" w:before="0"/></w:pPr>
+      <w:r><w:br w:type="page"/></w:r>
+    </w:p>
     <w:p>
       <w:pPr><w:pStyle w:val="Heading1"/><w:bidi/></w:pPr>
       <w:r><w:rPr><w:rtl/></w:rPr><w:t xml:space="preserve">فصل یکم</w:t></w:r>

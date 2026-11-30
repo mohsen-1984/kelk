@@ -185,6 +185,31 @@
     function darkBorder(b) {
         return String(b || '').replace(/(#[0-9a-f]{3,6}\b|\b(?:black|darkgreen|gray|grey|windowtext)\b)/i, function (c) { return darkLine(c); });
     }
+    /**
+     * Designed tables in the dark theme (3.8.0), in the pane only (`clean` is taken before): the table's and its
+     * cells' own fills, text colors and lines translated like the table style's — a light fill becomes a dark one
+     * of the same hue, its text light — so a designed cover reads like the rest of the dark page.
+     */
+    function darkDesigned(root) {
+        K.$$('table.kelk-designed', root).forEach(function (table) {
+            [table].concat(K.$$('td, th', table).filter(function (c) { return c.closest('table') === table; })).forEach(function (el) {
+                const st = el.style;
+                if (st.backgroundColor) st.backgroundColor = darkFill(asHex(rgbHex(st.backgroundColor)));
+                if (st.color) st.color = darkText(asHex(rgbHex(st.color)));
+                ['Top', 'Right', 'Bottom', 'Left'].forEach(function (sd) {
+                    const c = st['border' + sd + 'Color'];
+                    if (c) st['border' + sd + 'Color'] = darkLine(asHex(rgbHex(c)));
+                });
+            });
+        });
+    }
+    /** 'rgb(r, g, b)' (the style object's form) → '#rrggbb'; anything else as it is. */
+    function rgbHex(c) {
+        const m = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)/.exec(String(c || ''));
+        if (!m) return c;
+        return '#' + [m[1], m[2], m[3]].map(function (n) { return ('0' + (+n).toString(16)).slice(-2); }).join('');
+    }
+
     /** Translate a preview builder's document colors for the dark theme. */
     function darkPaper(pb) {
         const T = pb.getTemplateOptions();
@@ -313,6 +338,9 @@
             // answer) — on by default; off: GFM's soft break, the lines of a paragraph run together
             let html = marked.parse(md, { breaks: K.store.get('text.breaks') !== false });
             box.innerHTML = sanitize(html);
+            // the CSS subset, designed tables and page breaks (3.8.0) — on the pane itself, so `clean` (every
+            // export's input) already has them; the builders run the same step again, which changes nothing
+            BidiCore.designHtml(box, { designedTables: K.store.getUi('markdown.designedTables') !== false });
             taskBoxes(box);                              // task-list checkboxes, disabled
             // (the pane's pictures load as they scroll into view, 3.6 — a scanned book's 291 page pictures were all
             // decoded at once; for display only: `clean`, which every export is built from, is taken without it)
@@ -344,6 +372,7 @@
                 });
                 box.setAttribute('dir', r.dir);          // the container only (read by names, HTML export)
                 this.style(pb, r.dir);
+                if (document.documentElement.getAttribute('data-theme') === 'dark') darkDesigned(box);
             } else if (typeof BidiView !== 'undefined') {
                 box.setAttribute('dir', BidiView.apply(box, { dir: K.store.get('direction') }).dir);
             }
