@@ -739,6 +739,13 @@ mixed-direction lists and tables)
 - Nested numbered lists mixing directions: levels can be off by one
 
 **From the right-to-left corpus** (`make-rtl.js`, `chrome-rtl-*`, `wk-rtl`, `lohtml-rtl`, `kelk`, `kelkdocx-lo`)
+- A Persian sentence followed by a whole English sentence (`kelk--fa-end-punct`, 3.8.0; lines 3 and 4): the
+  period stays outside the English run (`endPunctuation`), at the line's left end — HTML, DOCX, DOC and PDF all
+  draw it so, the standard Unicode BiDi result — and the import reads the line back English first, the period in
+  front («.A short English sentence … one نخستین صفحهٔ پس از جلد.»). Line 2, the same pattern, reads right: the
+  misreading depends on the line. An import fix; the exports agree and stay as they are. (Whether a whole English
+  sentence should keep its own period, unlike a Persian sentence ending in an English word, would be a new BiDi rule
+  for every output and the preview: not planned.)
 
 - LibreOffice (from .docx and from HTML): brackets mirrored (`brackets` 0 — probably Vazirmatn's RTL bracket
   glyphs, outside the cmap: read them by their outline), a nested numbered list read as a table, list markers
