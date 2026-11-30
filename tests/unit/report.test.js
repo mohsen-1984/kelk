@@ -524,7 +524,7 @@ test('the report follows its document (Clear hides it, Undo brings it back colla
   w.close();
 });
 
-test('each action in a frame of its own with its description, Copy report apart; the panel stays open while it holds an action (3.7)', async function () {
+test('each action in a frame of its own with its description, Copy report apart; the panel stays open while it offers Read with OCR (3.7)', async function () {
   const { window: w, errors } = await appWindow(OPENED);
   const K = w.Kelk,
     d = w.document,
@@ -547,13 +547,50 @@ test('each action in a frame of its own with its description, Copy report apart;
   assert.equal(ocr.nextElementSibling, safe, 'Read with OCR first, then the safe re-import');
   assert.equal(d.getElementById('report-copy').closest('.report-act'), null, 'Copy report apart');
   await wait(90);
-  assert.ok(!box.classList.contains('collapsed'), 'an action held: it stays open');
+  assert.ok(!box.classList.contains('collapsed'), 'Read with OCR offered: it stays open');
+  // the safe re-import alone does not keep it open (3.7)
+  K.ui.report(clone(SAMPLE), { name: 'a.pdf', onSafe: function () {} });
+  assert.equal(safe.hidden, false);
+  assert.equal(ocr.hidden, true);
+  await wait(90);
+  assert.ok(box.classList.contains('collapsed'), 'the safe re-import alone: collapsed after reportOpenMs');
   // without an action, the same report collapses as before
   K.ui.report(clone(SAMPLE), { name: 'a.pdf' });
   assert.equal(safe.hidden, true);
   assert.equal(ocr.hidden, true);
   await wait(90);
   assert.ok(box.classList.contains('collapsed'), 'no action: collapsed after reportOpenMs');
+  assert.deepEqual(errors, []);
+  w.close();
+});
+
+test('once the user reaches into the panel (pointer, touch, focus, a key) it no longer collapses by itself; its own focus on opening does not count (3.7)', async function () {
+  const { window: w, errors } = await appWindow(OPENED);
+  const K = w.Kelk,
+    d = w.document,
+    box = d.getElementById('import-report');
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  K.config.reportOpenMs = 30;
+  K.editor.set('# Imported\n', 'a.pdf');
+  // the panel focuses itself on opening: not the user's reach
+  K.ui.report(clone(SAMPLE), { name: 'a.pdf' });
+  assert.equal(d.activeElement, box);
+  await wait(90);
+  assert.ok(box.classList.contains('collapsed'), 'its own focus: collapsed after reportOpenMs');
+  for (const ev of ['pointerenter', 'pointerdown', 'touchstart', 'focusin', 'keydown']) {
+    K.ui.report(clone(SAMPLE), { name: 'a.pdf' });
+    assert.ok(!box.classList.contains('collapsed'));
+    if (ev === 'focusin') d.getElementById('report-copy').focus();
+    else if (ev === 'keydown') box.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+    else box.dispatchEvent(new w.Event(ev, { bubbles: false }));
+    if (ev === 'focusin') d.getElementById('report-copy').blur();
+    await wait(90);
+    assert.ok(!box.classList.contains('collapsed'), ev + ': it stays open');
+  }
+  // a new report starts afresh
+  K.ui.report(clone(SAMPLE), { name: 'a.pdf' });
+  await wait(90);
+  assert.ok(box.classList.contains('collapsed'), 'a new report: collapsed after reportOpenMs');
   assert.deepEqual(errors, []);
   w.close();
 });
