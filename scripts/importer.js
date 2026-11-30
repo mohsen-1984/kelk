@@ -279,6 +279,8 @@
         });
     }
 
+    let shown = 0;          // the imports whose report was shown: a late line joins only the latest (3.7)
+
     /** one file's state for the session: the pages OCR read (read, cache: 3.6) and its scanned pages as read (pages, 3.7) */
     function fileState(st) {
         st = st || {};
@@ -434,18 +436,29 @@
             // (again: a closure of its own — one here would share the scope with the task's); Read with OCR unless
             // Settings → Import → Scanned pages says to leave them
             // (the browser's storage refused the pictures: the document is gone when the page closes — said in the
-            // report, where the reader looks after an import, as well as in its toast, 3.6)
-            if (K.images.settled) await K.images.settled();           // (3.7: written to IndexedDB, which answers later)
-            if (K.images.stored && !K.images.stored()) reports.forEach(function (p) {
-                if (p.report && p.report.notes && !p.report.notes.some(function (n) { return n.code === 'tooLargeToKeep'; })) p.report.notes.push({ code: 'tooLargeToKeep' });
-            });
+            // report, where the reader looks after an import, as well as in its toast, 3.6. 3.7: the write to IndexedDB
+            // answers later — the report shows at once, and the line joins it then, if this import's report is still
+            // the one shown)
+            const tooLarge = function () {
+                let added = false;
+                reports.forEach(function (p) {
+                    if (p.report && p.report.notes && !p.report.notes.some(function (n) { return n.code === 'tooLargeToKeep'; })) { p.report.notes.push({ code: 'tooLargeToKeep' }); added = true; }
+                });
+                return added;
+            };
+            if (K.images.stored && !K.images.stored()) tooLarge();
             const act = one && one.bytes ? again(one.bytes, one.name, o && o.mode, one.state || (o && o.ocrState)) : null;
             parts.forEach(function (p) { p.bytes = null; p.state = null; });
-            K.ui.report(reports.map(function (p) { return { name: p.name, report: p.report || K.importReport.none(), info: p.info, kind: p.kind }; }), {
-                name: one ? one.name : '',
-                onSafe: act ? act.safe : null,
-                onOcr: act && K.store.getUi('importer.scannedPages') !== 'leave' ? act.ocr : null
-            });
+            const seq = ++shown;
+            const show = function () {
+                K.ui.report(reports.map(function (p) { return { name: p.name, report: p.report || K.importReport.none(), info: p.info, kind: p.kind }; }), {
+                    name: one ? one.name : '',
+                    onSafe: act ? act.safe : null,
+                    onOcr: act && K.store.getUi('importer.scannedPages') !== 'leave' ? act.ocr : null
+                });
+            };
+            show();
+            if (K.images.settled) K.images.settled().then(function (ok) { if (ok === false && seq === shown && tooLarge()) show(); });
             // in the Excel view, the tables that came in (no PDF report to show)
             if (!reports.length && K.slides.view() === 'excel') K.libs.need('sheets').then(function (sh) { sh.summary(); }, function () {});
         },
