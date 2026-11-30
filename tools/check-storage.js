@@ -4,14 +4,16 @@
  *   1. a picture added is kept: in IndexedDB (Kelk.store.imagesIn() 'idb'), not in localStorage, and back after a reload
  *   2. 3.6's copy in localStorage moves to IndexedDB: the old copy removed once the pictures are read back, and back
  *      after a reload
- *   3. a browser where IndexedDB does not open: the localStorage copy stays, the pictures shown, nothing lost
+ *   3. a browser where IndexedDB does not open: the localStorage copy stays, the pictures shown, nothing lost; and where it
+ *      fails before the pictures have moved (an open refused, as in Firefox's private windows; a write aborted mid-move, a
+ *      quota error; a read-back that differs): the same, no notice; once they have moved, a refused write is «not kept»
  *   4. a second tab follows a picture the first one added
  *   5. a file's OCR pages: kept by its SHA-256 and the importer's version, taken back into a new state
  * Exit 1 on a failure. Part of CI's site job (beside the accessibility check).
  *   node tools/check-storage.js
  */
 'use strict';
-/* global window, document, Kelk -- the functions passed to the page run there */
+/* global window, document, Kelk, IDBObjectStore -- the functions passed to the page run there */
 const path = require('path');
 const { chromium } = require('playwright');
 
@@ -101,6 +103,61 @@ const idbNames = (page) => page.evaluate(async () => Object.keys(await (await Ke
     check(l.where !== 'idb' && l.legacy.indexOf('old') >= 0, '3. no IndexedDB: the localStorage copy stays');
     check(await page.evaluate(() => !!Kelk.images.get('old')), '3. the picture shown');
     check(!page.errs.length, '3. no page error ' + page.errs.join(' | '));
+    await ctx.close();
+  }
+
+  // 3b–3d. IndexedDB fails before the pictures have moved: the localStorage copy stays, untouched, and keeps them — no
+  // notice, nothing lost (3.7, the owner's check before the release)
+  const LEGACY = `localStorage.setItem('kelk.ui', ${JSON.stringify(SEEN)}); localStorage.setItem('kelk.content', '![old](old)\\n'); localStorage.setItem('kelk.images', JSON.stringify({ old: ${JSON.stringify(PNG)} }));`;
+  const FAILS = {
+    // Firefox's private windows, a blocked open: the request answers with an error
+    '3b. the open refused': `indexedDB.open = function () { const r = { result: null, error: new DOMException('refused', 'InvalidStateError') }; setTimeout(function () { if (r.onerror) r.onerror({ target: r }); }, 0); return r; };`,
+    // a quota error mid-move: the write's transaction aborts
+    '3c. a write aborted mid-move (quota)': `(function () { const put = IDBObjectStore.prototype.put; IDBObjectStore.prototype.put = function () { const r = put.apply(this, arguments); this.transaction.abort(); return r; }; })();`,
+    // the read-back gives another picture
+    '3d. a read-back that differs': `(function () { const get = IDBObjectStore.prototype.get; IDBObjectStore.prototype.get = function () { const r = get.apply(this, arguments); r.addEventListener('success', function () { Object.defineProperty(r, 'result', { value: new Blob(['x'], { type: 'image/png' }) }); }); return r; }; })();`
+  };
+  for (const what of Object.keys(FAILS)) {
+    const ctx = await b.newContext();
+    const page = await open(ctx, FAILS[what] + LEGACY);
+    await settled(page);
+    const l = await local(page);
+    const r = await page.evaluate((png) => ({ shown: Kelk.images.get('old') === png, stored: Kelk.images.stored(), text: Kelk.editor.value() }), PNG);
+    check(l.where !== 'idb' && l.legacy.indexOf('old') >= 0, what + ': the localStorage copy stays');
+    check(r.shown && /!\[old\]\(old\)/.test(r.text), what + ': the document and its picture shown');
+    check(r.stored === true, what + ': kept (in localStorage): no notice');
+    check(!page.errs.length, what + ': no page error ' + page.errs.join(' | '));
+    await ctx.close();
+  }
+
+  // 3e. the pictures already in IndexedDB, then a write fails: not kept — the import report's one line (stored() false);
+  // the pictures written before are still there after a reload
+  {
+    const ctx = await b.newContext();
+    const page = await open(ctx, FIRST);
+    await page.evaluate(async (png) => {
+      const blob = await (await fetch(png)).blob();
+      const n = await Kelk.images.add(new File([blob], 'one.png', { type: 'image/png' }));
+      Kelk.editor.set('![one](' + n + ')\n');
+      await Kelk.images.settled();
+    }, PNG);
+    const ok = await page.evaluate(async (png) => {
+      const put = IDBObjectStore.prototype.put;
+      IDBObjectStore.prototype.put = function () { const r = put.apply(this, arguments); this.transaction.abort(); return r; };
+      const blob = await (await fetch(png)).blob();
+      const n = await Kelk.images.add(new File([blob], 'two.png', { type: 'image/png' }));
+      Kelk.editor.set(Kelk.editor.value() + '![two](' + n + ')\n');
+      const kept = await Kelk.images.settled();
+      IDBObjectStore.prototype.put = put;
+      return { kept: kept, stored: Kelk.images.stored(), where: Kelk.store.imagesIn() };
+    }, PNG);
+    check(ok.kept === false && ok.stored === false && ok.where === 'idb', '3e. in IndexedDB, a write refused: not kept (the report\'s one line)');
+    await page.reload();
+    await page.waitForFunction(() => window.Kelk && Kelk.images && Kelk.images.ready);
+    await page.evaluate(() => Kelk.images.ready);
+    const back = await page.evaluate(() => ({ one: !!Kelk.images.get('one'), ls: localStorage.getItem('kelk.ui') }));
+    if (back.ls) check(back.one, '3e. the picture written before is back after a reload');
+    else console.log('     (the browser gave the reloaded page an empty localStorage — not Kelk\'s: 3e\'s reload not judged)');
     await ctx.close();
   }
 

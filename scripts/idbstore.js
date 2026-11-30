@@ -17,8 +17,8 @@
  *                                   sure: another tab wrote them), else null; remembers them as kept
  *   KelkIdb.keepImages(map)         the text's pictures written as changes against what is kept, read back; the first
  *                                   time, Kelk.store's flag set and 3.6's localStorage copy removed — only once every
- *                                   picture of it the map still has is stored the same; → true, false (refused) or null
- *                                   (IndexedDB does not open here)
+ *                                   picture of it the map still has is stored the same; → true, false (refused, the
+ *                                   pictures already here) or null (IndexedDB failed before they moved: localStorage)
  *   KelkIdb.forget()                what is kept forgotten: the next keepImages writes every picture (the storage cleared)
  * Kelk.importer's side (scripts/importer.js), a file's OCR pages across sessions:
  *   KelkIdb.ocrInto(st, bytes, version)  the pages kept for that file (its SHA-256, the importer's version) into its
@@ -143,8 +143,12 @@
         Object.keys(snap).forEach(function (k) { if (kept[k] !== snap[k]) changes[k] = snap[k]; });
         Object.keys(kept).forEach(function (k) { if (!(k in snap)) changes[k] = null; });
         if (!Object.keys(changes).length && where === 'idb' && !Object.keys(legacy).length) return true;
-        try { await open(); } catch (e) { return null; }
-        if (!await putImages(changes)) return false;
+        // (a failure before the pictures have moved — the open refused, as in Firefox's private windows; a write aborted,
+        // a quota error mid-move; a read-back that differs — is null: localStorage as in 3.6, its copy untouched. Once
+        // they are here, false: not kept, and the import report's one line says so)
+        let ok = false;
+        try { await open(); ok = await putImages(changes); } catch (e) { ok = false; }
+        if (!ok) return where === 'idb' ? false : null;
         kept = Object.assign({}, snap);
         if (where !== 'idb') K.store.setImagesIn('idb');
         if (Object.keys(legacy).length && Object.keys(legacy).every(function (k) { return !(k in snap) || kept[k] === legacy[k]; })) K.store.saveImages(null);

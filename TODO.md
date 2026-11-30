@@ -272,6 +272,19 @@ Found with the scan report PR (a real scan in the app, 2026-11-24), left for lat
   others come from the session's cache): reading the new pages and putting them in place would take seconds.
 - **The OCR cache lives in memory**, for the session: a reload reads the pages again.
 
+**Left from 3.7** (released 2026-11-30; the owner, 2026-11-30):
+
+- **Pictures left in IndexedDB that no text names.** When the browser gives the page an empty localStorage (seen in
+  CI's test browser after a reload: the text and the pictures' flag gone, IndexedDB kept), the pictures stay in
+  IndexedDB unread; nothing removes them. A clean-up at startup (pictures no text names, after the text is known) — to
+  look into.
+- **The storage check's repeats** (`tools/check-storage.js`, a case run again when the test browser loses its
+  localStorage): count them in CI's summary, to see how often it happens.
+- **Firefox's slower store**: the storage check stored its 80 MB in 4.5 s once (1 s before) — noted, nothing more.
+- **OCR's confidence on a phone against a desktop** for the same file (a real one-page receipt: 81 % on a phone, 78 % on
+  a desktop, different enough to cross a check's limits) — 4.0.
+- **GitHub Pages** still serves `main` (High below).
+
 **3.7: the app and large documents** (the owner's scope, 2026-11-24; four pull requests: the report's actions and the
 measuring → scans → storage → release). From «Found with the scan report PR» above and «Open from 3.5» (the stress
 check's margin):
@@ -378,6 +391,7 @@ belong to it:
 - «Open from 3.4»: the whole real scan crashing the headless browser's tab now and then.
 - A page read with OCR as it is read (3.7, item 2 above): its pixels serve OCR and the picture and are freed at once — no
   second decode, no pixels waiting for the OCR pass.
+- OCR's confidence for the same file on a phone and on a desktop («Left from 3.7» above).
 - «Optional, later»: Arabic and English OCR (each model about 10 MB with `best`), once Persian OCR is stable and its
   quality checked.
 

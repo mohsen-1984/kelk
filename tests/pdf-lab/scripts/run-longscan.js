@@ -58,8 +58,10 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
     try { await fn(); } finally { on = false; await w; }
     return { ms: Date.now() - t0, peakMB: peak };
   };
+  // (and the pictures written: from 3.7 to IndexedDB, which answers a moment after the text — a reload before would lose them)
   const done = (before) => page.waitForFunction((b) => Kelk.editor.value() !== b && Kelk.editor.value().length > 0 &&
-    !(document.getElementById('task') || {}).open, before, { timeout: 30 * 60000, polling: 250 });
+    !(document.getElementById('task') || {}).open, before, { timeout: 30 * 60000, polling: 250 })
+    .then(() => page.evaluate(() => Kelk.images.settled && Kelk.images.settled()));
   const counts = () => page.evaluate(() => { const c = Object.assign({}, window.__count); window.__count.render = 0; window.__count.ops = 0; return c; });
   const panel = () => page.evaluate(() => {
     const box = document.getElementById('import-report'), q = (id) => document.getElementById(id);

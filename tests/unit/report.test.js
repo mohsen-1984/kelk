@@ -621,6 +621,31 @@ test('a document too large to keep: the browser refuses its pictures, the report
   }
 });
 
+test('the report shows at once; a refusal known only after it joins it as its one line (3.7)', async function () {
+  const { window: w, errors } = await appWindow(OPENED);
+  try {
+    const K = w.Kelk, d = w.document;
+    K.store.saveImages = function () { return true; };
+    const r = await K.images.add(new w.File([new Uint8Array([137, 80, 78, 71])], 'a.png', { type: 'image/png' }));
+    await K.images.add(new w.File([new Uint8Array([137, 80, 78, 71, 1])], 'b.png', { type: 'image/png' }));
+    assert.equal(await K.images.settled(), true);
+    // from now on the browser refuses: the import's own write (its text names a, so b goes) fails after its report is shown
+    K.store.saveImages = function () { return false; };
+    fakePdf(w, function () {
+      return { markdown: '![' + r + '](' + r + ')\n\nmore\n', notes: [], messages: [], report: { mode: 'auto', summary: { pages: 1, full: 1 }, pages: [], flags: [], ocr: [], notes: [] } };
+    });
+    await K.importer.fromFile(pdfFile(w));
+    await K.images.settled();
+    await new Promise(function (ok) { setTimeout(ok, 20); });
+    const li = d.querySelector('.report-findings [data-code="tooLargeToKeep"]');
+    assert.ok(li, 'the line joined the report');
+    assert.equal(d.getElementById('import-report').hidden, false);
+    assert.deepEqual(errors, []);
+  } finally {
+    w.close();
+  }
+});
+
 test('Read with OCR: the range, the pages it asks for, the setting (Ask, Read with OCR, Leave as pictures)', async function () {
   const { window: w, errors } = await appWindow(OPENED);
   try {

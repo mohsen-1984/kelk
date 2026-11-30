@@ -4,6 +4,8 @@ All notable changes to Kelk. Dates are those of the release tags.
 
 ## [Unreleased]
 
+## [3.7] — 2026-11-30
+
 ### Changed
 
 - **The import report's actions** each sit in a frame of their own, the button with its description: «Read with OCR»
@@ -14,21 +16,39 @@ All notable changes to Kelk. Dates are those of the release tags.
   focus or a key inside it.
 - **Long scans decoded once, and their memory given back.** A scanned page's picture is cut, as the page is read, from
   the image pdf.js decoded for it — no page is rendered a second time for its picture — and the decoded image is closed
-  at once. A 291-page scanned book now peaks at about 0.9 GB during its import, not 3–5 GB, and takes 33 s instead of
+  at once. A 291-page scanned book now peaks at about 0.9 GB during its import, not 3–5 GB, and takes 35 s instead of
   41 s.
 - **«Read with OCR» reads only its new pages.** The file's scanned pages, as read in its first import, are kept for the
   session; a range decodes only the pages OCR reads for the first time and puts them in place — the same text as a
-  whole import. Three pages of a 291-page book: about 14 s instead of 44 s.
+  whole import. Three pages of a 291-page book: about 15 s instead of 44 s.
 - **Large documents are kept.** The pictures of the text live in the browser's IndexedDB (one file each) instead of
   localStorage's ~5 MB, so a long scan's pictures come back after the page is closed and opened again. Pictures kept
   by an earlier version move there the first time, and their old copy is removed only once every picture is stored and
   read back. The pages OCR read in a file are kept too: the same file opened again is not read again. Where the browser
-  offers no IndexedDB, Kelk keeps them as before.
+  offers no IndexedDB, or refuses it before the pictures have moved (a private window, a full disk), Kelk keeps them as
+  before.
 - **A page read with OCR keeps OCR's confidence.** The check for garbled fonts also judged OCR's own words: a scanned
   slip of short codes and initials, read right, was reported as a garbled font and its confidence cut to a tenth.
   OCR's words are no font's; their measure is OCR's own.
 - **A long document's Markdown step breathes**: writing its HTML pauses between blocks, so the page no longer freezes
   for about a second at the end of a long import.
+- **«Copy report»** never carries the invisible direction marks the panel puts around its numbers.
+- **PdfImporter 1.7** (the library): `options.pageCache`, a Map the caller keeps for one file — page number → a scanned
+  page as it was read (its record and its picture) — so a page is not read again unless OCR reads it for the first
+  time. OCR's words are left out of the garbled-font check.
+- **The PDF lab**: 271 PDFs (a new scan of our own text: a slip of labels and values whose values are single letters
+  and initials). No file's score changed and none got worse; the corpus mean is 94.9 → 94.8 only through the new file;
+  golden and held-out means unchanged. New checks: a second «Read with OCR» range gives the same text as one import and
+  reads only its new pages (CI), the pictures kept in IndexedDB — an open refused, a write aborted, a read-back that
+  differs — (CI), and a long scan of our own text measured in the app (`make-longscan.js`, `run-longscan.js`).
+
+### Not yet
+
+- **A page read with OCR is still decoded twice** (once read, once for OCR): OCR runs as one pass after every page is
+  read, so its pixels cannot be freed as the page is read.
+- **The text itself** is still kept in localStorage (about 5 MB); only the pictures and OCR pages moved.
+- **The longest hold of a very large import** on a slow computer is now the approximate reading of unknown fonts
+  (about 1 s).
 
 ## [3.6] — 2026-11-24
 
