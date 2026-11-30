@@ -773,4 +773,34 @@ An inline picture ![green bar](${PNG}) inside a sentence.
 <tbody><tr><td>a rule</td><td><p>above</p><hr><p>below</p></td></tr></tbody>
 </table>
 <p>پایان.</p>` });
+
+  // 3.8.0: a designed table (HTML with style="" inside the Markdown) and a page break — a bilingual cover page.
+  // Persian lines, English lines and one mixed line (an English run inside a Persian line), coloured cells, a
+  // colspan, an SVG picture, a div line inside a cell, a span whose font-family the style subset drops, and a page
+  // break after the table. The same cover with Settings' «Accept HTML styling» off: designed-cover-off
+  // (case.designedTables, read by the harness from 3.8.0's second PR on).
+  const designedCover = `<table style="width:100%;border:1.5pt solid #1F3864">
+<tr><td colspan="2" style="background:#1F3864;color:#FFFFFF;text-align:center;padding:12pt">
+<p style="font-size:20pt;font-weight:bold">کتاب نمونهٔ کلک</p>
+<p>The Kelk Sample Handbook</p>
+</td></tr>
+<tr>
+<td style="background:#DEEAF6;width:35%;text-align:center;vertical-align:middle"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI5NiIgaGVpZ2h0PSI5NiIgdmlld0JveD0iMCAwIDk2IDk2Ij48cmVjdCB4PSI0IiB5PSI0IiB3aWR0aD0iODgiIGhlaWdodD0iODgiIHJ4PSIxNCIgZmlsbD0iIzFGMzg2NCIvPjxwYXRoIGQ9Ik0yNCA3MCBMNDggMjIgTDcyIDcwIFoiIGZpbGw9IiNGMkMxNEUiLz48Y2lyY2xlIGN4PSI0OCIgY3k9IjU2IiByPSI5IiBmaWxsPSIjRkZGRkZGIi8+PC9zdmc+" alt="نشان" width="96" height="96"></td>
+<td style="padding:8pt;vertical-align:middle">
+<div>دفترچهٔ تمرین — سطح A1 تا A2</div>
+<div>Workbook for levels A1 to A2</div>
+<p>این دفترچه Handbook 2 of 5 از مجموعه است.</p>
+<p><span style="font-family:Tahoma;color:#C00000">ویرایش آزمایشی</span></p>
+</td></tr>
+<tr><td style="border-top:1pt dashed #888888;color:#555555;font-size:9pt">نسخهٔ 1405</td><td style="text-align:left;font-size:9pt;font-style:italic">Edition 2026</td></tr>
+</table>
+
+<div style="page-break-after:always"></div>
+
+# فصل یکم
+
+نخستین صفحهٔ پس از جلد. A short English sentence follows the Persian one.
+`;
+  CORPUS.push({ name: 'designed-cover', md: designedCover });
+  CORPUS.push({ name: 'designed-cover-off', md: designedCover, designedTables: false });
 })();
