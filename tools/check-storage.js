@@ -13,7 +13,7 @@
  *   node tools/check-storage.js
  */
 'use strict';
-/* global window, document, Kelk -- the functions passed to the page run there */
+/* global window, document, Kelk, IDBObjectStore -- the functions passed to the page run there */
 const path = require('path');
 const { chromium } = require('playwright');
 

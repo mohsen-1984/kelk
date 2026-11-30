@@ -627,8 +627,9 @@ test('the report shows at once; a refusal known only after it joins it as its on
     const K = w.Kelk, d = w.document;
     K.store.saveImages = function () { return true; };
     const r = await K.images.add(new w.File([new Uint8Array([137, 80, 78, 71])], 'a.png', { type: 'image/png' }));
+    await K.images.add(new w.File([new Uint8Array([137, 80, 78, 71, 1])], 'b.png', { type: 'image/png' }));
     assert.equal(await K.images.settled(), true);
-    // from now on the browser refuses: the import's own write fails after its report is shown
+    // from now on the browser refuses: the import's own write (its text names a, so b goes) fails after its report is shown
     K.store.saveImages = function () { return false; };
     fakePdf(w, function () {
       return { markdown: '![' + r + '](' + r + ')\n\nmore\n', notes: [], messages: [], report: { mode: 'auto', summary: { pages: 1, full: 1 }, pages: [], flags: [], ocr: [], notes: [] } };
