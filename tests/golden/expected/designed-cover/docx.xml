@@ -1,4 +1,4 @@
-# 19 parts: [Content_Types].xml, _rels/.rels, docProps/app.xml, docProps/core.xml, docProps/custom.xml, word/_rels/comments.xml.rels, word/_rels/document.xml.rels, word/_rels/endnotes.xml.rels, word/_rels/fontTable.xml.rels, word/_rels/footnotes.xml.rels, word/comments.xml, word/document.xml, word/endnotes.xml, word/fontTable.xml, word/footnotes.xml, word/media/image1.png, word/numbering.xml, word/settings.xml, word/styles.xml
+# 23 parts: [Content_Types].xml, _rels/.rels, docProps/app.xml, docProps/core.xml, docProps/custom.xml, word/_rels/comments.xml.rels, word/_rels/document.xml.rels, word/_rels/endnotes.xml.rels, word/_rels/fontTable.xml.rels, word/_rels/footer1.xml.rels, word/_rels/footnotes.xml.rels, word/_rels/header1.xml.rels, word/comments.xml, word/document.xml, word/endnotes.xml, word/fontTable.xml, word/footer1.xml, word/footnotes.xml, word/header1.xml, word/media/image1.png, word/numbering.xml, word/settings.xml, word/styles.xml
 
 <!-- ===== [Content_Types].xml ===== -->
 <?xml version="1.0" encoding="UTF-8"?>
@@ -23,6 +23,8 @@
   <Override ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.settings+xml" PartName="/word/settings.xml"/>
   <Override ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.comments+xml" PartName="/word/comments.xml"/>
   <Override ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.fontTable+xml" PartName="/word/fontTable.xml"/>
+  <Override ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.header+xml" PartName="/word/header1.xml"/>
+  <Override ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.footer+xml" PartName="/word/footer1.xml"/>
 </Types>
 
 <!-- ===== _rels/.rels ===== -->
@@ -66,8 +68,10 @@
   <Relationship Id="rId4" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/endnotes" Target="endnotes.xml"/>
   <Relationship Id="rId5" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/settings" Target="settings.xml"/>
   <Relationship Id="rId6" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/comments" Target="comments.xml"/>
-  <Relationship Id="rId7" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image1.png"/>
-  <Relationship Id="rId8" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/fontTable" Target="fontTable.xml"/>
+  <Relationship Id="rId7" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/header" Target="header1.xml"/>
+  <Relationship Id="rId8" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/footer" Target="footer1.xml"/>
+  <Relationship Id="rId9" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/image1.png"/>
+  <Relationship Id="rId10" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/fontTable" Target="fontTable.xml"/>
 </Relationships>
 
 <!-- ===== word/_rels/endnotes.xml.rels ===== -->
@@ -78,7 +82,15 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"/>
 
+<!-- ===== word/_rels/footer1.xml.rels ===== -->
+<?xml version="1.0" encoding="UTF-8"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"/>
+
 <!-- ===== word/_rels/footnotes.xml.rels ===== -->
+<?xml version="1.0" encoding="UTF-8"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"/>
+
+<!-- ===== word/_rels/header1.xml.rels ===== -->
 <?xml version="1.0" encoding="UTF-8"?>
 <Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"/>
 
@@ -90,9 +102,6 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document mc:Ignorable="w14 w15 wp14" [32 xmlns declarations sha256 98310b2594fe]>
   <w:body>
-    <w:p>
-      <w:pPr><w:bidi/><w:jc w:val="left"/></w:pPr>
-    </w:p>
     <w:tbl>
       <w:tblPr><w:bidiVisual/><w:tblW w:type="dxa" w:w="10205"/><w:jc w:val="center"/><w:tblBorders><w:top w:val="nil"/><w:left w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="nil"/><w:insideH w:val="nil"/><w:insideV w:val="nil"/></w:tblBorders><w:tblLayout w:type="fixed"/></w:tblPr>
       <w:tblGrid>
@@ -117,7 +126,7 @@
           <w:tcPr><w:tcW w:type="dxa" w:w="3572"/><w:tcBorders><w:top w:val="nil"/><w:left w:val="single" w:color="1F3864" w:sz="12"/><w:bottom w:val="nil"/><w:right w:val="nil"/></w:tcBorders><w:shd w:fill="DEEAF6" w:color="auto" w:val="clear"/><w:tcMar><w:top w:type="dxa" w:w="20"/><w:left w:type="dxa" w:w="108"/><w:bottom w:type="dxa" w:w="20"/><w:right w:type="dxa" w:w="108"/></w:tcMar><w:vAlign w:val="center"/></w:tcPr>
           <w:p>
             <w:pPr><w:pStyle w:val="TableParagraph"/><w:bidi w:val="false"/><w:jc w:val="center"/></w:pPr>
-            <w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="914400" cy="914400"/><wp:effectExtent t="0" r="0" b="0" l="0"/><wp:docPr id="1" name="نشان" descr="نشان" title="نشان"/><wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="0" name="" descr=""/><pic:cNvPicPr><a:picLocks noChangeAspect="1" noChangeArrowheads="1"/></pic:cNvPicPr></pic:nvPicPr><pic:blipFill><a:blip r:embed="rId7" cstate="none"/><a:srcRect/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr bwMode="auto"><a:xfrm><a:off x="0" y="0"/><a:ext cx="914400" cy="914400"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>
+            <w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="914400" cy="914400"/><wp:effectExtent t="0" r="0" b="0" l="0"/><wp:docPr id="1" name="نشان" descr="نشان" title="نشان"/><wp:cNvGraphicFramePr><a:graphicFrameLocks xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="0" name="" descr=""/><pic:cNvPicPr><a:picLocks noChangeAspect="1" noChangeArrowheads="1"/></pic:cNvPicPr></pic:nvPicPr><pic:blipFill><a:blip r:embed="rId9" cstate="none"/><a:srcRect/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr bwMode="auto"><a:xfrm><a:off x="0" y="0"/><a:ext cx="914400" cy="914400"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>
           </w:p>
         </w:tc>
         <w:tc>
@@ -163,8 +172,7 @@
       </w:tr>
     </w:tbl>
     <w:p>
-      <w:pPr><w:bidi/><w:spacing w:after="0" w:before="0"/></w:pPr>
-      <w:r><w:br w:type="page"/></w:r>
+      <w:pPr><w:sectPr><w:pgSz w:w="11906" w:h="16838" w:orient="portrait"/><w:pgMar w:top="850" w:right="850" w:bottom="850" w:left="850" w:header="397" w:footer="397" w:gutter="0"/><w:pgNumType/><w:bidi/><w:docGrid w:linePitch="360"/></w:sectPr></w:pPr>
     </w:p>
     <w:p>
       <w:pPr><w:pStyle w:val="Heading1"/><w:bidi/></w:pPr>
@@ -176,7 +184,7 @@
       <w:r><w:t xml:space="preserve">A short English sentence follows the Persian one</w:t></w:r>
       <w:r><w:rPr><w:rtl/></w:rPr><w:t xml:space="preserve">.</w:t></w:r>
     </w:p>
-    <w:sectPr><w:pgSz w:w="11906" w:h="16838" w:orient="portrait"/><w:pgMar w:top="850" w:right="850" w:bottom="850" w:left="850" w:header="397" w:footer="397" w:gutter="0"/><w:pgNumType/><w:bidi/><w:docGrid w:linePitch="360"/></w:sectPr>
+    <w:sectPr><w:headerReference w:type="default" r:id="rId7"/><w:footerReference w:type="default" r:id="rId8"/><w:type w:val="nextPage"/><w:pgSz w:w="11906" w:h="16838" w:orient="portrait"/><w:pgMar w:top="850" w:right="850" w:bottom="850" w:left="850" w:header="397" w:footer="397" w:gutter="0"/><w:pgNumType w:start="1"/><w:bidi/><w:docGrid w:linePitch="360"/></w:sectPr>
   </w:body>
 </w:document>
 
@@ -203,6 +211,18 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:fonts [10 xmlns declarations sha256 974b1e7deb45] mc:Ignorable="w14 w15 w16se w16cid w16 w16cex w16sdtdh"/>
 
+<!-- ===== word/footer1.xml ===== -->
+<?xml version="1.0" encoding="UTF-8"?>
+<w:ftr [16 xmlns declarations sha256 4af55965bb07]>
+  <w:p>
+    <w:pPr><w:bidi/><w:spacing w:after="0" w:before="0"/><w:jc w:val="center"/></w:pPr>
+    <w:r><w:rPr><w:rtl/></w:rPr><w:t xml:space="preserve">صفحهٔ </w:t></w:r>
+    <w:r><w:fldChar w:fldCharType="begin"/><w:instrText xml:space="preserve">PAGE</w:instrText><w:fldChar w:fldCharType="separate"/><w:fldChar w:fldCharType="end"/></w:r>
+    <w:r><w:rPr><w:rtl/></w:rPr><w:t xml:space="preserve"> از </w:t></w:r>
+    <w:r><w:fldChar w:fldCharType="begin"/><w:instrText xml:space="preserve">SECTIONPAGES</w:instrText><w:fldChar w:fldCharType="separate"/><w:fldChar w:fldCharType="end"/></w:r>
+  </w:p>
+</w:ftr>
+
 <!-- ===== word/footnotes.xml ===== -->
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:footnotes [16 xmlns declarations sha256 4af55965bb07] mc:Ignorable="w14 w15 wp14">
@@ -221,6 +241,16 @@
     </w:p>
   </w:footnote>
 </w:footnotes>
+
+<!-- ===== word/header1.xml ===== -->
+<?xml version="1.0" encoding="UTF-8"?>
+<w:hdr [27 xmlns declarations sha256 8625042ef90d]>
+  <w:p>
+    <w:pPr><w:bidi/><w:spacing w:after="0" w:before="0"/><w:jc w:val="center"/></w:pPr>
+    <w:r><w:rPr><w:rtl/></w:rPr><w:t xml:space="preserve">کتاب نمونهٔ کلک — </w:t></w:r>
+    <w:r><w:t xml:space="preserve">The Kelk Sample Handbook</w:t></w:r>
+  </w:p>
+</w:hdr>
 
 <!-- ===== word/numbering.xml ===== -->
 <!-- shared: _shared/3b5f7a669476.txt -->

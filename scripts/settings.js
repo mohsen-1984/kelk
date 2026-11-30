@@ -74,7 +74,8 @@
         'code.showLanguage': 'PHFW', 'code.rtlFont': 'PHFW', 'code.font': 'PHFW', 'code.wordFont': 'W', 'code.size': 'PHFW',
         'code.bg': 'PHFW', 'code.headerBg': 'PHFW', 'code.border': 'PHFW', 'quote.border': 'PHFW', 'quote.width': 'PHFW', 'quote.bg': 'PHFW', 'quote.text': 'PHFW',
         'math.html': 'PH', 'math.word': 'W',
-        'ui.markdown.designedTables': 'PHFW'      // App → Markdown (3.8.0): designed tables and page breaks
+        'ui.markdown.designedTables': 'PHFW',     // App → Markdown (3.8.0): designed tables and page breaks
+        'ui.markdown.coverSection': 'HFW'         // App → Markdown (3.8.0): the cover section (the preview draws it alike)
     };
     // Settings → Slides reach the slides preview and the .pptx only; Settings → Excel and the XLSX fonts (X), the Excel
     // view's preview and the .xlsx / CSV only

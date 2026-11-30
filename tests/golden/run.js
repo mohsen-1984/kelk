@@ -20,7 +20,8 @@
  *   options: --cases a,b (only these; with --update only these are rewritten)
  *            --out DIR   also write every actual snapshot there (CI uploads it; default: none)
  * A case with `pages` ({ pdf, docx, doc }) is also checked for the PDF's page count and the number of Word page breaks
- * in its DOCX (w:br w:type="page") and its DOC (Word's page-break br).
+ * in its DOCX (w:br w:type="page") and its DOC (Word's page-break br); one with `sections` ({ count, coverHeaders,
+ * bodyHeaders, restart, sectionPages }) for its DOCX's section properties (the cover, 3.8.0).
  * Exit 1 on a difference, a builder that throws, a case without a snapshot, a snapshot without a case, a stray
  * file in a snapshot folder, or a shared section whose content does not match its name.
  */
@@ -168,6 +169,22 @@ const readText = (f) => fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
       Object.keys(out.pages).forEach((k) => {
         if (got[k] !== out.pages[k]) {
           console.log('FAIL  ' + name + ' pages: ' + k + ' ' + got[k] + ', expected ' + out.pages[k]);
+          fail++;
+        }
+      });
+    }
+    // a case's `sections` (3.8.0, the cover): the DOCX's section properties — how many sections, header references
+    // in the cover's (the first) and the body's (the last) section, the body's page-number start, SECTIONPAGES
+    if (out.sections && snap.docx) {
+      const sects = snap.docx.match(/<w:sectPr\b[\s\S]*?<\/w:sectPr>/g) || [];
+      const refs = (s) => (s.match(/<w:headerReference\b/g) || []).length + (s.match(/<w:footerReference\b/g) || []).length;
+      const last = sects[sects.length - 1] || '';
+      const start = /<w:pgNumType\b[^>]*w:start="(\d+)"/.exec(last);
+      const got = { count: sects.length, coverHeaders: sects.length > 1 ? refs(sects[0]) : null, bodyHeaders: refs(last) ? 1 : 0,
+                    restart: start ? +start[1] : null, sectionPages: /SECTIONPAGES/.test(snap.docx) };
+      Object.keys(out.sections).forEach((k) => {
+        if (got[k] !== out.sections[k]) {
+          console.log('FAIL  ' + name + ' sections: ' + k + ' ' + got[k] + ', expected ' + out.sections[k]);
           fail++;
         }
       });

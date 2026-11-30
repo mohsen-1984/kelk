@@ -110,6 +110,18 @@ jobs:
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: node --test tests/unit/markdown-importer.test.js 2>&1 | tee "$RUNNER_TEMP/logs/markdown-importer.log"
 
+      - name: The designed cover's files, to open by eye (tests/golden/files.js — DOCX, DOC, PDF, HTML)
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: node tests/golden/files.js --cases designed-cover --out "$RUNNER_TEMP/designed-files" 2>&1 | tee "$RUNNER_TEMP/logs/designed-files.log"
+
+      - name: Upload the designed cover's files (artifact designed-files)
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: designed-files
+          path: ${{ runner.temp }}/designed-files/
+          if-no-files-found: ignore
+
       - name: Logs, actual snapshots, the .docx files and their PDFs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

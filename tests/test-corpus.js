@@ -802,7 +802,17 @@ An inline picture ![green bar](${PNG}) inside a sentence.
 نخستین صفحهٔ پس از جلد. A short English sentence follows the Persian one.
 `;
   // pages (tests/golden/run.js): the PDF's page count, and the Word page breaks in the DOCX and the DOC
-  CORPUS.push({ name: 'designed-cover', md: designedCover, pages: { pdf: 2, docx: 1, doc: 1 } });
+  // the cover section (3.8.0): with a custom header/footer ({page} of {pages}), so the cover's pages show none and
+  // the body numbers its pages from 1; designed-cover-plain: the cover section off (a plain page break, the
+  // header/footer and numbering through the whole document). sections: the DOCX's section properties
+  const coverHf = function (b) {
+    b.setHeader({ html: '<p style="text-align:center">کتاب نمونهٔ کلک — The Kelk Sample Handbook</p>' })
+     .setFooter({ html: '<p style="text-align:center">صفحهٔ {page} از {pages}</p>' });
+  };
+  CORPUS.push({ name: 'designed-cover', md: designedCover, pages: { pdf: 2, docx: 0, doc: 0 },
+    sections: { count: 2, coverHeaders: 0, bodyHeaders: 1, restart: 1, sectionPages: true }, setup: coverHf });
+  CORPUS.push({ name: 'designed-cover-plain', md: designedCover, pages: { pdf: 2, docx: 1, doc: 1 },
+    sections: { count: 1, sectionPages: false }, setup: function (b) { coverHf(b); b.setCoverSection(false); } });
   CORPUS.push({ name: 'designed-cover-off', md: designedCover, pages: { pdf: 1, docx: 0, doc: 0 },
-    setup: function (b) { b.setDesignedTables(false); } });
+    setup: function (b) { coverHf(b); b.setDesignedTables(false); } });
 })();

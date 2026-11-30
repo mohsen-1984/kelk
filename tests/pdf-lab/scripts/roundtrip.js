@@ -8,7 +8,11 @@ const { chromium } = env.req('playwright');
 // order 84.4% < 85%). Remove a line once it passes; a new red cell fails the run.
 // shaping-no-forms-uncovered: no bundled PDF font has a glyph for ؠ ػ ؼ ؾ ؿ ۺ ۻ ۼ, so they are not
 // drawn and cannot be read back (the shaping of their neighbours is checked by tests/unit/shaping.test.js).
-const KNOWN = new Set(['latex-formulas → PDF → MD', 'latex-formulas-mathml → PDF → MD', 'shaping-no-forms-uncovered → PDF → MD']);
+// designed-cover-plain (3.8.0): a designed cover under a running header (the cover section off) — the import reads the
+// cover table as loose lines, one Persian line reversed (order 79.6% < 85%); the PDF itself draws it right. TODO.md,
+// PDF import, «From the right-to-left corpus».
+const KNOWN = new Set(['latex-formulas → PDF → MD', 'latex-formulas-mathml → PDF → MD', 'shaping-no-forms-uncovered → PDF → MD',
+                       'designed-cover-plain → PDF → MD']);
 (async () => {
   const root = process.argv[2] || env.KELK;
   const b = await chromium.launch(); const page = await b.newPage();

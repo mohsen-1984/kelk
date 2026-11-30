@@ -8,6 +8,10 @@
 
 *Edition 2026*
 
+The Kelk Sample Handbook — کتاب نمونهٔ کلک
+
 # فصل یکم
 
 .A short English sentence follows the Persian one نخستین صفحهٔ پس از جلد.
+
+صفحهٔ 1 از 1

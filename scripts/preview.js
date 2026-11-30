@@ -340,7 +340,8 @@
             box.innerHTML = sanitize(html);
             // the CSS subset, designed tables and page breaks (3.8.0) — on the pane itself, so `clean` (every
             // export's input) already has them; the builders run the same step again, which changes nothing
-            BidiCore.designHtml(box, { designedTables: K.store.getUi('markdown.designedTables') !== false });
+            BidiCore.designHtml(box, { designedTables: K.store.getUi('markdown.designedTables') !== false,
+                                       coverSection: K.store.getUi('markdown.coverSection') !== false });
             taskBoxes(box);                              // task-list checkboxes, disabled
             // (the pane's pictures load as they scroll into view, 3.6 — a scanned book's 291 page pictures were all
             // decoded at once; for display only: `clean`, which every export is built from, is taken without it)
