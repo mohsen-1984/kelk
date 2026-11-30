@@ -38,7 +38,10 @@ jobs:
         if: github.event_name == 'release'
         env:
           TAG: ${{ github.event.release.tag_name }}
+        # From 3.8.0 a tag is three-part semver, vX.Y.Z (a release candidate vX.Y.Z-rcN); the tags before it
+        # (v1.0 … v3.7) are two-part and are never published again. A fix after a release is a patch, vX.Y.(Z+1).
         run: |
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.]+)?$ ]] || { echo "the tag $TAG is not vX.Y.Z (three-part, e.g. v3.8.0)" | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; }
           ls dist/kelk_"${TAG#v}".zip > /dev/null || { echo "the tag $TAG is not scripts/config.js's version" | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; }
       - name: Upload (the run's artifact)
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

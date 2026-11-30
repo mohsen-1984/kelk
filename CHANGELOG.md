@@ -1,6 +1,7 @@
 # Changelog
 
-All notable changes to Kelk. Dates are those of the release tags.
+All notable changes to Kelk. Dates are those of the release tags. Versions are three-part semver from 3.8.0
+(a fix after a release is a patch, 3.8.1); the releases before it (1.0 … 3.7) are two-part and read as x.y.0.
 
 ## [Unreleased]
 

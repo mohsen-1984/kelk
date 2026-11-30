@@ -1,16 +1,19 @@
 /**
  * Check that every place stating Kelk's version agrees with the single source,
- * K.config.version in scripts/config.js (e.g. '2.0-rc1').
+ * K.config.version in scripts/config.js (e.g. '3.8.0', or '3.8.0-rc1' for a release candidate).
  * Run with Node (CI runs it too):  node tools/check-version.js   (npm run check:version)
  * One line per check; exit 1 on a mismatch or when a listed string is not found (moved or renamed).
  *
- * Forms derived from the version '2.0-rc1':
- *   full     2.0-rc1     the app, the creator written into exports, CHANGELOG's newest heading
- *   semver   2.0.0-rc1   package.json (npm needs major.minor.patch)
- *   release  2.0         lib/ file headers and engine versions, the download zip in README —
+ * Versions are three-part semver from 3.8.0 (major.minor.patch; a fix after a release is a patch, 3.8.1, never a
+ * re-upload under the same number). Forms derived from the version '3.8.0-rc1':
+ *   full     3.8.0-rc1   the app, the creator written into exports, CHANGELOG's newest heading, package.json
+ *   release  3.8.0       lib/ file headers and engine versions, the download zip in README —
  *                        they name the release they belong to, so an rc does not change them
- * Deliberately not checked: PdfImporter's own version (1.2, fixed below: its own numbering — 1.0 from Kelk 2.0,
- * 1.1 from Kelk 3.1, 1.2 from Kelk 3.2); "new in 2.0" in docs/about-kelk-and-samples.* and TODO.md (history, stays at 2.0);
+ * A patch changes every form: 3.8.1 is written in every header too.
+ * The tags before 3.8.0 (v1.0 … v3.7) are two-part and read as x.y.0; such a version ('3.7') is still read
+ * here, with its old forms (semver 3.7.0 in package.json, release 3.7), until the release PR sets 3.8.0.
+ * Deliberately not checked: PdfImporter's own version (fixed below: its own numbering — 1.0 from Kelk 2.0,
+ * 1.1 from Kelk 3.1, 1.2 from Kelk 3.2 …); "new in 2.0" in docs/about-kelk-and-samples.* and TODO.md (history, stays at 2.0);
  * CHANGELOG's older headings and body; o:Version 16.00 (Word) in msOfficeWordHtmlTemplate.js,
  * MIME-Version 1.0 in WordHtmlBuilder.js; sample data ("Version 1.2" in config.js, sample tables);
  * third-party versions (vendor/, fonts, THIRD-PARTY-NOTICES.md).
@@ -20,15 +23,21 @@ const root = path.join(__dirname, '..');
 const read = function (f) { return fs.readFileSync(path.join(root, f), 'utf8'); };
 
 const src = /^\s*version:\s*'([^']+)'/m.exec(read('scripts/config.js'));
-const parts = src && /^(\d+)\.(\d+)(-[0-9A-Za-z.]+)?$/.exec(src[1]);
+// major.minor.patch[-pre] from 3.8.0; major.minor[-pre] for the versions before it
+const parts = src && /^(\d+)\.(\d+)(?:\.(\d+))?(-[0-9A-Za-z.]+)?$/.exec(src[1]);
 if (!parts) {
-    console.log('MISSING   scripts/config.js: no version: \'<major>.<minor>[-pre]\' line');
+    console.log('MISSING   scripts/config.js: no version: \'<major>.<minor>.<patch>[-pre]\' line');
     process.exit(1);
 }
-const FORMS = {
+const twoPart = parts[3] === undefined;
+const FORMS = twoPart ? {
     full: src[1],
-    semver: parts[1] + '.' + parts[2] + '.0' + (parts[3] || ''),
+    semver: parts[1] + '.' + parts[2] + '.0' + (parts[4] || ''),
     release: parts[1] + '.' + parts[2]
+} : {
+    full: src[1],
+    semver: src[1],
+    release: parts[1] + '.' + parts[2] + '.' + parts[3]
 };
 
 // {file, re (group 1 = the version; g = every match is checked), form or fixed, why[, count = matches expected]}
