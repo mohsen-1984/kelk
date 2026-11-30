@@ -1,7 +1,7 @@
-# MHTML, 3 parts
+# MHTML, 4 parts
 
 <!-- ===== file:///C:/document.htm (text/html) head ===== -->
-<!-- shared: _shared/b1656fe21d17.txt -->
+<!-- shared: _shared/9611c2c499dd.txt -->
 <!-- ===== file:///C:/document.htm (text/html) body ===== -->
 <body lang=EN-US style='tab-interval:36.0pt;word-wrap:break-word'>
 <div class="WordSection1" dir="rtl">
@@ -30,9 +30,23 @@
 <!-- ===== file:///C:/document_files/image001.png (image/png) ===== -->
 [raster png 288×288]
 
+<!-- ===== file:///C:/document_files/header.htm (text/html) head ===== -->
+<html xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=utf-8">
+<link id=Main-File rel=Main-File href="../document.htm">
+</head>
+<!-- ===== file:///C:/document_files/header.htm (text/html) body ===== -->
+<body>
+<div style='mso-element:header' id=h1><p class=MsoNormal dir=rtl style='margin:0cm;text-align:center;direction:rtl;unicode-bidi:embed'>کتاب نمونهٔ کلک — <span dir=ltr>The Kelk Sample Handbook</span></p></div>
+<div style='mso-element:footer' id=f1><p class=MsoNormal dir=rtl style='margin:0cm;text-align:center;direction:rtl;unicode-bidi:embed'>صفحهٔ <span style='mso-field-code:" PAGE "'></span> از <span style='mso-field-code:" NUMPAGES "'></span></p></div>
+</body>
+</html>
+
 <!-- ===== file:///C:/document_files/filelist.xml (text/xml) ===== -->
 <xml xmlns:o="urn:schemas-microsoft-com:office:office">
  <o:MainFile HRef="../document.htm"/>
  <o:File HRef="image001.png"/>
+ <o:File HRef="header.htm"/>
  <o:File HRef="filelist.xml"/>
 </xml>
