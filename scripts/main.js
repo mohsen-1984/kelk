@@ -287,13 +287,13 @@
                 // the storage was cleared (another tab's site data, DevTools): this tab's text and images are
                 // written back, not taken as empty; the profile and page settings fall back to the defaults
                 K.store.saveContent(K.editor.value());
-                K.store.saveImages(K.images.all());
+                K.images.saveAll();
                 K.settings.load();
                 return;
             }
             if (e.key.indexOf(pre) !== 0) return;
             const key = e.key.slice(pre.length);
-            if (key === 'images') { K.images.reload(); K.preview.render(); }
+            if (key === 'images' || key === 'imagesRev') K.images.reload(key === 'imagesRev').then(function () { K.preview.render(); });
             if (key === 'content' && K.editor.external(K.store.content())) {
                 K.names.followStored(true);
                 K.ui.toast(K.i18n.t('tabSynced'));

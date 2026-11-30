@@ -1,8 +1,13 @@
 /**
  * Kelk.images — images added to the text (dropped or pasted into the editor),
- * referenced in Markdown by a short name: ![alt](name). Kept in localStorage
- * when there is room; "logo" is the uploaded logo. The preview shows them by
- * swapping the name for the data URI, so the exports receive real images.
+ * referenced in Markdown by a short name: ![alt](name). "logo" is the uploaded
+ * logo (localStorage). The preview shows them by swapping the name for the data
+ * URI, so the exports receive real images.
+ * Kept (3.7) in the browser's IndexedDB, one Blob a picture (scripts/idbstore.js,
+ * loaded on first use): only what changed is written, and read back. 3.6's copy in
+ * localStorage moves there the first time — removed only once every picture is
+ * stored and read back the same; any failure keeps it. Where IndexedDB does not
+ * open, localStorage as before (and the import report's one line when it refuses).
  */
 (function (K) {
     'use strict';
@@ -10,7 +15,25 @@
     let map = {};
     let held = 0, dirty = false;      // hold() … flush(): images stored once for a batch
     let stored = true;                // the last write to the browser's storage went through (stored(): the import's report says so, 3.6)
-    const save = function (map) { stored = !!K.store.saveImages(map); return stored; };
+    let chain = Promise.resolve(true); // the writes, one after another (settled(): the last one's outcome)
+    // where they are kept (3.7): IndexedDB (scripts/idbstore.js keepImages: only what changed, read back); where it does
+    // not open, localStorage as in 3.6 — unless they were in IndexedDB before (not split between the two)
+    const save = function (m) {
+        const snap = Object.assign({}, m), idb = K.store.imagesIn() === 'idb';
+        chain = chain.then(function () {
+            if (!idb && !Object.keys(snap).length && !Object.keys(K.store.images()).length) return true;
+            return K.libs.need('idbstore').then(function (db) { return db.keepImages(snap); }, function () { return null; })
+                .then(function (ok) { return ok !== null ? ok : !idb && !!K.store.saveImages(snap); });
+        }).then(function (ok) { stored = !!ok; return stored; }, function () { stored = false; return false; });
+        return chain;
+    };
+    const warn = function (p) { p.then(function (ok) { if (!ok) K.ui.toast(K.i18n.t('imagesSession'), 'warn'); }); };
+    // the pictures in IndexedDB merged into the map: those added since the page opened win
+    const merge = function (base, got) {
+        const now = map;
+        map = Object.assign({}, base, got);
+        Object.keys(now).forEach(function (k) { if (now[k] !== base[k]) map[k] = now[k]; });
+    };
 
     function slug(fileName) {
         return String(fileName || '').replace(/\.[^.]+$/, '').normalize('NFC')
@@ -27,19 +50,40 @@
     }
 
     K.images = {
-        init: function () { map = K.store.images(); },
+        /**
+         * The pictures kept: 3.6's localStorage copy at once (shown with the first render), those in IndexedDB as soon
+         * as it answers (the preview drawn again); a localStorage copy then moves to IndexedDB (3.7). → a promise
+         */
+        init: function () {
+            const legacy = K.store.images();
+            map = Object.assign({}, legacy);
+            if (K.store.imagesIn() !== 'idb' && !Object.keys(legacy).length) return (this.ready = Promise.resolve());
+            return this.ready = K.libs.need('idbstore').then(function (db) { return db.loadImages(); }).then(function (got) {
+                if (got) { merge(legacy, got); if (K.preview) K.preview.render(); }
+            }, function () { /* localStorage only */ }).then(function () { if (Object.keys(legacy).length) return save(map); });
+        },
 
         /**
          * Another tab stored its images (Kelk.sync): take its map, so this tab's next save does not drop
          * them; an image this tab could only keep in memory (storage full) stays while its text names it.
          */
-        reload: function () {
-            const stored = K.store.images(), text = K.editor.value();
+        reload: async function (fromIdb) {
+            let stored = K.store.images();
+            if (fromIdb || K.store.imagesIn() === 'idb') {
+                try { stored = await (await K.libs.need('idbstore')).loadImages(true) || {}; } catch (e) { return; }
+            }
+            const text = K.editor.value();
             Object.keys(map).forEach(function (k) {
                 if (!(k in stored) && (text.indexOf('(' + k) >= 0 || text.indexOf('(' + encodeURI(k)) >= 0)) stored[k] = map[k];
             });
             map = stored;
         },
+
+        /** the storage was cleared (another tab, the browser's site data): every picture written again (3.7) */
+        saveAll: function () { if (window.KelkIdb) window.KelkIdb.forget(); return save(map); },
+
+        /** the last write's outcome, once it is done: → true when the pictures are kept */
+        settled: function () { return chain; },
 
         get: function (name) { return name === 'logo' ? K.store.logo() : map[name]; },
 
@@ -56,7 +100,7 @@
             while (name === 'logo' || (map[name] && map[name] !== uri)) name = base + '-' + n++;
             map[name] = uri;
             if (held) dirty = true;                 // an import adding many pictures: stored once, at flush()
-            else if (!save(map)) K.ui.toast(K.i18n.t('imagesSession'), 'warn');
+            else warn(save(map));
             return name;
         },
 
@@ -76,7 +120,7 @@
             while (name === 'logo' || (map[name] && map[name] !== uri)) name = base + '-' + n++;
             map[name] = uri;
             if (held) dirty = true;
-            else if (!save(map)) K.ui.toast(K.i18n.t('imagesSession'), 'warn');
+            else warn(save(map));
             return name;
         },
 
@@ -107,9 +151,11 @@
         hold: function () { held++; },
         flush: function () {
             held = Math.max(0, held - 1);
-            if (held || !dirty) return;
+            if (held || !dirty) return chain;
             dirty = false;
-            if (!save(map)) K.ui.toast(K.i18n.t('imagesSession'), 'warn');
+            const p = save(map);
+            warn(p);
+            return p;
         },
 
         /** Forget images the text no longer uses. */

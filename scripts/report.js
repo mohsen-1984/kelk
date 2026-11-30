@@ -25,8 +25,8 @@
  *     the panel «Import report» instead of «PDF import report».
  *   Kelk.ui.report(rep | [{ name, report }] | null, { name, onSafe, onOcr })
  *     shows #import-report for every PDF import, the same way whatever the file: a clean one too (its summary, the
- *     calm color), one with something to tell in the warning color (worth). Open for config.reportOpenMs (for as long
- *     as it holds an action, 3.7), then collapsed to its head (summary and a toggle: open again, collapse again); 0 keeps it open. Its × closes it
+ *     calm color), one with something to tell in the warning color (worth). Open for config.reportOpenMs (while it
+ *     offers «Read with OCR», or once the user reached into it: 3.7), then collapsed to its head (summary and a toggle: open again, collapse again); 0 keeps it open. Its × closes it
  *     for good. It belongs to the document it reports on (Kelk.editor.doc()): replacing the text (Clear, a sample,
  *     another import) hides it, an undo back to that document shows it again (collapsed). null: hidden. The focus moves into the panel and
  *     goes back where it was when it closes (its ×, Escape, or a clean import that closes it). onSafe: the
@@ -298,7 +298,7 @@
     K.importReport = { fromResult: fromResult, worth: worth, text: text, gfmTable: gfmTable, none: none, FLAGS: FLAGS, NOTES: NOTES, MODES: MODES, MODE_KEYS: MODE_KEYS, WHY: WHY_KEYS };
 
     // ---- the panel ---------------------------------------------------------------------------------------------
-    const state = { entries: [], o: {}, back: null, doc: null, timer: 0, view: null };
+    const state = { entries: [], o: {}, back: null, doc: null, timer: 0, view: null, touched: false };
     const docNow = function () { return K.editor && K.editor.doc ? K.editor.doc() : null; };
     const el = function (tag, cls, txt) {
         const e = document.createElement(tag);
@@ -411,21 +411,28 @@
         tg.title = label; tg.setAttribute('aria-label', label);
         K.ui.setIcon(tg, shut ? 'chevron-down' : 'chevron-up');
     }
-    /** the panel holds an action (Re-import in safe mode, Read with OCR): it stays open until the user collapses it (3.7) */
+    /** the panel offers «Read with OCR»: it stays open, the user may type a page range (3.7; the safe re-import alone does not) */
     function holds() {
-        return Array.prototype.some.call(document.querySelectorAll('#import-report .report-act'), function (g) { return !g.hidden; });
+        const g = K.$('#report-ocr-group');
+        return !!g && !g.hidden;
+    }
+    /** the user reached into the panel (pointer over it, a touch, the focus moved inside, a key): it stays as they left it */
+    function touch() {
+        state.touched = true;
+        clearTimeout(state.timer); state.timer = 0;
     }
     /**
      * collapse after config.reportOpenMs — later while the pointer is over it or the focus on one of its controls; never
-     * while it holds an action, whose page range the user may be typing (3.7)
+     * while it offers «Read with OCR», nor once the user has reached into it (touch: hover, a touch on a phone, focus, a
+     * key; 3.7)
      */
     function collapseLater(ms) {
         clearTimeout(state.timer); state.timer = 0;
         const wait = ms == null ? +K.config.reportOpenMs : ms;
-        if (!(wait > 0) || holds()) return;
+        if (!(wait > 0) || holds() || state.touched) return;
         state.timer = setTimeout(function () {
             const box = K.$('#import-report');
-            if (!box || box.hidden || holds()) return;
+            if (!box || box.hidden || holds() || state.touched) return;
             const a = document.activeElement, busy = box.matches(':hover') || (box.contains(a) && a !== box && a.id !== 'import-report-toggle');
             if (busy) collapseLater(1000); else collapse(true);
         }, wait);
@@ -462,7 +469,7 @@
         // nothing to tell: an open panel closes (the focus, when it was inside, back where it was before it opened)
         if (!entries.length) { close(); return false; }
         const was = !box.hidden;
-        state.entries = entries; state.o = o || {}; state.doc = docNow(); state.view = null;
+        state.entries = entries; state.o = o || {}; state.doc = docNow(); state.view = null; state.touched = false;
         if (!was || !box.contains(document.activeElement)) {
             const a = document.activeElement;
             state.back = a && a !== document.body && !box.contains(a) ? a : state.back;
@@ -479,7 +486,7 @@
         const box = K.$('#import-report');
         if (!box) return false;
         if (!box.contains(document.activeElement)) { const a = document.activeElement; state.back = a && a !== document.body ? a : state.back; }
-        state.entries = [{ name: '', report: null }]; state.o = {}; state.doc = docNow(); state.view = view;
+        state.entries = [{ name: '', report: null }]; state.o = {}; state.doc = docNow(); state.view = view; state.touched = false;
         render();
         collapse(false);
         box.hidden = false;
@@ -503,7 +510,8 @@
     report.refresh = function () { if (state.entries.length) render(); };
     report.collapse = collapse;
     report.follow = follow;
-    report.text = function () { return state.view ? (state.view.copy ? state.view.copy() : '') : text(state.entries); };
+    // (no bidi isolates on the clipboard, whichever view wrote the text — the panel shows them around numbers, 3.7)
+    report.text = function () { return (state.view ? (state.view.copy ? state.view.copy() : '') : text(state.entries)).replace(/[\u2066-\u2069]/g, ''); };
 
     function copy() {
         const s = report.text();
@@ -531,8 +539,12 @@
             if (run) run();
         });
         box.addEventListener('keydown', function (e) {
-            if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
+            if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); return; }
+            touch();
         });
+        // (3.7) the user's own reach into the panel; the focus the panel takes on opening (on itself) is not theirs
+        ['pointerenter', 'pointerdown', 'touchstart'].forEach(function (ev) { box.addEventListener(ev, touch, { passive: true }); });
+        box.addEventListener('focusin', function (e) { if (e.target !== box) touch(); });
     }
     report.wire = wire;
 

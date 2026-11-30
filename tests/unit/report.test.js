@@ -524,7 +524,7 @@ test('the report follows its document (Clear hides it, Undo brings it back colla
   w.close();
 });
 
-test('each action in a frame of its own with its description, Copy report apart; the panel stays open while it holds an action (3.7)', async function () {
+test('each action in a frame of its own with its description, Copy report apart; the panel stays open while it offers Read with OCR (3.7)', async function () {
   const { window: w, errors } = await appWindow(OPENED);
   const K = w.Kelk,
     d = w.document,
@@ -547,7 +547,13 @@ test('each action in a frame of its own with its description, Copy report apart;
   assert.equal(ocr.nextElementSibling, safe, 'Read with OCR first, then the safe re-import');
   assert.equal(d.getElementById('report-copy').closest('.report-act'), null, 'Copy report apart');
   await wait(90);
-  assert.ok(!box.classList.contains('collapsed'), 'an action held: it stays open');
+  assert.ok(!box.classList.contains('collapsed'), 'Read with OCR offered: it stays open');
+  // the safe re-import alone does not keep it open (3.7)
+  K.ui.report(clone(SAMPLE), { name: 'a.pdf', onSafe: function () {} });
+  assert.equal(safe.hidden, false);
+  assert.equal(ocr.hidden, true);
+  await wait(90);
+  assert.ok(box.classList.contains('collapsed'), 'the safe re-import alone: collapsed after reportOpenMs');
   // without an action, the same report collapses as before
   K.ui.report(clone(SAMPLE), { name: 'a.pdf' });
   assert.equal(safe.hidden, true);
@@ -558,16 +564,52 @@ test('each action in a frame of its own with its description, Copy report apart;
   w.close();
 });
 
+test('once the user reaches into the panel (pointer, touch, focus, a key) it no longer collapses by itself; its own focus on opening does not count (3.7)', async function () {
+  const { window: w, errors } = await appWindow(OPENED);
+  const K = w.Kelk,
+    d = w.document,
+    box = d.getElementById('import-report');
+  const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+  K.config.reportOpenMs = 30;
+  K.editor.set('# Imported\n', 'a.pdf');
+  // the panel focuses itself on opening: not the user's reach
+  K.ui.report(clone(SAMPLE), { name: 'a.pdf' });
+  assert.equal(d.activeElement, box);
+  await wait(90);
+  assert.ok(box.classList.contains('collapsed'), 'its own focus: collapsed after reportOpenMs');
+  for (const ev of ['pointerenter', 'pointerdown', 'touchstart', 'focusin', 'keydown']) {
+    K.ui.report(clone(SAMPLE), { name: 'a.pdf' });
+    assert.ok(!box.classList.contains('collapsed'));
+    if (ev === 'focusin') d.getElementById('report-copy').focus();
+    else if (ev === 'keydown') box.dispatchEvent(new w.KeyboardEvent('keydown', { key: 'Tab', bubbles: true }));
+    else box.dispatchEvent(new w.Event(ev, { bubbles: false }));
+    if (ev === 'focusin') d.getElementById('report-copy').blur();
+    await wait(90);
+    assert.ok(!box.classList.contains('collapsed'), ev + ': it stays open');
+  }
+  // a new report starts afresh
+  K.ui.report(clone(SAMPLE), { name: 'a.pdf' });
+  await wait(90);
+  assert.ok(box.classList.contains('collapsed'), 'a new report: collapsed after reportOpenMs');
+  // Copy report: no bidi isolates, though the panel shows them around its percentages
+  assert.ok(/[\u2066-\u2069]/.test(box.textContent), 'the panel isolates its numbers');
+  assert.ok(!/[\u2066-\u2069]/.test(K.ui.report.text()), 'Copy report carries none');
+  assert.deepEqual(errors, []);
+  w.close();
+});
+
 test('a document too large to keep: the browser refuses its pictures, the report says so in one line (3.6)', async function () {
   const { window: w, errors } = await appWindow(OPENED);
   try {
     const K = w.Kelk, d = w.document;
     K.store.saveImages = function () { return false; };
+    // (3.7: the imported text names its picture — a text with none needs no storage, and that write succeeds)
     fakePdf(w, function (opts) {
-      return { markdown: 'x\n', notes: [], messages: [], report: { mode: 'auto', summary: { pages: 1, full: 1 }, pages: [], flags: [], ocr: [], notes: [] } };
+      return { markdown: '![a](a)\n', notes: [], messages: [], report: { mode: 'auto', summary: { pages: 1, full: 1 }, pages: [], flags: [], ocr: [], notes: [] } };
     });
     const r = await K.images.add(new w.File([new Uint8Array([137, 80, 78, 71])], 'a.png', { type: 'image/png' }));
     assert.ok(r);
+    await K.images.settled();                       // (3.7: the write is asynchronous — IndexedDB, else localStorage)
     assert.equal(K.images.stored(), false);
     await K.importer.fromFile(pdfFile(w));
     const li = d.querySelector('.report-findings [data-code="tooLargeToKeep"]');

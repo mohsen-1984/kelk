@@ -35,6 +35,7 @@
         // the import report (PDF, PPTX, Excel …): stays open this long (ms) after an import, then collapses to its
         // toggle line; 0: stays open
         reportOpenMs: 5000,
+        ocrKeepFiles: 20,          // the files whose OCR pages IndexedDB keeps, newest first (3.7; scripts/idbstore.js)
         maxImageMB: 5,
         maxLogoPx: 256,                 // uploaded logos are scaled down to this height
         autosaveMs: 600,
@@ -217,6 +218,9 @@
             fileinfo: { src: 'scripts/fileinfo.js', global: 'KelkFileInfo' },          // the import report's file information
             // OCR in the import report (3.4): its section, «Read with OCR» and its page range, their words — with the PDF importer
             ocrreport: { src: 'scripts/ocrreport.js', global: 'KelkOcrReport' },
+            // IndexedDB (3.7): the pictures of the text and the pages OCR read — the first picture saved, pictures kept from
+            // before, OCR
+            idbstore: { src: 'scripts/idbstore.js', global: 'KelkIdb' },
             // the Excel view (its preview, the no-tables report, the exports): on the first switch to Excel
             sheets: { src: ['lib/XlsxBuilder.js', 'scripts/sheets.js'], global: 'KelkSheets' },
             xlsx: { src: ['vendor/jszip.min_3.10.2.js', 'vendor/xlsx.full.min_0.20.3.js'], global: 'XLSX' },     // an XLSX export or import

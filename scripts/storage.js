@@ -4,7 +4,7 @@
  *   settings  (JSON) export profile: only what differs from config.defaults, and its schemaVersion
  *   content   the Markdown text
  *   logo      data URI of the uploaded logo
- *   images    (JSON) name → data URI of images added to the text
+ *   images    (JSON) name → data URI of images added to the text (3.6; from 3.7 in IndexedDB, imagesIn 'idb', imagesRev)
  * Readers merge the stored differences over the defaults, so a changed default reaches every
  * value the user never set. A stored profile older than config.defaults.schemaVersion goes
  * through migrate() once (at load, and every profile that comes in: a settings file, Undo).
@@ -203,6 +203,11 @@
         saveImages: function (map) {
             if (!map || !Object.keys(map).length) { raw.remove('images'); return true; }
             return raw.set('images', JSON.stringify(map));
-        }
+        },
+        // 3.7: 'idb' — the pictures are in IndexedDB (scripts/idbstore.js); imagesRev changes with each write there, so
+        // the other tabs (their storage event) read them again
+        imagesIn: function () { return raw.get('imagesIn') || ''; },
+        setImagesIn: function (v) { return v ? raw.set('imagesIn', v) : (raw.remove('imagesIn'), true); },
+        touchImages: function () { raw.set('imagesRev', String(Date.now())); }
     };
 })(window.Kelk = window.Kelk || {});

@@ -25,6 +25,8 @@
 //                                  OCR's letters are no word-end forms: no ZWNJ between them)
 //   · scan-300--scan-sideways-fa   a table printed sideways under an upright title: its text mostly one-letter words, the
 //                                  page keeps its picture
+//   · scan-300--scan-slip-fa       a slip of labels and values under a picture, its values single letters and initials (3.7):
+//                                  OCR's own words are no font — the font judge leaves them out
 //   · scan-300--scan-specks-fa     one page of paragraphs, dust in its margins beside a few lines (a dot, a comma): a speck
 //                                  Tesseract reads at a line's end, far from its words, is no column of its own
 // node scripts/make-scans.js [name …] makes only the files named (each scan's pixels follow Chromium's drawing, so
@@ -108,6 +110,21 @@ const PICTURE = {
   before: 'در میانهٔ شهر باغی هست که مردم آن را باغ ملی می‌نامند. این باغ را صد سال پیش یکی از حاکمان شهر ساخت و پس از او به شهرداری سپرده شد. نقشهٔ ساده‌ای از بخش‌های باغ در شکل زیر آمده است.',
   caption: 'شکل 1- نقشهٔ ساده‌ای از باغ ملی',
   after: 'آبنمای بزرگ در میانهٔ باغ است و چهار راه سنگفرش از آن به چهار در باغ می‌رسد. درختان چنار کهن در دو سوی راه‌ها کاشته شده‌اند و در تابستان سایهٔ خنکی برای رهگذران می‌سازند.'
+};
+// 3.7: a slip of labels and values under a picture, its values codes of single letters and initials — OCR reads them as
+// they are; the font judge (trust.js) took OCR's own words for a garbled font and lowered the page to a tenth of OCR's
+// confidence
+const SLIP = {
+  title: 'برگهٔ امانت کتاب',
+  lines: [
+    'امانت‌گیرنده: ع. م. ر.',
+    'شمارهٔ کارت: ک 204 ب',
+    'جای کتاب: قفسهٔ ج، ردیف د، طبقهٔ ه',
+    'نشانهٔ کتاب: الف 17 س 4',
+    'تحویل‌دهنده: ن. ش.',
+    'تاریخ بازگشت: 20 آذر',
+    'کتاب‌های بخش ب و ج دو هفته امانت داده می‌شوند و کتاب‌های بخش د یک هفته.'
+  ]
 };
 const COLUMNS2 = {
   head: 'راهنمای شهر', page: 8, title: 'گردشگری در شهر',
@@ -294,6 +311,7 @@ function writePdf(file, pages, title) {
     opts: Object.assign({}, NO, { size: 13, rh: [HEADS.head, fa(String(HEADS.first + k))] }), scan: Object.assign({}, S300, { angle: [0.3, -0.35, 0.45][k] })
   })), 'scan-heads-fa');
   await make('scan-300--scan-picture-fa', [{ body: H1(PICTURE.title) + P(PICTURE.before) + `<div class="fig">${GARDEN}</div><p class="cap">${fa(PICTURE.caption)}</p>` + P(PICTURE.after), opts: NO, scan: Object.assign({}, S300, { angle: -0.4 }) }], 'scan-picture-fa');
+  await make('scan-300--scan-slip-fa', [{ body: H1(SLIP.title) + `<div class="fig">${GARDEN}</div>` + SLIP.lines.map((t) => P(fa(t))).join(''), opts: NO, scan: Object.assign({}, S300, { angle: 0.3 }) }], 'scan-slip-fa');
   await make('scan-300--scan-columns2-fa', [{ body: H1(COLUMNS2.title) + `<div style="column-count:2;column-gap:26pt">${COLUMNS2.paras.map(P).join('')}</div>`, opts: Object.assign({}, NO, { size: 11, rh: [COLUMNS2.head, fa(String(COLUMNS2.page))] }), scan: Object.assign({}, S300, { angle: 0.3 }) }], 'scan-columns2-fa');
   const dust = DUST.map((d) => `<span style="position:absolute;left:${d[1]}pt;top:${d[2]}pt;font-family:Nazanin;font-size:14pt;line-height:1">${d[0]}</span>`).join('');
   const frameRh = (k) => `<div style="display:flex;justify-content:space-between;font-family:Nazanin;font-size:10pt;border-bottom:2.5pt solid #000;padding-bottom:3pt;margin-bottom:12pt"><span>${FRAME.head}</span><span>${fa(String(FRAME.first + k))}</span></div>`;
@@ -328,6 +346,7 @@ function writePdf(file, pages, title) {
   corpus('scan-index-fa.md', md(['# ' + INDEX.title, gfm(INDEX.rows)]));
   corpus('scan-heads-fa.md', md(['# ' + HEADS.title].concat(HEADS.paras)));
   corpus('scan-picture-fa.md', md(['# ' + PICTURE.title, PICTURE.before, PICTURE.caption, PICTURE.after]));
+  corpus('scan-slip-fa.md', md(['# ' + SLIP.title].concat(SLIP.lines)));
   corpus('scan-pageframe-fa.md', md(FRAME.paras[0].concat(FRAME.paras[1])));
   corpus('scan-dust-fa.md', md(['# ' + DUSTP.title, DUSTP.p1, DUSTP.items.map((x) => '- ' + x).join('\n'), DUSTP.p2]));
   corpus('scan-cover-fa.md', md(['# ' + COVER.title, COVER.sub, COVER.credit].concat(COVER.more)));
