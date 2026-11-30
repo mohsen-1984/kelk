@@ -11,8 +11,8 @@
 .doc:empty::before { content: attr(data-empty); color: var(--placeholder); font-family: var(--font-ui); }
 .doc > :first-child { margin-top: 0; }
 
-/* wide tables scroll inside the pane */
-.doc table:not(.kelk-fit) { display: block; overflow-x: auto; }
+/* wide tables scroll inside the pane (a designed table keeps its own widths: a table, 3.8.0) */
+.doc table:not(.kelk-fit):not(.kelk-designed) { display: block; overflow-x: auto; }
 /* a table whose columns' longest words do not fit the pane (PreviewBuilder: kelk-wide) is handled like fenced code:
    its cells break only at a real line break, and it scrolls sideways in its own block (a finger too) */
 .doc table.kelk-wide { width: max-content; max-width: 100%; overscroll-behavior-x: contain; -webkit-overflow-scrolling: touch; }
