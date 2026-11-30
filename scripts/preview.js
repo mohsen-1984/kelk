@@ -313,6 +313,9 @@
             // answer) — on by default; off: GFM's soft break, the lines of a paragraph run together
             let html = marked.parse(md, { breaks: K.store.get('text.breaks') !== false });
             box.innerHTML = sanitize(html);
+            // the CSS subset, designed tables and page breaks (3.8.0) — on the pane itself, so `clean` (every
+            // export's input) already has them; the builders run the same step again, which changes nothing
+            BidiCore.designHtml(box, { designedTables: K.store.getUi('markdown.designedTables') !== false });
             taskBoxes(box);                              // task-list checkboxes, disabled
             // (the pane's pictures load as they scroll into view, 3.6 — a scanned book's 291 page pictures were all
             // decoded at once; for display only: `clean`, which every export is built from, is taken without it)
