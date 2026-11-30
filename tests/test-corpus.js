@@ -778,7 +778,7 @@ An inline picture ![green bar](${PNG}) inside a sentence.
   // Persian lines, English lines and one mixed line (an English run inside a Persian line), coloured cells, a
   // colspan, an SVG picture, a div line inside a cell, a span whose font-family the style subset drops, and a page
   // break after the table. The same cover with Settings' «Accept HTML styling» off: designed-cover-off
-  // (case.designedTables, read by the harness from 3.8.0's second PR on).
+  // (setDesignedTables(false): tables drawn like GFM tables, page breaks ignored).
   const designedCover = `<table style="width:100%;border:1.5pt solid #1F3864">
 <tr><td colspan="2" style="background:#1F3864;color:#FFFFFF;text-align:center;padding:12pt">
 <p style="font-size:20pt;font-weight:bold">کتاب نمونهٔ کلک</p>
@@ -802,5 +802,5 @@ An inline picture ![green bar](${PNG}) inside a sentence.
 نخستین صفحهٔ پس از جلد. A short English sentence follows the Persian one.
 `;
   CORPUS.push({ name: 'designed-cover', md: designedCover });
-  CORPUS.push({ name: 'designed-cover-off', md: designedCover, designedTables: false });
+  CORPUS.push({ name: 'designed-cover-off', md: designedCover, setup: function (b) { b.setDesignedTables(false); } });
 })();
