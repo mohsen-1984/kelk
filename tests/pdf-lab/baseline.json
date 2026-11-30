@@ -1,5 +1,5 @@
 {
- "written": "2026-11-24T12:20:21.245Z",
+ "written": "2026-11-30T10:46:15.805Z",
  "note": "scripts/gate.js --update; the fuzz means hold only for their env",
  "corpus": {
   "acrobat-word--booklet-fa": {
@@ -3705,6 +3705,21 @@
    "yehKaf": 1,
    "digits": 1,
    "brackets": 1
+  },
+  "scan-300--scan-slip-fa": {
+   "error": null,
+   "markup": 0,
+   "pic": 0,
+   "mix": 0,
+   "recall": 0.8776,
+   "order": 0.8776,
+   "headings": 0,
+   "code": 1,
+   "total": 0.6888,
+   "rtl": 0.9095,
+   "zwnj": 0.8,
+   "yehKaf": 0.9286,
+   "digits": 1
   }
  },
  "fuzz": {
@@ -10589,6 +10604,25 @@
    "regions.bodyLead",
    "regions.columnLeftMirrored",
    "regions.spacedDoc"
+  ],
+  "scan-300--scan-slip-fa": [
+   "blocks.breakBigGap",
+   "blocks.breakFieldRun",
+   "blocks.breakStopRoom",
+   "blocks.breakStyle",
+   "blocks.dirByRtlLabel",
+   "blocks.headingFieldVeto",
+   "blocks.headingSize",
+   "blocks.leadCapped",
+   "ladder.ocr",
+   "ladder.ocrRead",
+   "order.blockFigure",
+   "order.rtlPage",
+   "regions.bodyFromAllLines",
+   "regions.bodyLead",
+   "regions.columnLeftMirrored",
+   "regions.figurePartsMerged",
+   "regions.spacedDoc"
   ]
  },
  "meta": {
@@ -12396,7 +12430,7 @@
   }
  },
  "realHeldout": {
-  "at": "2026-11-24T12:20:16.553Z",
+  "at": "2026-11-30T10:46:15.661Z",
   "n": 17,
   "errors": 0,
   "docs": [
