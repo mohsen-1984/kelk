@@ -7,10 +7,8 @@
 <div class="WordSection1" dir="ltr">
         <h1 style="direction:ltr;text-align:left">Page breaks</h1>
 <p style="direction:ltr;text-align:justify" class="MsoNormal">The first page.</p>
-<div style="page-break-before:always" class="MsoNormal"></div>
-<p style="direction:ltr;text-align:justify" class="MsoNormal">The second page, after a page-break-before.</p>
-<p style="break-after:page;direction:ltr;text-align:justify" class="MsoNormal">The last paragraph of the second page.</p>
-<p style="direction:ltr;text-align:justify" class="MsoNormal">The third page.</p>
+<p class=MsoNormal style='margin:0cm;line-height:normal'><span lang=EN-US><br clear=all style='mso-special-character:line-break;page-break-before:always'></span></p><p style="direction:ltr;text-align:justify" class="MsoNormal">The second page, after a page-break-before.</p>
+<p style="direction:ltr;text-align:justify" class="MsoNormal">The last paragraph of the second page.</p><p class=MsoNormal style='margin:0cm;line-height:normal'><span lang=EN-US><br clear=all style='mso-special-character:line-break;page-break-before:always'></span></p><p style="direction:ltr;text-align:justify" class="MsoNormal">The third page.</p>
 </div>
 </body>
 </html>
