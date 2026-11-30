@@ -105,26 +105,33 @@ const idbNames = (page) => page.evaluate(async () => Object.keys(await (await Ke
   }
 
   // 4. a second tab follows
-  {
-    const ctx = await b.newContext();
-    const a = await open(ctx, `localStorage.setItem('kelk.ui', ${JSON.stringify(SEEN)})`);
-    const c = await open(ctx);
-    const name = await a.evaluate(async (png) => {
-      const blob = await (await fetch(png)).blob();
-      const n = await Kelk.images.add(new File([blob], 'tab.png', { type: 'image/png' }));
-      Kelk.editor.set('![t](' + n + ')\n');
-      await Kelk.images.settled();
-      return n;
-    }, PNG);
-    // (the other tab in front: a background tab of headless Chromium takes its storage event, but may run its work late)
-    await c.bringToFront();
-    await c.waitForFunction((n) => !!Kelk.images.get(n), name, { timeout: 20000 }).catch(() => null);
-    const has = await c.evaluate((n) => !!Kelk.images.get(n), name);
-    check(has, '4. the other tab has the picture');
-    if (!has) console.log('     ' + JSON.stringify(await c.evaluate(async (n) => ({ where: Kelk.store.imagesIn(), rev: Kelk.store.get ? localStorage.getItem('kelk.imagesRev') : '', text: Kelk.editor.value(), map: Object.keys(Kelk.images.all()), idb: Object.keys(await (await Kelk.libs.need('idbstore')).images()) }), name)));
-    await ctx.close();
+  // (now and then, Chromium in a test context gives the second file:// page a localStorage of its own — tab A's kelk.ui
+  // missing there, the welcome sample shown: the run is said and made again once)
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    const apart = await (async () => {
+      const ctx = await b.newContext();
+      const a = await open(ctx, `localStorage.setItem('kelk.ui', ${JSON.stringify(SEEN)})`);
+      const c = await open(ctx);
+      const name = await a.evaluate(async (png) => {
+        const blob = await (await fetch(png)).blob();
+        const n = await Kelk.images.add(new File([blob], 'tab.png', { type: 'image/png' }));
+        Kelk.editor.set('![t](' + n + ')\n');
+        await Kelk.images.settled();
+        return n;
+      }, PNG);
+      // (the other tab in front: a background tab of headless Chromium takes its storage event, but may run its work late)
+      await c.bringToFront();
+      await c.waitForFunction((n) => !!Kelk.images.get(n), name, { timeout: 20000 }).catch(() => null);
+      const has = await c.evaluate((n) => !!Kelk.images.get(n), name);
+      if (!has && attempt === 1 && !(await c.evaluate(() => localStorage.getItem('kelk.ui')))) { await ctx.close(); return true; }
+      check(has, '4. the other tab has the picture');
+      if (!has) console.log('     ' + JSON.stringify(await c.evaluate(async (n) => ({ where: Kelk.store.imagesIn(), rev: Kelk.store.get ? localStorage.getItem('kelk.imagesRev') : '', text: Kelk.editor.value(), map: Object.keys(Kelk.images.all()), idb: Object.keys(await (await Kelk.libs.need('idbstore')).images()) }), name)));
+      await ctx.close();
+      return false;
+    })();
+    if (!apart) break;
+    console.log('     (the browser gave the second page a localStorage of its own — not Kelk\'s: run again)');
   }
-
   // 5. a file's OCR pages, kept and taken back
   {
     const ctx = await b.newContext();
