@@ -770,6 +770,10 @@ mixed-direction lists and tables)
 - Nested numbered lists mixing directions: levels can be off by one
 
 **From the right-to-left corpus** (`make-rtl.js`, `chrome-rtl-*`, `wk-rtl`, `lohtml-rtl`, `kelk`, `kelkdocx-lo`)
+- Kelk's own designed cover under a running header (the builder suite's `designed-cover-plain`, 3.8.0; listed in
+  `roundtrip.js`'s KNOWN): the import reads the cover table as loose lines, «A2 تا A1 دفترچهٔ تمرین — سطح» reversed
+  (order 79.6 %); without the header on that page (the cover section on) it reads 85.7 %. The PDF draws it right. A
+  lab file of Kelk's own designed cover first.
 - A Persian sentence followed by a whole English sentence (`kelk--fa-end-punct`, 3.8.0; lines 3 and 4): the
   period stays outside the English run (`endPunctuation`), at the line's left end — HTML, DOCX, DOC and PDF all
   draw it so, the standard Unicode BiDi result — and the import reads the line back English first, the period in
