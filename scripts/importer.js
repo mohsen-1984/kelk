@@ -268,7 +268,11 @@
                 // scanned pages as read, from the first import on: «Read with OCR» reads only its new pages, 3.7)
                 if (ocr && st) opts.ocrCache = st.cache;
                 if (st) opts.pageCache = st.pages;
+                // (the pages OCR read in this file before, kept across sessions in IndexedDB, 3.7: scripts/idbstore.js)
+                const idb = ocr && st && bytes ? await K.libs.need('idbstore').catch(function () { return null; }) : null;
+                if (idb) await idb.ocrInto(st, bytes, PdfImporter.VERSION);
                 const r = await PdfImporter.create(opts).fromArrayBuffer(buf, hooks);
+                if (idb) idb.ocrSave(st);
                 if (r.messages && r.messages.length) console.info('PdfImporter:', r.messages);
                 return { md: r.markdown, report: K.importReport.fromResult(r), bytes: bytes, state: st, info: fi ? fi.fromPdf(r) : null, kind: 'pdf' };
             } finally { K.images.flush(); }
@@ -431,6 +435,7 @@
             // Settings → Import → Scanned pages says to leave them
             // (the browser's storage refused the pictures: the document is gone when the page closes — said in the
             // report, where the reader looks after an import, as well as in its toast, 3.6)
+            if (K.images.settled) await K.images.settled();           // (3.7: written to IndexedDB, which answers later)
             if (K.images.stored && !K.images.stored()) reports.forEach(function (p) {
                 if (p.report && p.report.notes && !p.report.notes.some(function (n) { return n.code === 'tooLargeToKeep'; })) p.report.notes.push({ code: 'tooLargeToKeep' });
             });

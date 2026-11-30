@@ -19,6 +19,11 @@ All notable changes to Kelk. Dates are those of the release tags.
 - **«Read with OCR» reads only its new pages.** The file's scanned pages, as read in its first import, are kept for the
   session; a range decodes only the pages OCR reads for the first time and puts them in place — the same text as a
   whole import. Three pages of a 291-page book: about 14 s instead of 44 s.
+- **Large documents are kept.** The pictures of the text live in the browser's IndexedDB (one file each) instead of
+  localStorage's ~5 MB, so a long scan's pictures come back after the page is closed and opened again. Pictures kept
+  by an earlier version move there the first time, and their old copy is removed only once every picture is stored and
+  read back. The pages OCR read in a file are kept too: the same file opened again is not read again. Where the browser
+  offers no IndexedDB, Kelk keeps them as before.
 - **A page read with OCR keeps OCR's confidence.** The check for garbled fonts also judged OCR's own words: a scanned
   slip of short codes and initials, read right, was reported as a garbled font and its confidence cut to a tenth.
   OCR's words are no font's; their measure is OCR's own.

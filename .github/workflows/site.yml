@@ -152,6 +152,10 @@ jobs:
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
         run: node tools/check-a11y.js 2>&1 | tee "$RUNNER_TEMP/logs/a11y.log"
 
+      - name: Storage (the pictures and OCR pages in IndexedDB, index.html from file://; 3.7)
+        if: ${{ !cancelled() && steps.install.outcome == 'success' }}
+        run: node tools/check-storage.js 2>&1 | tee "$RUNNER_TEMP/logs/storage.log"
+
       - name: Logs
         if: always()
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

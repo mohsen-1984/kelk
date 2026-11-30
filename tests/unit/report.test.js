@@ -608,6 +608,7 @@ test('a document too large to keep: the browser refuses its pictures, the report
     });
     const r = await K.images.add(new w.File([new Uint8Array([137, 80, 78, 71])], 'a.png', { type: 'image/png' }));
     assert.ok(r);
+    await K.images.settled();                       // (3.7: the write is asynchronous — IndexedDB, else localStorage)
     assert.equal(K.images.stored(), false);
     await K.importer.fromFile(pdfFile(w));
     const li = d.querySelector('.report-findings [data-code="tooLargeToKeep"]');
