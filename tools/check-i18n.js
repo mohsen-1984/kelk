@@ -43,6 +43,8 @@ const DYNAMIC = [
     { file: 'scripts/report.js', prefix: 'rep_' },
     // the slide-format check (loaded on demand, its words with it): KEYS holds each finding's key in full
     { file: 'scripts/slidecheck.js', prefix: 'sc_' },
+    // text coming in (loaded on demand, its words with it): KEYS holds each repair's key in full
+    { file: 'scripts/incoming.js', prefix: 'in_' },
     // the Excel view (loaded on demand, its words with it)
     { file: 'scripts/sheets.js', prefix: 'xs_' },
     // the imported file's information in the import report (loaded on demand, its words with it)
@@ -64,7 +66,7 @@ const read = function (f) {
  * STRINGS of scripts/i18n.js, run in a sandbox with an empty window — and the words of the modules loaded on
  * demand (LAZY: each adds its own table to Kelk.i18n's when it loads), run in the same window after it.
  */
-const LAZY = ['scripts/slidecheck.js', 'scripts/sheets.js', 'scripts/fileinfo.js', 'scripts/ocrreport.js'];
+const LAZY = ['scripts/slidecheck.js', 'scripts/incoming.js', 'scripts/sheets.js', 'scripts/fileinfo.js', 'scripts/ocrreport.js'];
 function tables() {
     const sandbox = { window: {} };
     vm.runInNewContext(read('scripts/i18n.js'), sandbox, { filename: 'scripts/i18n.js' });

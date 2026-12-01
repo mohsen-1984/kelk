@@ -5,6 +5,14 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ## [Unreleased]
 
+### Added
+
+- **Text coming in is repaired** (a paste, the Paste button, an opened .md or .txt file; never typing or a Shift paste).
+  Markdown that arrives escaped — `\#`, `\-`, `\*\*`, `\|`, a backslash ending every line, `&#x20;` indents, as some
+  programs' copy buttons write it — is turned back when several signs agree, never inside code; a whole text wrapped in
+  one ```` ```markdown ```` fence is taken out of it; and when the clipboard holds both a rendered page and its Markdown,
+  the Markdown is pasted. A message says what was repaired; Undo gives the text as it came.
+
 ### Changed
 
 - **The slides suite runs in CI** (the *builders* check): the PowerPoint output had no automatic check.

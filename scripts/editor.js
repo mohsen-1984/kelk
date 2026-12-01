@@ -171,16 +171,28 @@
                     return;
                 }
                 let pasted = dt ? dt.getData('text/plain') || '' : '';
+                const html = dt ? dt.getData('text/html') || '' : '';
+                // a whole text (3.9.0): into an empty editor or over all of it — only such a paste may switch the view
+                const whole = !area.value.trim() || (area.selectionStart === 0 && area.selectionEnd === area.value.length);
                 // the Excel view: CSV or tab-separated text (not Excel's own cells, which come as an HTML table)
                 // becomes a heading and a table, like a CSV import (scripts/sheets.js); Shift pastes it as it is
                 const sh = !shift && K.slides && K.slides.view() === 'excel' && window.KelkSheets;
-                if (sh && !/<table/i.test(dt.getData('text/html') || '') && sh.looksLikeCsv(pasted)) {
+                if (sh && !/<table/i.test(html) && sh.looksLikeCsv(pasted)) {
                     e.preventDefault();
                     sh.pasteCsv(pasted);
                     return;
                 }
-                // after the paste: in Slides, the slide check; in Excel, the sheets' summary when tables came in
-                setTimeout(function () { if (K.slides) K.slides.checkIncoming(pasted); }, 0);
+                // text that may need repair (3.9.0: escaped Markdown, a whole text in one fence, a model's copy whose plain
+                // text is the Markdown): read by scripts/incoming.js, then put in — the text as it came one Undo away
+                const rich = !shift && !!K.store.getUi('importer.richPaste') && !!html && MarkdownImporter.isRich(html);
+                if (!shift && K.incoming.sniff(pasted, rich ? html : '')) {
+                    e.preventDefault();
+                    K.incoming.paste(pasted, html, rich).then(function (md) { if (K.slides) K.slides.checkIncoming(md, whole); },
+                        function (err) { console.error(err); K.editor.insert(pasted); });
+                    return;
+                }
+                // after the paste: the view's check (Slides ⇄ document for a whole text; Excel: the sheets' summary)
+                setTimeout(function () { if (K.slides) K.slides.checkIncoming(pasted, whole); }, 0);
                 if (shift || !K.store.getUi('importer.richPaste')) return;
                 const md = K.importer.fromPaste(dt);
                 if (md == null) return;                      // plain text: the browser pastes it

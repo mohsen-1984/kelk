@@ -1,0 +1,86 @@
+/**
+ * Text coming in (scripts/incoming.js, 3.9.0): escaped Markdown and a whole text in one fence are repaired back to
+ * their source; texts that only look a little like them stay as they are; the clipboard's plain text wins over its
+ * HTML only when it is the Markdown that HTML shows rendered. The fixtures are ours: tests/incoming/make-fixtures.js.
+ */
+'use strict';
+
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('fs');
+const path = require('path');
+const { repair, preferPlain } = require('../../scripts/incoming.js');
+const fixtures = require('../incoming/make-fixtures.js');
+
+const DIR = path.join(__dirname, '..', 'incoming');
+const source = (n) => fs.readFileSync(path.join(DIR, 'source', n + '.md'), 'utf8');
+const built = fixtures.build();
+
+test('the fixture files are up to date (node tests/incoming/make-fixtures.js)', function () {
+  const files = fs.readdirSync(path.join(DIR, 'fixtures')).sort();
+  assert.deepEqual(files, Object.keys(built).sort());
+  files.forEach(function (f) { assert.equal(fs.readFileSync(path.join(DIR, 'fixtures', f), 'utf8'), built[f], f); });
+});
+
+test('remark-style escapes come back to the source exactly (CRLF too)', function () {
+  ['deck-fa', 'deck-en', 'doc-en'].forEach(function (n) {
+    const r = repair(built[n + '-remark.md']);
+    assert.deepEqual(r.fixes, ['escapes'], n);
+    assert.equal(r.text, source(n), n);
+  });
+  assert.equal(repair(built['deck-fa-remark-crlf.md']).text, source('deck-fa'));
+});
+
+test('Turndown-style escapes come back to the source, nested lists flat (Turndown drops leading spaces)', function () {
+  ['deck-fa', 'deck-en', 'doc-en'].forEach(function (n) {
+    const r = repair(built[n + '-turndown.md']);
+    assert.deepEqual(r.fixes, ['escapes'], n);
+    const flat = (s) => s.split('\n').map((l) => l.trim()).join('\n');
+    assert.equal(flat(r.text), flat(source(n)), n);
+  });
+});
+
+test('a whole text in one fence is taken out of it — ```markdown, ```, and an escaped wrapper', function () {
+  ['deck-fa-fenced', 'deck-en-fenced', 'doc-en-fenced', 'deck-en-fenced-bare'].forEach(function (n) {
+    const r = repair(built[n + '.md']);
+    assert.deepEqual(r.fixes, ['fence'], n);
+    assert.equal(r.text, source(n.replace(/-fenced.*$/, '')), n);
+  });
+  const r = repair(built['deck-en-fenced-escaped.md']);
+  assert.deepEqual(r.fixes, ['escapes', 'fence']);
+  assert.equal(r.text, source('deck-en'));
+});
+
+test('texts that only look a little escaped or fenced stay exactly as they are', function () {
+  Object.keys(built).filter((n) => /^keep-/.test(n)).forEach(function (n) {
+    const r = repair(built[n]);
+    assert.deepEqual(r.fixes, [], n);
+    assert.equal(r.text, built[n], n);
+  });
+  // our own decks and the samples are no escaped text
+  ['deck-fa', 'deck-en', 'doc-en'].forEach((n) => assert.deepEqual(repair(source(n)).fixes, [], n));
+  ['fa', 'en', 'ar'].forEach(function (l) {
+    ['slides-sample', 'about-kelk-and-samples', 'excel-sample'].forEach(function (s) {
+      const t = fs.readFileSync(path.join(__dirname, '..', '..', 'docs', s + '.' + l + '.md'), 'utf8');
+      assert.deepEqual(repair(t).fixes, [], s + '.' + l);
+    });
+  });
+});
+
+test('escapes inside a real fenced block or a code span are the code\'s own', function () {
+  const md = '# T\n\n```text\n\\# keep\n```\n\nsee `\\*` here\n';
+  assert.equal(repair(md).text, md);
+});
+
+test('the plain text wins over HTML only when it is the Markdown that HTML shows rendered', function () {
+  const md = source('deck-en');
+  const html = '<h1>Rain Gardens</h1><p>A short guide</p><h2>Why a rain garden</h2><ul><li>one</li><li>two</li></ul>';
+  assert.equal(preferPlain(html, md), true, 'a model\'s copy button');
+  // a browser's own copy of a page: its plain text has no Markdown
+  assert.equal(preferPlain(html, 'Rain Gardens\nA short guide\nWhy a rain garden\none\ntwo'), false);
+  // Word's HTML never
+  assert.equal(preferPlain('<html xmlns:o="urn:schemas-microsoft-com:office:office"><h1>x</h1></html>', md), false);
+  // Markdown in the plain text that the HTML does not render (a code viewer)
+  assert.equal(preferPlain('<div><span># Rain</span></div>', md), false);
+  assert.equal(preferPlain('', md), false);
+});

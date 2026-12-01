@@ -31,3 +31,6 @@
 
 # Third-party schemas kept byte for byte as published (their CRLF line ends too), so tests/ooxml-xsd/README.md hashes hold
 tests/ooxml-xsd/** -text
+
+# The text-coming-in fixture with Windows line ends (tests/incoming/make-fixtures.js): kept as written.
+tests/incoming/fixtures/*-crlf.md -text
