@@ -35,7 +35,7 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   copies on every slide: change one, every slide follows. Footer and slide number are real placeholders, so Insert →
   Header & Footer turns them on and off; `slide: footer=off` and `number=off` still leave a slide without them. The
   layouts share one SVG of the logo, and the shapes are named for the Selection Pane (Logo, Logo plate,
-  Classification, Footer).
+  Classification, Title, Footer, Slide Number).
 
 ### Changed
 

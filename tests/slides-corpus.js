@@ -40,10 +40,10 @@ var SLIDES_CORPUS = [
         md: '---\nclassification: Internal\nfooter: Garden club\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCAxMjAgNjAiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iNjAiIHJ4PSIxMiIgZmlsbD0iIzFGNEU5OSIvPjwvc3ZnPg==\n---\n\n# Master\n\n## One\n\n- a\n\n## Two\n<!-- slide: footer=off -->\n\n- b\n\n## Three\n<!-- slide: number=off -->\n\n- c\n',
         expect: { slides: 4, noWarn: true, titles: ['Master', 'One', 'Two', 'Three'],
             noXml: ['descr="Logo"', '<a:t>Internal</a:t>', 'idx="4294967295"'],
-            xml: ['<p:ph type="ftr" sz="quarter" idx="11"/>(?:(?!</p:sp>)[\\s\\S])*<a:t>Garden club</a:t>', '<p:ph type="sldNum" sz="quarter" idx="12"/>'],
+            xml: ['name="Title"', '<p:ph type="ftr" sz="quarter" idx="11"/>(?:(?!</p:sp>)[\\s\\S])*<a:t>Garden club</a:t>', '<p:ph type="sldNum" sz="quarter" idx="12"/>'],
             svgMax: 1,
-            layoutXml: ['<asvg:svgBlip ', '<p:cNvPr id="\\d+" name="Logo" descr="Logo"', '<p:cNvPr id="\\d+" name="Classification"[^>]*>(?:(?!</p:sp>)[\\s\\S])*prst="roundRect"(?:(?!</p:sp>)[\\s\\S])*<a:t>Internal</a:t>', '<p:ph type="ftr" sz="quarter" idx="11"/>', '<p:ph type="sldNum" sz="quarter" idx="12"/>'],
-            masterXml: ['<p:ph type="ftr" sz="quarter" idx="3"/>', '<p:ph type="sldNum" sz="quarter" idx="4"/>', '<p:hf hdr="0" dt="0"/>'],
+            layoutXml: ['<asvg:svgBlip ', 'name="Title"', '<p:cNvPr id="\\d+" name="Logo" descr="Logo"', '<p:cNvPr id="\\d+" name="Classification"[^>]*>(?:(?!</p:sp>)[\\s\\S])*prst="roundRect"(?:(?!</p:sp>)[\\s\\S])*<a:t>Internal</a:t>', '<p:ph type="ftr" sz="quarter" idx="11"/>', '<p:ph type="sldNum" sz="quarter" idx="12"/>'],
+            masterXml: ['name="Footer"/>', 'name="Slide Number"/>', '<p:ph type="ftr" sz="quarter" idx="3"/>', '<p:ph type="sldNum" sz="quarter" idx="4"/>', '<p:hf hdr="0" dt="0"/>'],
             footers: [false, true, false, true], numbers: [false, true, true, false], preview: ['Garden club', 'Internal'] }
     },
     // a soft plate behind the logo where its outer edge does not stand out (3.9.0): under 4.5:1 against what is under it
