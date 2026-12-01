@@ -23,6 +23,12 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   view.
 - **The slides suite runs in CI** (the *builders* check): the PowerPoint output had no automatic check.
 
+### Fixed
+
+- **Ctrl+Z and Ctrl+Y work wherever the focus is**, not only inside the editor (older than 3.9.0): after a click on a
+  message, a button or the preview, they did nothing when Kelk itself had put the text in (a rich paste, an import).
+  A field of its own, such as a setting, keeps the browser's undo.
+
 ## [3.8.0] — 2026-12-01
 
 Designed tables, page breaks and a cover — HTML inside the Markdown, the same in the preview and every export. The

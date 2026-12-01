@@ -143,6 +143,15 @@
                 if (k === 'z' && !e.shiftKey) { e.preventDefault(); K.editor.undo(); }
                 else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); K.editor.redo(); }
             });
+            // … also when the focus is outside any field (after a click on a message, a button or the preview: 3.9.0) — the
+            // text's history is the page's only one; a field of its own (a setting, a dialog's box) keeps the browser's
+            document.addEventListener('keydown', function (e) {
+                if (!(e.ctrlKey || e.metaKey) || e.altKey || e.defaultPrevented || e.target === area) return;
+                const t = e.target, k = e.key.toLowerCase();
+                if (t && t.closest && t.closest('input, textarea, select, [contenteditable=""], [contenteditable="true"], .present')) return;
+                if (k === 'z' && !e.shiftKey) { e.preventDefault(); K.editor.undo(); }
+                else if (k === 'y' || (k === 'z' && e.shiftKey)) { e.preventDefault(); K.editor.redo(); }
+            });
             area.addEventListener('beforeinput', function (e) {          // the browser's own undo (menu, gestures)
                 if (e.inputType === 'historyUndo') { e.preventDefault(); K.editor.undo(); }
                 else if (e.inputType === 'historyRedo') { e.preventDefault(); K.editor.redo(); }
