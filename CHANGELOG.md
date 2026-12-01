@@ -34,6 +34,8 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   whose alignment differed from the one before, so a cell's English part («… — Data Silo», «(Decision) …») became a
   left-to-right paragraph of its own: a line break before the English and brackets on the wrong side. Every run of a
   cell now carries its paragraph's alignment. The preview was already right.
+- **A slide list mixing labeled and plain items** kept its « — »: «**Label** — detail» lost the separator and read
+  «Labeldetail», in the preview and the .pptx (slides only; the other outputs never used this code).
 
 ## [3.8.0] — 2026-12-01
 

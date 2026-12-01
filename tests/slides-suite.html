@@ -88,6 +88,8 @@ async function runCase(c) {
     stage.innerHTML = PptxBuilder.previewHtml(model, {});
     await document.fonts.ready;
     const over = PptxBuilder.markOverflow(stage);
+    const stageText = stage.textContent.replace(/\s+/g, ' ');
+    (E.preview || []).forEach(function (t) { if (stageText.indexOf(t) < 0) problems.push('preview: “' + t + '” missing'); });
     const preview = over.length ? 'overflow: ' + over.map(function (i) { return i + 1; }).join(', ') : '✓';
 
     // .pptx, read back
