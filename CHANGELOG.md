@@ -11,11 +11,19 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   Markdown that arrives escaped — `\#`, `\-`, `\*\*`, `\|`, a backslash ending every line, `&#x20;` indents, as some
   programs' copy buttons write it — is turned back when several signs agree, never inside code; a whole text wrapped in
   one ```` ```markdown ```` fence is taken out of it; and when the clipboard holds both a rendered page and its Markdown,
-  the Markdown is pasted. A message says what was repaired; Undo gives the text as it came.
+  the Markdown is pasted. The report panel says what was repaired, the escaped signs counted, and offers «Text as it
+  came» (the repair only); Undo gives it too.
 - **A deck coming in opens in Slides.** In the document or Excel view, a whole text with a deck's signs (a front-matter
   key only slides read, such as theme or presenter, or a layout or chart comment), at least three short `##` slides
-  and the slide check passing switches to Slides, with a message. Its Undo goes back to the view the text came into
-  and, when the text was repaired, to the text as it came; Ctrl+Z alone undoes the text and leaves the view.
+  and the slide check passing switches to Slides. The report panel says why (the key, the comments, the slides) and
+  offers «Back to the document view» (or Excel: the view only); Ctrl+Z alone undoes the text and leaves the view. A
+  text switched to the document view keeps «Not in slide format», with any repair among its findings.
+- **The title slide's subtitle** from the front matter's `subtitle:` (first, unless a line already says it) and from a
+  `###` right under the title, as models often write them.
+- **Designed tables in PowerPoint** (3.8.0's HTML tables with styles): native tables with their spans, fills, four lines
+  per cell, padding, widths, text color, size and style, alignment and vertical alignment, in the preview and the .pptx
+  alike; never split across slides. They were drawn as plain tables.
+- **A document's cover in a deck** is left out, with a warning: the title slide is the deck's cover.
 
 ### Changed
 
@@ -23,6 +31,11 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   a paste into an empty editor or over all of the text. A paste of a fragment no longer moves a deck to the document
   view.
 - **The slides suite runs in CI** (the *builders* check): the PowerPoint output had no automatic check.
+- **Timeline labels**: the large part is the label's first token holding a digit («decade 1980»: 1980), else its first
+  word; it was always the first word.
+- **Each picture is written once in a .pptx.** PptxGenJS stored a picture given as data once per slide that shows it:
+  a large logo on every slide, an icon on every card. A 25-slide deck with a large SVG logo: 15.6 MB → 1.0 MB, as
+  Kelk writes it (fonts embedded).
 
 ### Fixed
 
@@ -30,6 +43,12 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   message, a button or the preview, they did nothing when Kelk itself had put the text in (a rich paste, an import).
   A field of its own, such as a setting, keeps the browser's undo.
 - **A paste into an editor holding only blank lines** takes their place, so a deck's front matter stays first.
+- **Persian and English in a PowerPoint table cell** stay one paragraph. PptxGenJS started a new paragraph at each run
+  whose alignment differed from the one before, so a cell's English part («… — Data Silo», «(Decision) …») became a
+  left-to-right paragraph of its own: a line break before the English and brackets on the wrong side. Every run of a
+  cell now carries its paragraph's alignment. The preview was already right.
+- **A slide list mixing labeled and plain items** keeps its « — »: «**Label** — detail» lost the separator and read
+  «Labeldetail», in the preview and the .pptx (slides only; the other outputs never used this code).
 
 ## [3.8.0] — 2026-12-01
 

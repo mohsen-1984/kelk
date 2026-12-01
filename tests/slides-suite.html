@@ -88,6 +88,8 @@ async function runCase(c) {
     stage.innerHTML = PptxBuilder.previewHtml(model, {});
     await document.fonts.ready;
     const over = PptxBuilder.markOverflow(stage);
+    const stageText = stage.textContent.replace(/\s+/g, ' ');
+    (E.preview || []).forEach(function (t) { if (stageText.indexOf(t) < 0) problems.push('preview: “' + t + '” missing'); });
     const preview = over.length ? 'overflow: ' + over.map(function (i) { return i + 1; }).join(', ') : '✓';
 
     // .pptx, read back
@@ -117,6 +119,19 @@ async function runCase(c) {
         if (got !== t) pp.push('title ' + (i + 1) + ' “' + got + '”');
     });
     (E.runs || []).forEach(function (r) { if (all.indexOf('<a:t>' + r + '</a:t>') < 0) pp.push('no run “' + r + '”'); });
+    if (E.mediaOnce || E.mediaMax != null) {
+        const media = files.filter(function (f) { return /^ppt\/media\/[^/]+$/.test(f); });
+        const sums = await Promise.all(media.map(async function (f) {
+            const d = await crypto.subtle.digest('SHA-256', await zip.file(f).async('uint8array'));
+            return Array.from(new Uint8Array(d)).map(function (x) { return x.toString(16).padStart(2, '0'); }).join('');
+        }));
+        if (E.mediaOnce && new Set(sums).size !== sums.length) pp.push((sums.length - new Set(sums).size) + ' pictures stored twice');
+        if (E.mediaMax != null && media.length > E.mediaMax) pp.push('pictures ' + media.length + ' > ' + E.mediaMax);
+    }
+    if (E.oneParaCells) {
+        const two = (all.match(/<a:tc[ >][\s\S]*?<\/a:tc>/g) || []).filter(function (tc) { return (tc.match(/<a:p>/g) || []).length !== 1; }).length;
+        if (two) pp.push(two + ' table cells with more than one paragraph');
+    }
     if (E.notesRtl) {
         const nx = await Promise.all(notesFiles.map(function (f) { return zip.file(f).async('string'); }));
         if (!nx.some(function (x) { return /<a:pPr algn="r" rtl="1"\/>/.test(x); })) pp.push('notes not right to left');

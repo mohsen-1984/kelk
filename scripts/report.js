@@ -38,7 +38,8 @@
  *   Kelk.ui.report.custom(view)
  *     the same panel with content of another module (the slide-format check, scripts/slidecheck.js; the Excel
  *     view's summary and no-tables reports, scripts/sheets.js — loaded on demand with their words): view = { icon,
- *     title(), brief(), body(el) — fills the panel's body, buttons: [{ icon, label(), run }], copy() — the Markdown
+ *     title(), brief(), body(el) — fills the panel's body, buttons: [{ icon, label(), run, hint?(), id? }] (with a hint: in a
+ *     frame with its explanation, as the import's own actions, 3.9.0), copy() — the Markdown
  *     Copy report puts on the clipboard (no copy: no Copy report) } — the functions run again on a language change.
  *     It follows the document, collapses after config.reportOpenMs and closes like an import's report; safe mode is
  *     not shown. report.isCustom(): it is open.
@@ -314,12 +315,20 @@
         const copyB = K.$('#report-copy'); if (copyB) copyB.hidden = !!v && !v.copy;
         if (!acts) return;
         acts.querySelectorAll('.report-custom').forEach(function (b) { b.remove(); });
-        if (v) (v.buttons || []).forEach(function (bt) {
-            const b = acts.insertBefore(el('button', 'btn report-custom'), copyB);
+        if (v) (v.buttons || []).forEach(function (bt, i) {
+            // a button with a hint (3.9.0): in a frame with its explanation, as the import's own actions (3.7)
+            const frame = bt.hint ? acts.insertBefore(el('div', 'report-act report-custom'), copyB) : null;
+            const b = frame ? frame.appendChild(el('button', 'btn soft')) : acts.insertBefore(el('button', 'btn report-custom'), copyB);
             b.type = 'button';
             b.appendChild(el('i')).setAttribute('data-lucide', bt.icon);
             b.appendChild(el('span', null, bt.label()));
             b.addEventListener('click', bt.run);
+            if (frame) {
+                const h = frame.appendChild(el('p', 'report-safe-hint', bt.hint()));
+                h.id = 'report-custom-hint-' + i;
+                b.setAttribute('aria-describedby', h.id);
+                if (bt.id) b.id = bt.id;
+            }
         });
         K.ui.icons(acts);
     }

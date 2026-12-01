@@ -14,7 +14,7 @@ gradients) has no faithful PowerPoint equivalent; a fixed vocabulary does.
 | Markdown | Slide |
 |---|---|
 | front matter `---` … `---` at the very top | the deck's settings (§5) |
-| the first `#` | the **title slide**; the paragraphs under it are its subtitle lines; a picture under it (`![Logo](…)`, an SVG too) is its **logo**, over the title |
+| the first `#` | the **title slide**; the paragraphs under it — and a `###` right under it, and front matter `subtitle:` first — are its subtitle lines; a picture under it (`![Logo](…)`, an SVG too) is its **logo**, over the title |
 | a later `#` | a **section slide** (numbered 01, 02 …) and a **PowerPoint section** (the slide sorter groups by it); the **last** `#` of the deck is the closing slide |
 | `##` | a **content slide**; the heading is its title |
 | `###` | a column heading (two or three of them make columns) |
@@ -29,6 +29,7 @@ gradients) has no faithful PowerPoint equivalent; a fixed vocabulary does.
 | `- :rocket: **Label** — detail` | an **icon** before the label: any [Lucide](https://lucide.dev/icons) name, drawn white in a colored circle (a picture) |
 | `- 🚀 **Label** — detail` | an **emoji** instead of an icon (text: PowerPoint draws it in color) |
 | a table | a native table; header row in the primary color; in a right-to-left deck the first column on the right |
+| a designed table (`lib/DESIGNED.md`) | a native table with its own look: spans, fills, lines, padding, widths; never split across slides. A document's cover is left out, with a warning |
 | `<!-- chart: column -->` right before a table | a **native chart** (§4) |
 | `![description](url)` | a picture; next to a list it stands beside the text; `placeholder` (or an address that cannot be read) draws an image frame with the description |
 | `> quote` | a quote slide when alone; a line starting with `—` is the speaker; a quote nested in it (`> >`) is shown as a muted inner quote — one level reads best |
@@ -68,7 +69,7 @@ colon — chooses explicitly. Flags are bare words, options `key=value`:
 | `cards` | lead items (sub-items, icons) | `cols=N` |
 | `steps` | a list of lead items | — |
 | `stats` | lead items whose label holds a number → big tiles; the rest beside them | `row`, `column` |
-| `timeline` | lead items: label = date (first word large), detail = event; a paragraph after it is a caption | `horizontal`, `vertical`, `highlight=N` — automatic: vertical above 6 items or with long text (`slides.timeline` sets the default) |
+| `timeline` | lead items: label = date (its first token holding a digit large — «decade 1980»: 1980 — else its first word), detail = event; a paragraph after it is a caption | `horizontal`, `vertical`, `highlight=N` — automatic: vertical above 6 items or with long text (`slides.timeline` sets the default) |
 | `agenda` | a list — or **nothing**: then the section titles (`#`) that follow, numbered | — |
 | `columns` (`two-column`, `three-column`) | `###` headings, or the blocks split evenly | `cols=N` |
 | `process` | lead items → chevrons with the detail under them | `vertical` |

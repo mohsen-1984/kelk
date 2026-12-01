@@ -13,8 +13,75 @@
  *   titles       slide titles in order (in title placeholders)
  *   runs         strings that must be whole runs (<a:t>…</a:t>): the script pieces of BiDi text
  *   notesRtl     true: the speaker notes have a right-to-left paragraph
+ *   oneParaCells true: every table cell holds one paragraph (its text has no line break of its own)
+ *   preview      strings that must be in the preview's text
+ *   mediaOnce    true: no two pictures in the file hold the same bytes
+ *   mediaMax     at most this many pictures in ppt/media/
  */
 var SLIDES_CORPUS = [
+    {
+        name: 'designed-table-ltr',
+        md: "# Designed\n\n## Plan\n\n<table style=\"width:80%;border:1pt solid #333333\">\n<tr><th style=\"background:#EEEEEE\">Day</th><th colspan=\"2\" style=\"background:#EEEEEE;text-align:center\">Tasks</th><th>Who</th></tr>\n<tr><td>Mon</td><td>Water</td><td>Weed</td><td rowspan=\"2\" style=\"vertical-align:bottom\">Ana</td></tr>\n<tr><td>Tue</td><td colspan=\"2\" style=\"color:#C00000\">Rest</td></tr>\n</table>\n",
+        expect: { dir: 'ltr', noWarn: true, runs: ['Tasks', 'Rest', 'Ana'], xml: ['(?:gridSpan="2"[\\s\\S]*){2}', 'rowSpan="2"', 'anchor="b"', '<a:srgbClr val="C00000"/>'], preview: ['Tasks', 'Rest'] }
+    },
+    {
+        // designed tables (3.8.0's HTML tables with styles) as native PowerPoint tables (3.9.0): spans, fills, lines per side,
+        // padding, widths, a th, a cell of two lines (Persian, then English), vertical alignment — one model for preview and file
+        name: 'designed-table-rtl',
+        md: "# جدول طراحی‌شده\n\n## برنامهٔ هفته\n\n<table style=\"width:100%;border:1.5pt solid #1F3864\">\n<tr><th colspan=\"2\" style=\"background:#1F3864;color:#FFFFFF;text-align:center;padding:6pt\">برنامهٔ هفته — Weekly plan</th><th style=\"background:#D9E2F3\">وضعیت</th></tr>\n<tr><td rowspan=\"2\" style=\"width:30%;vertical-align:middle;background:#FFF2CC;border-right:2pt solid #C00000\"><p>آبیاری</p><p>Watering</p></td><td>شنبه و سه‌شنبه</td><td style=\"color:#00B050;font-weight:bold\">انجام شد</td></tr>\n<tr><td style=\"font-style:italic\">هر روز در گرما</td><td style=\"border-bottom:1pt dashed #7F7F7F\">در جریان</td></tr>\n<tr><td style=\"text-align:left\">Mulch</td><td colspan=\"2\" style=\"padding:8pt;font-size:10pt\">یک لایهٔ پنج‌سانتی</td></tr>\n</table>\n",
+        expect: { dir: 'rtl', noWarn: true, runs: ['Watering', 'Weekly plan', 'Mulch'],
+            xml: ['gridSpan="2"', 'rowSpan="2"', '<a:srgbClr val="FFF2CC"/>', '<a:lnR w="25400"[^>]*>(?:(?!</a:lnR>)[\\s\\S])*?C00000', 'prstDash val="sysDash"', 'anchor="ctr"'],
+            preview: ['آبیاری', 'Watering', 'برنامهٔ هفته — Weekly plan'] }
+    },
+    {
+        // a document's cover in a deck: left out, with a warning (the title slide is the deck's cover)
+        name: 'designed-cover-left-out',
+        md: "<table style=\"width:100%;border:2pt solid #1F3864\"><tr><td style=\"background:#1F3864;color:#FFFFFF;font-size:28pt;text-align:center;padding:20pt\">Handbook cover</td></tr></table>\n\n<div style=\"page-break-after:always\"></div>\n\n# Rain Gardens\n\nA short guide\n\n## One\n\n- a\n\n## Two\n\n- b\n",
+        expect: { slides: 3, warn: ['cover'], titles: ['Rain Gardens'], xml: ['^(?![\\s\\S]*Handbook cover)'] }
+    },
+    {
+        // a designed table is never split across slides (a plain one of 12 rows is)
+        name: 'designed-not-split',
+        md: "# T\n\n## Long designed\n\n<table style=\"border:1pt solid #000000\">\n<tr><td style=\"padding:2pt\">row 1</td><td>value 1</td></tr>\n<tr><td style=\"padding:2pt\">row 2</td><td>value 2</td></tr>\n<tr><td style=\"padding:2pt\">row 3</td><td>value 3</td></tr>\n<tr><td style=\"padding:2pt\">row 4</td><td>value 4</td></tr>\n<tr><td style=\"padding:2pt\">row 5</td><td>value 5</td></tr>\n<tr><td style=\"padding:2pt\">row 6</td><td>value 6</td></tr>\n<tr><td style=\"padding:2pt\">row 7</td><td>value 7</td></tr>\n<tr><td style=\"padding:2pt\">row 8</td><td>value 8</td></tr>\n<tr><td style=\"padding:2pt\">row 9</td><td>value 9</td></tr>\n<tr><td style=\"padding:2pt\">row 10</td><td>value 10</td></tr>\n<tr><td style=\"padding:2pt\">row 11</td><td>value 11</td></tr>\n<tr><td style=\"padding:2pt\">row 12</td><td>value 12</td></tr>\n</table>\n",
+        expect: { slides: 2, runs: ['row 12'] }
+    },
+    {
+        // each picture written once (3.9.0): a logo on every slide and the same icon on many cards were stored again each time
+        name: 'pictures-once',
+        md: '---\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTYwIj48cmVjdCB4PSIxMCIgeT0iMTAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQwIiByeD0iMTgiIGZpbGw9IiMyRjhGMzQiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjcwIiByPSIzMCIgZmlsbD0iI0ZGRkZGRiIvPjxwYXRoIGQ9Ik0zMCAxMzBoNjAiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSI4Ii8+PC9zdmc+\n---\n\n# Pictures\n## Slide 1\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n\n## Slide 2\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n\n## Slide 3\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n\n## Slide 4\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n\n## Slide 5\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n\n## Slide 6\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n',
+        expect: { slides: 7, mediaOnce: true, mediaMax: 4 }
+    },
+    {
+        // the title slide's subtitle lines (3.9.0): front matter subtitle: first, then a ### under the title, then paragraphs; no
+        // warning for the ###; a subtitle a line already says is not repeated
+        name: 'subtitle-lines',
+        md: '---\nsubtitle: A short guide\n---\n\n# Rain Gardens\n\n### For school grounds\n\nThe water team\n\n## One\n\n- a\n\n## Two\n\n- b\n',
+        expect: { slides: 3, noWarn: true, text: ['Rain GardensA short guideFor school groundsThe water team'] }
+    },
+    {
+        name: 'subtitle-once',
+        md: '---\nsubtitle: A short guide\n---\n\n# Rain Gardens\n\nA short guide\n\n## One\n\n- a\n',
+        expect: { noWarn: true, text: ['Rain GardensA short guide'], xml: ['^(?![\\s\\S]*A short guide[\\s\\S]*A short guide)'] }
+    },
+    {
+        // a timeline's large part (3.9.0): the label's first token holding a digit, else its first word
+        name: 'timeline-labels',
+        md: '## مسیر\n\n<!-- layout: timeline horizontal -->\n\n- **دهه 1980** — سامانه‌های اطلاعات مدیران\n- **28 آذر** — اتصال منابع\n- **Q3 2025** — release\n- **امروز** — هوش مصنوعی\n',
+        expect: { layouts: { 0: 'timeline' }, noWarn: true,
+            xml: ['<a:rPr[^>]*sz="2000"[^>]*>(?:(?!<a:t>|<a:rPr|<a:endParaRPr)[\\s\\S])*?<a:t>1980</a:t>', '<a:rPr[^>]*sz="900"[^>]*>(?:(?!<a:t>|<a:rPr|<a:endParaRPr)[\\s\\S])*?<a:t>دهه</a:t>',
+                '<a:rPr[^>]*sz="2000"[^>]*>(?:(?!<a:t>|<a:rPr|<a:endParaRPr)[\\s\\S])*?<a:t>28</a:t>', '<a:rPr[^>]*sz="2000"[^>]*>(?:(?!<a:t>|<a:rPr|<a:endParaRPr)[\\s\\S])*?<a:t>Q3</a:t>', '<a:rPr[^>]*sz="2000"[^>]*>(?:(?!<a:t>|<a:rPr|<a:endParaRPr)[\\s\\S])*?<a:t>امروز</a:t>'] }
+    },
+    {
+        // Persian and English mixed (3.9.0): Latin terms in brackets, «فارسی — English» cells, digits after Latin, a list
+        // mixing labeled and plain items. A cell's English part was a paragraph of its own (PptxGenJS split a cell at a
+        // change of a run's alignment) and a plain list lost the « — » between label and detail.
+        name: 'mixed-fa',
+        md: "---\ntitle: فارسی و انگلیسی در اسلاید\ndir: rtl\n---\n\n# فارسی و انگلیسی در اسلاید\n\nنمونه‌های ما برای جهت متن — Bidi cases\n\n## پرانتز در جمله\n\nسامانهٔ مدیریت فرایند (Business Process Management) در سازمان مستقر شد.\n\n(BPMS) سامانهٔ فرایندها در آغاز سطر.\n\nسامانهٔ فرایندها در پایان سطر (BPMS)\n\nدو اصطلاح (Data Lake) و (Data Warehouse) در یک سطر.\n\n## پرانتز در فهرست\n\n- **حاکمیت داده** — مالکیت (Ownership) و کیفیت (Quality)\n- **هوش تجاری** — ابزار خودخدمت (Self-service BI)\n- سطر ساده با (API) در میان\n\n## ارقام پس از لاتین\n\n- نسخهٔ Windows 11 روی 40 رایانه نصب شد\n- مدل GPT-4o و Claude 3.5 در آزمون\n- استاندارد ISO 27001:2022 در سال 1405\n- نسخهٔ 3.9.0 در ساعت 10:30 و 20% بیشتر\n\n## جدول دو ستونی\n\n| اصطلاح | معنا |\n|---|---|\n| جزیره داده — Data Silo | داده محصور در یک سامانه |\n| لایه معنایی — Semantic Layer | تعریف واحد هر شاخص |\n| شاخص کلیدی عملکرد — KPI | سنجه تحقق یک هدف |\n\n## جدول سه ستونی\n\n| جنبه | حاکمیت بر داده — Data Governance | حکمرانی با داده — Data-Driven Governance |\n|---|---|---|\n| پرسش | چه قاعده‌ای (Rule) حاکم است؟ | داده چگونه مبنای تصمیم (Decision) می‌شود؟ |\n| نمونه | **مالکیت** و Data Quality | شاخص KPI 2026 |\n\n## عنوانی با (Dashboard) در میان\n\nداشبورد «Data Lake» و \"Data Warehouse\" را نشان می‌دهد.\n",
+        expect: { dir: 'rtl', oneParaCells: true, noWarn: true,
+            runs: ['Business Process Management', 'Data Silo', 'Data-Driven Governance', 'Windows 11', 'ISO 27001:2022', 'Decision'],
+            text: ['حاکمیت داده — مالکیت (', 'هوش تجاری — ابزار خودخدمت (', 'جزیره داده — Data Silo', 'داده چگونه مبنای تصمیم (Decision) می‌شود؟'],
+            preview: ['حاکمیت داده — مالکیت', 'هوش تجاری — ابزار خودخدمت'] }
+    },
     {
         name: 'bidi-pieces',
         md: '## ترکیب Mixed\n\n- در PowerPoint با «Edit Data» ویرایش می‌شود\n- هخامنشی (Achaemenid)، از سرزمین پارس\n- مدل GPT-3 در سال 2020 – با 175 میلیارد پارامتر\n- مدل‌های text-to-image و سال‌های 2012–2017 — یک خط تیرهٔ بلند\n\n<!-- یادداشت فارسی با English و عدد 42 — و خط تیره‌ها: a-b، 2012–2017. -->\n',
