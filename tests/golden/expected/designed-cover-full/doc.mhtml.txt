@@ -1,0 +1,37 @@
+# MHTML, 3 parts
+
+<!-- ===== file:///C:/document.htm (text/html) head ===== -->
+<!-- shared: _shared/49dbf70ee522.txt -->
+<!-- ===== file:///C:/document.htm (text/html) body ===== -->
+<body lang=EN-US style='tab-interval:36.0pt;word-wrap:break-word'>
+<div class="WordSection1" dir="rtl">
+        <div align="center" dir="rtl"><table style="width:100%;width:100.0%" class="kelk-designed" data-kelk-cover="end"><tbody><tr><td style="background:#DEEAF6;padding:330pt 12pt;text-align:center;border-top:1.5pt solid #1f3864;border-bottom:1.5pt solid #1f3864;border-left:1.5pt solid #1f3864;border-right:1.5pt solid #1f3864;background:#DEEAF6;font-weight:normal;vertical-align:top;padding:330pt 12pt 330pt 12pt;width:100.0%"><p style="text-align:center;font-weight:normal;font-size:24pt;font-weight:bold;color:#1F3864" class="MsoTableText">کتاب نمونهٔ کلک</p><p style="text-align:center;font-weight:normal;direction:ltr;text-align:center" class="MsoTableText">The Kelk Sample Handbook</p></td></tr></tbody></table></div>
+</div>
+<span style='font-size:1.0pt;line-height:1.0pt;mso-line-height-rule:exactly;mso-margin-top-alt:0cm;mso-margin-bottom-alt:0cm'><br clear=all style='page-break-before:always;mso-break-type:section-break'></span>
+<div class="WordSection2" dir="rtl">
+        <h1>فصل یکم</h1>
+<p class="MsoNormal">متن نخستین صفحهٔ پس از جلد.</p>
+
+</div>
+</body>
+</html>
+
+<!-- ===== file:///C:/document_files/header.htm (text/html) head ===== -->
+<html xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head>
+<meta http-equiv=Content-Type content="text/html; charset=utf-8">
+<link id=Main-File rel=Main-File href="../document.htm">
+</head>
+<!-- ===== file:///C:/document_files/header.htm (text/html) body ===== -->
+<body>
+<div style='mso-element:header' id=h1><p class=MsoNormal dir=rtl style='margin:0cm;text-align:center;direction:rtl;unicode-bidi:embed'>کتاب نمونهٔ کلک — <span dir=ltr>The Kelk Sample Handbook</span></p></div>
+<div style='mso-element:footer' id=f1><p class=MsoNormal dir=rtl style='margin:0cm;text-align:center;direction:rtl;unicode-bidi:embed'>صفحهٔ <span style='mso-field-code:" PAGE "'></span> از <span style='mso-field-code:" SECTIONPAGES "'></span></p></div>
+</body>
+</html>
+
+<!-- ===== file:///C:/document_files/filelist.xml (text/xml) ===== -->
+<xml xmlns:o="urn:schemas-microsoft-com:office:office">
+ <o:MainFile HRef="../document.htm"/>
+ <o:File HRef="header.htm"/>
+ <o:File HRef="filelist.xml"/>
+</xml>
