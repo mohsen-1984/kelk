@@ -29,7 +29,8 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   logo that cannot be read (a file name such as logo.svg) falls back to the one in Settings, with a warning. «No logo»
   moved here from «Where the logo goes».
 - **A soft plate behind the logo** where its outer edge stands out less than 4.5:1 from what is under it on that slide;
-  never for a logo on an opaque tile of its own. The plate is the theme's light or dark color, 88% opaque, rounded.
+  never for a logo on an opaque tile of its own. The plate is light on a dark area and dark on a light one (the theme's
+  colors, 88% opaque, rounded), placed when it stands out from the slide and keeps at least 85% of the logo's contrast.
   The logo is never recolored.
 - **A real slide master.** The logo (with its plate) and the classification badge are the layouts' graphics, not
   copies on every slide: change one, every slide follows. Footer and slide number are real placeholders, so Insert →
