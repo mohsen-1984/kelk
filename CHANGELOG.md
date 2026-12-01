@@ -27,6 +27,9 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 - **The slides suite runs in CI** (the *builders* check): the PowerPoint output had no automatic check.
 - **Timeline labels**: the large part is the label's first token holding a digit («decade 1980»: 1980), else its first
   word; it was always the first word.
+- **Each picture is written once in a .pptx.** PptxGenJS stored a picture given as data once per slide that shows it:
+  a large logo on every slide, an icon on every card. A 25-slide deck with a large SVG logo: 15.6 MB → 1.0 MB, as
+  Kelk writes it (fonts embedded).
 
 ### Fixed
 
