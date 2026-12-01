@@ -14,7 +14,7 @@ gradients) has no faithful PowerPoint equivalent; a fixed vocabulary does.
 | Markdown | Slide |
 |---|---|
 | front matter `---` … `---` at the very top | the deck's settings (§5) |
-| the first `#` | the **title slide**; the paragraphs under it are its subtitle lines; a picture under it (`![Logo](…)`, an SVG too) is its **logo**, over the title |
+| the first `#` | the **title slide**; the paragraphs under it — and a `###` right under it, and front matter `subtitle:` first — are its subtitle lines; a picture under it (`![Logo](…)`, an SVG too) is its **logo**, over the title |
 | a later `#` | a **section slide** (numbered 01, 02 …) and a **PowerPoint section** (the slide sorter groups by it); the **last** `#` of the deck is the closing slide |
 | `##` | a **content slide**; the heading is its title |
 | `###` | a column heading (two or three of them make columns) |

@@ -16,6 +16,8 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   key only slides read, such as theme or presenter, or a layout or chart comment), at least three short `##` slides
   and the slide check passing switches to Slides, with a message. Its Undo goes back to the view the text came into
   and, when the text was repaired, to the text as it came; Ctrl+Z alone undoes the text and leaves the view.
+- **The title slide's subtitle** from the front matter's `subtitle:` (first, unless a line already says it) and from a
+  `###` right under the title, as models often write them.
 
 ### Changed
 

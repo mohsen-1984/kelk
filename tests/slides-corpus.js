@@ -18,6 +18,18 @@
  */
 var SLIDES_CORPUS = [
     {
+        // the title slide's subtitle lines (3.9.0): front matter subtitle: first, then a ### under the title, then paragraphs; no
+        // warning for the ###; a subtitle a line already says is not repeated
+        name: 'subtitle-lines',
+        md: '---\nsubtitle: A short guide\n---\n\n# Rain Gardens\n\n### For school grounds\n\nThe water team\n\n## One\n\n- a\n\n## Two\n\n- b\n',
+        expect: { slides: 3, noWarn: true, text: ['Rain GardensA short guideFor school groundsThe water team'] }
+    },
+    {
+        name: 'subtitle-once',
+        md: '---\nsubtitle: A short guide\n---\n\n# Rain Gardens\n\nA short guide\n\n## One\n\n- a\n',
+        expect: { noWarn: true, text: ['Rain GardensA short guide'], xml: ['^(?![\\s\\S]*A short guide[\\s\\S]*A short guide)'] }
+    },
+    {
         // a timeline's large part (3.9.0): the label's first token holding a digit, else its first word
         name: 'timeline-labels',
         md: '## مسیر\n\n<!-- layout: timeline horizontal -->\n\n- **دهه 1980** — سامانه‌های اطلاعات مدیران\n- **28 آذر** — اتصال منابع\n- **Q3 2025** — release\n- **امروز** — هوش مصنوعی\n',
