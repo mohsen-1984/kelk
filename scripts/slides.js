@@ -11,6 +11,11 @@
     /** the deck once it is here (scripts/deck.js), else null; deck() loads it */
     const loaded = function () { return K.libs.loaded('slides') ? window.KelkDeck : null; };
     const deck = function () { return K.libs.need('slides'); };
+    /** A deck's quick signs (3.9.0): a front-matter key only slides read, or a slides comment; slidecheck.js decides. */
+    const DECK = [
+        /^﻿?---[ \t]*\r?\n(?:(?!---)[^\n]*\n)*?[ \t]*(?:theme|tagline|presenter|classification|aspect|decoration|bullet|contact)[ \t]*:/,
+        /<!--[ \t]*(?:layout|chart|diagram|slide)[ \t]*:/
+    ];
 
     K.slides = {
         init: function () {
@@ -84,13 +89,24 @@
             K.$('.preview-scroll').scrollTop = 0;
         },
 
-        /** After a paste or an import: in Slides, the slide check may switch to the document (scripts/slidecheck.js). */
-        checkIncoming: function (pasted) {
-            if (this.active()) K.libs.need('slidecheck').then(function (sc) { return sc.incoming(); }).catch(function () {});
-            // the Excel view: a paste that holds a table → the sheets' summary (typing and other edits: nothing)
-            else if (this.view() === 'excel' && pasted && pasted.indexOf('|') >= 0) {
-                K.libs.need('sheets').then(function (sh) { sh.afterPaste(pasted); }).catch(function () {});
+        /**
+         * After a paste or an import (scripts/slidecheck.js). Only a whole text coming in — an import, Clear & paste, a
+         * paste into an empty editor or over all of it — may switch the view (3.9.0): in Slides, a text plainly not in
+         * slide format goes to the document; in the document or Excel view, a deck with strong signs goes to Slides
+         * (DECK below, then the check's own rule). A fragment never switches. pasted: the text pasted (an import: null).
+         */
+        checkIncoming: function (pasted, whole) {
+            const self = this;
+            const summary = function () {
+                // the Excel view: a paste that holds a table → the sheets' summary (typing and other edits: nothing)
+                if (self.view() === 'excel' && pasted && pasted.indexOf('|') >= 0) K.libs.need('sheets').then(function (sh) { sh.afterPaste(pasted); }).catch(function () {});
+            };
+            if (whole && this.active()) { K.libs.need('slidecheck').then(function (sc) { return sc.incoming(); }).catch(function () {}); return; }
+            if (whole && !this.active() && DECK.some(function (re) { return re.test(K.editor.value()); })) {
+                K.libs.need('slidecheck').then(function (sc) { return sc.toSlides(); }).then(function (to) { if (!to) summary(); }, summary);
+                return;
             }
+            if (!this.active()) summary();
         },
         /** Before a PPTX export: false when the text no longer fits and the report offers to export anyway. */
         exportOk: function (anyway) {

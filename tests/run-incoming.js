@@ -7,7 +7,6 @@
  *   CHROME=/path/to/chrome node …         another Chromium than Playwright's own
  * Only a whole text may switch the view, in either direction; a fragment paste never does.
  */
-/* global window, document, DataTransfer, ClipboardEvent, File, Kelk -- the functions passed to page.evaluate run in the page */
 'use strict';
 const path = require('path');
 const fs = require('fs');
@@ -49,13 +48,13 @@ const lf = (s) => s.replace(/\r\n?/g, '\n');
             const ta = document.querySelector('#editor');
             ta.focus();
             if (a) ta.select(); else ta.setSelectionRange(ta.value.length, ta.value.length);
-            const dt = new DataTransfer();
+            const dt = new window.DataTransfer();
             dt.setData('text/plain', t);
             if (h) dt.setData('text/html', h);
-            const ev = new ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true });
+            const ev = new window.ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true });
             if (ta.dispatchEvent(ev)) {
                 ta.setRangeText(t.replace(/\r\n?/g, '\n'), ta.selectionStart, ta.selectionEnd, 'end');
-                ta.dispatchEvent(new Event('input', { bubbles: true }));
+                ta.dispatchEvent(new window.Event('input', { bubbles: true }));
             }
         }, [plain, html || '', !!all]);
         await settle();
@@ -127,7 +126,7 @@ const lf = (s) => s.replace(/\r\n?/g, '\n');
 
     // 9. an opened file (Windows line ends, escaped): repaired, to Slides; Undo → the file as it came
     await start('document', '');
-    await page.evaluate(async (t) => { await Kelk.importer.fromFiles([new File([t], 'deck.md', { type: 'text/markdown' })]); }, fixtures['deck-fa-remark-crlf.md']);
+    await page.evaluate(async (t) => { await Kelk.importer.fromFiles([new window.File([t], 'deck.md', { type: 'text/markdown' })]); }, fixtures['deck-fa-remark-crlf.md']);
     await page.waitForTimeout(1500);
     s = await state();
     check('an escaped .md opened → repaired', s.text === source('deck-fa'), s.text.slice(0, 60));
@@ -139,8 +138,8 @@ const lf = (s) => s.replace(/\r\n?/g, '\n');
     // 10. Clear & paste (the button), the clipboard stubbed: a fenced deck → unwrapped, to Slides
     await start('document', source('doc-en'));
     await page.evaluate((t) => {
-        const item = { types: ['text/plain'], getType: async () => new Blob([t], { type: 'text/plain' }) };
-        Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { read: async () => [item], readText: async () => t } });
+        const item = { types: ['text/plain'], getType: async () => new window.Blob([t], { type: 'text/plain' }) };
+        Object.defineProperty(window.navigator, 'clipboard', { configurable: true, value: { read: async () => [item], readText: async () => t } });
     }, fixtures['deck-en-fenced-bare.md']);
     await page.evaluate(() => Kelk.importer.fromClipboardButton({ replace: true }));
     await settle();

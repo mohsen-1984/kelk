@@ -6,7 +6,8 @@
 #   3. the golden snapshots (tests/golden/run.js: HTML export, .docx XML, .doc parts, PDF → MD, DOCX → MD per case;
 #      a difference prints a unified diff and fails the job; `--update` rewrites them locally)
 #   4. the MarkdownImporter unit tests (tests/unit/markdown-importer.test.js; npm test also runs them in tooling.yml)
-#   5. the slides suite (tests/run-slides-suite.js: tests/slides-suite.html headless, every PptxBuilder case)
+#   5. the slides suite (tests/run-slides-suite.js: tests/slides-suite.html headless, every PptxBuilder case) and the
+#      app's handling of text coming in (tests/run-incoming.js: repairs, and which view a text opens in)
 # A workflow of its own, not a job in pdf-lab.yml (that one runs only when the lab's paths change) and not in
 # tooling.yml (no browser or LibreOffice there): every change can move a builder's output.
 #
@@ -114,6 +115,10 @@ jobs:
       - name: Slides suite (tests/run-slides-suite.js — every PptxBuilder case)
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: node tests/run-slides-suite.js 2>&1 | tee "$RUNNER_TEMP/logs/slides-suite.log"
+
+      - name: Text coming in (tests/run-incoming.js — repairs and views, in the app)
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: node tests/run-incoming.js 2>&1 | tee "$RUNNER_TEMP/logs/incoming.log"
 
       - name: The designed cover's files, to open by eye (tests/golden/files.js — DOCX, DOC, PDF, HTML)
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}

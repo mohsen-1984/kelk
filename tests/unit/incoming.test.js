@@ -1,7 +1,8 @@
 /**
  * Text coming in (scripts/incoming.js, 3.9.0): escaped Markdown and a whole text in one fence are repaired back to
  * their source; texts that only look a little like them stay as they are; the clipboard's plain text wins over its
- * HTML only when it is the Markdown that HTML shows rendered. The fixtures are ours: tests/incoming/make-fixtures.js.
+ * HTML only when it is the Markdown that HTML shows rendered. And which texts are decks strong enough to switch to
+ * Slides (scripts/slidecheck.js deckLike). The fixtures are ours: tests/incoming/make-fixtures.js.
  */
 'use strict';
 
@@ -10,6 +11,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 const { repair, preferPlain } = require('../../scripts/incoming.js');
+const { deckLike, check } = require('../../scripts/slidecheck.js');
 const fixtures = require('../incoming/make-fixtures.js');
 
 const DIR = path.join(__dirname, '..', 'incoming');
@@ -83,4 +85,24 @@ test('the plain text wins over HTML only when it is the Markdown that HTML shows
   // Markdown in the plain text that the HTML does not render (a code viewer)
   assert.equal(preferPlain('<div><span># Rain</span></div>', md), false);
   assert.equal(preferPlain('', md), false);
+});
+
+test('a deck with strong signs switches to Slides; a document or a weak deck does not', function () {
+  ['deck-fa', 'deck-en'].forEach((n) => assert.equal(deckLike(source(n)), true, n));
+  assert.equal(deckLike(source('doc-en')), false);
+  ['fa', 'en', 'ar'].forEach(function (l) {
+    const t = (s) => fs.readFileSync(path.join(__dirname, '..', '..', 'docs', s + '.' + l + '.md'), 'utf8');
+    assert.equal(deckLike(t('slides-sample')), true, 'slides sample ' + l);
+    assert.equal(deckLike(t('about-kelk-and-samples')), false, 'about ' + l);
+  });
+  // short ## slides and a passing check, but no strong sign (front matter only title / author / dir / footer)
+  const plain = '---\ntitle: T\nauthor: A\ndir: ltr\nfooter: F\n---\n# T\n\n## One\n\n- a\n\n## Two\n\n- b\n\n## Three\n\n- c\n';
+  assert.ok(check(plain).ok);
+  assert.equal(deckLike(plain), false);
+  // a strong sign, but only two slides
+  assert.equal(deckLike('---\ntheme: ocean-teal\n---\n# T\n\n## One\n\n- a\n\n## Two\n\n- b\n'), false);
+  // a slides comment only inside fenced code is no sign
+  assert.equal(deckLike('# T\n\n```md\n<!-- layout: cards -->\n```\n\n## One\n\n- a\n\n## Two\n\n- b\n\n## Three\n\n- c\n'), false);
+  // a layout comment counts
+  assert.equal(deckLike('# T\n\n## One\n\n<!-- layout: cards -->\n- **a** — b\n\n## Two\n\n- b\n\n## Three\n\n- c\n'), true);
 });

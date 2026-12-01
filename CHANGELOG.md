@@ -12,9 +12,15 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   programs' copy buttons write it — is turned back when several signs agree, never inside code; a whole text wrapped in
   one ```` ```markdown ```` fence is taken out of it; and when the clipboard holds both a rendered page and its Markdown,
   the Markdown is pasted. A message says what was repaired; Undo gives the text as it came.
+- **A deck coming in opens in Slides.** In the document or Excel view, a whole text with a deck's signs (a front-matter
+  key only slides read, such as theme or presenter, or a layout or chart comment), at least three short `##` slides
+  and the slide check passing switches to Slides, with a message and Undo.
 
 ### Changed
 
+- **Only a whole text coming in switches the view**, in either direction: an import, an opened file, Clear & paste, or
+  a paste into an empty editor or over all of the text. A paste of a fragment no longer moves a deck to the document
+  view.
 - **The slides suite runs in CI** (the *builders* check): the PowerPoint output had no automatic check.
 
 ## [3.8.0] — 2026-12-01
