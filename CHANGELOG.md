@@ -31,6 +31,9 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 - **A light plate behind the logo** where it does not stand out: when its color against what is under it on that slide
   is below 4.5:1 (a green logo on a dark title slide). The logo is never recolored; the plate is white, or near black
   for a logo too light for white.
+- **A real slide master.** The logo (with its plate) and the classification badge are the layouts' graphics, not
+  copies on every slide: change one, every slide follows. Footer and slide number are real placeholders, so Insert →
+  Header & Footer turns them on and off; `slide: footer=off` and `number=off` still leave a slide without them.
 
 ### Changed
 

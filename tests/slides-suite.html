@@ -162,6 +162,15 @@ async function runCase(c) {
     const twoPpr = (all.match(/<a:p>[\s\S]*?<\/a:p>/g) || []).filter(function (p) { return (p.match(/<a:pPr\b/g) || []).length > 1; }).length;
     if (twoPpr) pp.push(twoPpr + ' paragraphs with two pPr');
     (E.xml || []).forEach(function (re) { if (!new RegExp(re).test(all)) pp.push('no XML /' + re + '/'); });
+    (E.footers || []).forEach(function (want, i) { if (/type="ftr"/.test(xml[i] || '') !== want) pp.push('slide ' + (i + 1) + (want ? ': no footer' : ': a footer')); });
+    (E.numbers || []).forEach(function (want, i) { if (/type="sldNum"/.test(xml[i] || '') !== want) pp.push('slide ' + (i + 1) + (want ? ': no number' : ': a number')); });
+    (E.noXml || []).forEach(function (re) { if (new RegExp(re).test(all)) pp.push('XML /' + re + '/'); });
+    if (E.layoutXml || E.masterXml) {
+        const lay = await Promise.all(files.filter(function (f) { return /^ppt\/slideLayouts\/slideLayout\d+\.xml$/.test(f); }).map(function (f) { return zip.file(f).async('string'); }));
+        const ms = await zip.file('ppt/slideMasters/slideMaster1.xml').async('string');
+        (E.layoutXml || []).forEach(function (re) { if (!new RegExp(re).test(lay.join('\n'))) pp.push('no layout XML /' + re + '/'); });
+        (E.masterXml || []).forEach(function (re) { if (!new RegExp(re).test(ms)) pp.push('no master XML /' + re + '/'); });
+    }
     if (E.eqs != null) { const n = (all.match(/<a14:m>/g) || []).length; if (n !== E.eqs) pp.push('equations ' + n + ' ≠ ' + E.eqs); }
     if (E.sections != null) {
         const pres = await zip.file('ppt/presentation.xml').async('string');

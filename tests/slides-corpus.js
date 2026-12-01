@@ -14,6 +14,11 @@
  *   runs         strings that must be whole runs (<a:t>…</a:t>): the script pieces of BiDi text
  *   notesRtl     true: the speaker notes have a right-to-left paragraph
  *   oneParaCells true: every table cell holds one paragraph (its text has no line break of its own)
+ *   noXml        regexes that must not match the slides' XML
+ *   layoutXml    regexes that must match the layouts' XML (all of them together)
+ *   masterXml    regexes that must match the slide master's XML
+ *   footers      per slide: whether it has the footer placeholder
+ *   numbers      per slide: whether it has the slide number placeholder
  *   preview      strings that must be in the preview's text
  *   mediaOnce    true: no two pictures in the file hold the same bytes
  *   mediaMax     at most this many pictures in ppt/media/
@@ -26,6 +31,19 @@
 var LOGO_B = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj48Y2lyY2xlIGN4PSI0MCIgY3k9IjQwIiByPSIzNiIgZmlsbD0iIzFGNEU5OSIvPjwvc3ZnPg==';
 
 var SLIDES_CORPUS = [
+    // the slide master (3.9.0): the logo and the classification badge are the layouts' graphics (on no slide); footer and
+    // slide number are real placeholders (ftr idx 11, sldNum idx 12) in the master, the layouts and the slides —
+    // Insert → Header & Footer works; footer=off / number=off leave a slide without them
+    {
+        name: 'slide-master',
+        md: '---\nclassification: Internal\nfooter: Garden club\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCAxMjAgNjAiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iNjAiIHJ4PSIxMiIgZmlsbD0iIzFGNEU5OSIvPjwvc3ZnPg==\n---\n\n# Master\n\n## One\n\n- a\n\n## Two\n<!-- slide: footer=off -->\n\n- b\n\n## Three\n<!-- slide: number=off -->\n\n- c\n',
+        expect: { slides: 4, noWarn: true, titles: ['Master', 'One', 'Two', 'Three'],
+            noXml: ['descr="Logo"', '<a:t>Internal</a:t>', 'idx="4294967295"'],
+            xml: ['<p:ph type="ftr" sz="quarter" idx="11"/>(?:(?!</p:sp>)[\\s\\S])*<a:t>Garden club</a:t>', '<p:ph type="sldNum" sz="quarter" idx="12"/>'],
+            layoutXml: ['descr="Logo"', '<a:t>Internal</a:t>', '<p:ph type="ftr" sz="quarter" idx="11"/>', '<p:ph type="sldNum" sz="quarter" idx="12"/>'],
+            masterXml: ['<p:ph type="ftr" sz="quarter" idx="3"/>', '<p:ph type="sldNum" sz="quarter" idx="4"/>', '<p:hf hdr="0" dt="0"/>'],
+            footers: [false, true, false, true], numbers: [false, true, true, false], preview: ['Garden club', 'Internal'] }
+    },
     // a light plate behind the logo where it does not stand out (3.9.0): under 4.5:1 against what is under it on that
     // slide; never recolored. A green logo: a plate on the dark title slide only (white slides: a plate would not help)
     {
@@ -44,7 +62,7 @@ var SLIDES_CORPUS = [
         // a near-white logo on white slides: a dark plate there; none on the dark title slide
         name: 'logo-plate-light-logo',
         md: '---\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj48Y2lyY2xlIGN4PSI0MCIgY3k9IjQwIiByPSIzNiIgZmlsbD0iI0Y0RjRGNCIvPjwvc3ZnPg==\n---\n\n# Plates\n\n## One\n\n- a\n- b\n\n## Two\n\n- c\n',
-        expect: { noWarn: true, plates: 2, xml: ['<a:srgbClr val="1F2937"/>'] }
+        expect: { noWarn: true, plates: 2, layoutXml: ['<a:srgbClr val="1F2937"/>'] }
     },
     // which logo (3.9.0, slides.logoFrom): the deck's (logo:), else the page's (logoSrc, Kelk: the logo in Settings);
     // a deck logo that cannot be read falls back to the page's, with a warning
@@ -300,7 +318,9 @@ var SLIDES_CORPUS = [
     {
         name: 'brand-front-matter',
         md: '---\ntagline: Write less, show more\nclassification: Internal\ncontact: hello@example.com\nbullet: check\ndecoration: steps\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgODAiPjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iODAiIHJ4PSIxNiIgZmlsbD0iIzFmNmY1YyIvPjwvc3ZnPg==\n---\n\n# Deck\n\n## One\n\n- a\n  - b\n\n# Thanks\n',
-        expect: { slides: 3, noWarn: true, text: ['Write less, show more', 'Internal', 'hello@example.com'], xml: ['<a:buChar char="&#x2713;"/>', 'Segoe UI Symbol'] }
+        // (3.9.0: the classification badge is the layouts', not the slides')
+        expect: { slides: 3, noWarn: true, text: ['Write less, show more', 'hello@example.com'], xml: ['<a:buChar char="&#x2713;"/>', 'Segoe UI Symbol'],
+                  layoutXml: ['<a:t>Internal</a:t>'] }
     },
     {
         name: 'statement-with-chart',

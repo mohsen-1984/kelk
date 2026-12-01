@@ -119,7 +119,7 @@ presenter: …
 tagline: …
 classification: Internal
 contact: hello@example.com
-logo: https://… (or a data URI)
+logo: logo (the page's logo), https://… or a data URI
 date: …
 ---
 ```
@@ -129,7 +129,10 @@ otherwise from the text, BidiCore), `theme`, `primary` / `accent` (`#RRGGBB`), `
 `presenter` (a line "Presenter: …" on the title slide, the label in the deck's language — ارائه‌دهنده,
 المقدِّم), `author` and `date` (a line under it), `tagline` (the brand line at the foot of the title and
 closing slides), `logo` (a picture: on the title, section and closing slides, and at the end of every
-title row, as a letterhead), `classification` (a small badge — «Internal», «محرمانه» — on every slide),
+title row, as a letterhead; `logo` names the page's logo — in Kelk the one in Settings; one that cannot be read
+falls back to the page's logo with a warning; never recolored: a light plate goes behind it on a slide where it
+stands out less than 4.5:1 from what is under it; kept as SVG in the .pptx, with a small PNG for programs without
+SVG), `classification` (a small badge — «Internal», «محرمانه» — on every slide),
 `contact` (a line on the closing slide), `bullet` (`•` `○` `▪` `❖` `➢` `✓` `❑` `–`, or disc, circle, square,
 diamond, arrow, check, box, dash) and `decoration` (`steps` | `bar` | `none`: the mark beside the titles and
 on the title slides; each theme has its own). The deck's own settings win over the builder's. In Kelk
@@ -149,7 +152,7 @@ that document only.
 | `numbers`, `sectionNumbers`, `notes` | `true` | slide numbers, 01/02 on sections, notes in the file |
 | `decoration` | `'auto'` | `steps`, `bar`, `none` — `auto`: the theme's (Scholarly Blue and Forest Green: steps; Minimal Mono: none; the others: bar) |
 | `bullet` | `'•'` | the list bullet (a second level takes `–` or `•`); a symbol other than • – is drawn in Segoe UI Symbol |
-| `logo`, `logoSrc` | `'all'`, `null` | where the logo goes (`all`, `cover`, `none`); `logoSrc`: a logo when the deck names none |
+| `logo`, `logoSrc`, `logoFrom` | `'all'`, `null`, `'auto'` | where the logo goes (`all`, `cover`; `none` as `logoFrom: 'none'`); `logoSrc`: the page's logo; which logo: `auto` (the deck's `logo:`, else `logoSrc`), `page` (`logoSrc` only), `deck` (the deck's only), `none` |
 | `sections` | `true` | PowerPoint sections: the slides before the first section under the deck's title, then one for each `#` |
 | `codeLanguage` | `true` | the language over a code block (`configure({ codeBlock: { showLanguage, fallbackLabel } })` as for the other builders) |
 | `equations` | `true` | formulas as PowerPoint equations (`false`: pictures only) |
@@ -188,7 +191,10 @@ must keep `data-kelk-comment` (DOMPurify keeps `data-*` by default). `model.slid
 **One model, two renderings.** Every slide is laid out once into positioned shapes (inches on a
 10 × 5.625 or 10 × 7.5 slide, written left to right and mirrored for a right-to-left deck); the preview
 and the .pptx are both drawn from it. Text is measured on a canvas in the bidi font and shrunk to fit.
-Titles sit in real title placeholders (slide masters `KELK_TITLE`, `KELK_SECTION`, `KELK_CONTENT`).
+Titles sit in real title placeholders (slide layouts `KELK_TITLE`, `KELK_SECTION`, `KELK_CONTENT`, and
+`KELK_CONTENT_2` … where slides of a kind differ). The logo, its plate and the classification badge are the layouts'
+graphics, not the slides'; footer and slide number are real placeholders in the master, the layouts and the
+slides (`footer=off`, `number=off` leave a slide without them), so Insert → Header & Footer works.
 
 ## 7. Direction (BiDi) in PowerPoint
 
