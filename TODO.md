@@ -292,11 +292,15 @@ the deck's content → the logo and the slide master → release). Decided:
 - **The logo**: Settings → Slides → Logo: the document's, else the one in Settings (the default) | always the one in
   Settings | the document's only | none. Kelk's logo is the one in Settings → Document (empty by default); `logo: logo`
   names it. A data URI stays allowed; a name Kelk cannot resolve warns and falls back. One logo only, never recolored:
-  a light rounded plate behind it on a slide whose actual background gives it less than 4.5:1 (`bg=dark` slides
-  included). Kept as SVG (svgBlip) with a small PNG fallback; Lucide icons the same.
+  a soft plate behind it where its outer edge (its silhouette, not its average color) gives it less than 4.5:1
+  against what is under it on that slide (`bg=dark` slides included), never for a logo with an opaque background of
+  its own; the theme's light or dark color, 85–90% opaque, rounded, about 12% padding, the rule computed with the
+  plate's blended color (2026-12-01). Kept as SVG (svgBlip) with a small PNG fallback; Lucide icons the same.
 - **The slide master**: the logo and the classification badge as layout graphics; the footer and the slide number as
   real `ftr` / `sldNum` placeholders (Insert → Header & Footer works). One model for the preview and the file;
-  `slide: footer=off` / `number=off` keep working.
+  `slide: footer=off` / `number=off` keep working. One media part for the logo in every layout; the shapes named
+  «Logo», «Logo plate», «Classification» for the Selection Pane; `lib/SLIDES.md` and the guide say how to change the
+  logo (View → Slide Master, each KELK_ layout, Change Picture).
 - **The timeline**: the label's first token holding a digit is its large part («decade 1980»: 1980), else its first word.
 - **Designed tables** (3.8.0) as native PowerPoint tables where they fit, never split across slides. A document's
   cover is left out of a deck with a warning (the title slide is the deck's cover); page breaks are ignored.
@@ -310,6 +314,14 @@ the deck's content → the logo and the slide master → release). Decided:
 - **The slides prompt**: at most 4,000 characters (a test checks it), in a file of its own loaded on the first click;
   it shows the three logo forms; `lib/SLIDES.md` says the same.
 - **The slides suite runs in CI** (the *builders* check).
+- **In the release PR too** (the owner, 2026-12-01):
+  - the cover prompt says «Then the rest of the document in GitHub Flavored Markdown (GFM). After the cover, no
+    styled HTML; plain GFM uses such as <br> in a table cell are fine.», and `lib/DESIGNED.md` the same;
+  - Settings → App → Markdown in fa: «page break», not «شکست صفحه»; «مارک‌داون (GFM)», not «مارک‌داون ساده»; the
+    cover's hint as the owner wrote it in fa, with the same meaning in en and ar;
+  - Settings → Slides: the button reads «Copy the PowerPoint prompt» («کپی پرامپت PowerPoint», ar to match);
+  - the about documents open with a designed cover; the slides samples get a designed table, `subtitle:` and one logo
+    form (no cover); what the sample text feeds is regenerated and the PR says so.
 
 **Left from 3.8.0** (released 2026-12-01):
 
