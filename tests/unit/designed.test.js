@@ -112,3 +112,15 @@ test('coverOf: a designed table, then a page break before any other content', fu
   assert.equal(design(cover + '<div style="page-break-after:always"></div>', { coverSection: false }).querySelector('[data-kelk-cover]'), null, 'off');
   assert.equal(design(cover + '<div style="page-break-after:always"></div>', { designedTables: false }).querySelector('[data-kelk-cover]'), null, 'no designed tables');
 });
+
+test('hfLine: the planner\'s direction, a line with no strong letter keeps its container\'s, the side does not move', function () {
+  const L = BidiCore.hfLine;
+  assert.deepEqual(L('Kelk Handbook', null, undefined, 'rtl'), { dir: 'ltr', side: 'right' });
+  assert.deepEqual(L('ISO 2000 Report گزارش', null, undefined, 'rtl'), { dir: 'ltr', side: 'right' });
+  assert.deepEqual(L('گزارش ماهانه', null, undefined, 'rtl'), { dir: 'rtl', side: 'right' });
+  assert.deepEqual(L('1 / 3', null, undefined, 'rtl'), { dir: 'rtl', side: 'right' }, 'page numbers keep the header/footer\'s');
+  assert.deepEqual(L('1405/09/10', '1405/09/10', undefined, 'rtl'), { dir: 'rtl', side: 'right' }, 'a date cell');
+  assert.deepEqual(L('2026', '2026 Annual', undefined, 'rtl'), { dir: 'ltr', side: 'right' }, 'its cell\'s direction');
+  assert.deepEqual(L('Kelk', null, 'center', 'rtl'), { dir: 'ltr', side: 'center' }, 'its own alignment');
+  assert.deepEqual(L('کلک', null, undefined, 'ltr'), { dir: 'rtl', side: 'left' }, 'an LTR header\'s start side');
+});
