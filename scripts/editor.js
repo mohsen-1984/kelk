@@ -197,7 +197,7 @@
                 const rich = !shift && !!K.store.getUi('importer.richPaste') && !!html && MarkdownImporter.isRich(html);
                 if (!shift && K.incoming.sniff(pasted, rich ? html : '')) {
                     e.preventDefault();
-                    K.incoming.paste(pasted, html, rich).then(function (r) { if (K.slides) K.slides.checkIncoming(r.md, whole, r.repaired); },
+                    K.incoming.paste(pasted, html, rich).then(function (r) { if (K.slides) K.slides.checkIncoming(r.md, whole, r); },
                         function (err) { console.error(err); K.editor.insert(pasted); });
                     return;
                 }

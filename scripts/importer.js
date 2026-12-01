@@ -157,14 +157,14 @@
         if (X.markdown.indexOf(e) >= 0) {
             step('file', 0, 1);
             const raw = await readText(file);
-            let text = raw, fixes = [];
+            let text = raw, fixes = [], counts = null;
             // escaped Markdown, or the whole text in one fence (3.9.0; scripts/incoming.js, loaded when the quick look asks)
             if (K.incoming.sniff(text, '')) {
                 const r = (await K.libs.need('incoming')).repair(text);
-                if (r.fixes.length) { text = r.text; fixes = r.fixes; }
+                if (r.fixes.length) { text = r.text; fixes = r.fixes; counts = r.counts; }
             }
             if (/\]:[ \t]*<?data:image\//i.test(text)) step('images', 0, 1);          // pictures carried in the file (Kelk's MD export)
-            return { md: await takeDataImages(text), converted: false, fixes: fixes, raw: fixes.length ? await takeDataImages(raw) : null };
+            return { md: await takeDataImages(text), converted: false, fixes: fixes, counts: counts, raw: fixes.length ? await takeDataImages(raw) : null };
         }
         if (X.html.indexOf(e) >= 0) {
             step('file', 0, 1);
@@ -329,7 +329,7 @@
         sniff: function (text, html) {
             return !!text && (SNIFF_ESC.test(text) || SNIFF_FENCE.test(text) || (!!html && SNIFF_MD.test(text)));
         },
-        /** A paste's text read, repaired and put in at the cursor, with its message → { md, repaired }. */
+        /** A paste's text read, repaired and put in at the cursor → { md, repaired, fixes, counts, at } (its report: Kelk.slides.checkIncoming). */
         paste: async function (text, html, rich) {
             return (await K.libs.need('incoming')).paste(text, html, rich, function (h) { return importer().fromHtml(h).markdown; });
         }
@@ -437,7 +437,7 @@
                         if (r == null) continue;
                         if (Object.keys(set.pics).length) t.progress(1000, 1000, K.i18n.t('imp_pics'));   // the zip's pictures the text names
                         out.push({ name: d.name, md: await placeImages(r.md, d.path, set.pics), converted: r.converted, report: r.report, bytes: r.bytes, state: r.state,
-                            info: r.info, kind: r.kind, fixes: r.fixes || [], raw: r.fixes && r.fixes.length ? await placeImages(r.raw, d.path, set.pics) : null });
+                            info: r.info, kind: r.kind, fixes: r.fixes || [], counts: r.counts, raw: r.fixes && r.fixes.length ? await placeImages(r.raw, d.path, set.pics) : null });
                     }
                     return out;
                 });
@@ -456,9 +456,10 @@
                 K.editor.insert(md);
             } else K.editor.set(md, name);
             K.editor.markConverted(parts.some(function (p) { return p.converted; }));
-            setTimeout(function () { if (K.slides) K.slides.checkIncoming(null, true, fixes.length > 0); }, 0);   // after the import's report: the view's check
+            // what came in (3.9.0): its repairs, counted, and the history step after them — the report says what was repaired
+            const came = { fixes: fixes, counts: Object.assign.apply(null, [{}].concat(parts.map(function (p) { return p.counts || {}; }))), repaired: fixes.length > 0, at: K.editor.step() };
+            setTimeout(function () { if (K.slides) K.slides.checkIncoming(null, true, came); }, 0);   // after the import's report: the view's check
             K.ui.toast(parts.length > 1 ? K.i18n.t('loadedN', parts.length) : K.i18n.t('loaded', name));
-            if (fixes.length) K.ui.toast(window.KelkIncoming.message(fixes), 'info', 7000);
             // a PDF's report, and any file's information (an empty report beside it): nothing to show, no panel
             const reports = parts.filter(function (p) { return p.report || (p.info && K.fileInfo && K.fileInfo.any(p.info)); });
             const one = parts.length === 1 && reports.length === 1 ? parts[0] : null;
@@ -542,7 +543,7 @@
             let pasted = text;
             // a whole text (3.9.0): Clear & paste, or a paste into an empty editor — only such a paste may switch the view
             const whole = replace || !K.editor.value().trim();
-            let repaired = false;
+            let info = null;
             // the Excel view: CSV or tab-separated text becomes a heading and a table (scripts/sheets.js)
             const sh = K.slides && K.slides.view() === 'excel' && window.KelkSheets;
             if (sh && text && !/<table/i.test(html || '') && sh.looksLikeCsv(text)) { clear(); sh.pasteCsv(text); return; }
@@ -552,8 +553,8 @@
                     // text that may need repair (3.9.0; scripts/incoming.js): the text as it came one Undo away
                     await K.libs.need('incoming');
                     clear();
-                    const r = await K.incoming.paste(text, html, rich);
-                    pasted = r.md; repaired = r.repaired;
+                    info = await K.incoming.paste(text, html, rich);
+                    pasted = info.md;
                 } else if (rich) {
                     const md = importer().fromHtml(html).markdown;
                     // the Excel view: a table without a heading (cells copied from Excel) gets one (scripts/sheets.js)
@@ -576,7 +577,7 @@
             } catch (e) {
                 K.ui.toast(K.i18n.t('failed', e.message), 'error');
             }
-            if ((html || text) && K.slides) K.slides.checkIncoming(pasted, whole, repaired);   // a whole text: the view's check; Excel: the summary
+            if ((html || text) && K.slides) K.slides.checkIncoming(pasted, whole, info);   // a whole text: the view's check; the report; Excel: the summary
         }
     };
 })(window.Kelk = window.Kelk || {});

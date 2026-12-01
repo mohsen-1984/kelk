@@ -94,21 +94,25 @@
          * paste into an empty editor or over all of it — may switch the view (3.9.0): in Slides, a text plainly not in
          * slide format goes to the document; in the document or Excel view, a deck with strong signs goes to Slides
          * (DECK below, then the check's own rule). A fragment never switches. pasted: the text pasted (an import: null);
-         * repaired: the text as it came is one Undo step back (the message's Undo goes back to it, in the view before).
+         * info: what came in ({ fixes, counts, repaired, at }: scripts/incoming.js) — its report says what was repaired.
          */
-        checkIncoming: function (pasted, whole, repaired) {
+        checkIncoming: function (pasted, whole, info) {
             const self = this;
-            const summary = function () {
+            info = info || { fixes: [] };
+            const told = function () {
                 // the Excel view: a paste that holds a table → the sheets' summary (typing and other edits: nothing)
                 if (self.view() === 'excel' && pasted && pasted.indexOf('|') >= 0) K.libs.need('sheets').then(function (sh) { sh.afterPaste(pasted); }).catch(function () {});
+                // a text repaired on its way in: its report (scripts/incoming.js, loaded with the repair)
+                if (info.fixes && info.fixes.length) K.libs.need('incoming').then(function (inc) { inc.report(info); }).catch(function () {});
             };
-            if (whole && this.active()) { K.libs.need('slidecheck').then(function (sc) { return sc.incoming(); }).catch(function () {}); return; }
-            if (whole && !this.active() && DECK.some(function (re) { return re.test(K.editor.value()); })) {
-                K.libs.need('slidecheck').then(function (sc) { return sc.toSlides(repaired); }).then(function (to) { if (!to) summary(); }, summary);
+            if (whole && this.active()) { K.libs.need('slidecheck').then(function (sc) { return sc.incoming(info); }).then(function (sw) { if (!sw) told(); }, told); return; }
+            if (whole && DECK.some(function (re) { return re.test(K.editor.value()); })) {
+                K.libs.need('slidecheck').then(function (sc) { return sc.toSlides(info); }).then(function (to) { if (!to) told(); }, told);
                 return;
             }
-            if (!this.active()) summary();
+            if (!this.active() || (info.fixes && info.fixes.length)) told();
         },
+
         /** Before a PPTX export: false when the text no longer fits and the report offers to export anyway. */
         exportOk: function (anyway) {
             return K.libs.need('slidecheck').then(function (sc) { return sc.beforeExport(anyway); }, function () { return true; });

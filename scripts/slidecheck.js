@@ -16,10 +16,11 @@
  *   KelkSlideCheck.incoming()            (in the page) after a paste or an import in the Slides view: a text plainly not
  *       in slide format switches the view to the document, with the same report (a toast instead when an import's
  *       report is on screen). Editing never switches the view.
- *   KelkSlideCheck.toSlides(repaired)    (in the page) after a whole text came in, in the document or Excel view: a
- *       deckLike text switches to Slides, with a message and Undo — back to the view it came from and, when the text
- *       was repaired on its way in (and not changed since), to the text as it came; → true when it did. Ctrl+Z alone
+ *   KelkSlideCheck.toSlides(info)        (in the page) after a whole text came in, in the document or Excel view: a
+ *       deckLike text switches to Slides and the report of the text that came in says why, with its actions (back to the
+ *       view it came from; the text as it came, when repaired — scripts/incoming.js); → true when it did. Ctrl+Z alone
  *       undoes the text only: the view stays, and a PPTX export's check catches a text no longer in slide format.
+ *   KelkSlideCheck.deckSigns(markdown)    → { keys, comments, slides, ok }: what makes it a deck (deckLike, the report)
  *   KelkSlideCheck.beforeExport(anyway)  (in the page) before a PPTX export: true when the text fits; else the same
  *       report, with «Export anyway» (anyway), and false.
  *   KelkSlideCheck.STRINGS               its words (sc_*), fa / en / ar: added to Kelk.i18n's tables when it loads,
@@ -86,21 +87,29 @@
         };
     }
 
-    /** A deck with strong signs: a slides-only front-matter key or a slides comment (outside fenced code), enough short slides. */
-    function deckLike(md) {
+    /**
+     * A deck's strong signs (3.9.0): { keys: the front matter's keys only slides read, comments: slides comments outside
+     * fenced code, slides: short ## slides, ok: the slide check passes }.
+     */
+    function deckSigns(md) {
         const s = String(md || '').replace(/\r\n?/g, '\n').replace(/^\uFEFF/, '');
         const fm = /^---[ \t]*\n([\s\S]*?)\n---[ \t]*(?:\n|$)/.exec(s);
-        const keyed = !!fm && fm[1].split('\n').some(function (l) { const m = /^([\w-]+)[ \t]*:/.exec(l); return !!m && SLIDE_KEYS.indexOf(m[1].toLowerCase()) >= 0; });
-        let fence = null, comment = false;
+        const keys = [];
+        if (fm) fm[1].split('\n').forEach(function (l) { const m = /^([\w-]+)[ \t]*:/.exec(l); if (m && SLIDE_KEYS.indexOf(m[1].toLowerCase()) >= 0) keys.push(m[1].toLowerCase()); });
+        let fence = null, comments = 0;
         s.split('\n').forEach(function (line) {
             const f = /^ {0,3}(`{3,}|~{3,})/.exec(line);
             if (fence) { if (f && f[1][0] === fence[0] && f[1].length >= fence.length && !line.trim().slice(f[1].length).trim()) fence = null; return; }
             if (f) { fence = f[1]; return; }
-            if (/<!--[ \t]*(?:layout|chart|diagram|slide)[ \t]*:/.test(line)) comment = true;
+            if (/<!--[ \t]*(?:layout|chart|diagram|slide)[ \t]*:/.test(line)) comments++;
         });
-        if (!keyed && !comment) return false;
         const r = check(s);
-        return r.ok && r.short >= LIMIT.deckSlides;
+        return { keys: keys, comments: comments, slides: r.short, ok: r.ok };
+    }
+    /** A deck with strong signs: a slides-only front-matter key or a slides comment, enough short slides, the check passing. */
+    function deckLike(md) {
+        const g = deckSigns(md);
+        return (g.keys.length > 0 || g.comments > 0) && g.ok && g.slides >= LIMIT.deckSlides;
     }
 
     const STRINGS = {
@@ -119,7 +128,6 @@
             sc_export: 'این متن دیگر قالب اسلاید ندارد. در این قالب هر عنوان ## یک اسلاید است و زیر آن متن کوتاهی می‌آید.',
             sc_exportBrief: 'متن دیگر قالب اسلاید ندارد',
             sc_exportAnyway: 'با این حال PPTX بگیر',
-            sc_toSlides: 'کِلک به نمای اسلایدها رفت: متنی که آمد یک ارائه (deck) در قالب اسلاید است',
         },
         en: {
             sc_title: 'Not in slide format',
@@ -136,7 +144,6 @@
             sc_export: 'This text is no longer in slide format. In that format each ## heading is a slide, with a short text under it.',
             sc_exportBrief: 'the text is no longer in slide format',
             sc_exportAnyway: 'Export PPTX anyway',
-            sc_toSlides: 'Kelk switched to the Slides view: the text that came in is a slide deck',
         },
         ar: {
             sc_title: 'النص ليس بتنسيق الشرائح',
@@ -153,7 +160,6 @@
             sc_export: 'لم يعد هذا النص بتنسيق الشرائح. في هذا التنسيق كل عنوان ## شريحة، وتحته نص قصير.',
             sc_exportBrief: 'لم يعد النص بتنسيق الشرائح',
             sc_exportAnyway: 'صدّر PPTX مع ذلك',
-            sc_toSlides: 'انتقل كِلك إلى عرض الشرائح: النص الوارد عرضٌ تقديمي بتنسيق الشرائح',
         }
     };
     /** the findings' keys, each written in full */
@@ -163,10 +169,12 @@
      * The report. mode: '' (the switch to Slides did not happen), 'switched' (a paste or an import switched to the
      * document view), 'export' (a PPTX export: its button exports anyway).
      */
-    function show(res, onAnyway, mode) {
+    function show(res, onAnyway, mode, extra) {
         const K = root.Kelk, t = function () { return K.i18n.t.apply(K.i18n, arguments); };
         const W = { '': ['sc_summary', 'sc_brief', 'sc_anyway', 'presentation'], switched: ['sc_switched', 'sc_switchedBrief', 'sc_anyway', 'presentation'],
             export: ['sc_export', 'sc_exportBrief', 'sc_exportAnyway', 'download'] }[mode || ''];
+        // a text repaired on its way in (3.9.0, scripts/incoming.js): its repairs among the findings, «Text as it came»
+        const inc = extra && root.KelkIncoming, more = function () { return inc ? inc.findings(extra) : []; };
         const add = function (box, tag, cls, txt) {
             const e = box.appendChild(document.createElement(tag));
             e.className = cls;
@@ -180,7 +188,7 @@
             // Copy report (2.8, as every report panel): the same as Markdown
             copy: function () {
                 return ['## ' + t('sc_title'), '', t(W[0]), '', '**' + t('rep_findingsHead') + '**', '']
-                    .concat(res.findings.map(function (f) { return '- ' + t(KEYS[f.code], f.n, f.of); }), ['', t('sc_prompt')])
+                    .concat(res.findings.map(function (f) { return '- ' + t(KEYS[f.code], f.n, f.of); }), more().map(function (l) { return '- ' + l; }), ['', t('sc_prompt')])
                     .join('\n') + '\n';
             },
             body: function (box) {
@@ -189,12 +197,13 @@
                 res.findings.forEach(function (f) {
                     add(ul, 'li', f.fail ? 'warn' : 'info', t(KEYS[f.code], f.n, f.of)).setAttribute('data-code', f.code);
                 });
+                more().forEach(function (l) { add(ul, 'li', 'info', l); });
                 add(box, 'p', 'report-summary', t('sc_prompt'));
             },
             buttons: [
                 { icon: W[3], label: function () { return t(W[2]); }, run: function () { K.ui.report.close(false); onAnyway(); } },
                 { icon: 'copy', label: function () { return t('slidesPrompt'); }, run: function () { const b = K.$('#btn-slides-prompt'); if (b) b.click(); } }
-            ]
+            ].concat(inc && extra.repaired ? [inc.rawButton(extra)] : [])
         });
     }
 
@@ -205,31 +214,32 @@
         return md;
     }
 
-    async function incoming() {
+    async function incoming(info) {
         const K = root.Kelk;
-        if (!K.slides.active()) return;
+        if (!K.slides.active()) return false;
         const md = await screenText(K);
         const res = md == null ? null : check(md);
-        if (!res || res.ok || !K.slides.active()) return;
+        if (!res || res.ok || !K.slides.active()) return false;
         const box = K.$('#import-report'), other = box && !box.hidden && !K.ui.report.isCustom();
         await K.slides.setView('document');
-        if (other) { K.ui.toast(K.i18n.t('sc_switchedBrief'), 'warn'); return; }     // an import's report stays
-        show(res, function () { K.slides.setView('slides', true); }, 'switched');
+        if (other) { K.ui.toast(K.i18n.t('sc_switchedBrief'), 'warn'); return true; }     // an import's report stays
+        show(res, function () { K.slides.setView('slides', true); }, 'switched', info && info.fixes && info.fixes.length ? info : null);
+        return true;
     }
 
-    async function toSlides(repaired) {
+    async function toSlides(info) {
         const K = root.Kelk;
         if (K.slides.active()) return false;
         const md = await screenText(K);
         if (md == null || !deckLike(md) || K.slides.active()) return false;
         const from = K.slides.view();
+        const box = K.$('#import-report'), other = box && !box.hidden && !K.ui.report.isCustom();
         await K.slides.setView('slides', true);
-        // the message's Undo: back to the view the text came into and, when the text was repaired on its way in and is
-        // still as it was put in, back to the text as it came (one step of the text's history) — no report either way
-        const at = K.editor.step();
-        K.ui.toast(K.i18n.t('sc_toSlides'), 'info', 8000, { label: K.i18n.t('undo'), run: function () {
-            return K.slides.setView(from, true).then(function () { if (repaired && K.editor.step() === at) K.editor.undo(); });
-        } });
+        // the report of the text that came in (scripts/incoming.js): why it switched, what was repaired, its actions —
+        // back to the view it came into, the text as it came; a toast when an import's own report is on screen
+        const inc = await K.libs.need('incoming');
+        if (other) { K.ui.toast(K.i18n.t('in_bSlides'), 'info'); return true; }
+        inc.report(Object.assign({ fixes: [] }, info || {}, { switched: { from: from, signs: deckSigns(md) } }));
         return true;
     }
 
@@ -247,7 +257,7 @@
         Object.keys(STRINGS).forEach(function (l) { if (all[l]) Object.assign(all[l], STRINGS[l]); });
     }
 
-    const api = { check: check, deckLike: deckLike, show: show, incoming: incoming, toSlides: toSlides, beforeExport: beforeExport,
+    const api = { check: check, deckLike: deckLike, deckSigns: deckSigns, show: show, incoming: incoming, toSlides: toSlides, beforeExport: beforeExport,
         LIMIT: LIMIT, SLIDE_KEYS: SLIDE_KEYS, STRINGS: STRINGS };
     root.KelkSlideCheck = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;

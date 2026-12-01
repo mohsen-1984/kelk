@@ -3,15 +3,17 @@
  * brings text that the startup's quick look, Kelk.incoming.sniff in scripts/importer.js, finds worth reading). Never
  * on typing, never on a Shift paste.
  *
- *   KelkIncoming.repair(text)            → { text, fixes }   fixes: 'fence' | 'escapes', in the order done; with no
- *                                          fix the text comes back as it was given (line ends included)
+ *   KelkIncoming.repair(text)            → { text, fixes, counts }   fixes: 'fence' | 'escapes', in the order done; with
+ *                                          no fix the text comes back as it was given (line ends included); counts: the
+ *                                          escaped signs by kind (heading, list, row, comment, trail …) when escapes
  *   KelkIncoming.preferPlain(html, text) → true when the clipboard's plain text is the Markdown its HTML shows rendered
  *                                          (a model's copy button): the plain text is pasted, not Turndown's reading
- *   KelkIncoming.message(fixes)          (in the page) the words that say what was repaired
  *   KelkIncoming.paste(text, html, rich, convert)   (in the page) a paste's text — the plain text, or the HTML read by
  *                                          convert (Kelk's rich paste) — repaired and put in at the cursor: the text as it
- *                                          came first, then the repair, one Undo apart; the message → { md: the text put
- *                                          in, repaired: whether a repair step followed the text as it came }
+ *                                          came first, then the repair, one Undo apart → { md: the text put in, repaired:
+ *                                          whether a repair step followed it, fixes, counts, at: the history step after }
+ *   KelkIncoming.report(info)            (in the page) the report panel of a text that came in: what was repaired, why the
+ *                                          view switched, and its actions (3.9.0; it replaced 3.9.0's first two messages)
  *   KelkIncoming.STRINGS                 its words (in_*), fa / en / ar: added to Kelk.i18n's tables when it loads
  *
  * Over-escaped Markdown: a program that turns its rendered view back into Markdown escapes every character that
@@ -154,13 +156,14 @@
         const fixes = [];
         let u = unwrap(t);
         if (u != null) { t = u; fixes.push('fence'); }
+        const counts = escaped(signs(t.split('\n'), lineMap(t.split('\n')))) ? signs(t.split('\n'), lineMap(t.split('\n'))).kinds : null;
         const e = unescapeText(t);
         if (e != null) {
             t = e; fixes.push('escapes');
             // an escaped wrapper (\`\`\`markdown … \`\`\`) is a fence only now
             if (fixes.indexOf('fence') < 0 && (u = unwrap(t)) != null) { t = u; fixes.push('fence'); }
         }
-        return { text: fixes.length ? t : given, fixes: fixes };
+        return { text: fixes.length ? t : given, fixes: fixes, counts: fixes.indexOf('escapes') >= 0 ? counts : null };
     }
 
     /**
@@ -188,36 +191,94 @@
 
     const STRINGS = {
         fa: {
-            in_escapes: 'مارک‌داونِ گریزخورده (escaped Markdown) درست شد',
-            in_fence: 'بلوک کدی که همهٔ متن در آن آمده بود برداشته شد',
-            in_plain: 'خودِ متن مارک‌داون چسبانده شد، نه نمای قالب‌بندی‌شدهٔ آن',
-            in_repaired: 'متن هنگام ورود اصلاح شد: {0}. با «واگرد (Undo)» متن همان‌طور که آمده بود برمی‌گردد.'
+            in_tBoth: 'متن اصلاح شد و در نمای اسلایدها باز شد',
+            in_tSlides: 'متن در نمای اسلایدها باز شد',
+            in_tRepaired: 'متن هنگام ورود اصلاح شد',
+            in_bBoth: 'اصلاح شد؛ یک ارائه (deck): نمای اسلایدها',
+            in_bSlides: 'یک ارائه (deck): نمای اسلایدها',
+            in_bRepaired: 'متن هنگام ورود اصلاح شد',
+            in_sumRepaired: 'متنی که آمد مارک‌داونش گریزخورده (escaped) یا در یک بلوک کد پیچیده بود؛ کِلک آن را به مارک‌داون برگرداند.',
+            in_sumSlides: 'متنی که آمد یک ارائه (deck) در قالب اسلاید است؛ کِلک به نمای اسلایدها رفت.',
+            in_fEscapes: 'نشانه‌های گریزخورده برگشتند: {0}',
+            in_cHeading: '{0} عنوان',
+            in_cList: '{0} قلم فهرست',
+            in_cRow: '{0} سطر جدول',
+            in_cComment: '{0} توضیح (comment)',
+            in_cTrail: '{0} شکست سطر',
+            in_fFence: 'بلوک کدی که همهٔ متن در آن آمده بود برداشته شد',
+            in_fPlain: 'خودِ متن مارک‌داون چسبانده شد، نه نسخهٔ قالب‌بندی‌شده‌ای که کنارش در کلیپ‌بورد بود',
+            in_fDeck: 'نشانه‌های ارائه (deck):',
+            in_rKeys: 'کلیدهای front matter: {0}',
+            in_rComments: '{0} توضیح چیدمان یا نمودار',
+            in_rSlides: '{0} اسلاید کوتاه',
+            in_back: 'بازگشت به نمای سند',
+            in_backExcel: 'بازگشت به نمای اکسل',
+            in_backHint: 'فقط نما عوض می‌شود؛ متن همان می‌ماند.',
+            in_raw: 'متن همان‌طور که آمد',
+            in_rawHint: 'فقط اصلاح را برمی‌گرداند، تا وقتی متن از آن پس تغییر نکرده باشد. «واگرد (Undo)» در ویرایشگر هم همین کار را می‌کند.',
+            in_rawChanged: 'متن از آن پس تغییر کرده است؛ از «واگرد (Undo)» در ویرایشگر استفاده کنید.'
         },
         en: {
-            in_escapes: 'escaped Markdown repaired (\\# back to #)',
-            in_fence: 'the code block the whole text came in was removed',
-            in_plain: 'the Markdown text itself was pasted, not its rendered view',
-            in_repaired: 'The text was repaired on its way in: {0}. Undo gives it back as it came.'
+            in_tBoth: 'Repaired and opened in Slides',
+            in_tSlides: 'Opened in Slides',
+            in_tRepaired: 'Repaired on its way in',
+            in_bBoth: 'repaired; a slide deck: the Slides view',
+            in_bSlides: 'a slide deck: the Slides view',
+            in_bRepaired: 'the text was repaired on its way in',
+            in_sumRepaired: 'The text came in with its Markdown escaped or wrapped in a code block; Kelk turned it back into Markdown.',
+            in_sumSlides: 'The text that came in is a slide deck; Kelk switched to the Slides view.',
+            in_fEscapes: 'Escaped signs turned back: {0}',
+            in_cHeading: '{0} headings',
+            in_cList: '{0} list items',
+            in_cRow: '{0} table rows',
+            in_cComment: '{0} comments',
+            in_cTrail: '{0} line breaks',
+            in_fFence: 'The code block the whole text came in was taken away',
+            in_fPlain: 'The Markdown itself was pasted, not the formatted copy beside it on the clipboard',
+            in_fDeck: 'A slide deck\'s signs:',
+            in_rKeys: 'front matter keys: {0}',
+            in_rComments: '{0} layout or chart comments',
+            in_rSlides: '{0} short slides',
+            in_back: 'Back to the document view',
+            in_backExcel: 'Back to the Excel view',
+            in_backHint: 'Changes the view only; the text stays as it is.',
+            in_raw: 'Text as it came',
+            in_rawHint: 'Undoes the repair only, while the text is unchanged since. Undo in the editor does the same.',
+            in_rawChanged: 'The text has changed since; use Undo in the editor.'
         },
         ar: {
-            in_escapes: 'أُصلح الماركداون المُهرَّب (escaped Markdown)',
-            in_fence: 'أُزيلت كتلة الشيفرة التي جاء النص كله داخلها',
-            in_plain: 'لُصق نص الماركداون نفسه، لا عرضه المنسَّق',
-            in_repaired: 'أُصلح النص عند وروده: {0}. التراجع يعيده كما جاء.'
+            in_tBoth: 'أُصلح النص وفُتح في عرض الشرائح',
+            in_tSlides: 'فُتح النص في عرض الشرائح',
+            in_tRepaired: 'أُصلح النص عند وروده',
+            in_bBoth: 'أُصلح؛ عرض تقديمي (deck): عرض الشرائح',
+            in_bSlides: 'عرض تقديمي (deck): عرض الشرائح',
+            in_bRepaired: 'أُصلح النص عند وروده',
+            in_sumRepaired: 'جاء النص بماركداون مُهرَّب (escaped) أو داخل كتلة شيفرة؛ أعاده كِلك إلى ماركداون.',
+            in_sumSlides: 'النص الوارد عرضٌ تقديمي بتنسيق الشرائح؛ انتقل كِلك إلى عرض الشرائح.',
+            in_fEscapes: 'أُعيدت العلامات المُهرَّبة: {0}',
+            in_cHeading: '{0} عنوان',
+            in_cList: '{0} عنصر قائمة',
+            in_cRow: '{0} صف جدول',
+            in_cComment: '{0} تعليق (comment)',
+            in_cTrail: '{0} فاصل سطر',
+            in_fFence: 'أُزيلت كتلة الشيفرة التي جاء النص كله داخلها',
+            in_fPlain: 'لُصق نص الماركداون نفسه، لا النسخة المنسَّقة التي معه في الحافظة',
+            in_fDeck: 'علامات العرض التقديمي (deck):',
+            in_rKeys: 'مفاتيح front matter: {0}',
+            in_rComments: '{0} تعليق تخطيط أو مخطط',
+            in_rSlides: '{0} شريحة قصيرة',
+            in_back: 'العودة إلى عرض المستند',
+            in_backExcel: 'العودة إلى عرض إكسل',
+            in_backHint: 'يتغيّر العرض فقط؛ يبقى النص كما هو.',
+            in_raw: 'النص كما جاء',
+            in_rawHint: 'يُلغي الإصلاح فقط، ما دام النص لم يتغيّر بعده. «تراجع» في المحرر يفعل الشيء نفسه.',
+            in_rawChanged: 'تغيّر النص منذ ذلك الحين؛ استخدم «تراجع» في المحرر.'
         }
     };
-    /** the fixes' keys, each written in full */
-    const KEYS = { escapes: 'in_escapes', fence: 'in_fence', plain: 'in_plain' };
-
-    /** What was repaired, in the interface's language: a repair names Undo; the plain text alone needs none. */
-    function message(fixes) {
-        const K = root.Kelk, t = function () { return K.i18n.t.apply(K.i18n, arguments); };
-        const parts = fixes.filter(function (f) { return KEYS[f]; }).map(function (f) { return t(KEYS[f]); });
-        if (!parts.length) return '';
-        const sep = K.i18n.lang === 'en' ? '; ' : '؛ ';
-        if (fixes.length === 1 && fixes[0] === 'plain') return parts[0].charAt(0).toUpperCase() + parts[0].slice(1);
-        return t('in_repaired', parts.join(sep));
-    }
+    /** the keys, each written in full: the repairs, the counts of escaped signs */
+    const FIX = { escapes: 'in_fEscapes', fence: 'in_fFence', plain: 'in_fPlain' };
+    const TITLE = { Both: 'in_tBoth', Slides: 'in_tSlides', Repaired: 'in_tRepaired' }, BRIEF = { Both: 'in_bBoth', Slides: 'in_bSlides', Repaired: 'in_bRepaired' };
+    const COUNT = { heading: 'in_cHeading', list: 'in_cList', row: 'in_cRow', comment: 'in_cComment', trail: 'in_cTrail' };
 
     async function paste(text, html, rich, convert) {
         const K = root.Kelk;
@@ -236,10 +297,90 @@
             K.editor.insert(md);
         }
         if (converted) K.editor.markConverted(true);
-        const msg = message(fixes.concat(r.fixes));
-        if (msg) K.ui.toast(msg, 'info', 7000);
-        else if (converted) K.ui.toast(K.i18n.t('imported'));
-        return { md: md, repaired: md !== raw };
+        if (converted && !r.fixes.length) K.ui.toast(K.i18n.t('imported'));
+        return { md: md, repaired: md !== raw, fixes: fixes.concat(r.fixes), counts: r.counts, at: K.editor.step() };
+    }
+
+    /**
+     * (in the page) The report of a text that came in (3.9.0), in the report panel as every import: what was repaired
+     * (with the escaped signs counted), why the view switched to Slides, and the actions — back to the view it came
+     * into (the view only), the text as it came (the repair only; while the text is unchanged since, else it says to use
+     * Undo). info: { fixes, counts, repaired, at (the text's history step after the repair), switched: { from, signs } }.
+     * Nothing to tell (no fix, no switch): no panel. Undo and redo never open it.
+     */
+    const tr = function () { const K = root.Kelk; return K.i18n.t.apply(K.i18n, arguments); };
+    /** The findings of a text that came in, in the interface's language: one line a repair, one for the deck's signs. */
+    function findings(info) {
+        const K = root.Kelk, t = tr, fixes = (info && info.fixes) || [], sw = info && info.switched;
+        const sep = function () { return K.i18n.lang === 'en' ? ', ' : '، '; };
+        return (function () {
+            const out = [];
+            fixes.forEach(function (f) {
+                if (f !== 'escapes') { out.push(t(FIX[f])); return; }
+                const c = info.counts || {};
+                const parts = Object.keys(COUNT).filter(function (k) { return c[k]; }).map(function (k) { return t(COUNT[k], c[k]); });
+                out.push(t(FIX.escapes, parts.join(sep())));
+            });
+            if (sw) {
+                const g = sw.signs || {}, parts = [];
+                if (g.keys && g.keys.length) parts.push(t('in_rKeys', g.keys.join(sep())));
+                if (g.comments) parts.push(t('in_rComments', g.comments));
+                if (g.slides) parts.push(t('in_rSlides', g.slides));
+                // a line each: an English key list beside a Persian count in one line reads out of order
+                out.push(t('in_fDeck'));
+                parts.forEach(function (x) { out.push('— ' + x); });
+            }
+            return out;
+        })();
+    }
+    /** «Text as it came»: the repair undone, while the text is unchanged since (info.at); else it says to use Undo. */
+    function rawButton(info) {
+        const K = root.Kelk;
+        return { icon: 'undo-2', id: 'incoming-raw', label: function () { return tr('in_raw'); }, hint: function () { return tr('in_rawHint'); },
+            run: function (e) {
+                const b = e && e.currentTarget;
+                if (K.editor.step() !== info.at) {
+                    if (b) { b.disabled = true; const h = b.parentNode && b.parentNode.querySelector('.report-safe-hint'); if (h) h.textContent = tr('in_rawChanged'); }
+                    return;
+                }
+                K.ui.report.close(false);
+                K.editor.undo();
+            } };
+    }
+
+    function report(info) {
+        const K = root.Kelk, t = tr;
+        const fixes = (info && info.fixes) || [], sw = info && info.switched;
+        if (!fixes.length && !sw) return false;
+        const lines = function () { return findings(info); };
+        const repairs = fixes.filter(function (f) { return f !== 'plain'; }).length > 0;
+        const kind = repairs && sw ? 'Both' : sw ? 'Slides' : 'Repaired';
+        const summary = function () { return [repairs ? t('in_sumRepaired') : '', sw ? t('in_sumSlides') : ''].filter(Boolean); };
+        const buttons = [];
+        if (sw) buttons.push({ icon: 'file-text', id: 'incoming-back', label: function () { return t(sw.from === 'excel' ? 'in_backExcel' : 'in_back'); },
+            hint: function () { return t('in_backHint'); }, run: function () {
+                // the view only: a repaired text's report stays, with «Text as it came»
+                K.ui.report.close(false);
+                K.slides.setView(sw.from, true).then(function () { if (info.repaired) report(Object.assign({}, info, { switched: null })); });
+            } });
+        if (info.repaired) buttons.push(rawButton(info));
+        K.ui.report.custom({
+            icon: sw ? 'presentation' : 'wand-sparkles',
+            title: function () { return t(TITLE[kind]); },
+            brief: function () { return t(BRIEF[kind]); },
+            body: function (box) {
+                summary().forEach(function (s) { const p = box.appendChild(document.createElement('p')); p.className = 'report-summary'; p.textContent = s; });
+                const ul = box.appendChild(document.createElement('ul'));
+                ul.className = 'report-findings';
+                lines().forEach(function (l) { const li = ul.appendChild(document.createElement('li')); li.className = 'info'; li.textContent = l; });
+            },
+            buttons: buttons,
+            copy: function () {
+                return ['## ' + t(TITLE[kind]), ''].concat(summary().map(function (s) { return s + '\n'; }), ['**' + t('rep_findingsHead') + '**', ''],
+                    lines().map(function (l) { return '- ' + l; })).join('\n') + '\n';
+            }
+        });
+        return true;
     }
 
     // in the page: its words join Kelk.i18n's tables
@@ -248,7 +389,7 @@
         Object.keys(STRINGS).forEach(function (l) { if (all[l]) Object.assign(all[l], STRINGS[l]); });
     }
 
-    const api = { repair: repair, preferPlain: preferPlain, message: message, paste: paste, ESCAPE: ESCAPE, STRINGS: STRINGS, _signs: function (t) {
+    const api = { repair: repair, preferPlain: preferPlain, paste: paste, report: report, findings: findings, rawButton: rawButton, ESCAPE: ESCAPE, STRINGS: STRINGS, _signs: function (t) {
         const lines = String(t).replace(/\r\n?/g, '\n').split('\n'); return signs(lines, lineMap(lines));
     } };
     root.KelkIncoming = api;
