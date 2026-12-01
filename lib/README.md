@@ -96,6 +96,8 @@ in every output. `configure(options)` takes them all at once; an unknown key thr
 | `images` | `registerImage` | `{ name: File \| Blob \| ArrayBuffer \| dataURI \| URL }` |
 | `imageOptions` | `setImageOptions` | `{ baseUrl, svgScale, timeout }` |
 | `template` | `setTemplateOptions` | any `createMsoTemplate.DEFAULTS` key (colors, spacing, list indents …) — e.g. code `codeBlockBg`, `codeHeaderBg`, `codeHeaderColor`, `codeBlockBorder`; quotes `quoteBorderColor`, `quoteBorderWidth`, `quoteBg` (`''`: no fill), `quoteTextColor`; Word `boxGap` (`'6pt'`: the least air between a table, code or quote box and the list item or paragraph beside it) |
+| `designedTables` | `setDesignedTables` | `true` (default): designed tables and page breaks ([`DESIGNED.md`](DESIGNED.md)) · `false`: tables drawn like GFM tables, page breaks ignored |
+| `coverSection` | `setCoverSection` | `true` (default): a cover has a section of its own, no header/footer, the body's pages numbered from 1 · `false`: a plain page break |
 | `styles` | `setStyles` | builder-level overrides |
 | `content` | `addFromHtml` | HTML string or element (copied, never modified) |
 
@@ -117,7 +119,7 @@ A code block whose fence says `text` (or `txt`, `plaintext`) is labelled so (`Bi
 fallback label.
 
 File properties: `configure({ meta: { title, author, subject, keywords, creator } })` (or `setMeta`) — PDF Info,
-the .docx core properties, HTML `<meta name="author">`; the creator is "Kelk " + `BuilderBase.version` (3.7 now) unless set, the title the
+the .docx core properties, HTML `<meta name="author">`; the creator is "Kelk " + `BuilderBase.version` (3.8.0 now) unless set, the title the
 header's or the first H1 when left out.
 
 ## The builders
@@ -228,7 +230,22 @@ A table whose only row is its header has no header: that row is styled as a body
 odd, even, last), a line between two rows drawn when either asks for it, start and end on the
 table's own sides — and each builder only paints the result: inline cell styles in HTML and `.doc`,
 cell borders and shading in `.docx` (direct formatting, no Word table style), lines and fills in
-the PDF.
+the PDF. A designed table (3.8.0) has no table style: the same grid carries each cell's own styles instead
+(`_designGrid`, `_designedSides`, `_designedFit`).
+
+### Designed tables, page breaks and the cover (3.8.0)
+
+HTML in the content: a table with a `style` on itself or its cells keeps its own styles; a top-level block's
+`break-before` / `break-after` starts a new page; a document that opens with a designed table and a page break has a
+cover, with a section of its own in DOCX and DOC and no header/footer on its pages in the PDF. Every `style` keeps only
+Kelk's CSS subset (`BidiCore.cssSubset`). Each builder runs `BidiCore.designHtml(root, { designedTables, coverSection })`
+on its own input — HTML handed to a builder directly gets what the app gets. The convention, the subset, each output's
+behavior and the cover prompt: **[`DESIGNED.md`](DESIGNED.md)**.
+
+A custom header/footer's lines (3.8.0, every output): each line's direction is the planner's, a line with no strong
+letter keeps its cell's or the header/footer's; its side is its own alignment, else its cell's, else the
+header/footer's start side (`BidiCore.hfLine`). The HTML export draws the custom header/footer as a table, like the
+others, and leaves out the lines with `{page}` / `{pages}`.
 
 ```js
 builder.setTableStyle({ lines: 'horizontal', fill: 'none', total: true });          // a report table

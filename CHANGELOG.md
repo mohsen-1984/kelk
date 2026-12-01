@@ -5,6 +5,58 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ## [Unreleased]
 
+## [3.8.0] — 2026-12-01
+
+Designed tables, page breaks and a cover — HTML inside the Markdown, the same in the preview and every export. The
+first release with three-part versions.
+
+### Added
+
+- **Designed tables.** A table with a `style` on itself or its cells keeps its own fills, lines, padding, widths, text
+  color, size and weight, alignment and vertical alignment, in the preview, HTML, DOCX, DOC and PDF; the table style of
+  Settings → Tables does not apply to it. colspan and rowspan work; each line of a cell has its own direction (an
+  English line in a Persian cell is left to right). PPTX draws it as a plain table; XLSX keeps reading only Markdown
+  tables. GFM tables are drawn exactly as before.
+- **Page breaks** on a top-level block (`<div style="page-break-after:always"></div>`, break-* / page-break-*): new in
+  DOCX and DOC, as before in PDF, on print for HTML.
+- **One CSS subset** for every `style` in the document and the custom header/footer: text-align, vertical-align, color,
+  background, font size / weight / style, padding, border, width and the page breaks. font-family, direction,
+  position, url() and the rest are dropped.
+- **The cover.** A document that opens with a designed table followed by a page break has a cover: DOCX and DOC give it
+  a section of its own with no header/footer, the body's section has its own header/footer and numbers its pages from
+  1 ({pages}: SECTIONPAGES); the PDF draws no header/footer on the cover's pages and numbers the rest from 1, its table
+  of contents too. The table of contents opens the body, after the cover.
+- **Settings → App → Markdown**: «Accept HTML styling: designed tables and page breaks» and «Cover: a section of its own,
+  no header/footer, page numbers from after the cover», both ticked by default; and «Copy the cover prompt», a short
+  English prompt for an AI model. The convention is in `lib/DESIGNED.md`; the library's options `designedTables` and
+  `coverSection` (default true).
+- **The PDF lab**: 272 PDFs (`kelk--fa-end-punct`: Persian lines ending in a whole English sentence, two of them read
+  back English first on purpose until the import is fixed — TODO).
+
+### Changed
+
+- **Page breaks in the PDF follow the setting.** The PDF honored a page break always; with «Accept HTML styling» off,
+  it is now ignored there too, as in every output. PdfBuilder's own `addPageBreak()` stays.
+- **Header/footer lines: direction and side apart** (DOCX, DOC, PDF, HTML). A line's direction is the planner's, so
+  «ISO 2000 Report گزارش» in a right-to-left header reads in order; a line with no letter (page numbers, dates) keeps
+  its cell's or the header/footer's direction. Its side is its own alignment, else its cell's, else the header/footer's
+  start: English lines stay at the right of a right-to-left header, and page numbers never move.
+- **Title and Subtitle are the same in DOCX and DOC**: 28pt bold and 15pt regular gray, in Kelk's own fonts (the DOCX
+  showed Word's theme fonts, «Arial (Body CS)» for Persian).
+- **Versions are three-part** (`v3.8.0`, `kelk_3.8.0.zip`); the tags before (v1.0 … v3.7) read as x.y.0, and a fix
+  after a release is a patch (3.8.1).
+- **The startup budget**: 1,082,000 → 1,114,000 bytes in five steps — 1,096,000 (designed tables, page breaks and the
+  setting: startup 1,095,292), 1,102,000 (designed cells: 1,101,095), 1,109,000 (the cover and its prompt: 1,108,160),
+  1,112,000 (the header/footer rule: 1,111,894), 1,114,000 (the HTML header/footer table: 1,113,588).
+
+### Fixed
+
+- **The HTML export's custom header/footer** (older than 3.8.0): its table was written without a width, so two cells
+  read as one line; it is now drawn as a real table, as in the other outputs. Its {page} / {pages} lines — empty in a
+  web page, where the browser's print dialog decides the pages — go with their words, and a header/footer left empty
+  writes no box.
+- **DOCX**: every section of a right-to-left document is right to left (only the first was).
+
 ## [3.7] — 2026-11-30
 
 ### Changed

@@ -272,7 +272,20 @@ Found with the scan report PR (a real scan in the app, 2026-11-24), left for lat
   others come from the session's cache): reading the new pages and putting them in place would take seconds.
 - **The OCR cache lives in memory**, for the session: a reload reads the pages again.
 
-**3.8.0: designed tables and page breaks** (the owner's scope and decisions, 2026-11-30; six pull requests: the
+**Left from 3.8.0** (released 2026-12-01):
+
+- **Styles on a line outside a designed table** (`<p style="color:…;text-align:center">`): the subset keeps them and the
+  preview and HTML draw them, but DOCX and PDF draw a top-level paragraph's own style only inside a designed cell
+  (spans' styles work everywhere; DOC keeps it) — to bring DOCX and PDF in line, or to document.
+- **Designed tables, not yet**: styles on `<tr>` (a row's fill), and a designed table nested in another (its styles are
+  dropped now). XLSX leaves HTML tables out of a workbook (it reads Markdown tables only).
+- **A whole English sentence after a Persian one** keeps its period outside the English run in every output
+  (`endPunctuation`); the import's reading of it, and of a designed cover under a running header, are the PDF import's
+  items `kelk--fa-end-punct` and `designed-cover-plain` below.
+- **A cover filling its page completely** may still push the section break's paragraph to a new page in Word
+  (`lib/DESIGNED.md`); the prompt asks for room to spare.
+
+**3.8.0: designed tables and page breaks** (released 2026-12-01; the owner's scope and decisions, 2026-11-30; six pull requests: the
 golden cases and the version tooling (#119) → page breaks, the shared style subset and the setting (#120) → designed
 cells in DOCX, PDF and DOC → the cover section and the cover prompt → the header/footer on the planner, only if the
 owner approves it after #3's report → release). HTML inside the Markdown — a table with a `style` on itself or its
