@@ -8,9 +8,8 @@
  *   BROWSER=firefox | msedge | chromium node …    another browser (msedge: Playwright's Edge channel)
  *   ORIGIN=file | http | both                     one origin only (default both)
  *   CHROME=/path/to/chrome node …                 another Chromium than Playwright's own
- * A paste is a real Ctrl+V where the browser lets the test fill the clipboard (Chromium, Edge); in Firefox, which
- * does not, it is the same paste event the browser fires, with the browser's own insertion played when the page does
- * not take it. Only a whole text may switch the view, in either direction; a fragment paste never does.
+ * A paste is a real Ctrl+C (its copy event answered by the test with the text) and a real Ctrl+V, the browser's own,
+ * in every browser. Only a whole text may switch the view, in either direction; a fragment paste never does.
  */
 'use strict';
 const path = require('path');
@@ -46,9 +45,7 @@ async function launch() {
 }
 
 async function run(browser, origin, url) {
-    const realClipboard = BROWSER !== 'firefox';
-    const context = await browser.newContext(Object.assign({ viewport: { width: 1400, height: 900 } },
-        realClipboard ? { permissions: ['clipboard-read', 'clipboard-write'] } : {}));
+    const context = await browser.newContext({ viewport: { width: 1400, height: 900 } });
     const page = await context.newPage();
     const errors = [];
     page.on('pageerror', (e) => errors.push(e.message));
@@ -85,28 +82,34 @@ async function run(browser, origin, url) {
     };
     /** Select a part of the text (from, to: offsets; -1 to: the end). */
     const select = (from, to) => page.evaluate(([a, b]) => { const ta = document.querySelector('#editor'); ta.focus(); ta.setSelectionRange(a, b < 0 ? ta.value.length : b); }, [from, to]);
-    /** Ctrl+V of a clipboard holding plain text (and HTML). */
+    /**
+     * Ctrl+V of a clipboard holding plain text (and HTML), in every browser: the clipboard is filled by a real Ctrl+C
+     * whose copy event the test answers once (setData), then the editor gets a real Ctrl+V — the browser's own paste.
+     */
     const paste = async (plain, html) => {
-        if (realClipboard) {
-            await page.evaluate(async ([t, h]) => {
-                const items = { 'text/plain': new window.Blob([t], { type: 'text/plain' }) };
-                if (h) items['text/html'] = new window.Blob([h], { type: 'text/html' });
-                await window.navigator.clipboard.write([new window.ClipboardItem(items)]);
-            }, [plain, html || '']);
-            await page.keyboard.press('Control+V');
-        } else {
-            await page.evaluate(([t, h]) => {
-                const ta = document.querySelector('#editor');
-                ta.focus();
-                const dt = new window.DataTransfer();
-                dt.setData('text/plain', t);
-                if (h) dt.setData('text/html', h);
-                if (ta.dispatchEvent(new window.ClipboardEvent('paste', { clipboardData: dt, bubbles: true, cancelable: true }))) {
-                    ta.setRangeText(t.replace(/\r\n?/g, '\n'), ta.selectionStart, ta.selectionEnd, 'end');
-                    ta.dispatchEvent(new window.InputEvent('input', { bubbles: true, inputType: 'insertFromPaste' }));
-                }
-            }, [plain, html || '']);
-        }
+        const sel = await page.evaluate(() => { const ta = document.querySelector('#editor'); return [ta.selectionStart, ta.selectionEnd]; });
+        await page.evaluate(([t, h]) => {
+            const box = document.createElement('textarea');
+            box.id = 'kelk-test-copy';
+            box.value = 'x';
+            document.body.appendChild(box);
+            box.select();
+            document.addEventListener('copy', function once(e) {
+                document.removeEventListener('copy', once, true);
+                e.clipboardData.setData('text/plain', t);
+                if (h) e.clipboardData.setData('text/html', h);
+                e.preventDefault();
+                e.stopImmediatePropagation();
+            }, true);
+        }, [plain, html || '']);
+        await page.keyboard.press('Control+C');
+        await page.evaluate(([a, b]) => {
+            document.querySelector('#kelk-test-copy').remove();
+            const ta = document.querySelector('#editor');
+            ta.focus();
+            ta.setSelectionRange(a, b);
+        }, sel);
+        await page.keyboard.press('Control+V');
         await settle(1500);
     };
     const clickMessageUndo = async () => {
