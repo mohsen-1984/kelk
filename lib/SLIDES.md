@@ -68,7 +68,7 @@ colon — chooses explicitly. Flags are bare words, options `key=value`:
 | `cards` | lead items (sub-items, icons) | `cols=N` |
 | `steps` | a list of lead items | — |
 | `stats` | lead items whose label holds a number → big tiles; the rest beside them | `row`, `column` |
-| `timeline` | lead items: label = date (first word large), detail = event; a paragraph after it is a caption | `horizontal`, `vertical`, `highlight=N` — automatic: vertical above 6 items or with long text (`slides.timeline` sets the default) |
+| `timeline` | lead items: label = date (its first token holding a digit large — «decade 1980»: 1980 — else its first word), detail = event; a paragraph after it is a caption | `horizontal`, `vertical`, `highlight=N` — automatic: vertical above 6 items or with long text (`slides.timeline` sets the default) |
 | `agenda` | a list — or **nothing**: then the section titles (`#`) that follow, numbered | — |
 | `columns` (`two-column`, `three-column`) | `###` headings, or the blocks split evenly | `cols=N` |
 | `process` | lead items → chevrons with the detail under them | `vertical` |

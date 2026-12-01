@@ -18,6 +18,14 @@
  */
 var SLIDES_CORPUS = [
     {
+        // a timeline's large part (3.9.0): the label's first token holding a digit, else its first word
+        name: 'timeline-labels',
+        md: '## مسیر\n\n<!-- layout: timeline horizontal -->\n\n- **دهه 1980** — سامانه‌های اطلاعات مدیران\n- **28 آذر** — اتصال منابع\n- **Q3 2025** — release\n- **امروز** — هوش مصنوعی\n',
+        expect: { layouts: { 0: 'timeline' }, noWarn: true,
+            xml: ['<a:rPr[^>]*sz="2000"[^>]*>(?:(?!<a:t>|<a:rPr|<a:endParaRPr)[\\s\\S])*?<a:t>1980</a:t>', '<a:rPr[^>]*sz="900"[^>]*>(?:(?!<a:t>|<a:rPr|<a:endParaRPr)[\\s\\S])*?<a:t>دهه</a:t>',
+                '<a:rPr[^>]*sz="2000"[^>]*>(?:(?!<a:t>|<a:rPr|<a:endParaRPr)[\\s\\S])*?<a:t>28</a:t>', '<a:rPr[^>]*sz="2000"[^>]*>(?:(?!<a:t>|<a:rPr|<a:endParaRPr)[\\s\\S])*?<a:t>Q3</a:t>', '<a:rPr[^>]*sz="2000"[^>]*>(?:(?!<a:t>|<a:rPr|<a:endParaRPr)[\\s\\S])*?<a:t>امروز</a:t>'] }
+    },
+    {
         // Persian and English mixed (3.9.0): Latin terms in brackets, «فارسی — English» cells, digits after Latin, a list
         // mixing labeled and plain items. A cell's English part was a paragraph of its own (PptxGenJS split a cell at a
         // change of a run's alignment) and a plain list lost the « — » between label and detail.

@@ -23,6 +23,8 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   a paste into an empty editor or over all of the text. A paste of a fragment no longer moves a deck to the document
   view.
 - **The slides suite runs in CI** (the *builders* check): the PowerPoint output had no automatic check.
+- **Timeline labels**: the large part is the label's first token holding a digit («decade 1980»: 1980), else its first
+  word; it was always the first word.
 
 ### Fixed
 
