@@ -207,7 +207,8 @@
             pdfocr: { src: ['lib/pdfimport/ocr.js', 'lib/pdfimport/lm-fa.js', 'vendor/tesseract/tesseract-core-simd-lstm_7.0.0.wasm.js', 'vendor/tesseract/fas-best.js'], global: 'TesseractCore' },
             jszip: { src: 'vendor/jszip.min_3.10.2.js', global: 'JSZip' },
             fontembed: { src: 'lib/FontEmbed.js', global: 'FontEmbed' },           // Settings → Fonts → Embed fonts
-            slidecheck: { src: 'scripts/slidecheck.js', global: 'KelkSlideCheck' },      // on the first switch to slides
+            slidecheck: { src: 'scripts/slidecheck.js', global: 'KelkSlideCheck' },      // the first switch to slides, a deck coming in
+            incoming: { src: 'scripts/incoming.js', global: 'KelkIncoming' },          // text coming in that may need repair (3.9.0)
             // the Slides view's deck and the PowerPoint builder (2.8: not with the page): the first switch to Slides, PowerPoint
             // export or Settings → Slides opened (scripts/slides.js)
             slides: { src: ['lib/PptxBuilder.js', 'scripts/deck.js'], global: 'KelkDeck' },

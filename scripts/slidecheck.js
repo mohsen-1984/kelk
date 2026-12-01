@@ -1,7 +1,9 @@
 /**
  * The slide-format check (Kelk.config.libs.slidecheck: loaded on the first switch to the Slides view).
  *
- *   KelkSlideCheck.check(markdown) → { ok, slides, words, findings: [{ code, n?, of? }] }
+ *   KelkSlideCheck.check(markdown) → { ok, slides, short, words, findings: [{ code, n?, of? }] }   short: slides that fit
+ *   KelkSlideCheck.deckLike(markdown) → true for a deck with strong signs (3.9.0): a front-matter key only slides read
+ *       (SLIDE_KEYS) or a layout, chart, diagram or slide comment, at least LIMIT.deckSlides short ## slides, check() ok
  *
  * Does the text broadly follow the slide convention of the PowerPoint prompt (scripts/slides.js prompt,
  * lib/SLIDES.md §1): a ## heading starts each slide, the content under it is short? Lenient on purpose — only a
@@ -14,6 +16,10 @@
  *   KelkSlideCheck.incoming()            (in the page) after a paste or an import in the Slides view: a text plainly not
  *       in slide format switches the view to the document, with the same report (a toast instead when an import's
  *       report is on screen). Editing never switches the view.
+ *   KelkSlideCheck.toSlides(repaired)    (in the page) after a whole text came in, in the document or Excel view: a
+ *       deckLike text switches to Slides, with a message and Undo — back to the view it came from and, when the text
+ *       was repaired on its way in (and not changed since), to the text as it came; → true when it did. Ctrl+Z alone
+ *       undoes the text only: the view stays, and a PPTX export's check catches a text no longer in slide format.
  *   KelkSlideCheck.beforeExport(anyway)  (in the page) before a PPTX export: true when the text fits; else the same
  *       report, with «Export anyway» (anyway), and false.
  *   KelkSlideCheck.STRINGS               its words (sc_*), fa / en / ar: added to Kelk.i18n's tables when it loads,
@@ -26,8 +32,11 @@
         slideWords: 250,     // a slide's content longer than this does not fit a slide (the prompt: 6 short items)
         longShare: 0.5,      // more than this share of the slides that long: a document
         oneSlideWords: 300,  // a single ## slide with more words than this under it: a document
-        introWords: 300      // words before the first ## (after the first #'s subtitle lines): a document's opening
+        introWords: 300,     // words before the first ## (after the first #'s subtitle lines): a document's opening
+        deckSlides: 3        // a deck coming in switches to Slides with at least this many short ## slides (3.9.0)
     };
+    /** The front matter's keys that only slides read (lib/SLIDES.md §5): title, author, date, dir and footer are not. */
+    const SLIDE_KEYS = ['theme', 'tagline', 'presenter', 'classification', 'aspect', 'decoration', 'bullet', 'contact'];
 
     function words(s) {
         const t = s.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')            // a link's text, not its target
@@ -72,8 +81,26 @@
         if (slides.length && intro > LIMIT.introWords) findings.push({ code: 'longIntro', n: intro, fail: true });
         return {
             ok: !findings.some(function (f) { return f.fail; }),
-            slides: slides.length, words: total, findings: findings
+            slides: slides.length, words: total, findings: findings,
+            short: slides.filter(function (p) { return p.words <= LIMIT.slideWords; }).length
         };
+    }
+
+    /** A deck with strong signs: a slides-only front-matter key or a slides comment (outside fenced code), enough short slides. */
+    function deckLike(md) {
+        const s = String(md || '').replace(/\r\n?/g, '\n').replace(/^\uFEFF/, '');
+        const fm = /^---[ \t]*\n([\s\S]*?)\n---[ \t]*(?:\n|$)/.exec(s);
+        const keyed = !!fm && fm[1].split('\n').some(function (l) { const m = /^([\w-]+)[ \t]*:/.exec(l); return !!m && SLIDE_KEYS.indexOf(m[1].toLowerCase()) >= 0; });
+        let fence = null, comment = false;
+        s.split('\n').forEach(function (line) {
+            const f = /^ {0,3}(`{3,}|~{3,})/.exec(line);
+            if (fence) { if (f && f[1][0] === fence[0] && f[1].length >= fence.length && !line.trim().slice(f[1].length).trim()) fence = null; return; }
+            if (f) { fence = f[1]; return; }
+            if (/<!--[ \t]*(?:layout|chart|diagram|slide)[ \t]*:/.test(line)) comment = true;
+        });
+        if (!keyed && !comment) return false;
+        const r = check(s);
+        return r.ok && r.short >= LIMIT.deckSlides;
     }
 
     const STRINGS = {
@@ -92,6 +119,7 @@
             sc_export: 'این متن دیگر قالب اسلاید ندارد. در این قالب هر عنوان ## یک اسلاید است و زیر آن متن کوتاهی می‌آید.',
             sc_exportBrief: 'متن دیگر قالب اسلاید ندارد',
             sc_exportAnyway: 'با این حال PPTX بگیر',
+            sc_toSlides: 'کِلک به نمای اسلایدها رفت: متنی که آمد یک ارائه (deck) در قالب اسلاید است',
         },
         en: {
             sc_title: 'Not in slide format',
@@ -108,6 +136,7 @@
             sc_export: 'This text is no longer in slide format. In that format each ## heading is a slide, with a short text under it.',
             sc_exportBrief: 'the text is no longer in slide format',
             sc_exportAnyway: 'Export PPTX anyway',
+            sc_toSlides: 'Kelk switched to the Slides view: the text that came in is a slide deck',
         },
         ar: {
             sc_title: 'النص ليس بتنسيق الشرائح',
@@ -124,6 +153,7 @@
             sc_export: 'لم يعد هذا النص بتنسيق الشرائح. في هذا التنسيق كل عنوان ## شريحة، وتحته نص قصير.',
             sc_exportBrief: 'لم يعد النص بتنسيق الشرائح',
             sc_exportAnyway: 'صدّر PPTX مع ذلك',
+            sc_toSlides: 'انتقل كِلك إلى عرض الشرائح: النص الوارد عرضٌ تقديمي بتنسيق الشرائح',
         }
     };
     /** the findings' keys, each written in full */
@@ -187,6 +217,22 @@
         show(res, function () { K.slides.setView('slides', true); }, 'switched');
     }
 
+    async function toSlides(repaired) {
+        const K = root.Kelk;
+        if (K.slides.active()) return false;
+        const md = await screenText(K);
+        if (md == null || !deckLike(md) || K.slides.active()) return false;
+        const from = K.slides.view();
+        await K.slides.setView('slides', true);
+        // the message's Undo: back to the view the text came into and, when the text was repaired on its way in and is
+        // still as it was put in, back to the text as it came (one step of the text's history) — no report either way
+        const at = K.editor.step();
+        K.ui.toast(K.i18n.t('sc_toSlides'), 'info', 8000, { label: K.i18n.t('undo'), run: function () {
+            return K.slides.setView(from, true).then(function () { if (repaired && K.editor.step() === at) K.editor.undo(); });
+        } });
+        return true;
+    }
+
     async function beforeExport(anyway) {
         const md = await screenText(root.Kelk);
         const res = md == null ? null : check(md);
@@ -201,7 +247,8 @@
         Object.keys(STRINGS).forEach(function (l) { if (all[l]) Object.assign(all[l], STRINGS[l]); });
     }
 
-    const api = { check: check, show: show, incoming: incoming, beforeExport: beforeExport, LIMIT: LIMIT, STRINGS: STRINGS };
+    const api = { check: check, deckLike: deckLike, show: show, incoming: incoming, toSlides: toSlides, beforeExport: beforeExport,
+        LIMIT: LIMIT, SLIDE_KEYS: SLIDE_KEYS, STRINGS: STRINGS };
     root.KelkSlideCheck = api;
     if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof window !== 'undefined' ? window : globalThis);

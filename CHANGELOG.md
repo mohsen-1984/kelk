@@ -5,6 +5,32 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ## [Unreleased]
 
+### Added
+
+- **Text coming in is repaired** (a paste, the Paste button, an opened .md or .txt file; never typing or a Shift paste).
+  Markdown that arrives escaped — `\#`, `\-`, `\*\*`, `\|`, a backslash ending every line, `&#x20;` indents, as some
+  programs' copy buttons write it — is turned back when several signs agree, never inside code; a whole text wrapped in
+  one ```` ```markdown ```` fence is taken out of it; and when the clipboard holds both a rendered page and its Markdown,
+  the Markdown is pasted. A message says what was repaired; Undo gives the text as it came.
+- **A deck coming in opens in Slides.** In the document or Excel view, a whole text with a deck's signs (a front-matter
+  key only slides read, such as theme or presenter, or a layout or chart comment), at least three short `##` slides
+  and the slide check passing switches to Slides, with a message. Its Undo goes back to the view the text came into
+  and, when the text was repaired, to the text as it came; Ctrl+Z alone undoes the text and leaves the view.
+
+### Changed
+
+- **Only a whole text coming in switches the view**, in either direction: an import, an opened file, Clear & paste, or
+  a paste into an empty editor or over all of the text. A paste of a fragment no longer moves a deck to the document
+  view.
+- **The slides suite runs in CI** (the *builders* check): the PowerPoint output had no automatic check.
+
+### Fixed
+
+- **Ctrl+Z and Ctrl+Y work wherever the focus is**, not only inside the editor (older than 3.9.0): after a click on a
+  message, a button or the preview, they did nothing when Kelk itself had put the text in (a rich paste, an import).
+  A field of its own, such as a setting, keeps the browser's undo.
+- **A paste into an editor holding only blank lines** takes their place, so a deck's front matter stays first.
+
 ## [3.8.0] — 2026-12-01
 
 Designed tables, page breaks and a cover — HTML inside the Markdown, the same in the preview and every export. The

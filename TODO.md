@@ -22,7 +22,8 @@ default again since 3.1, the owner's decision of 2026-11-18) | `repeat` (the def
 **Standing rules from 2.4** (the owner's decisions; done — `CHANGELOG.md` 2.4): the export buttons follow the view
 (DOCX, PDF, HTML, DOC in the document view; PPTX alone in Slides); switching to Slides checks the text leniently and
 stays a document, with a report, when it is plainly not in slide format (2.5: a paste or an import while in Slides
-is checked too and switches to the document; editing never switches the view; a PPTX export checks again and
+is checked too and switches to the document — since 3.9.0 only a whole text coming in, and the other way too; editing
+never switches the view; a PPTX export checks again and
 offers to export anyway); slides work shows its progress in one progress
 window across the app (the preview's after 300 ms, not modal, taking no focus from the editor).
 
@@ -272,6 +273,44 @@ Found with the scan report PR (a real scan in the app, 2026-11-24), left for lat
   others come from the session's cache): reading the new pages and putting them in place would take seconds.
 - **The OCR cache lives in memory**, for the session: a reload reads the pages again.
 
+**3.9.0: PowerPoint** (the owner's scope and decisions, 2026-12-01; four pull requests: text coming in and the views →
+the deck's content → the logo and the slide master → release). Decided:
+
+- **Text coming in is repaired** (a paste, the Paste button, an opened .md or .txt file; never typing, never a
+  Shift paste): over-escaped Markdown (`\#`, `\-`, `\*\*`, `\|`, `\<!--`, a trailing `\` on most lines, `&#x20;`
+  indents, `\(` and `\:` in links) only when several signs agree, never inside a real fenced block; a whole text
+  wrapped in one fence (```` ```markdown ```` or ```` ``` ````) whose content is a deck or a document is taken out of
+  it; when the clipboard has HTML and its plain text is the Markdown that HTML shows rendered, the plain text is pasted.
+  A message says what was repaired, and Undo gives the text as it came. The escaping comes from the program the text
+  is copied from (remark's style: `&#x20;`, `https\:`, `\<`) and from Kelk's own rich paste of Markdown shown as
+  plain text (Turndown's style); both are repaired. Users are never told to copy in one particular way.
+- **Only a whole text coming in may switch the view**, in either direction (an import, an opened file, Clear & paste,
+  a paste into an empty editor or over all of it); a fragment paste never does. Document or Excel → Slides when the
+  text has strong signs (a front-matter key only slides read — theme, tagline, presenter, classification, aspect,
+  decoration, bullet, contact — or a layout, chart, diagram or slide comment), at least three short `##` slides and
+  the slide check passing; a message with Undo.
+- **The logo**: Settings → Slides → Logo: the document's, else the one in Settings (the default) | always the one in
+  Settings | the document's only | none. Kelk's logo is the one in Settings → Document (empty by default); `logo: logo`
+  names it. A data URI stays allowed; a name Kelk cannot resolve warns and falls back. One logo only, never recolored:
+  a light rounded plate behind it on a slide whose actual background gives it less than 4.5:1 (`bg=dark` slides
+  included). Kept as SVG (svgBlip) with a small PNG fallback; Lucide icons the same.
+- **The slide master**: the logo and the classification badge as layout graphics; the footer and the slide number as
+  real `ftr` / `sldNum` placeholders (Insert → Header & Footer works). One model for the preview and the file;
+  `slide: footer=off` / `number=off` keep working.
+- **The timeline**: the label's first token holding a digit is its large part («decade 1980»: 1980), else its first word.
+- **Designed tables** (3.8.0) as native PowerPoint tables where they fit, never split across slides. A document's
+  cover is left out of a deck with a warning (the title slide is the deck's cover); page breaks are ignored.
+- **Front matter `subtitle:`** and a `###` right under the title become subtitle lines of the title slide.
+- **Pictures written once**: 3.8.0 wrote the logo on every slide (a 25-slide deck with a large SVG logo: about 15.5 MB,
+  most of it the same PNG). The size before and after is reported for the file as Kelk writes it and after a save in
+  PowerPoint.
+- **Persian and English mixed on a slide**: our own cases for Latin terms in brackets inside Persian, «فارسی — English»
+  table cells (a break before the English part: the wrap, or a break the run split forces?) and digits after Latin,
+  checked in the preview and the .pptx and reported before any fix.
+- **The slides prompt**: at most 4,000 characters (a test checks it), in a file of its own loaded on the first click;
+  it shows the three logo forms; `lib/SLIDES.md` says the same.
+- **The slides suite runs in CI** (the *builders* check).
+
 **Left from 3.8.0** (released 2026-12-01):
 
 - **Styles on a line outside a designed table** (`<p style="color:…;text-align:center">`): the subset keeps them and the
@@ -365,7 +404,7 @@ versions (`docs/RELEASING.md`). The release notes list the three startup budget 
   localStorage): count them in CI's summary, to see how often it happens.
 - **Firefox's slower store**: the storage check stored its 80 MB in 4.5 s once (1 s before) — noted, nothing more.
 - **OCR's confidence on a phone against a desktop** for the same file (a real one-page receipt: 81 % on a phone, 78 % on
-  a desktop, different enough to cross a check's limits) — 3.11.0.
+  a desktop, different enough to cross a check's limits) — 3.12.0.
 - **GitHub Pages** still serves `main` (High below).
 
 **3.7: the app and large documents** (the owner's scope, 2026-11-24; four pull requests: the report's actions and the
@@ -382,7 +421,7 @@ check's margin):
    OCR's pixels at 300 dpi) — keeping its pixels from the reading until OCR runs would cost about 4 MB a page, 1.2 GB
    for a whole book read with OCR; OCR's own time (about 2.6 s a page) is most of it anyway. With Settings → Scanned
    pages «Read with OCR» the cost is the same: OCR runs as one pass after every page is read (`_ladOcrRead`), so a
-   page's pixels would wait for it there too — reading each page with OCR as it is read would remove it (3.11.0 below).
+   page's pixels would wait for it there too — reading each page with OCR as it is read would remove it (3.12.0 below).
 3. **Large documents kept**: pictures as files (Blobs) and the OCR cache in IndexedDB instead of base64 text in
    `localStorage`. The logo stays in `localStorage`. The move from `localStorage` deletes the old copy only once the
    new one is stored and read back; any failure keeps the user's document (the owner, 2026-11-24). Where IndexedDB
@@ -427,7 +466,7 @@ arithmetic coder, template 0) in the lab's tools, writing a long book of our tex
 
 **A session of its own: real Arabic PDFs and Arabic fonts** (the owner's request, 2026-11-18) — «Left from 3.1» below.
 
-**3.9.0: tables in digitally born PDFs** (a session of its own, with the owner's samples; proposed 2026-11-24, renumbered from 3.8 on 2026-11-30). The items
+**3.10.0: tables in digitally born PDFs** (a session of its own, with the owner's samples; proposed 2026-11-24, renumbered from 3.8 on 2026-11-30 and from 3.9.0 on 2026-12-01). The items
 that belong to it:
 
 - «Left from 3.1»: a table row cut by the page break is dropped (`chrome-cutrow--cut-row`).
@@ -446,7 +485,7 @@ that belong to it:
 - «Infrastructure» below: two columns — the rows at a table's ends, small headings beside a table's rows; the fuzz
   files' two-column tables (a zebra table cut by the column break, a wrapped row cut by a page break).
 
-**3.10.0: fonts, with old Persian PDFs** (a session of its own, with the owner's samples; proposed 2026-11-24, renumbered from 3.9 on 2026-11-30). Real
+**3.11.0: fonts, with old Persian PDFs** (a session of its own, with the owner's samples; proposed 2026-11-24, renumbered from 3.9 on 2026-11-30 and from 3.10.0 on 2026-12-01). Real
 Arabic fonts keep their own session (above). The items that belong to it:
 
 - «Left from 3.2»: short fonts alone (`word-cover--glyph-index-fa` stays reported garbled unless the owner decides
@@ -463,7 +502,7 @@ Arabic fonts keep their own session (above). The items that belong to it:
 - «Digits and form boxes» and «Medium»: Persian digits that share a glyph with Arabic-Indic ones come back
   Arabic-Indic; fonts with no ToUnicode at all in Type 3 programs.
 
-**3.11.0: OCR** (the owner, 2026-11-24; renumbered from 4.0 on 2026-11-30 — not breaking, so a minor): the layout quality of scanned pages, then Arabic and English OCR. The items that
+**3.12.0: OCR** (the owner, 2026-11-24; renumbered from 4.0 on 2026-11-30 and from 3.11.0 on 2026-12-01 — not breaking, so a minor): the layout quality of scanned pages, then Arabic and English OCR. The items that
 belong to it:
 
 - «Open from 3.6» above: a bold title in the body's size (its stroke width would tell bold from regular); running heads
@@ -587,7 +626,7 @@ belong to it:
 **Optional, later**
 
 - A layout model as an optional download (http(s) only, never from `file://`), as a second opinion on headings and tables
-- **Arabic and English OCR** (placed in 3.11.0 above, the owner, 2026-11-24; lower priority, 2026-11-22): Persian OCR done in 3.4 and laid
+- **Arabic and English OCR** (placed in 3.12.0 above, the owner, 2026-11-24; lower priority, 2026-11-22): Persian OCR done in 3.4 and laid
   out in 3.6. Arabic and English models (each about 10 MB with `best`) come only once Persian OCR is stable and its
   quality is checked.
 
