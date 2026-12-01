@@ -11,7 +11,7 @@ Kurdish** mixed with English — and works just as well for **every left-to-righ
 Free and open source (MIT).
 
 **▶ [Open Kelk online](https://mohsen-1984.github.io/kelk/)** ·
-**⬇ [Download kelk_3.7.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.7.zip)** ·
+**⬇ [Download kelk_3.8.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.8.0.zip)** ·
 [فارسی ↓](#fa) · [العربية ↓](#ar) · Contact: [mhn.com@gmail.com](mailto:mhn.com@gmail.com)
 
 ![Kelk — Markdown to DOCX and PDF converter, English interface](docs/screenshots/kelk-en.png)
@@ -69,6 +69,11 @@ Free and open source (MIT).
 - **LaTeX formulas** (`$…$`, `$$…$$`, `\(…\)`, `\[…\]`) in the preview and all four outputs:
   editable **Word equations** in DOCX and DOC, vectors in PDF, SVG or MathML in HTML — and Word
   equations come back as LaTeX on import. Local MathJax, no network.
+- **Designed tables, page breaks and a cover** (new in 3.8.0): a table written in HTML with `style` on itself or its
+  cells keeps its own fills, lines, padding, widths and text in the preview, HTML, DOCX, DOC and PDF;
+  `<div style="page-break-after:always"></div>` starts a new page; a document that opens with such a table and a page
+  break has a cover — in DOCX, DOC and PDF without a header/footer, the page numbers starting after it. Settings → App →
+  Markdown, with «Copy the cover prompt» for an AI model ([the convention](lib/DESIGNED.md)).
 - **Table styles**: lines (none, under the header, horizontal, vertical, frame, grid) × fill (none,
   colored header, zebra stripes, both), three colors and a total row — the same in every output;
   code blocks and quotes have their own colors.
@@ -103,7 +108,7 @@ Free and open source (MIT).
 ## Use it
 
 - **Online:** [mohsen-1984.github.io/kelk](https://mohsen-1984.github.io/kelk/).
-- **On your computer:** [download kelk_3.7.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.7.zip) (about 22 MB),
+- **On your computer:** [download kelk_3.8.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.8.0.zip) (about 22 MB),
   unpack it and open `index.html` — offline, for personal use or inside a company network.
 - **On your own host:** upload the folder to any static web host.
 
@@ -138,7 +143,7 @@ docs/          about + guide + samples (en / fa / ar), screenshots, RELEASING.md
 tests/         builder-suite.html — every test case through the four document builders, in the browser ·
                slides-suite.html — the slides: layouts, notes, warnings, the .pptx read back ·
                pdf-import-suite.html — PDFs you pick, scored offline ·
-               pdf-lab/ — 271 PDFs (our generators and real Windows producers), scored, fuzzed and gated (Node + Playwright)
+               pdf-lab/ — 272 PDFs (our generators and real Windows producers), scored, fuzzed and gated (Node + Playwright)
 tools/         bidi-lab.html (every direction rule) · build_pdf_fonts.py · build-icons.js · build-samples.js · og-image.html (source of assets/og-image.png)
                · check-*.js (version, interface strings, accessibility, startup size) · build-release.sh (the two zips)
 .github/       CI on every push: the PDF lab and its gate, the builders against golden snapshots, .docx checked
@@ -146,9 +151,9 @@ tools/         bidi-lab.html (every direction rule) · build_pdf_fonts.py · bui
 package.json   the dev tools CI installs (npm ci) — the app itself has no build step and no dependencies to install
 ```
 
-Release downloads: `kelk_3.7.zip` is the app (what most people want: the app, its sample documents, this README,
+Release downloads: `kelk_3.8.0.zip` is the app (what most people want: the app, its sample documents, this README,
 the license and the notices — no tests, tools or other docs); `kelk-with-pdf-lab_3.4.zip` is the whole repository,
-`tests/pdf-lab/` (271 PDFs, about 31 MB) included, for working on Kelk and its PDF importer.
+`tests/pdf-lab/` (272 PDFs, about 31 MB) included, for working on Kelk and its PDF importer.
 
 ## Contact, credits, license
 
@@ -180,7 +185,7 @@ B Nazanin, B Mitra and B Titr: (c) Borna Rayaneh, no published license, see born
 English و العربية است. رایگان و متن‌باز (MIT).
 
 **▶ [کِلک برخط](https://mohsen-1984.github.io/kelk/)** ·
-**⬇ [دریافت kelk_3.7.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.7.zip)** ·
+**⬇ [دریافت kelk_3.8.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.8.0.zip)** ·
 تماس: [mhn.com@gmail.com](mailto:mhn.com@gmail.com)
 
 ![کِلک — رابط فارسی](docs/screenshots/kelk-fa.png)
@@ -199,6 +204,7 @@ English و العربية است. رایگان و متن‌باز (MIT).
 - **تصویر:** کشیدن یا چسباندن تصویر در متن (در همهٔ خروجی‌ها جاسازی می‌شود)، نشانی عمومی وب، یا لوگو در سربرگ.
 - **دوجهتی درست:** جهت هر پاراگراف، آیتم فهرست، نقل‌قول و سلول جدول؛ عددها، پرانتزها، فرمول‌ها و واژه‌های انگلیسی ترتیبشان را حفظ می‌کنند.
 - **فرمول‌های LaTeX** (`$…$`، `$$…$$`، `\(…\)` و `\[…\]`) در پیش‌نمایش و هر چهار خروجی: **معادلهٔ قابل ویرایش Word** در DOCX و DOC، برداری (vector) در PDF، و SVG یا MathML در HTML؛ معادله‌های Word هنگام ورود به LaTeX برمی‌گردند. MathJax محلی، بدون اینترنت.
+- **جدول طراحی‌شده (designed table)، شکست صفحه (page break) و جلد (cover)** (تازه در 3.8.0): جدولی که به HTML و با `style` روی خودش یا خانه‌هایش نوشته شود، رنگ زمینه، خط‌ها، فاصلهٔ درونی، پهنا و متن خودش را در پیش‌نمایش، HTML، DOCX، DOC و PDF نگه می‌دارد؛ `<div style="page-break-after:always"></div>` صفحهٔ تازه‌ای آغاز می‌کند؛ سندی که با چنین جدولی و یک شکست صفحه شروع شود جلد دارد — در DOCX، DOC و PDF بی‌سربرگ و پانویس، با شمارهٔ صفحه از پس از جلد. تنظیمات برنامه ← مارک‌داون، با «کپی پرامپت جلد» برای مدل هوش مصنوعی ([قرارداد](lib/DESIGNED.md)).
 - **سبک جدول (Table style):** خطوط (بدون خط، زیر عنوان، افقی، عمودی، قاب، شبکه‌ای) × پس‌زمینه (بدون رنگ، عنوان رنگی، راه‌راه یا هر دو)، سه رنگ و سطر جمع؛ در همهٔ خروجی‌ها یکسان. بلوک کد و نقل‌قول هم رنگ‌های خودشان را دارند.
 - بزرگ‌کردن ویرایشگر یا پیش‌نمایش؛ «پاک کردن و چسباندن» (Clear & paste) محتوای کلیپ‌بورد را سند می‌کند؛ پوستهٔ روشن و تیره.
 - سربرگ و پانویس (ساختاریافته، ساده یا HTML دلخواه)، عنوان و نسخهٔ خودکار، یک انتخاب فونت برای همهٔ خروجی‌ها (یا فونت دیگری برای DOCX و PPTX؛ XLSX فونت‌های خودش را دارد، چون اکسل فونت را درون فایل نمی‌گذارد)، فونت‌های جاسازی‌شده در DOCX و PPTX، صفحه‌های A3 تا A5، Letter و Legal، و قلم کد هم‌عرض (monospace) که برای فارسی و عربی ساخته شده.
@@ -226,7 +232,7 @@ English و العربية است. رایگان و متن‌باز (MIT).
 ### استفاده
 
 - **برخط:** [mohsen-1984.github.io/kelk](https://mohsen-1984.github.io/kelk/)
-- **روی رایانه:** [kelk_3.7.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.7.zip) (حدود 22 مگابایت) را دریافت کنید، باز کنید و `index.html` را باز کنید؛ بدون اینترنت، برای استفادهٔ شخصی یا در شبکهٔ داخلی شرکت.
+- **روی رایانه:** [kelk_3.8.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.8.0.zip) (حدود 22 مگابایت) را دریافت کنید، باز کنید و `index.html` را باز کنید؛ بدون اینترنت، برای استفادهٔ شخصی یا در شبکهٔ داخلی شرکت.
 - **روی میزبان خودتان:** پوشه را روی هر میزبان وب ایستا بارگذاری کنید.
 
 سند معرفی و راهنما در نخستین بازدید به زبان رابط کاربری باز می‌شود:
@@ -261,7 +267,7 @@ Vazirmatn، Vazir Code و Sahel کار زنده‌یاد [صابر راستی‌
 الواجهة بالعربية والفارسية والإنجليزية. مجاني ومفتوح المصدر (MIT).
 
 **▶ [كِلك على الإنترنت](https://mohsen-1984.github.io/kelk/)** ·
-**⬇ [تنزيل kelk_3.7.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.7.zip)** ·
+**⬇ [تنزيل kelk_3.8.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.8.0.zip)** ·
 للتواصل: [mhn.com@gmail.com](mailto:mhn.com@gmail.com)
 
 ![كِلك — الواجهة العربية](docs/screenshots/kelk-ar.png)
@@ -280,6 +286,7 @@ Vazirmatn، Vazir Code و Sahel کار زنده‌یاد [صابر راستی‌
 - **الصور:** سحب الصورة أو لصقها في النص (تُضمَّن في كل الصيغ)، أو عنوان ويب عام، أو شعار في الرأس.
 - **ثنائية اتجاه صحيحة:** اتجاه كل فقرة وعنصر قائمة واقتباس وخلية جدول؛ وتحافظ الأرقام والأقواس والمعادلات والكلمات الإنجليزية على ترتيبها.
 - **صيغ LaTeX** (`$…$` و`$$…$$` و`\(…\)` و`\[…\]`) في المعاينة والمخرجات الأربعة: **معادلات Word قابلة للتحرير** في DOCX وDOC، ومتجهات (vector) في PDF، وSVG أو MathML في HTML؛ وتعود معادلات Word إلى LaTeX عند الاستيراد. MathJax محلي، بلا إنترنت.
+- **الجداول المصمَّمة وفواصل الصفحات والغلاف** (جديد في 3.8.0): الجدول المكتوب بـHTML مع `style` عليه أو على خلاياه يحتفظ بألوانه وخطوطه وحشوته وعرضه ونصه في المعاينة وHTML وDOCX وDOC وPDF؛ و`<div style="page-break-after:always"></div>` يبدأ صفحة جديدة؛ والمستند الذي يبدأ بمثل هذا الجدول وفاصل صفحة له غلاف — في DOCX وDOC وPDF بلا رأس ولا تذييل، وترقيم الصفحات من بعده. إعدادات التطبيق ← ماركداون، مع «نسخ موجّه الغلاف» لنموذج ذكاء اصطناعي ([الاتفاقية](lib/DESIGNED.md)).
 - **نمط الجدول (Table style):** الخطوط (بلا خطوط، تحت الرأس، أفقية، عمودية، إطار، شبكي) × التعبئة (بلا تعبئة، رأس ملوَّن، تخطيط أو كلاهما)، وثلاثة ألوان، وصف مجموع؛ واحد في كل المخرجات. ولكتل الشيفرة والاقتباسات ألوانها أيضًا.
 - تكبير المحرّر أو المعاينة؛ و«مسح ولصق» يجعل محتوى الحافظة هو المستند؛ ومظهر فاتح وداكن.
 - رأس وتذييل (منظَّم، أو بسيط، أو HTML حرّ)، وعنوان وإصدار تلقائيان، واختيار خط واحد لكل المخرجات (أو خطوط أخرى لـ DOCX وPPTX؛ ولـ XLSX خطوطه الخاصة، لأن Excel لا يستطيع تضمين الخطوط)، وخطوط مضمَّنة في DOCX وPPTX، وصفحات من A3 إلى A5 وLetter وLegal، وخط شيفرة ثابت العرض (monospace) مصمَّم للعربية والفارسية.
@@ -308,7 +315,7 @@ Vazirmatn، Vazir Code و Sahel کار زنده‌یاد [صابر راستی‌
 ### الاستخدام
 
 - **على الإنترنت:** [mohsen-1984.github.io/kelk](https://mohsen-1984.github.io/kelk/)
-- **على حاسوبك:** نزّل [kelk_3.7.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.7.zip) (نحو 22 ميغابايت) وافتحه ثم افتح `index.html`؛ يعمل دون إنترنت، للاستخدام الشخصي أو داخل شبكة المؤسسة.
+- **على حاسوبك:** نزّل [kelk_3.8.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.8.0.zip) (نحو 22 ميغابايت) وافتحه ثم افتح `index.html`؛ يعمل دون إنترنت، للاستخدام الشخصي أو داخل شبكة المؤسسة.
 - **على استضافتك:** ارفع المجلد إلى أي استضافة ويب ثابتة.
 
 يُفتح مستند التعريف والدليل في الزيارة الأولى بلغة الواجهة:
