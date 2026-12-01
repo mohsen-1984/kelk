@@ -18,6 +18,10 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   and, when the text was repaired, to the text as it came; Ctrl+Z alone undoes the text and leaves the view.
 - **The title slide's subtitle** from the front matter's `subtitle:` (first, unless a line already says it) and from a
   `###` right under the title, as models often write them.
+- **Designed tables in PowerPoint** (3.8.0's HTML tables with styles): native tables with their spans, fills, four lines
+  per cell, padding, widths, text color, size and style, alignment and vertical alignment, in the preview and the .pptx
+  alike; never split across slides. They were drawn as plain tables.
+- **A document's cover in a deck** is left out, with a warning: the title slide is the deck's cover.
 
 ### Changed
 

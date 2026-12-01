@@ -20,6 +20,32 @@
  */
 var SLIDES_CORPUS = [
     {
+        name: 'designed-table-ltr',
+        md: "# Designed\n\n## Plan\n\n<table style=\"width:80%;border:1pt solid #333333\">\n<tr><th style=\"background:#EEEEEE\">Day</th><th colspan=\"2\" style=\"background:#EEEEEE;text-align:center\">Tasks</th><th>Who</th></tr>\n<tr><td>Mon</td><td>Water</td><td>Weed</td><td rowspan=\"2\" style=\"vertical-align:bottom\">Ana</td></tr>\n<tr><td>Tue</td><td colspan=\"2\" style=\"color:#C00000\">Rest</td></tr>\n</table>\n",
+        expect: { dir: 'ltr', noWarn: true, runs: ['Tasks', 'Rest', 'Ana'], xml: ['(?:gridSpan="2"[\\s\\S]*){2}', 'rowSpan="2"', 'anchor="b"', '<a:srgbClr val="C00000"/>'], preview: ['Tasks', 'Rest'] }
+    },
+    {
+        // designed tables (3.8.0's HTML tables with styles) as native PowerPoint tables (3.9.0): spans, fills, lines per side,
+        // padding, widths, a th, a cell of two lines (Persian, then English), vertical alignment — one model for preview and file
+        name: 'designed-table-rtl',
+        md: "# جدول طراحی‌شده\n\n## برنامهٔ هفته\n\n<table style=\"width:100%;border:1.5pt solid #1F3864\">\n<tr><th colspan=\"2\" style=\"background:#1F3864;color:#FFFFFF;text-align:center;padding:6pt\">برنامهٔ هفته — Weekly plan</th><th style=\"background:#D9E2F3\">وضعیت</th></tr>\n<tr><td rowspan=\"2\" style=\"width:30%;vertical-align:middle;background:#FFF2CC;border-right:2pt solid #C00000\"><p>آبیاری</p><p>Watering</p></td><td>شنبه و سه‌شنبه</td><td style=\"color:#00B050;font-weight:bold\">انجام شد</td></tr>\n<tr><td style=\"font-style:italic\">هر روز در گرما</td><td style=\"border-bottom:1pt dashed #7F7F7F\">در جریان</td></tr>\n<tr><td style=\"text-align:left\">Mulch</td><td colspan=\"2\" style=\"padding:8pt;font-size:10pt\">یک لایهٔ پنج‌سانتی</td></tr>\n</table>\n",
+        expect: { dir: 'rtl', noWarn: true, runs: ['Watering', 'Weekly plan', 'Mulch'],
+            xml: ['gridSpan="2"', 'rowSpan="2"', '<a:srgbClr val="FFF2CC"/>', '<a:lnR w="25400"[^>]*>(?:(?!</a:lnR>)[\\s\\S])*?C00000', 'prstDash val="sysDash"', 'anchor="ctr"'],
+            preview: ['آبیاری', 'Watering', 'برنامهٔ هفته — Weekly plan'] }
+    },
+    {
+        // a document's cover in a deck: left out, with a warning (the title slide is the deck's cover)
+        name: 'designed-cover-left-out',
+        md: "<table style=\"width:100%;border:2pt solid #1F3864\"><tr><td style=\"background:#1F3864;color:#FFFFFF;font-size:28pt;text-align:center;padding:20pt\">Handbook cover</td></tr></table>\n\n<div style=\"page-break-after:always\"></div>\n\n# Rain Gardens\n\nA short guide\n\n## One\n\n- a\n\n## Two\n\n- b\n",
+        expect: { slides: 3, warn: ['cover'], titles: ['Rain Gardens'], xml: ['^(?![\\s\\S]*Handbook cover)'] }
+    },
+    {
+        // a designed table is never split across slides (a plain one of 12 rows is)
+        name: 'designed-not-split',
+        md: "# T\n\n## Long designed\n\n<table style=\"border:1pt solid #000000\">\n<tr><td style=\"padding:2pt\">row 1</td><td>value 1</td></tr>\n<tr><td style=\"padding:2pt\">row 2</td><td>value 2</td></tr>\n<tr><td style=\"padding:2pt\">row 3</td><td>value 3</td></tr>\n<tr><td style=\"padding:2pt\">row 4</td><td>value 4</td></tr>\n<tr><td style=\"padding:2pt\">row 5</td><td>value 5</td></tr>\n<tr><td style=\"padding:2pt\">row 6</td><td>value 6</td></tr>\n<tr><td style=\"padding:2pt\">row 7</td><td>value 7</td></tr>\n<tr><td style=\"padding:2pt\">row 8</td><td>value 8</td></tr>\n<tr><td style=\"padding:2pt\">row 9</td><td>value 9</td></tr>\n<tr><td style=\"padding:2pt\">row 10</td><td>value 10</td></tr>\n<tr><td style=\"padding:2pt\">row 11</td><td>value 11</td></tr>\n<tr><td style=\"padding:2pt\">row 12</td><td>value 12</td></tr>\n</table>\n",
+        expect: { slides: 2, runs: ['row 12'] }
+    },
+    {
         // each picture written once (3.9.0): a logo on every slide and the same icon on many cards were stored again each time
         name: 'pictures-once',
         md: '---\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTYwIj48cmVjdCB4PSIxMCIgeT0iMTAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQwIiByeD0iMTgiIGZpbGw9IiMyRjhGMzQiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjcwIiByPSIzMCIgZmlsbD0iI0ZGRkZGRiIvPjxwYXRoIGQ9Ik0zMCAxMzBoNjAiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSI4Ii8+PC9zdmc+\n---\n\n# Pictures\n## Slide 1\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n\n## Slide 2\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n\n## Slide 3\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n\n## Slide 4\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n\n## Slide 5\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n\n## Slide 6\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n',

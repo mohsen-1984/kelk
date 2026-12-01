@@ -29,6 +29,7 @@ gradients) has no faithful PowerPoint equivalent; a fixed vocabulary does.
 | `- :rocket: **Label** — detail` | an **icon** before the label: any [Lucide](https://lucide.dev/icons) name, drawn white in a colored circle (a picture) |
 | `- 🚀 **Label** — detail` | an **emoji** instead of an icon (text: PowerPoint draws it in color) |
 | a table | a native table; header row in the primary color; in a right-to-left deck the first column on the right |
+| a designed table (`lib/DESIGNED.md`) | a native table with its own look: spans, fills, lines, padding, widths; never split across slides. A document's cover is left out, with a warning |
 | `<!-- chart: column -->` right before a table | a **native chart** (§4) |
 | `![description](url)` | a picture; next to a list it stands beside the text; `placeholder` (or an address that cannot be read) draws an image frame with the description |
 | `> quote` | a quote slide when alone; a line starting with `—` is the speaker; a quote nested in it (`> >`) is shown as a muted inner quote — one level reads best |

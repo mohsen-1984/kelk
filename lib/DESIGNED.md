@@ -40,7 +40,9 @@ A table with a `style` on itself or on one of its own cells is designed (`BidiCo
   Persian and English go on separate lines; an English run inside a Persian line stays in order.
 - Not supported in 3.8.0: styles on `<tr>` (and `thead` / `tbody`); a table nested in a designed table keeps its
   content and loses its styles.
-- PPTX draws a designed table as a plain table (spans filled with empty cells). XLSX reads only Markdown tables, so an
+- PPTX (3.9.0) draws a designed table as a native table: its spans, fills, four lines per cell, padding, widths, text
+  color, size, weight and style, alignment and vertical alignment, one paragraph per line; never split across slides.
+  The cover is left out of a deck, with a warning: the title slide is the deck's cover. XLSX reads only Markdown tables, so an
   HTML table stays out of a workbook.
 
 ## Page breaks
@@ -73,7 +75,8 @@ two pages. There is no marker of its own (`BidiCore.coverOf`).
 | DOCX | a section of its own, with no header/footer; a next-page section break; the body's section has its own header/footer and numbers its pages from 1 (`w:pgNumType w:start="1"`); there `{page}` is PAGE and `{pages}` SECTIONPAGES |
 | DOC | `WordSection1` (the cover, no header/footer), Word's section break, `WordSection2` (the header/footer, `mso-page-numbers:1`) |
 | PDF | no header/footer on the cover's pages; the body's pages numbered from 1, `{pages}` counting only them |
-| HTML, PPTX, XLSX | the page break only |
+| HTML, XLSX | the page break only |
+| PPTX | left out, with a warning (the title slide is the deck's cover); page breaks mean nothing on slides |
 
 A table of contents opens the body, after the cover, and its page numbers follow the restarted numbering.
 

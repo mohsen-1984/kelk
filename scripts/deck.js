@@ -79,8 +79,9 @@
         // ![…](placeholder) was requested as a file named placeholder on every render)
         const box = document.implementation.createHTMLDocument('').createElement('div');
         box.innerHTML = typeof DOMPurify !== 'undefined' ? DOMPurify.sanitize(r.html, { ADD_ATTR: ['target', 'dir', 'align', 'data-kelk-comment'] }) : r.html;
-        // the CSS subset; a designed table drawn as a plain one and no page breaks, as in the .pptx (3.8.0)
-        if (typeof BidiCore !== 'undefined') BidiCore.designHtml(box, { designedTables: false });
+        // the CSS subset and designed tables as Settings → App → Markdown says (3.9.0: drawn as designed tables, as in the
+        // .pptx); page breaks mean nothing on slides
+        if (typeof BidiCore !== 'undefined') BidiCore.designHtml(box, { designedTables: K.store.getUi('markdown.designedTables') !== false });
         if (typeof hljs !== 'undefined') {
             K.$$('pre code', box).forEach(function (code) {
                 const declared = /(?:^|\s)language-\S/.test(code.className);
@@ -157,7 +158,7 @@
     const WARN_KEYS = [
         'sw_overflow', 'sw_directive', 'sw_layout', 'sw_chart_type', 'sw_chart_table', 'sw_chart_data',
         'sw_bullets', 'sw_alerts', 'sw_title_blocks', 'sw_stats', 'sw_image', 'sw_icon', 'sw_list_block',
-        'sw_math_inline', 'sw_layout_content'
+        'sw_math_inline', 'sw_layout_content', 'sw_cover'
     ];
     function warnText(w) {
         const key = 'sw_' + w.code.replace(/-/g, '_');
