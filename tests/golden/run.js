@@ -21,7 +21,8 @@
  *            --out DIR   also write every actual snapshot there (CI uploads it; default: none)
  * A case with `pages` ({ pdf, docx, doc }) is also checked for the PDF's page count and the number of Word page breaks
  * in its DOCX (w:br w:type="page") and its DOC (Word's page-break br); one with `sections` ({ count, coverHeaders,
- * bodyHeaders, restart, sectionPages }) for its DOCX's section properties (the cover, 3.8.0).
+ * bodyHeaders, restart, sectionPages }) for its DOCX's section properties (the cover, 3.8.0); one with `docxStyles`
+ * ({ Title: { sz, bold, … }, … }) for its DOCX's style definitions, never with a theme font (3.8.0).
  * Exit 1 on a difference, a builder that throws, a case without a snapshot, a snapshot without a case, a stray
  * file in a snapshot folder, or a shared section whose content does not match its name.
  */
@@ -187,6 +188,28 @@ const readText = (f) => fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
           console.log('FAIL  ' + name + ' sections: ' + k + ' ' + got[k] + ', expected ' + out.sections[k]);
           fail++;
         }
+      });
+    }
+    // a case's `docxStyles` (3.8.0): the DOCX's Title / Subtitle definitions — size, weight, italic, color, and no theme
+    // font (Kelk's own fonts: the Latin font for ascii / hAnsi, the text font for complex script)
+    if (out.docxStyles && snap.docx) {
+      Object.keys(out.docxStyles).forEach((id) => {
+        const want = out.docxStyles[id];
+        const m = new RegExp('<w:style\\b[^>]*w:styleId="' + id + '"[^>]*>[\\s\\S]*?</w:style>').exec(snap.docx);
+        const st = m ? m[0] : '';
+        const got = {
+          sz: (/<w:sz w:val="(\d+)"/.exec(st) || [])[1] ? +(/<w:sz w:val="(\d+)"/.exec(st)[1]) : null,
+          szCs: (/<w:szCs w:val="(\d+)"/.exec(st) || [])[1] ? +(/<w:szCs w:val="(\d+)"/.exec(st)[1]) : null,
+          bold: /<w:b\/>/.test(st), italic: /<w:i\/>/.test(st),
+          color: (/<w:color w:val="([0-9A-Fa-f]{6})"/.exec(st) || [])[1] || null,
+          theme: /Theme=|w:asciiTheme|w:cstheme|w:hAnsiTheme/.test(st),
+          fonts: (/<w:rFonts\b[^>]*w:ascii="([^"]*)"[^>]*\/>/.exec(st) || [])[1] ? 'ok' : null
+        };
+        const exp = Object.assign({ theme: false, fonts: 'ok' }, want);
+        if (!st) { console.log('FAIL  ' + name + ' docxStyles: no ' + id + ' style'); fail++; return; }
+        Object.keys(exp).forEach((k) => {
+          if (got[k] !== exp[k]) { console.log('FAIL  ' + name + ' docxStyles: ' + id + ' ' + k + ' ' + got[k] + ', expected ' + exp[k]); fail++; }
+        });
       });
     }
     const dir = dirOf(name);

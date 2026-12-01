@@ -362,7 +362,8 @@ p.MsoToc3, li.MsoToc3, div.MsoToc3 { margin-right: 22pt; }
 p.MsoTitle {
   margin-top: 6pt;
   margin-bottom: 6pt;
-  font-size: 15.0pt;
+  font-size: 28.0pt;
+  mso-bidi-font-size: 28.0pt;
   font-weight: bold;
   direction:rtl;
   text-align:justify;
@@ -379,8 +380,9 @@ p.MsoTitle {
 p.MsoSubtitle {
   margin-top: 6pt;
   margin-bottom: 6pt;
-  font-size: 13.0pt;
-  font-style: italic;
+  font-size: 15.0pt;
+  mso-bidi-font-size: 15.0pt;
+  color: #595959;
   direction:rtl;
   text-align:justify;
   mso-bidi-language:FA;

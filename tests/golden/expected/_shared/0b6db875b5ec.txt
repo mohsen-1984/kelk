@@ -91,7 +91,7 @@
 	font-family:"Vazirmatn";
 }
 @font-face {
-	font-family:"Vazir Code Hack";
+	font-family:"DejaVu Sans Mono";
 }
 
 /* Word-specific styling */
@@ -109,19 +109,6 @@
 }
 
 /* Page Setup */
-@page WordSection2 {
-  size: 21.0cm 29.7cm;
-  margin:1.5cm;
-  mso-page-orientation: portrait;
-  mso-gutter: 0cm;
-  mso-header-margin:0.7cm;
-  mso-footer-margin:0.7cm;
-  mso-paper-source:0;
-  mso-header: url("document_files/header.htm") h1;
-  mso-footer: url("document_files/header.htm") f1;
-  mso-page-numbers:1;
-}
-
 @page WordSection1 {
   size: 21.0cm 29.7cm;
   margin:1.5cm;
@@ -130,10 +117,11 @@
   mso-header-margin:0.7cm;
   mso-footer-margin:0.7cm;
   mso-paper-source:0;
+  mso-header: h1;
+  mso-footer: f1;
 }
 
 div.WordSection1 {page:WordSection1;}
-div.WordSection2 {page:WordSection2;}
 
 table.MsoNormalTable, table.headerFooterTable {
   mso-style-name:"Table Normal";
@@ -374,7 +362,8 @@ p.MsoToc3, li.MsoToc3, div.MsoToc3 { margin-right: 22pt; }
 p.MsoTitle {
   margin-top: 6pt;
   margin-bottom: 6pt;
-  font-size: 15.0pt;
+  font-size: 28.0pt;
+  mso-bidi-font-size: 28.0pt;
   font-weight: bold;
   direction:rtl;
   text-align:justify;
@@ -391,8 +380,9 @@ p.MsoTitle {
 p.MsoSubtitle {
   margin-top: 6pt;
   margin-bottom: 6pt;
-  font-size: 13.0pt;
-  font-style: italic;
+  font-size: 15.0pt;
+  mso-bidi-font-size: 15.0pt;
+  color: #595959;
   direction:rtl;
   text-align:justify;
   mso-bidi-language:FA;
@@ -621,10 +611,10 @@ pre, code {
   text-align: left;
   unicode-bidi: embed;
   mso-bidi-language:FA;
-  font-family:"Vazir Code Hack", monospace;
-  mso-ascii-font-family:"Vazir Code Hack";
-  mso-hansi-font-family:"Vazir Code Hack";
-  mso-bidi-font-family:"Vazir Code Hack";
+  font-family:"DejaVu Sans Mono", monospace;
+  mso-ascii-font-family:"DejaVu Sans Mono";
+  mso-hansi-font-family:"DejaVu Sans Mono";
+  mso-bidi-font-family:"DejaVu Sans Mono";
   font-size:10.0pt;
   mso-bidi-font-size:10.0pt;
   margin-top:0pt;

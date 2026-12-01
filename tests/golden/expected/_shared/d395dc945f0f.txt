@@ -14,7 +14,8 @@
     <w:next w:val="Normal"/>
     <w:uiPriority w:val="10"/>
     <w:qFormat/>
-    <w:rPr><w:sz w:val="56"/><w:szCs w:val="56"/></w:rPr>
+    <w:pPr><w:bidi/><w:spacing w:after="120" w:before="120" w:line="264" w:lineRule="auto"/><w:jc w:val="both"/></w:pPr>
+    <w:rPr><w:rFonts w:ascii="Vazirmatn" w:cs="Vazirmatn" w:eastAsia="Vazirmatn" w:hAnsi="Vazirmatn"/><w:b/><w:bCs/><w:sz w:val="56"/><w:szCs w:val="56"/></w:rPr>
   </w:style>
   <w:style w:type="paragraph" w:styleId="Heading1">
     <w:name w:val="Heading 1"/>
@@ -153,6 +154,15 @@
     <w:pPr><w:bidi/><w:spacing w:after="120" w:before="80" w:line="264" w:lineRule="auto"/><w:jc w:val="both"/></w:pPr>
     <w:rPr><w:sz w:val="23"/><w:szCs w:val="24"/></w:rPr>
   </w:style>
+  <w:style w:type="paragraph" w:styleId="Subtitle">
+    <w:name w:val="Subtitle"/>
+    <w:basedOn w:val="Normal"/>
+    <w:next w:val="Normal"/>
+    <w:uiPriority w:val="11"/>
+    <w:qFormat/>
+    <w:pPr><w:bidi/><w:spacing w:after="120" w:before="120" w:line="264" w:lineRule="auto"/><w:jc w:val="both"/></w:pPr>
+    <w:rPr><w:rFonts w:ascii="Vazirmatn" w:cs="Vazirmatn" w:eastAsia="Vazirmatn" w:hAnsi="Vazirmatn"/><w:color w:val="595959"/><w:sz w:val="30"/><w:szCs w:val="30"/></w:rPr>
+  </w:style>
   <w:style w:type="paragraph" w:styleId="Quote">
     <w:name w:val="Quote"/>
     <w:basedOn w:val="Normal"/>
@@ -167,7 +177,7 @@
     <w:basedOn w:val="Normal"/>
     <w:next w:val="Normal"/>
     <w:pPr><w:bidi w:val="false"/><w:spacing w:after="0" w:before="0" w:line="240" w:lineRule="auto"/><w:jc w:val="left"/></w:pPr>
-    <w:rPr><w:rFonts w:ascii="DejaVu Sans Mono" w:cs="Vazirmatn" w:eastAsia="DejaVu Sans Mono" w:hAnsi="DejaVu Sans Mono"/><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr>
+    <w:rPr><w:rFonts w:ascii="DejaVu Sans Mono" w:cs="DejaVu Sans Mono" w:eastAsia="DejaVu Sans Mono" w:hAnsi="DejaVu Sans Mono"/><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr>
   </w:style>
   <w:style w:type="paragraph" w:styleId="BoxSpacer">
     <w:name w:val="Box Spacer"/>
@@ -245,6 +255,6 @@
     <w:basedOn w:val="DefaultParagraphFont"/>
     <w:uiPriority w:val="99"/>
     <w:unhideWhenUsed/>
-    <w:rPr><w:rFonts w:ascii="DejaVu Sans Mono" w:cs="Vazirmatn" w:eastAsia="DejaVu Sans Mono" w:hAnsi="DejaVu Sans Mono"/></w:rPr>
+    <w:rPr><w:rFonts w:ascii="DejaVu Sans Mono" w:cs="DejaVu Sans Mono" w:eastAsia="DejaVu Sans Mono" w:hAnsi="DejaVu Sans Mono"/></w:rPr>
   </w:style>
 </w:styles>

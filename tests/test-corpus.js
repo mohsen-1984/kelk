@@ -813,6 +813,26 @@ An inline picture ![green bar](${PNG}) inside a sentence.
     sections: { count: 2, coverHeaders: 0, bodyHeaders: 1, restart: 1, sectionPages: true }, setup: coverHf });
   CORPUS.push({ name: 'designed-cover-plain', md: designedCover, pages: { pdf: 2, docx: 1, doc: 1 },
     sections: { count: 1, sectionPages: false }, setup: function (b) { coverHf(b); b.setCoverSection(false); } });
+  // a cover filling nearly all of its page (one tall cell): the section break's paragraph must not spill onto an
+  // empty page (open the artifact designed-files' DOCX / DOC in Word: page 2 is the body's)
+  CORPUS.push({ name: 'designed-cover-full', pages: { pdf: 2, docx: 0, doc: 0 }, sections: { count: 2, restart: 1 }, setup: coverHf,
+    md: '<table style="width:100%;border:1.5pt solid #1F3864"><tr><td style="background:#DEEAF6;padding:330pt 12pt;text-align:center">' +
+        '<p style="font-size:24pt;font-weight:bold;color:#1F3864">کتاب نمونهٔ کلک</p><p>The Kelk Sample Handbook</p></td></tr></table>\n\n' +
+        '<div style="page-break-after:always"></div>\n\n# فصل یکم\n\nمتن نخستین صفحهٔ پس از جلد.\n' });
+  // the header/footer's lines (3.8.0): each line's direction is the planner's (a line with no strong letter keeps its
+  // container's: the cell's, else the header/footer's), its side its own or its cell's alignment, else the
+  // header/footer's start side — in an RTL header all four lines stay at the right, the English ones reading right.
+  // The HTML export drops the {page}/{pages} line (its words with it) and keeps {title} and the cells' text ({date} is
+  // left out of the goldens: it changes every day).
+  // docxStyles: the gallery's Title and Subtitle as the DOC's (28pt bold; 15pt regular #595959; Kelk's fonts, no theme)
+  CORPUS.push({ name: 'hf-rules', md: '# گزارش\n\nمتن گزارش.\n',
+    docxStyles: { Title: { sz: 56, szCs: 56, bold: true, italic: false }, Subtitle: { sz: 30, szCs: 30, bold: false, italic: false, color: '595959' } },
+    setup: function (b) {
+    b.setHeader({ html: '<p>Kelk Handbook</p><p>ISO 2000 Report گزارش</p>' +
+      '<table><tr><td>1405/09/10</td><td style="text-align:center">مرکز فناوری</td></tr></table>' })
+     .setFooter({ html: '<table><tr><td>Kelk</td><td style="text-align:center">صفحهٔ {page} از {pages}<br>کلک</td></tr></table>' +
+      '<p>{title}</p>', title: 'گزارش نمونه' });
+  } });
   CORPUS.push({ name: 'designed-cover-off', md: designedCover, pages: { pdf: 1, docx: 0, doc: 0 },
     setup: function (b) { coverHf(b); b.setDesignedTables(false); } });
 })();

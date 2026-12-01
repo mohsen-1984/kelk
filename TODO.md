@@ -277,8 +277,8 @@ golden cases and the version tooling (#119) → page breaks, the shared style su
 cells in DOCX, PDF and DOC → the cover section and the cover prompt → the header/footer on the planner, only if the
 owner approves it after #3's report → release). HTML inside the Markdown — a table with a `style` on itself or its
 cells, and a page break — comes out the same in the preview and every export. The first release with three-part
-versions (`docs/RELEASING.md`). The release notes list the startup budget raise: 1,096,000 bytes (+14 KB, approved
-2026-11-30, #120). Decided:
+versions (`docs/RELEASING.md`). The release notes list the three startup budget raises together: 1,096,000 (+14 KB,
+#120), 1,102,000 (+6 KB, #121) and 1,109,000 (+7 KB, #122), approved 2026-11-30/12-01. Decided:
 
 - **One CSS subset** (`BidiCore`, widened from the header/footer's `HF_STYLE_KEYS`): text-align, vertical-align,
   color, background(-color), font-size, font-weight, font-style, padding(-*), border(-*), width, break-before /
@@ -299,9 +299,14 @@ versions (`docs/RELEASING.md`). The release notes list the startup budget raise:
   المصمَّمة وفواصل الصفحات». Off: tables are drawn like GFM tables and page breaks are ignored, in the preview and
   every export. The library's option `designedTables`, default true. The PDF honored page breaks before: the release
   notes say the setting now governs them.
-- **The header/footer on the planner** (PR 5, only if the owner approves it after #3's report): a line with no strong
-  letter ({page}/{pages}, dates, digits) keeps its container's direction (the cell, else the header/footer's own)
-  and never turns LTR by itself; page numbers never move sides; a Latin-only line becoming LTR is acceptable.
+- **The header/footer on the planner** (PR 5, the owner's rule after #3's report, 2026-12-01): direction and side
+  apart, in DOCX, DOC and PDF (`BidiCore.hfLine`), the header/footer only — the body keeps its own rules. A line's
+  direction is the planner's, so «ISO 2000 Report گزارش» reads in order; a line with no strong letter ({page}/{pages},
+  dates, digits) keeps its container's (the cell's, else the header/footer's). Its side: its own text-align, else its
+  cell's, else the start side of the header/footer's own direction — an LTR paragraph aligned right in an RTL header.
+  Page numbers never move. The HTML export drops every header/footer line with {page}/{pages} (its words with it) and
+  a box left empty (older than 3.8.0: every HTML export of such a custom header/footer). The cover's section break in
+  DOCX and DOC sits in a paragraph as small as Word allows.
 - **Tests**: golden cases `designed-cover` and `designed-cover-off` (a bilingual cover page: Persian, English and mixed
   lines, coloured cells, colspan, an SVG image, a page break after it); the suite counts the PDF's pages and the
   DOCX's page-break `w:br`. Every other golden unchanged except the version.

@@ -1,7 +1,7 @@
 # MHTML, 4 parts
 
 <!-- ===== file:///C:/document.htm (text/html) head ===== -->
-<!-- shared: _shared/49dbf70ee522.txt -->
+<!-- shared: _shared/a7add4bdd0d6.txt -->
 <!-- ===== file:///C:/document.htm (text/html) body ===== -->
 <body lang=EN-US style='tab-interval:36.0pt;word-wrap:break-word'>
 <div class="WordSection1" dir="rtl">
@@ -21,7 +21,7 @@
 <tr><td style="border-top:1pt dashed #888888;color:#555555;font-size:9pt;border-top:1pt dashed #888888;border-bottom:1.5pt solid #1f3864;border-left:none;border-right:1.5pt solid #1f3864;color:#555555;font-weight:normal;font-size:9pt;vertical-align:top;padding:1pt 5.4pt 1pt 5.4pt;width:35.0%"><p class="MsoTableText" style="font-weight:normal;color:#555555">نسخهٔ 1405</p></td><td style="text-align:left;font-size:9pt;font-style:italic;direction:ltr;text-align:left;border-top:none;border-bottom:1.5pt solid #1f3864;border-left:1.5pt solid #1f3864;border-right:none;font-weight:normal;font-style:italic;font-size:9pt;vertical-align:top;padding:1pt 5.4pt 1pt 5.4pt;width:65.0%"><p class="MsoTableText" style="direction:ltr;text-align:left;font-weight:normal">Edition 2026</p></td></tr>
 </tbody></table></div>
 </div>
-<span style='font-size:1.0pt;line-height:normal'><br clear=all style='page-break-before:always;mso-break-type:section-break'></span>
+<span style='font-size:1.0pt;line-height:1.0pt;mso-line-height-rule:exactly;mso-margin-top-alt:0cm;mso-margin-bottom-alt:0cm'><br clear=all style='page-break-before:always;mso-break-type:section-break'></span>
 <div class="WordSection2" dir="rtl">
         <h1>فصل یکم</h1>
 <p class="MsoNormal">نخستین صفحهٔ پس از جلد. <span dir="ltr">A short English sentence follows the Persian one</span>.</p>

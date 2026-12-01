@@ -91,7 +91,7 @@
 	font-family:"Vazirmatn";
 }
 @font-face {
-	font-family:"DejaVu Sans Mono";
+	font-family:"Vazir Code Hack";
 }
 
 /* Word-specific styling */
@@ -103,7 +103,7 @@
 
 .MsoPapDefault {
   mso-style-type:export-only;
-  direction:rtl;
+  direction:ltr;
   text-align:justify;
   margin-bottom:6pt;
 }
@@ -162,7 +162,7 @@ table.headerFooterTable {
 th, td {
   border: solid windowtext 1.0pt;
   padding: 1pt;
-  direction: rtl;
+  direction: ltr;
 }
 
 /* a content table's lines, fills and weight are inline on each cell (BuilderBase table style) */
@@ -186,7 +186,7 @@ p.MsoNormal, div.MsoNormal {
   margin-right:0cm;
   margin-bottom:6pt;
   margin-left:0cm;
-  direction:rtl;
+  direction:ltr;
   text-align:justify;
   mso-pagination:widow-orphan;
   mso-bidi-language:FA;
@@ -210,7 +210,7 @@ li.MsoNormal {
   margin-right:0cm;
   margin-bottom:0pt;
   margin-left:0cm;
-  direction: rtl;
+  direction: ltr;
   mso-pagination:widow-orphan;
   mso-bidi-language:FA;
   unicode-bidi:embed;
@@ -292,7 +292,7 @@ span.MsoEmphasis, em {
 }
 
 p.MsoTOCHeading {
-  text-align: right;
+  text-align: left;
   color: #2F5496;
   font-size: 14.0pt;
   mso-bidi-font-size: 14.0pt;   /* the same size for Persian text (as .docx / .pdf) */
@@ -318,8 +318,8 @@ p.MsoTableText {
   margin-left: 0cm;
   mso-margin-top-alt: 0pt;
   mso-margin-bottom-alt: 1pt;
-  direction: rtl;
-  text-align: right;
+  direction: ltr;
+  text-align: left;
   mso-pagination: widow-orphan;
   mso-bidi-language:FA;
   unicode-bidi:embed;
@@ -342,9 +342,9 @@ p.MsoToc3, li.MsoToc3, div.MsoToc3 {
   mso-style-next: Normal;
   margin-top: 0pt;
   margin-bottom: 5pt;
-  margin-right: 0pt;
-  text-align: right;
-  direction:rtl;
+  margin-left: 0pt;
+  text-align: left;
+  direction:ltr;
   text-align:justify;
   mso-pagination: widow-orphan;
   mso-bidi-language:FA;
@@ -356,15 +356,16 @@ p.MsoToc3, li.MsoToc3, div.MsoToc3 {
   line-height:110%;
   mso-line-height-rule:auto;
 }
-p.MsoToc2, li.MsoToc2, div.MsoToc2 { margin-right: 11pt; }
-p.MsoToc3, li.MsoToc3, div.MsoToc3 { margin-right: 22pt; }
+p.MsoToc2, li.MsoToc2, div.MsoToc2 { margin-left: 11pt; }
+p.MsoToc3, li.MsoToc3, div.MsoToc3 { margin-left: 22pt; }
 
 p.MsoTitle {
   margin-top: 6pt;
   margin-bottom: 6pt;
-  font-size: 15.0pt;
+  font-size: 28.0pt;
+  mso-bidi-font-size: 28.0pt;
   font-weight: bold;
-  direction:rtl;
+  direction:ltr;
   text-align:justify;
   mso-bidi-language:FA;
   unicode-bidi:embed;
@@ -379,9 +380,10 @@ p.MsoTitle {
 p.MsoSubtitle {
   margin-top: 6pt;
   margin-bottom: 6pt;
-  font-size: 13.0pt;
-  font-style: italic;
-  direction:rtl;
+  font-size: 15.0pt;
+  mso-bidi-font-size: 15.0pt;
+  color: #595959;
+  direction:ltr;
   text-align:justify;
   mso-bidi-language:FA;
   unicode-bidi:embed;
@@ -402,7 +404,7 @@ h1, p.MsoHeading1 {
   margin-bottom: 6.0pt;
   page-break-after: avoid;
   font-weight: bold;
-  direction:rtl;
+  direction:ltr;
   text-align:justify;
   mso-bidi-language:FA;
   unicode-bidi:embed;
@@ -421,7 +423,7 @@ h2, p.MsoHeading2 {
   margin-bottom: 6.0pt;
   page-break-after: avoid;
   font-weight: bold;
-  direction:rtl;
+  direction:ltr;
   text-align:justify;
   mso-bidi-language:FA;
   unicode-bidi:embed;
@@ -440,7 +442,7 @@ h3, p.MsoHeading3 {
   margin-bottom: 6.0pt;
   page-break-after: avoid;
   font-weight: bold;
-  direction:rtl;
+  direction:ltr;
   text-align:justify;
   mso-bidi-language:FA;
   unicode-bidi:embed;
@@ -459,7 +461,7 @@ h4, p.MsoHeading4 {
   margin-bottom: 6.0pt;
   page-break-after: avoid;
   font-weight: bold;
-  direction:rtl;
+  direction:ltr;
   text-align:justify;
   mso-bidi-language:FA;
   unicode-bidi:embed;
@@ -478,7 +480,7 @@ h5, p.MsoHeading5 {
   margin-bottom: 6.0pt;
   page-break-after: avoid;
   font-weight: bold;
-  direction:rtl;
+  direction:ltr;
   text-align:justify;
   mso-bidi-language:FA;
   unicode-bidi:embed;
@@ -498,7 +500,7 @@ h6, p.MsoHeading6 {
   margin-bottom: 6.0pt;
   page-break-after: avoid;
   font-weight: bold;
-  direction:rtl;
+  direction:ltr;
   text-align:justify;
   mso-bidi-language:FA;
   unicode-bidi:embed;
@@ -539,19 +541,19 @@ p.MsoQuote, li.MsoQuote, div.MsoQuote {
   mso-style-next:Normal;
   margin-top: 4pt;
   margin-bottom: 6pt;
-  margin-right: 14.15pt;
-  margin-left: 0cm;
+  margin-left: 14.15pt;
+  margin-right: 0cm;
   border: none;
-  border-right: solid #1F6F5C 3.5pt;
-  border-left: solid #F6F9F8 .25pt;
+  border-left: solid #1F6F5C 3.5pt;
+  border-right: solid #F6F9F8 .25pt;
   padding-top: 2pt;
   padding-bottom: 2pt;
-  padding-right: 12pt;
   padding-left: 12pt;
+  padding-right: 12pt;
   background: #F6F9F8;
   color: #4A4A4A;
   font-style: italic;
-  direction:rtl;
+  direction:ltr;
   text-align:justify;
   mso-bidi-language:FA;
   unicode-bidi:embed;
@@ -570,19 +572,19 @@ p.MsoQuote, li.MsoQuote, div.MsoQuote {
 blockquote {
   margin-top: 4pt;
   margin-bottom: 6pt;
-  margin-right: 14.15pt;
-  margin-left: 0cm;
+  margin-left: 14.15pt;
+  margin-right: 0cm;
   border: none;
-  border-right: solid #1F6F5C 3.5pt;
-  border-left: solid #F6F9F8 .25pt;
+  border-left: solid #1F6F5C 3.5pt;
+  border-right: solid #F6F9F8 .25pt;
   padding-top: 2pt;
   padding-bottom: 2pt;
-  padding-right: 12pt;
   padding-left: 12pt;
+  padding-right: 12pt;
   background: #F6F9F8;
   color: #4A4A4A;
   font-style: italic;
-  direction:rtl;
+  direction:ltr;
   text-align:justify;
   mso-bidi-language:FA;
   unicode-bidi:embed;
@@ -609,10 +611,10 @@ pre, code {
   text-align: left;
   unicode-bidi: embed;
   mso-bidi-language:FA;
-  font-family:"DejaVu Sans Mono", monospace;
-  mso-ascii-font-family:"DejaVu Sans Mono";
-  mso-hansi-font-family:"DejaVu Sans Mono";
-  mso-bidi-font-family:"Vazirmatn";
+  font-family:"Vazir Code Hack", monospace;
+  mso-ascii-font-family:"Vazir Code Hack";
+  mso-hansi-font-family:"Vazir Code Hack";
+  mso-bidi-font-family:"Vazir Code Hack";
   font-size:10.0pt;
   mso-bidi-font-size:10.0pt;
   margin-top:0pt;

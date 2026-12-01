@@ -76,6 +76,10 @@ two pages. There is no marker of its own (`BidiCore.coverOf`).
 
 A table of contents opens the body, after the cover, and its page numbers follow the restarted numbering.
 
+The section break sits in a paragraph after the cover's last table, as small as Word allows (no spacing, an exact 1pt
+line, a 1pt mark). A cover that fills its page completely may still push it to a new page: keep the cover within its
+page, with a little room to spare.
+
 ## Settings and the library
 
 | Settings → App → Markdown | Library option | Default | Off |

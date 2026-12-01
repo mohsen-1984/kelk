@@ -172,7 +172,7 @@
       </w:tr>
     </w:tbl>
     <w:p>
-      <w:pPr><w:sectPr><w:pgSz w:w="11906" w:h="16838" w:orient="portrait"/><w:pgMar w:top="850" w:right="850" w:bottom="850" w:left="850" w:header="397" w:footer="397" w:gutter="0"/><w:pgNumType/><w:bidi/><w:docGrid w:linePitch="360"/></w:sectPr></w:pPr>
+      <w:pPr><w:spacing w:after="0" w:before="0" w:line="20" w:lineRule="exact"/><w:rPr><w:sz w:val="2"/><w:szCs w:val="2"/></w:rPr><w:sectPr><w:pgSz w:w="11906" w:h="16838" w:orient="portrait"/><w:pgMar w:top="850" w:right="850" w:bottom="850" w:left="850" w:header="397" w:footer="397" w:gutter="0"/><w:pgNumType/><w:bidi/><w:docGrid w:linePitch="360"/></w:sectPr></w:pPr>
     </w:p>
     <w:p>
       <w:pPr><w:pStyle w:val="Heading1"/><w:bidi/></w:pPr>
@@ -265,6 +265,6 @@
 </w:settings>
 
 <!-- ===== word/styles.xml ===== -->
-<!-- shared: _shared/9c53780a45ed.txt -->
+<!-- shared: _shared/5cd55d2793c0.txt -->
 <!-- ===== word/media/image1.png ===== -->
 [raster png 288×288]
