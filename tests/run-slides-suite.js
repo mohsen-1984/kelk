@@ -1,12 +1,13 @@
 /**
  * Run tests/slides-suite.html headless (Node + Playwright) and print each case's result.
- *   node tests/run-slides-suite.js        exit code 1 when a case fails
+ *   node tests/run-slides-suite.js        exit code 1 when a case fails (CI: the builders check)
+ *   CHROME=/path/to/chrome node …         another Chromium than Playwright's own
  */
 const path = require('path');
 let chromium;
 try { ({ chromium } = require('playwright')); } catch (e) { ({ chromium } = require('/opt/npm-tools/node_modules/playwright')); }
 (async () => {
-    const browser = await chromium.launch({ args: ['--allow-file-access-from-files'] });
+    const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--allow-file-access-from-files'] });
     const page = await browser.newPage({ viewport: { width: 1400, height: 900 } });
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));

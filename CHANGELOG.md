@@ -5,6 +5,10 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ## [Unreleased]
 
+### Changed
+
+- **The slides suite runs in CI** (the *builders* check): the PowerPoint output had no automatic check.
+
 ## [3.8.0] — 2026-12-01
 
 Designed tables, page breaks and a cover — HTML inside the Markdown, the same in the preview and every export. The
