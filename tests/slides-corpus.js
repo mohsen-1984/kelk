@@ -47,7 +47,8 @@ var SLIDES_CORPUS = [
             footers: [false, true, false, true], numbers: [false, true, true, false], preview: ['Garden club', 'Internal'] }
     },
     // a soft plate behind the logo where its outer edge does not stand out (3.9.0): under 4.5:1 against what is under it
-    // on that slide; never recolored, never for a logo on a tile of its own. A dark blue logo: a plate on the dark title
+    // on that slide; a light plate on a dark area, a dark one on a light area, when it stands out from the slide and keeps
+    // 85% of the logo's contrast; never recolored, never for a logo on a tile of its own. A dark blue logo: a plate on the dark title
     // slide only
     {
         name: 'logo-plate-dark-title',
@@ -55,11 +56,11 @@ var SLIDES_CORPUS = [
         expect: { noWarn: true, plates: 1 }
     },
     {
-        // a mid green logo (#2F8F34): 3.3:1 on the dark title slide, 4.2:1 on white; neither plate, blended over the
-        // slide, does better (light: 3.0:1, dark: no better on white) — no plate
+        // a mid green logo (#2F8F34), the polarity rule: 3.3:1 on the dark title slide → a light plate (3.0:1 on it,
+        // over 85% of 3.3, and the hues part); 4.2:1 on white → no plate (a dark one would give 2.6:1, under 85%)
         name: 'logo-plate-mid-green',
         md: '---\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj48cGF0aCBkPSJNNDAgNCBDNjQgMjAgNzAgNTIgNDAgNzYgQzEwIDUyIDE2IDIwIDQwIDR6IiBmaWxsPSIjMkY4RjM0Ii8+PC9zdmc+\n---\n\n# Plates\n\n## One\n\n- a\n- b\n\n## Two\n\n- c\n',
-        expect: { noWarn: true, plates: 0 }
+        expect: { noWarn: true, plates: 1, layoutXml: ['name="Logo plate"(?:(?!</p:sp>)[\\s\\S])*<a:srgbClr val="F1F6F4"><a:alpha val="88000"/></a:srgbClr>'] }
     },
     {
         // a dark blue logo on a dark theme: a plate on every slide

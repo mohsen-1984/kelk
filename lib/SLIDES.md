@@ -131,7 +131,9 @@ otherwise from the text, BidiCore), `theme`, `primary` / `accent` (`#RRGGBB`), `
 closing slides), `logo` (a picture: on the title, section and closing slides, and at the end of every
 title row, as a letterhead; `logo` names the page's logo — in Kelk the one in Settings; one that cannot be read
 falls back to the page's logo with a warning; never recolored: a soft plate goes behind it on a slide where its
-outer edge stands out less than 4.5:1 from what is under it, never for a logo on an opaque tile of its own; kept as
+outer edge stands out less than 4.5:1 from what is under it — light on a dark area, dark on a light one, the theme's
+light or dark color at 88%, placed when it stands out from the slide (3:1) and keeps at least 85% of the logo's
+contrast there; never for a logo on an opaque tile of its own; kept as
 SVG in the .pptx, with a small PNG for programs without SVG), `classification` (a small badge — «Internal», «محرمانه» — on every slide),
 `contact` (a line on the closing slide), `bullet` (`•` `○` `▪` `❖` `➢` `✓` `❑` `–`, or disc, circle, square,
 diamond, arrow, check, box, dash) and `decoration` (`steps` | `bar` | `none`: the mark beside the titles and

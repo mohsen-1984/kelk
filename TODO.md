@@ -295,7 +295,9 @@ the deck's content → the logo and the slide master → release). Decided:
   a soft plate behind it where its outer edge (its silhouette, not its average color) gives it less than 4.5:1
   against what is under it on that slide (`bg=dark` slides included), never for a logo with an opaque background of
   its own; the theme's light or dark color, 85–90% opaque, rounded, about 12% padding, the rule computed with the
-  plate's blended color (2026-12-01). Kept as SVG (svgBlip) with a small PNG fallback; Lucide icons the same.
+  plate's blended color (2026-12-01). Polarity (the owner's choice, 2026-12-01): a light plate on dark areas, a dark
+  plate on light ones, placed when the logo's edge is under 4.5:1, the plate stands out from the slide and it keeps at
+  least 85% of the logo's contrast. Kept as SVG (svgBlip) with a small PNG fallback; Lucide icons the same.
 - **The slide master**: the logo and the classification badge as layout graphics; the footer and the slide number as
   real `ftr` / `sldNum` placeholders (Insert → Header & Footer works). One model for the preview and the file;
   `slide: footer=off` / `number=off` keep working. One media part for the logo in every layout; the shapes named
