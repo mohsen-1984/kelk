@@ -44,12 +44,20 @@ var SLIDES_CORPUS = [
             masterXml: ['<p:ph type="ftr" sz="quarter" idx="3"/>', '<p:ph type="sldNum" sz="quarter" idx="4"/>', '<p:hf hdr="0" dt="0"/>'],
             footers: [false, true, false, true], numbers: [false, true, true, false], preview: ['Garden club', 'Internal'] }
     },
-    // a light plate behind the logo where it does not stand out (3.9.0): under 4.5:1 against what is under it on that
-    // slide; never recolored. A green logo: a plate on the dark title slide only (white slides: a plate would not help)
+    // a soft plate behind the logo where its outer edge does not stand out (3.9.0): under 4.5:1 against what is under it
+    // on that slide; never recolored, never for a logo on a tile of its own. A dark blue logo: a plate on the dark title
+    // slide only
     {
         name: 'logo-plate-dark-title',
-        md: '---\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCAxMjAgNjAiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iNjAiIHJ4PSIxMiIgZmlsbD0iIzJGOEYzNCIvPjwvc3ZnPg==\n---\n\n# Plates\n\n## One\n\n- a\n- b\n\n## Two\n\n- c\n',
+        md: '---\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj48cGF0aCBkPSJNNDAgNCBDNjQgMjAgNzAgNTIgNDAgNzYgQzEwIDUyIDE2IDIwIDQwIDR6IiBmaWxsPSIjMUY0RTk5Ii8+PC9zdmc+\n---\n\n# Plates\n\n## One\n\n- a\n- b\n\n## Two\n\n- c\n',
         expect: { noWarn: true, plates: 1 }
+    },
+    {
+        // a mid green logo (#2F8F34): 3.3:1 on the dark title slide, 4.2:1 on white; neither plate, blended over the
+        // slide, does better (light: 3.0:1, dark: no better on white) — no plate
+        name: 'logo-plate-mid-green',
+        md: '---\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj48cGF0aCBkPSJNNDAgNCBDNjQgMjAgNzAgNTIgNDAgNzYgQzEwIDUyIDE2IDIwIDQwIDR6IiBmaWxsPSIjMkY4RjM0Ii8+PC9zdmc+\n---\n\n# Plates\n\n## One\n\n- a\n- b\n\n## Two\n\n- c\n',
+        expect: { noWarn: true, plates: 0 }
     },
     {
         // a dark blue logo on a dark theme: a plate on every slide
@@ -62,7 +70,13 @@ var SLIDES_CORPUS = [
         // a near-white logo on white slides: a dark plate there; none on the dark title slide
         name: 'logo-plate-light-logo',
         md: '---\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj48Y2lyY2xlIGN4PSI0MCIgY3k9IjQwIiByPSIzNiIgZmlsbD0iI0Y0RjRGNCIvPjwvc3ZnPg==\n---\n\n# Plates\n\n## One\n\n- a\n- b\n\n## Two\n\n- c\n',
-        expect: { noWarn: true, plates: 2, layoutXml: ['<a:srgbClr val="1F2937"/>'] }
+        expect: { noWarn: true, plates: 2, layoutXml: ['<a:srgbClr val="17322B"><a:alpha val="88000"/></a:srgbClr>'] }
+    },
+    {
+        // a logo on an opaque tile of its own (white, the drawing inside): never a plate, on white or dark slides
+        name: 'logo-tile-never',
+        md: '---\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDMyIDMyIj48cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI2IiBmaWxsPSIjZmZmZmZmIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNCA0KSByb3RhdGUoNDAgMTIgMTIpIj48cGF0aCBkPSJNNy40IDIuMmg5LjJ2NS42YzAgMS42LS43IDIuOC0xLjUgNC4xTDEyIDIxLjhsLTMuMS05LjljLS44LTEuMy0xLjUtMi41LTEuNS00LjF6IiBmaWxsPSIjMWY2ZjVjIi8+PC9nPjwvc3ZnPg==\n---\n\n# Plates\n\n## One\n\n- a\n- b\n\n## Two\n\n- c\n',
+        expect: { noWarn: true, plates: 0 }
     },
     // which logo (3.9.0, slides.logoFrom): the deck's (logo:), else the page's (logoSrc, Kelk: the logo in Settings);
     // a deck logo that cannot be read falls back to the page's, with a warning

@@ -28,9 +28,9 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   one in Settings; the deck's own only; or none. `logo: logo` in the front matter names the logo in Settings; a deck
   logo that cannot be read (a file name such as logo.svg) falls back to the one in Settings, with a warning. «No logo»
   moved here from «Where the logo goes».
-- **A light plate behind the logo** where it does not stand out: when its color against what is under it on that slide
-  is below 4.5:1 (a green logo on a dark title slide). The logo is never recolored; the plate is white, or near black
-  for a logo too light for white.
+- **A soft plate behind the logo** where its outer edge stands out less than 4.5:1 from what is under it on that slide;
+  never for a logo on an opaque tile of its own. The plate is the theme's light or dark color, 88% opaque, rounded.
+  The logo is never recolored.
 - **A real slide master.** The logo (with its plate) and the classification badge are the layouts' graphics, not
   copies on every slide: change one, every slide follows. Footer and slide number are real placeholders, so Insert →
   Header & Footer turns them on and off; `slide: footer=off` and `number=off` still leave a slide without them.
