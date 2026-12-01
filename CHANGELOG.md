@@ -28,6 +28,9 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   one in Settings; the deck's own only; or none. `logo: logo` in the front matter names the logo in Settings; a deck
   logo that cannot be read (a file name such as logo.svg) falls back to the one in Settings, with a warning. «No logo»
   moved here from «Where the logo goes».
+- **A light plate behind the logo** where it does not stand out: when its color against what is under it on that slide
+  is below 4.5:1 (a green logo on a dark title slide). The logo is never recolored; the plate is white, or near black
+  for a logo too light for white.
 
 ### Changed
 

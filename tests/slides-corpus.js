@@ -19,12 +19,33 @@
  *   mediaMax     at most this many pictures in ppt/media/
  *   svg          true: SVG pictures (svgBlip) are in the file; false: none
  *   pngMaxKB     no PNG in ppt/media/ is larger than this many KB
+ *   plates       the number of plates behind a logo (all slides)
  *   logo         a piece of the logo's source that every logo shape has; false: no logo at all
  */
 /** A second logo (the page's: Kelk's logo in Settings), for the logo cases. */
 var LOGO_B = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj48Y2lyY2xlIGN4PSI0MCIgY3k9IjQwIiByPSIzNiIgZmlsbD0iIzFGNEU5OSIvPjwvc3ZnPg==';
 
 var SLIDES_CORPUS = [
+    // a light plate behind the logo where it does not stand out (3.9.0): under 4.5:1 against what is under it on that
+    // slide; never recolored. A green logo: a plate on the dark title slide only (white slides: a plate would not help)
+    {
+        name: 'logo-plate-dark-title',
+        md: '---\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCAxMjAgNjAiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iNjAiIHJ4PSIxMiIgZmlsbD0iIzJGOEYzNCIvPjwvc3ZnPg==\n---\n\n# Plates\n\n## One\n\n- a\n- b\n\n## Two\n\n- c\n',
+        expect: { noWarn: true, plates: 1 }
+    },
+    {
+        // a dark blue logo on a dark theme: a plate on every slide
+        name: 'logo-plate-dark-theme',
+        md: '# Plates\n\n## One\n\n- a\n- b\n\n## Two\n\n- c\n',
+        config: { slides: { theme: 'tech-dark', logoSrc: LOGO_B } },
+        expect: { noWarn: true, plates: 3 }
+    },
+    {
+        // a near-white logo on white slides: a dark plate there; none on the dark title slide
+        name: 'logo-plate-light-logo',
+        md: '---\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj48Y2lyY2xlIGN4PSI0MCIgY3k9IjQwIiByPSIzNiIgZmlsbD0iI0Y0RjRGNCIvPjwvc3ZnPg==\n---\n\n# Plates\n\n## One\n\n- a\n- b\n\n## Two\n\n- c\n',
+        expect: { noWarn: true, plates: 2, xml: ['<a:srgbClr val="1F2937"/>'] }
+    },
     // which logo (3.9.0, slides.logoFrom): the deck's (logo:), else the page's (logoSrc, Kelk: the logo in Settings);
     // a deck logo that cannot be read falls back to the page's, with a warning
     {
