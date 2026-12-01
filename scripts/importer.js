@@ -329,7 +329,7 @@
         sniff: function (text, html) {
             return !!text && (SNIFF_ESC.test(text) || SNIFF_FENCE.test(text) || (!!html && SNIFF_MD.test(text)));
         },
-        /** A paste's text read, repaired and put in at the cursor, with its message → the text put in. */
+        /** A paste's text read, repaired and put in at the cursor, with its message → { md, repaired }. */
         paste: async function (text, html, rich) {
             return (await K.libs.need('incoming')).paste(text, html, rich, function (h) { return importer().fromHtml(h).markdown; });
         }
@@ -456,7 +456,7 @@
                 K.editor.insert(md);
             } else K.editor.set(md, name);
             K.editor.markConverted(parts.some(function (p) { return p.converted; }));
-            setTimeout(function () { if (K.slides) K.slides.checkIncoming(null, true); }, 0);   // after the import's report: the view's check
+            setTimeout(function () { if (K.slides) K.slides.checkIncoming(null, true, fixes.length > 0); }, 0);   // after the import's report: the view's check
             K.ui.toast(parts.length > 1 ? K.i18n.t('loadedN', parts.length) : K.i18n.t('loaded', name));
             if (fixes.length) K.ui.toast(window.KelkIncoming.message(fixes), 'info', 7000);
             // a PDF's report, and any file's information (an empty report beside it): nothing to show, no panel
@@ -506,7 +506,10 @@
          */
         fromClipboardButton: async function (o) {
             const replace = !!(o && o.replace);
-            const clear = function () { if (replace) { K.names.reset(); K.editor.set('', ''); K.editor.markConverted(false); } };
+            const clear = function () {
+                if (replace) { K.names.reset(); K.editor.set('', ''); K.editor.markConverted(false); }
+                else if (!K.editor.value().trim()) K.$('#editor').select();      // only blanks: the paste takes their place
+            };
             const coarse = window.matchMedia && matchMedia('(pointer: coarse)').matches;
             const blocked = function () {
                 K.$('#editor').focus();
@@ -539,6 +542,7 @@
             let pasted = text;
             // a whole text (3.9.0): Clear & paste, or a paste into an empty editor — only such a paste may switch the view
             const whole = replace || !K.editor.value().trim();
+            let repaired = false;
             // the Excel view: CSV or tab-separated text becomes a heading and a table (scripts/sheets.js)
             const sh = K.slides && K.slides.view() === 'excel' && window.KelkSheets;
             if (sh && text && !/<table/i.test(html || '') && sh.looksLikeCsv(text)) { clear(); sh.pasteCsv(text); return; }
@@ -548,7 +552,8 @@
                     // text that may need repair (3.9.0; scripts/incoming.js): the text as it came one Undo away
                     await K.libs.need('incoming');
                     clear();
-                    pasted = await K.incoming.paste(text, html, rich);
+                    const r = await K.incoming.paste(text, html, rich);
+                    pasted = r.md; repaired = r.repaired;
                 } else if (rich) {
                     const md = importer().fromHtml(html).markdown;
                     // the Excel view: a table without a heading (cells copied from Excel) gets one (scripts/sheets.js)
@@ -571,7 +576,7 @@
             } catch (e) {
                 K.ui.toast(K.i18n.t('failed', e.message), 'error');
             }
-            if ((html || text) && K.slides) K.slides.checkIncoming(pasted, whole);      // a whole text: the view's check; Excel: the summary
+            if ((html || text) && K.slides) K.slides.checkIncoming(pasted, whole, repaired);   // a whole text: the view's check; Excel: the summary
         }
     };
 })(window.Kelk = window.Kelk || {});

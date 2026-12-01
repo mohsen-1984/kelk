@@ -93,9 +93,10 @@
          * After a paste or an import (scripts/slidecheck.js). Only a whole text coming in — an import, Clear & paste, a
          * paste into an empty editor or over all of it — may switch the view (3.9.0): in Slides, a text plainly not in
          * slide format goes to the document; in the document or Excel view, a deck with strong signs goes to Slides
-         * (DECK below, then the check's own rule). A fragment never switches. pasted: the text pasted (an import: null).
+         * (DECK below, then the check's own rule). A fragment never switches. pasted: the text pasted (an import: null);
+         * repaired: the text as it came is one Undo step back (the message's Undo goes back to it, in the view before).
          */
-        checkIncoming: function (pasted, whole) {
+        checkIncoming: function (pasted, whole, repaired) {
             const self = this;
             const summary = function () {
                 // the Excel view: a paste that holds a table → the sheets' summary (typing and other edits: nothing)
@@ -103,7 +104,7 @@
             };
             if (whole && this.active()) { K.libs.need('slidecheck').then(function (sc) { return sc.incoming(); }).catch(function () {}); return; }
             if (whole && !this.active() && DECK.some(function (re) { return re.test(K.editor.value()); })) {
-                K.libs.need('slidecheck').then(function (sc) { return sc.toSlides(); }).then(function (to) { if (!to) summary(); }, summary);
+                K.libs.need('slidecheck').then(function (sc) { return sc.toSlides(repaired); }).then(function (to) { if (!to) summary(); }, summary);
                 return;
             }
             if (!this.active()) summary();

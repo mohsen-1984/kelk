@@ -10,7 +10,8 @@
  *   KelkIncoming.message(fixes)          (in the page) the words that say what was repaired
  *   KelkIncoming.paste(text, html, rich, convert)   (in the page) a paste's text — the plain text, or the HTML read by
  *                                          convert (Kelk's rich paste) — repaired and put in at the cursor: the text as it
- *                                          came first, then the repair, one Undo apart; the message → the text put in
+ *                                          came first, then the repair, one Undo apart; the message → { md: the text put
+ *                                          in, repaired: whether a repair step followed the text as it came }
  *   KelkIncoming.STRINGS                 its words (in_*), fa / en / ar: added to Kelk.i18n's tables when it loads
  *
  * Over-escaped Markdown: a program that turns its rendered view back into Markdown escapes every character that
@@ -238,7 +239,7 @@
         const msg = message(fixes.concat(r.fixes));
         if (msg) K.ui.toast(msg, 'info', 7000);
         else if (converted) K.ui.toast(K.i18n.t('imported'));
-        return md;
+        return { md: md, repaired: md !== raw };
     }
 
     // in the page: its words join Kelk.i18n's tables

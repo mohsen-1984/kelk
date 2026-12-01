@@ -183,6 +183,7 @@
                 const html = dt ? dt.getData('text/html') || '' : '';
                 // a whole text (3.9.0): into an empty editor or over all of it — only such a paste may switch the view
                 const whole = !area.value.trim() || (area.selectionStart === 0 && area.selectionEnd === area.value.length);
+                if (whole && !area.value.trim()) area.select();      // only blanks: the paste takes their place (a deck's front matter stays first)
                 // the Excel view: CSV or tab-separated text (not Excel's own cells, which come as an HTML table)
                 // becomes a heading and a table, like a CSV import (scripts/sheets.js); Shift pastes it as it is
                 const sh = !shift && K.slides && K.slides.view() === 'excel' && window.KelkSheets;
@@ -196,7 +197,7 @@
                 const rich = !shift && !!K.store.getUi('importer.richPaste') && !!html && MarkdownImporter.isRich(html);
                 if (!shift && K.incoming.sniff(pasted, rich ? html : '')) {
                     e.preventDefault();
-                    K.incoming.paste(pasted, html, rich).then(function (md) { if (K.slides) K.slides.checkIncoming(md, whole); },
+                    K.incoming.paste(pasted, html, rich).then(function (r) { if (K.slides) K.slides.checkIncoming(r.md, whole, r.repaired); },
                         function (err) { console.error(err); K.editor.insert(pasted); });
                     return;
                 }
@@ -279,6 +280,9 @@
         },
 
         value: function () { return area ? area.value : ''; },
+
+        /** The text's place in its history (typing in progress closes first): a later undo or redo changes it. */
+        step: function () { if (history.timer) record(); return history.at; },
 
         /** The document on screen (a number): a whole-text replacement starts a new one, undo / redo return to theirs. */
         doc: function () { return docId; },

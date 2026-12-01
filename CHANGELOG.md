@@ -14,7 +14,8 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   the Markdown is pasted. A message says what was repaired; Undo gives the text as it came.
 - **A deck coming in opens in Slides.** In the document or Excel view, a whole text with a deck's signs (a front-matter
   key only slides read, such as theme or presenter, or a layout or chart comment), at least three short `##` slides
-  and the slide check passing switches to Slides, with a message and Undo.
+  and the slide check passing switches to Slides, with a message. Its Undo goes back to the view the text came into
+  and, when the text was repaired, to the text as it came; Ctrl+Z alone undoes the text and leaves the view.
 
 ### Changed
 
@@ -28,6 +29,7 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 - **Ctrl+Z and Ctrl+Y work wherever the focus is**, not only inside the editor (older than 3.9.0): after a click on a
   message, a button or the preview, they did nothing when Kelk itself had put the text in (a rich paste, an import).
   A field of its own, such as a setting, keeps the browser's undo.
+- **A paste into an editor holding only blank lines** takes their place, so a deck's front matter stays first.
 
 ## [3.8.0] — 2026-12-01
 

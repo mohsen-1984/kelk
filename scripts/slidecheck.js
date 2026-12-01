@@ -16,8 +16,10 @@
  *   KelkSlideCheck.incoming()            (in the page) after a paste or an import in the Slides view: a text plainly not
  *       in slide format switches the view to the document, with the same report (a toast instead when an import's
  *       report is on screen). Editing never switches the view.
- *   KelkSlideCheck.toSlides()            (in the page) after a whole text came in, in the document or Excel view: a
- *       deckLike text switches to Slides, with a message and Undo (back to the view it came from); → true when it did.
+ *   KelkSlideCheck.toSlides(repaired)    (in the page) after a whole text came in, in the document or Excel view: a
+ *       deckLike text switches to Slides, with a message and Undo — back to the view it came from and, when the text
+ *       was repaired on its way in (and not changed since), to the text as it came; → true when it did. Ctrl+Z alone
+ *       undoes the text only: the view stays, and a PPTX export's check catches a text no longer in slide format.
  *   KelkSlideCheck.beforeExport(anyway)  (in the page) before a PPTX export: true when the text fits; else the same
  *       report, with «Export anyway» (anyway), and false.
  *   KelkSlideCheck.STRINGS               its words (sc_*), fa / en / ar: added to Kelk.i18n's tables when it loads,
@@ -215,14 +217,19 @@
         show(res, function () { K.slides.setView('slides', true); }, 'switched');
     }
 
-    async function toSlides() {
+    async function toSlides(repaired) {
         const K = root.Kelk;
         if (K.slides.active()) return false;
         const md = await screenText(K);
         if (md == null || !deckLike(md) || K.slides.active()) return false;
         const from = K.slides.view();
         await K.slides.setView('slides', true);
-        K.ui.toast(K.i18n.t('sc_toSlides'), 'info', 8000, { label: K.i18n.t('undo'), run: function () { K.slides.setView(from, true); } });
+        // the message's Undo: back to the view the text came into and, when the text was repaired on its way in and is
+        // still as it was put in, back to the text as it came (one step of the text's history) — no report either way
+        const at = K.editor.step();
+        K.ui.toast(K.i18n.t('sc_toSlides'), 'info', 8000, { label: K.i18n.t('undo'), run: function () {
+            return K.slides.setView(from, true).then(function () { if (repaired && K.editor.step() === at) K.editor.undo(); });
+        } });
         return true;
     }
 

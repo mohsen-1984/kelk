@@ -7,7 +7,8 @@
 #      a difference prints a unified diff and fails the job; `--update` rewrites them locally)
 #   4. the MarkdownImporter unit tests (tests/unit/markdown-importer.test.js; npm test also runs them in tooling.yml)
 #   5. the slides suite (tests/run-slides-suite.js: tests/slides-suite.html headless, every PptxBuilder case) and the
-#      app's handling of text coming in (tests/run-incoming.js: repairs, and which view a text opens in)
+#      app's handling of text coming in (tests/run-incoming.js: repairs, views and Undo, with real keys and clicks, in
+#      Chromium, Firefox and Edge, from file:// and from http://localhost)
 # A workflow of its own, not a job in pdf-lab.yml (that one runs only when the lab's paths change) and not in
 # tooling.yml (no browser or LibreOffice there): every change can move a builder's output.
 #
@@ -16,8 +17,8 @@
 # the actual snapshots; all checks run even when another fails (!cancelled()), and each fails the job.
 #
 # Pinned tools. npm ci installs package-lock.json's versions (Playwright 1.64.1 → Chromium 156, jszip, jsdom);
-# Playwright's Chromium is cached on the lockfile's version. The apt packages are pinned to exact ubuntu-24.04
-# (noble-updates) versions, checked after the install:
+# Playwright's Chromium and Firefox are cached on the lockfile's version (Edge, Microsoft's package, is installed each
+# run). The apt packages are pinned to exact ubuntu-24.04 (noble-updates) versions, checked after the install:
 #   libxml2-utils            2.9.14+dfsg-1.3ubuntu3.10      (xmllint; libxml2 2.9.14)
 #   libreoffice-writer-nogui 4:24.2.7-0ubuntu0.24.04.7      (soffice, LibreOffice 24.2.7)
 # Ubuntu keeps only the newest version of a package in noble-updates: when a security update replaces one, the
@@ -93,7 +94,8 @@ jobs:
             xmllint --version
             soffice --version
             npm ci                                          # package-lock.json's versions into ./node_modules
-            npx playwright install --with-deps chromium     # the browser from the cache when it hit; its apt deps every run
+            npx playwright install --with-deps chromium firefox   # from the cache when it hit; their apt deps every run
+            npx playwright install --with-deps msedge       # Edge (Microsoft's package): text coming in is checked in it too
           } 2>&1 | tee "$RUNNER_TEMP/logs/tools.log"
 
       - name: Builder suite (roundtrip.js — four builders, preview parity, PDF round trip)
@@ -116,9 +118,17 @@ jobs:
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: node tests/run-slides-suite.js 2>&1 | tee "$RUNNER_TEMP/logs/slides-suite.log"
 
-      - name: Text coming in (tests/run-incoming.js — repairs and views, in the app)
+      - name: Text coming in, Chromium (tests/run-incoming.js — from file:// and http://localhost)
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
-        run: node tests/run-incoming.js 2>&1 | tee "$RUNNER_TEMP/logs/incoming.log"
+        run: node tests/run-incoming.js 2>&1 | tee "$RUNNER_TEMP/logs/incoming-chromium.log"
+
+      - name: Text coming in, Firefox
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: BROWSER=firefox node tests/run-incoming.js 2>&1 | tee "$RUNNER_TEMP/logs/incoming-firefox.log"
+
+      - name: Text coming in, Edge
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: BROWSER=msedge node tests/run-incoming.js 2>&1 | tee "$RUNNER_TEMP/logs/incoming-msedge.log"
 
       - name: The designed cover's files, to open by eye (tests/golden/files.js — DOCX, DOC, PDF, HTML)
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
