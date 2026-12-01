@@ -117,6 +117,10 @@ async function runCase(c) {
         if (got !== t) pp.push('title ' + (i + 1) + ' “' + got + '”');
     });
     (E.runs || []).forEach(function (r) { if (all.indexOf('<a:t>' + r + '</a:t>') < 0) pp.push('no run “' + r + '”'); });
+    if (E.oneParaCells) {
+        const two = (all.match(/<a:tc[ >][\s\S]*?<\/a:tc>/g) || []).filter(function (tc) { return (tc.match(/<a:p>/g) || []).length !== 1; }).length;
+        if (two) pp.push(two + ' table cells with more than one paragraph');
+    }
     if (E.notesRtl) {
         const nx = await Promise.all(notesFiles.map(function (f) { return zip.file(f).async('string'); }));
         if (!nx.some(function (x) { return /<a:pPr algn="r" rtl="1"\/>/.test(x); })) pp.push('notes not right to left');

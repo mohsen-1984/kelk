@@ -30,6 +30,10 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   message, a button or the preview, they did nothing when Kelk itself had put the text in (a rich paste, an import).
   A field of its own, such as a setting, keeps the browser's undo.
 - **A paste into an editor holding only blank lines** takes their place, so a deck's front matter stays first.
+- **Persian and English in a PowerPoint table cell** stay one paragraph. PptxGenJS started a new paragraph at each run
+  whose alignment differed from the one before, so a cell's English part («… — Data Silo», «(Decision) …») became a
+  left-to-right paragraph of its own: a line break before the English and brackets on the wrong side. Every run of a
+  cell now carries its paragraph's alignment. The preview was already right.
 
 ## [3.8.0] — 2026-12-01
 

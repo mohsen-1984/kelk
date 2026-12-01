@@ -13,8 +13,19 @@
  *   titles       slide titles in order (in title placeholders)
  *   runs         strings that must be whole runs (<a:t>…</a:t>): the script pieces of BiDi text
  *   notesRtl     true: the speaker notes have a right-to-left paragraph
+ *   oneParaCells true: every table cell holds one paragraph (its text has no line break of its own)
  */
 var SLIDES_CORPUS = [
+    {
+        // Persian and English mixed (3.9.0): Latin terms in brackets, «فارسی — English» cells, digits after Latin, a list
+        // mixing labeled and plain items. A cell's English part was a paragraph of its own (PptxGenJS split a cell at a
+        // change of a run's alignment) and a plain list lost the « — » between label and detail.
+        name: 'mixed-fa',
+        md: "---\ntitle: فارسی و انگلیسی در اسلاید\ndir: rtl\n---\n\n# فارسی و انگلیسی در اسلاید\n\nنمونه‌های ما برای جهت متن — Bidi cases\n\n## پرانتز در جمله\n\nسامانهٔ مدیریت فرایند (Business Process Management) در سازمان مستقر شد.\n\n(BPMS) سامانهٔ فرایندها در آغاز سطر.\n\nسامانهٔ فرایندها در پایان سطر (BPMS)\n\nدو اصطلاح (Data Lake) و (Data Warehouse) در یک سطر.\n\n## پرانتز در فهرست\n\n- **حاکمیت داده** — مالکیت (Ownership) و کیفیت (Quality)\n- **هوش تجاری** — ابزار خودخدمت (Self-service BI)\n- سطر ساده با (API) در میان\n\n## ارقام پس از لاتین\n\n- نسخهٔ Windows 11 روی 40 رایانه نصب شد\n- مدل GPT-4o و Claude 3.5 در آزمون\n- استاندارد ISO 27001:2022 در سال 1405\n- نسخهٔ 3.9.0 در ساعت 10:30 و 20% بیشتر\n\n## جدول دو ستونی\n\n| اصطلاح | معنا |\n|---|---|\n| جزیره داده — Data Silo | داده محصور در یک سامانه |\n| لایه معنایی — Semantic Layer | تعریف واحد هر شاخص |\n| شاخص کلیدی عملکرد — KPI | سنجه تحقق یک هدف |\n\n## جدول سه ستونی\n\n| جنبه | حاکمیت بر داده — Data Governance | حکمرانی با داده — Data-Driven Governance |\n|---|---|---|\n| پرسش | چه قاعده‌ای (Rule) حاکم است؟ | داده چگونه مبنای تصمیم (Decision) می‌شود؟ |\n| نمونه | **مالکیت** و Data Quality | شاخص KPI 2026 |\n\n## عنوانی با (Dashboard) در میان\n\nداشبورد «Data Lake» و \"Data Warehouse\" را نشان می‌دهد.\n",
+        expect: { dir: 'rtl', oneParaCells: true, noWarn: true,
+            runs: ['Business Process Management', 'Data Silo', 'Data-Driven Governance', 'Windows 11', 'ISO 27001:2022', 'Decision'],
+            text: ['جزیره داده — Data Silo', 'داده چگونه مبنای تصمیم (Decision) می‌شود؟'] }
+    },
     {
         name: 'bidi-pieces',
         md: '## ترکیب Mixed\n\n- در PowerPoint با «Edit Data» ویرایش می‌شود\n- هخامنشی (Achaemenid)، از سرزمین پارس\n- مدل GPT-3 در سال 2020 – با 175 میلیارد پارامتر\n- مدل‌های text-to-image و سال‌های 2012–2017 — یک خط تیرهٔ بلند\n\n<!-- یادداشت فارسی با English و عدد 42 — و خط تیره‌ها: a-b، 2012–2017. -->\n',
