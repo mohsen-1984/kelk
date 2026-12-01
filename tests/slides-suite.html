@@ -81,6 +81,16 @@ async function runCase(c) {
     (E.warn || []).forEach(function (w) { if (warns.indexOf(w) < 0) problems.push('no warning ' + w); });
     if (E.noWarn && warns.length) problems.push('warnings: ' + Array.from(new Set(warns)).join(', '));
     if (E.dir && model.dir !== E.dir) problems.push('dir ' + model.dir);
+    if (E.plates != null) {
+        const n = model.slides.reduce(function (a, s) { return a + s.shapes.filter(function (sh) { return sh.logoPlate; }).length; }, 0);
+        if (n !== E.plates) problems.push('logo plates ' + n + ' ≠ ' + E.plates);
+    }
+    if (E.logo !== undefined) {
+        const logos = [].concat.apply([], model.slides.map(function (s) { return s.shapes.filter(function (sh) { return sh.logo && sh.t === 'image'; }); }));
+        if (E.logo === false ? logos.length : !logos.length || logos.some(function (sh) { return String(sh.src).indexOf(E.logo) < 0; })) {
+            problems.push('logo: ' + (logos.length ? String(logos[0].src).slice(0, 60) : 'none'));
+        }
+    }
     if (E.aspect && model.aspect !== E.aspect) problems.push('aspect ' + model.aspect);
 
     // preview: drawn, then checked for overflowing text
@@ -128,6 +138,18 @@ async function runCase(c) {
         if (E.mediaOnce && new Set(sums).size !== sums.length) pp.push((sums.length - new Set(sums).size) + ' pictures stored twice');
         if (E.mediaMax != null && media.length > E.mediaMax) pp.push('pictures ' + media.length + ' > ' + E.mediaMax);
     }
+    if (E.svg != null) {
+        const svgs = files.filter(function (f) { return /^ppt\/media\/[^/]+\.svg$/.test(f); }).length;
+        const blips = (all.match(/<asvg:svgBlip /g) || []).length;
+        if (E.svg ? !svgs || !blips : svgs) pp.push('SVG pictures ' + svgs + ', svgBlip ' + blips);
+        if (E.svgMax != null && svgs > E.svgMax) pp.push('SVG pictures ' + svgs + ' > ' + E.svgMax);
+    }
+    if (E.pngMaxKB != null) {
+        const pngs = files.filter(function (f) { return /^ppt\/media\/[^/]+\.png$/.test(f); });
+        const sizes = await Promise.all(pngs.map(async function (f) { return (await zip.file(f).async('uint8array')).length; }));
+        const max = Math.max.apply(null, [0].concat(sizes));
+        if (max > E.pngMaxKB * 1024) pp.push('a PNG of ' + Math.round(max / 1024) + ' KB > ' + E.pngMaxKB + ' KB');
+    }
     if (E.oneParaCells) {
         const two = (all.match(/<a:tc[ >][\s\S]*?<\/a:tc>/g) || []).filter(function (tc) { return (tc.match(/<a:p>/g) || []).length !== 1; }).length;
         if (two) pp.push(two + ' table cells with more than one paragraph');
@@ -141,6 +163,15 @@ async function runCase(c) {
     const twoPpr = (all.match(/<a:p>[\s\S]*?<\/a:p>/g) || []).filter(function (p) { return (p.match(/<a:pPr\b/g) || []).length > 1; }).length;
     if (twoPpr) pp.push(twoPpr + ' paragraphs with two pPr');
     (E.xml || []).forEach(function (re) { if (!new RegExp(re).test(all)) pp.push('no XML /' + re + '/'); });
+    (E.footers || []).forEach(function (want, i) { if (/type="ftr"/.test(xml[i] || '') !== want) pp.push('slide ' + (i + 1) + (want ? ': no footer' : ': a footer')); });
+    (E.numbers || []).forEach(function (want, i) { if (/type="sldNum"/.test(xml[i] || '') !== want) pp.push('slide ' + (i + 1) + (want ? ': no number' : ': a number')); });
+    (E.noXml || []).forEach(function (re) { if (new RegExp(re).test(all)) pp.push('XML /' + re + '/'); });
+    if (E.layoutXml || E.masterXml) {
+        const lay = await Promise.all(files.filter(function (f) { return /^ppt\/slideLayouts\/slideLayout\d+\.xml$/.test(f); }).map(function (f) { return zip.file(f).async('string'); }));
+        const ms = await zip.file('ppt/slideMasters/slideMaster1.xml').async('string');
+        (E.layoutXml || []).forEach(function (re) { if (!new RegExp(re).test(lay.join('\n'))) pp.push('no layout XML /' + re + '/'); });
+        (E.masterXml || []).forEach(function (re) { if (!new RegExp(re).test(ms)) pp.push('no master XML /' + re + '/'); });
+    }
     if (E.eqs != null) { const n = (all.match(/<a14:m>/g) || []).length; if (n !== E.eqs) pp.push('equations ' + n + ' ≠ ' + E.eqs); }
     if (E.sections != null) {
         const pres = await zip.file('ppt/presentation.xml').async('string');

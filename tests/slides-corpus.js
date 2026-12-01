@@ -14,11 +14,104 @@
  *   runs         strings that must be whole runs (<a:t>…</a:t>): the script pieces of BiDi text
  *   notesRtl     true: the speaker notes have a right-to-left paragraph
  *   oneParaCells true: every table cell holds one paragraph (its text has no line break of its own)
+ *   noXml        regexes that must not match the slides' XML
+ *   layoutXml    regexes that must match the layouts' XML (all of them together)
+ *   masterXml    regexes that must match the slide master's XML
+ *   footers      per slide: whether it has the footer placeholder
+ *   numbers      per slide: whether it has the slide number placeholder
  *   preview      strings that must be in the preview's text
  *   mediaOnce    true: no two pictures in the file hold the same bytes
  *   mediaMax     at most this many pictures in ppt/media/
+ *   svg          true: SVG pictures (svgBlip) are in the file; false: none
+ *   svgMax       at most this many SVG pictures (one per drawing, wherever it is placed)
+ *   pngMaxKB     no PNG in ppt/media/ is larger than this many KB
+ *   plates       the number of plates behind a logo (all slides)
+ *   logo         a piece of the logo's source that every logo shape has; false: no logo at all
  */
+/** A second logo (the page's: Kelk's logo in Settings), for the logo cases. */
+var LOGO_B = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj48Y2lyY2xlIGN4PSI0MCIgY3k9IjQwIiByPSIzNiIgZmlsbD0iIzFGNEU5OSIvPjwvc3ZnPg==';
+
 var SLIDES_CORPUS = [
+    // the slide master (3.9.0): the logo and the classification badge are the layouts' graphics (on no slide); footer and
+    // slide number are real placeholders (ftr idx 11, sldNum idx 12) in the master, the layouts and the slides —
+    // Insert → Header & Footer works; footer=off / number=off leave a slide without them
+    {
+        name: 'slide-master',
+        md: '---\nclassification: Internal\nfooter: Garden club\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCAxMjAgNjAiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iNjAiIHJ4PSIxMiIgZmlsbD0iIzFGNEU5OSIvPjwvc3ZnPg==\n---\n\n# Master\n\n## One\n\n- a\n\n## Two\n<!-- slide: footer=off -->\n\n- b\n\n## Three\n<!-- slide: number=off -->\n\n- c\n',
+        expect: { slides: 4, noWarn: true, titles: ['Master', 'One', 'Two', 'Three'],
+            noXml: ['descr="Logo"', '<a:t>Internal</a:t>', 'idx="4294967295"'],
+            xml: ['name="Title"', '<p:ph type="ftr" sz="quarter" idx="11"/>(?:(?!</p:sp>)[\\s\\S])*<a:t>Garden club</a:t>', '<p:ph type="sldNum" sz="quarter" idx="12"/>'],
+            svgMax: 1,
+            layoutXml: ['<asvg:svgBlip ', 'name="Title"', '<p:cNvPr id="\\d+" name="Logo" descr="Logo"', '<p:cNvPr id="\\d+" name="Classification"[^>]*>(?:(?!</p:sp>)[\\s\\S])*prst="roundRect"(?:(?!</p:sp>)[\\s\\S])*<a:t>Internal</a:t>', '<p:ph type="ftr" sz="quarter" idx="11"/>', '<p:ph type="sldNum" sz="quarter" idx="12"/>'],
+            masterXml: ['name="Footer"/>', 'name="Slide Number"/>', '<p:ph type="ftr" sz="quarter" idx="3"/>', '<p:ph type="sldNum" sz="quarter" idx="4"/>', '<p:hf hdr="0" dt="0"/>'],
+            footers: [false, true, false, true], numbers: [false, true, true, false], preview: ['Garden club', 'Internal'] }
+    },
+    // a soft plate behind the logo where its outer edge does not stand out (3.9.0): under 4.5:1 against what is under it
+    // on that slide; never recolored, never for a logo on a tile of its own. A dark blue logo: a plate on the dark title
+    // slide only
+    {
+        name: 'logo-plate-dark-title',
+        md: '---\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj48cGF0aCBkPSJNNDAgNCBDNjQgMjAgNzAgNTIgNDAgNzYgQzEwIDUyIDE2IDIwIDQwIDR6IiBmaWxsPSIjMUY0RTk5Ii8+PC9zdmc+\n---\n\n# Plates\n\n## One\n\n- a\n- b\n\n## Two\n\n- c\n',
+        expect: { noWarn: true, plates: 1 }
+    },
+    {
+        // a mid green logo (#2F8F34): 3.3:1 on the dark title slide, 4.2:1 on white; neither plate, blended over the
+        // slide, does better (light: 3.0:1, dark: no better on white) — no plate
+        name: 'logo-plate-mid-green',
+        md: '---\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj48cGF0aCBkPSJNNDAgNCBDNjQgMjAgNzAgNTIgNDAgNzYgQzEwIDUyIDE2IDIwIDQwIDR6IiBmaWxsPSIjMkY4RjM0Ii8+PC9zdmc+\n---\n\n# Plates\n\n## One\n\n- a\n- b\n\n## Two\n\n- c\n',
+        expect: { noWarn: true, plates: 0 }
+    },
+    {
+        // a dark blue logo on a dark theme: a plate on every slide
+        name: 'logo-plate-dark-theme',
+        md: '# Plates\n\n## One\n\n- a\n- b\n\n## Two\n\n- c\n',
+        config: { slides: { theme: 'tech-dark', logoSrc: LOGO_B } },
+        expect: { noWarn: true, plates: 3 }
+    },
+    {
+        // a near-white logo on white slides: a dark plate there; none on the dark title slide
+        name: 'logo-plate-light-logo',
+        md: '---\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj48Y2lyY2xlIGN4PSI0MCIgY3k9IjQwIiByPSIzNiIgZmlsbD0iI0Y0RjRGNCIvPjwvc3ZnPg==\n---\n\n# Plates\n\n## One\n\n- a\n- b\n\n## Two\n\n- c\n',
+        expect: { noWarn: true, plates: 2, layoutXml: ['name="Logo plate"(?:(?!</p:sp>)[\\s\\S])*<a:srgbClr val="17322B"><a:alpha val="88000"/></a:srgbClr>'] }
+    },
+    {
+        // a logo on an opaque tile of its own (white, the drawing inside): never a plate, on white or dark slides
+        name: 'logo-tile-never',
+        md: '---\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDMyIDMyIj48cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iMzIiIHJ4PSI2IiBmaWxsPSIjZmZmZmZmIi8+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNCA0KSByb3RhdGUoNDAgMTIgMTIpIj48cGF0aCBkPSJNNy40IDIuMmg5LjJ2NS42YzAgMS42LS43IDIuOC0xLjUgNC4xTDEyIDIxLjhsLTMuMS05LjljLS44LTEuMy0xLjUtMi41LTEuNS00LjF6IiBmaWxsPSIjMWY2ZjVjIi8+PC9nPjwvc3ZnPg==\n---\n\n# Plates\n\n## One\n\n- a\n- b\n\n## Two\n\n- c\n',
+        expect: { noWarn: true, plates: 0 }
+    },
+    // which logo (3.9.0, slides.logoFrom): the deck's (logo:), else the page's (logoSrc, Kelk: the logo in Settings);
+    // a deck logo that cannot be read falls back to the page's, with a warning
+    {
+        name: 'logo-deck-first',
+        md: '---\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCAxMjAgNjAiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iNjAiIHJ4PSIxMiIgZmlsbD0iIzJGOEYzNCIvPjwvc3ZnPg==\n---\n\n# Logos\n\n## One\n\n- a\n- b\n',
+        config: { slides: { logoSrc: LOGO_B } },
+        expect: { noWarn: true, logo: 'PHN2ZyB4bWxucz0iaHR0cDov' }
+    },
+    {
+        name: 'logo-unreadable-falls-back',
+        md: '---\nlogo: missing-logo.svg\n---\n\n# Logos\n\n## One\n\n- a\n- b\n',
+        config: { slides: { logoSrc: LOGO_B } },
+        expect: { warn: ['logo'], logo: 'PHN2ZyB4bWxucz0iaHR0cDov' }
+    },
+    {
+        name: 'logo-page-always',
+        md: '---\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCAxMjAgNjAiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iNjAiIHJ4PSIxMiIgZmlsbD0iIzJGOEYzNCIvPjwvc3ZnPg==\n---\n\n# Logos\n\n## One\n\n- a\n- b\n',
+        config: { slides: { logoSrc: LOGO_B, logoFrom: 'page' } },
+        expect: { noWarn: true, logo: 'PHN2ZyB4bWxucz0iaHR0cDov' }
+    },
+    {
+        name: 'logo-deck-only',
+        md: '# Logos\n\n## One\n\n- a\n- b\n',
+        config: { slides: { logoSrc: LOGO_B, logoFrom: 'deck' } },
+        expect: { noWarn: true, logo: false }
+    },
+    {
+        name: 'logo-none',
+        md: '---\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCAxMjAgNjAiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iNjAiIHJ4PSIxMiIgZmlsbD0iIzJGOEYzNCIvPjwvc3ZnPg==\n---\n\n# Logos\n\n## One\n\n- a\n- b\n',
+        config: { slides: { logoSrc: LOGO_B, logoFrom: 'none' } },
+        expect: { noWarn: true, logo: false }
+    },
     {
         name: 'designed-table-ltr',
         md: "# Designed\n\n## Plan\n\n<table style=\"width:80%;border:1pt solid #333333\">\n<tr><th style=\"background:#EEEEEE\">Day</th><th colspan=\"2\" style=\"background:#EEEEEE;text-align:center\">Tasks</th><th>Who</th></tr>\n<tr><td>Mon</td><td>Water</td><td>Weed</td><td rowspan=\"2\" style=\"vertical-align:bottom\">Ana</td></tr>\n<tr><td>Tue</td><td colspan=\"2\" style=\"color:#C00000\">Rest</td></tr>\n</table>\n",
@@ -49,7 +142,7 @@ var SLIDES_CORPUS = [
         // each picture written once (3.9.0): a logo on every slide and the same icon on many cards were stored again each time
         name: 'pictures-once',
         md: '---\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTYwIj48cmVjdCB4PSIxMCIgeT0iMTAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQwIiByeD0iMTgiIGZpbGw9IiMyRjhGMzQiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjcwIiByPSIzMCIgZmlsbD0iI0ZGRkZGRiIvPjxwYXRoIGQ9Ik0zMCAxMzBoNjAiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSI4Ii8+PC9zdmc+\n---\n\n# Pictures\n## Slide 1\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n\n## Slide 2\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n\n## Slide 3\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n\n## Slide 4\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n\n## Slide 5\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n\n## Slide 6\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n',
-        expect: { slides: 7, mediaOnce: true, mediaMax: 4 }
+        expect: { slides: 7, mediaOnce: true, mediaMax: 8, svg: true, svgMax: 4, pngMaxKB: 20 }
     },
     {
         // the title slide's subtitle lines (3.9.0): front matter subtitle: first, then a ### under the title, then paragraphs; no
@@ -241,7 +334,9 @@ var SLIDES_CORPUS = [
     {
         name: 'brand-front-matter',
         md: '---\ntagline: Write less, show more\nclassification: Internal\ncontact: hello@example.com\nbullet: check\ndecoration: steps\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMDAgODAiPjxyZWN0IHdpZHRoPSIyMDAiIGhlaWdodD0iODAiIHJ4PSIxNiIgZmlsbD0iIzFmNmY1YyIvPjwvc3ZnPg==\n---\n\n# Deck\n\n## One\n\n- a\n  - b\n\n# Thanks\n',
-        expect: { slides: 3, noWarn: true, text: ['Write less, show more', 'Internal', 'hello@example.com'], xml: ['<a:buChar char="&#x2713;"/>', 'Segoe UI Symbol'] }
+        // (3.9.0: the classification badge is the layouts', not the slides')
+        expect: { slides: 3, noWarn: true, text: ['Write less, show more', 'hello@example.com'], xml: ['<a:buChar char="&#x2713;"/>', 'Segoe UI Symbol'],
+                  layoutXml: ['<a:t>Internal</a:t>'] }
     },
     {
         name: 'statement-with-chart',

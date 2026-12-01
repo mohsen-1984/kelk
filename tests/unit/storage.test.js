@@ -233,3 +233,10 @@ test('a tab of an older version writes one value into a newer profile, keeping t
     code: { font: 'DejaVu Sans Mono', size: 9 }
   });
 });
+
+test('3.9.0: "no logo" on slides moves from where the logo goes (slides.logo) to which logo (slides.logoFrom)', function () {
+  const w = storageWindow();
+  const m = (p) => plain(w.Kelk.store.migrate(Object.assign({ schemaVersion: 2 }, p)));
+  assert.deepEqual(m({ slides: { logo: 'none', theme: 'ocean-teal' } }), { schemaVersion: 2, slides: { theme: 'ocean-teal', logoFrom: 'none' } });
+  assert.deepEqual(m({ slides: { logo: 'cover' } }), { schemaVersion: 2, slides: { logo: 'cover' } });
+});

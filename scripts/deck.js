@@ -65,7 +65,7 @@
             aspect: pick('aspect'), size: pick('size'), numbers: !!pick('numbers'), notes: !!pick('notes'),
             autoLayout: !!pick('autoLayout'), timeline: pick('timeline'), split: !!pick('split'), sectionNumbers: !!pick('sectionNumbers'), sections: !!pick('sections'),
             decoration: pick('decoration') || 'auto', bullet: pick('bullet') || '•', logo: pick('logo') || 'all',
-            logoSrc: (K.store.logo && K.store.logo()) || null,
+            logoFrom: pick('logoFrom') || 'auto', logoSrc: (K.store.logo && K.store.logo()) || null,
             footer: s.footer == null ? null : s.footer,
             labels: labels(), icons: icons || undefined
         };
@@ -158,7 +158,7 @@
     const WARN_KEYS = [
         'sw_overflow', 'sw_directive', 'sw_layout', 'sw_chart_type', 'sw_chart_table', 'sw_chart_data',
         'sw_bullets', 'sw_alerts', 'sw_title_blocks', 'sw_stats', 'sw_image', 'sw_icon', 'sw_list_block',
-        'sw_math_inline', 'sw_layout_content', 'sw_cover'
+        'sw_math_inline', 'sw_layout_content', 'sw_cover', 'sw_logo'
     ];
     function warnText(w) {
         const key = 'sw_' + w.code.replace(/-/g, '_');
