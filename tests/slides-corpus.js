@@ -23,6 +23,7 @@
  *   mediaOnce    true: no two pictures in the file hold the same bytes
  *   mediaMax     at most this many pictures in ppt/media/
  *   svg          true: SVG pictures (svgBlip) are in the file; false: none
+ *   svgMax       at most this many SVG pictures (one per drawing, wherever it is placed)
  *   pngMaxKB     no PNG in ppt/media/ is larger than this many KB
  *   plates       the number of plates behind a logo (all slides)
  *   logo         a piece of the logo's source that every logo shape has; false: no logo at all
@@ -40,7 +41,8 @@ var SLIDES_CORPUS = [
         expect: { slides: 4, noWarn: true, titles: ['Master', 'One', 'Two', 'Three'],
             noXml: ['descr="Logo"', '<a:t>Internal</a:t>', 'idx="4294967295"'],
             xml: ['<p:ph type="ftr" sz="quarter" idx="11"/>(?:(?!</p:sp>)[\\s\\S])*<a:t>Garden club</a:t>', '<p:ph type="sldNum" sz="quarter" idx="12"/>'],
-            layoutXml: ['descr="Logo"', '<a:t>Internal</a:t>', '<p:ph type="ftr" sz="quarter" idx="11"/>', '<p:ph type="sldNum" sz="quarter" idx="12"/>'],
+            svgMax: 1,
+            layoutXml: ['<asvg:svgBlip ', '<p:cNvPr id="\\d+" name="Logo" descr="Logo"', '<p:cNvPr id="\\d+" name="Classification"[^>]*>(?:(?!</p:sp>)[\\s\\S])*prst="roundRect"(?:(?!</p:sp>)[\\s\\S])*<a:t>Internal</a:t>', '<p:ph type="ftr" sz="quarter" idx="11"/>', '<p:ph type="sldNum" sz="quarter" idx="12"/>'],
             masterXml: ['<p:ph type="ftr" sz="quarter" idx="3"/>', '<p:ph type="sldNum" sz="quarter" idx="4"/>', '<p:hf hdr="0" dt="0"/>'],
             footers: [false, true, false, true], numbers: [false, true, true, false], preview: ['Garden club', 'Internal'] }
     },
@@ -70,7 +72,7 @@ var SLIDES_CORPUS = [
         // a near-white logo on white slides: a dark plate there; none on the dark title slide
         name: 'logo-plate-light-logo',
         md: '---\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj48Y2lyY2xlIGN4PSI0MCIgY3k9IjQwIiByPSIzNiIgZmlsbD0iI0Y0RjRGNCIvPjwvc3ZnPg==\n---\n\n# Plates\n\n## One\n\n- a\n- b\n\n## Two\n\n- c\n',
-        expect: { noWarn: true, plates: 2, layoutXml: ['<a:srgbClr val="17322B"><a:alpha val="88000"/></a:srgbClr>'] }
+        expect: { noWarn: true, plates: 2, layoutXml: ['name="Logo plate"(?:(?!</p:sp>)[\\s\\S])*<a:srgbClr val="17322B"><a:alpha val="88000"/></a:srgbClr>'] }
     },
     {
         // a logo on an opaque tile of its own (white, the drawing inside): never a plate, on white or dark slides
@@ -140,7 +142,7 @@ var SLIDES_CORPUS = [
         // each picture written once (3.9.0): a logo on every slide and the same icon on many cards were stored again each time
         name: 'pictures-once',
         md: '---\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTYwIj48cmVjdCB4PSIxMCIgeT0iMTAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQwIiByeD0iMTgiIGZpbGw9IiMyRjhGMzQiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjcwIiByPSIzMCIgZmlsbD0iI0ZGRkZGRiIvPjxwYXRoIGQ9Ik0zMCAxMzBoNjAiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSI4Ii8+PC9zdmc+\n---\n\n# Pictures\n## Slide 1\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n\n## Slide 2\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n\n## Slide 3\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n\n## Slide 4\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n\n## Slide 5\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n\n## Slide 6\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n',
-        expect: { slides: 7, mediaOnce: true, mediaMax: 10, svg: true, pngMaxKB: 20 }
+        expect: { slides: 7, mediaOnce: true, mediaMax: 8, svg: true, svgMax: 4, pngMaxKB: 20 }
     },
     {
         // the title slide's subtitle lines (3.9.0): front matter subtitle: first, then a ### under the title, then paragraphs; no

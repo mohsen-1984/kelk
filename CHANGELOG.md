@@ -33,7 +33,9 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   The logo is never recolored.
 - **A real slide master.** The logo (with its plate) and the classification badge are the layouts' graphics, not
   copies on every slide: change one, every slide follows. Footer and slide number are real placeholders, so Insert →
-  Header & Footer turns them on and off; `slide: footer=off` and `number=off` still leave a slide without them.
+  Header & Footer turns them on and off; `slide: footer=off` and `number=off` still leave a slide without them. The
+  layouts share one SVG of the logo, and the shapes are named for the Selection Pane (Logo, Logo plate,
+  Classification, Footer).
 
 ### Changed
 

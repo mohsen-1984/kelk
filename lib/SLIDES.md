@@ -130,9 +130,9 @@ otherwise from the text, BidiCore), `theme`, `primary` / `accent` (`#RRGGBB`), `
 المقدِّم), `author` and `date` (a line under it), `tagline` (the brand line at the foot of the title and
 closing slides), `logo` (a picture: on the title, section and closing slides, and at the end of every
 title row, as a letterhead; `logo` names the page's logo — in Kelk the one in Settings; one that cannot be read
-falls back to the page's logo with a warning; never recolored: a light plate goes behind it on a slide where it
-stands out less than 4.5:1 from what is under it; kept as SVG in the .pptx, with a small PNG for programs without
-SVG), `classification` (a small badge — «Internal», «محرمانه» — on every slide),
+falls back to the page's logo with a warning; never recolored: a soft plate goes behind it on a slide where its
+outer edge stands out less than 4.5:1 from what is under it, never for a logo on an opaque tile of its own; kept as
+SVG in the .pptx, with a small PNG for programs without SVG), `classification` (a small badge — «Internal», «محرمانه» — on every slide),
 `contact` (a line on the closing slide), `bullet` (`•` `○` `▪` `❖` `➢` `✓` `❑` `–`, or disc, circle, square,
 diamond, arrow, check, box, dash) and `decoration` (`steps` | `bar` | `none`: the mark beside the titles and
 on the title slides; each theme has its own). The deck's own settings win over the builder's. In Kelk
@@ -195,6 +195,9 @@ Titles sit in real title placeholders (slide layouts `KELK_TITLE`, `KELK_SECTION
 `KELK_CONTENT_2` … where slides of a kind differ). The logo, its plate and the classification badge are the layouts'
 graphics, not the slides'; footer and slide number are real placeholders in the master, the layouts and the
 slides (`footer=off`, `number=off` leave a slide without them), so Insert → Header & Footer works.
+The layouts' shapes are named for the Selection Pane: `Logo`, `Logo plate`, `Classification`, `Footer`; the logo is
+one SVG part shared by every layout. **To change the logo in PowerPoint:** View → Slide Master, then on each `KELK_`
+layout right-click the logo → Change Picture; every slide follows.
 
 ## 7. Direction (BiDi) in PowerPoint
 

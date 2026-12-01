@@ -142,6 +142,7 @@ async function runCase(c) {
         const svgs = files.filter(function (f) { return /^ppt\/media\/[^/]+\.svg$/.test(f); }).length;
         const blips = (all.match(/<asvg:svgBlip /g) || []).length;
         if (E.svg ? !svgs || !blips : svgs) pp.push('SVG pictures ' + svgs + ', svgBlip ' + blips);
+        if (E.svgMax != null && svgs > E.svgMax) pp.push('SVG pictures ' + svgs + ' > ' + E.svgMax);
     }
     if (E.pngMaxKB != null) {
         const pngs = files.filter(function (f) { return /^ppt\/media\/[^/]+\.png$/.test(f); });
