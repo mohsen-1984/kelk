@@ -24,6 +24,10 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   per cell, padding, widths, text color, size and style, alignment and vertical alignment, in the preview and the .pptx
   alike; never split across slides. They were drawn as plain tables.
 - **A document's cover in a deck** is left out, with a warning: the title slide is the deck's cover.
+- **Which logo a deck shows** (Settings → Slides): the deck's own, else the one in Settings (the default); always the
+  one in Settings; the deck's own only; or none. `logo: logo` in the front matter names the logo in Settings; a deck
+  logo that cannot be read (a file name such as logo.svg) falls back to the one in Settings, with a warning. «No logo»
+  moved here from «Where the logo goes».
 
 ### Changed
 

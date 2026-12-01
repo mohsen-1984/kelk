@@ -121,6 +121,8 @@
             const renamed = { kelk: 'modern-emerald', pasargad: 'scholarly-blue', ocean: 'ocean-teal', graphite: 'minimal-mono' }[s.slides.theme];
             if (renamed) s.slides.theme = renamed;
         }
+        // 3.9.0: "no logo" moved from where the logo goes (slides.logo) to which logo (slides.logoFrom)
+        if (isObj(s.slides) && s.slides.logo === 'none') { s.slides.logoFrom = 'none'; delete s.slides.logo; }
         MARKERS.forEach(function (m) { delete s[m]; });
         s.schemaVersion = Math.max(v, K.config.defaults.schemaVersion);
         return s;

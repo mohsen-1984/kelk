@@ -81,6 +81,12 @@ async function runCase(c) {
     (E.warn || []).forEach(function (w) { if (warns.indexOf(w) < 0) problems.push('no warning ' + w); });
     if (E.noWarn && warns.length) problems.push('warnings: ' + Array.from(new Set(warns)).join(', '));
     if (E.dir && model.dir !== E.dir) problems.push('dir ' + model.dir);
+    if (E.logo !== undefined) {
+        const logos = [].concat.apply([], model.slides.map(function (s) { return s.shapes.filter(function (sh) { return sh.logo && sh.t === 'image'; }); }));
+        if (E.logo === false ? logos.length : !logos.length || logos.some(function (sh) { return String(sh.src).indexOf(E.logo) < 0; })) {
+            problems.push('logo: ' + (logos.length ? String(logos[0].src).slice(0, 60) : 'none'));
+        }
+    }
     if (E.aspect && model.aspect !== E.aspect) problems.push('aspect ' + model.aspect);
 
     // preview: drawn, then checked for overflowing text

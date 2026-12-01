@@ -17,8 +17,44 @@
  *   preview      strings that must be in the preview's text
  *   mediaOnce    true: no two pictures in the file hold the same bytes
  *   mediaMax     at most this many pictures in ppt/media/
+ *   logo         a piece of the logo's source that every logo shape has; false: no logo at all
  */
+/** A second logo (the page's: Kelk's logo in Settings), for the logo cases. */
+var LOGO_B = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj48Y2lyY2xlIGN4PSI0MCIgY3k9IjQwIiByPSIzNiIgZmlsbD0iIzFGNEU5OSIvPjwvc3ZnPg==';
+
 var SLIDES_CORPUS = [
+    // which logo (3.9.0, slides.logoFrom): the deck's (logo:), else the page's (logoSrc, Kelk: the logo in Settings);
+    // a deck logo that cannot be read falls back to the page's, with a warning
+    {
+        name: 'logo-deck-first',
+        md: '---\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCAxMjAgNjAiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iNjAiIHJ4PSIxMiIgZmlsbD0iIzJGOEYzNCIvPjwvc3ZnPg==\n---\n\n# Logos\n\n## One\n\n- a\n- b\n',
+        config: { slides: { logoSrc: LOGO_B } },
+        expect: { noWarn: true, logo: 'PHN2ZyB4bWxucz0iaHR0cDov' }
+    },
+    {
+        name: 'logo-unreadable-falls-back',
+        md: '---\nlogo: missing-logo.svg\n---\n\n# Logos\n\n## One\n\n- a\n- b\n',
+        config: { slides: { logoSrc: LOGO_B } },
+        expect: { warn: ['logo'], logo: 'PHN2ZyB4bWxucz0iaHR0cDov' }
+    },
+    {
+        name: 'logo-page-always',
+        md: '---\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCAxMjAgNjAiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iNjAiIHJ4PSIxMiIgZmlsbD0iIzJGOEYzNCIvPjwvc3ZnPg==\n---\n\n# Logos\n\n## One\n\n- a\n- b\n',
+        config: { slides: { logoSrc: LOGO_B, logoFrom: 'page' } },
+        expect: { noWarn: true, logo: 'PHN2ZyB4bWxucz0iaHR0cDov' }
+    },
+    {
+        name: 'logo-deck-only',
+        md: '# Logos\n\n## One\n\n- a\n- b\n',
+        config: { slides: { logoSrc: LOGO_B, logoFrom: 'deck' } },
+        expect: { noWarn: true, logo: false }
+    },
+    {
+        name: 'logo-none',
+        md: '---\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCAxMjAgNjAiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iNjAiIHJ4PSIxMiIgZmlsbD0iIzJGOEYzNCIvPjwvc3ZnPg==\n---\n\n# Logos\n\n## One\n\n- a\n- b\n',
+        config: { slides: { logoSrc: LOGO_B, logoFrom: 'none' } },
+        expect: { noWarn: true, logo: false }
+    },
     {
         name: 'designed-table-ltr',
         md: "# Designed\n\n## Plan\n\n<table style=\"width:80%;border:1pt solid #333333\">\n<tr><th style=\"background:#EEEEEE\">Day</th><th colspan=\"2\" style=\"background:#EEEEEE;text-align:center\">Tasks</th><th>Who</th></tr>\n<tr><td>Mon</td><td>Water</td><td>Weed</td><td rowspan=\"2\" style=\"vertical-align:bottom\">Ana</td></tr>\n<tr><td>Tue</td><td colspan=\"2\" style=\"color:#C00000\">Rest</td></tr>\n</table>\n",
