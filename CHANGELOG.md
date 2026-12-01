@@ -40,6 +40,8 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 - **Each picture is written once in a .pptx.** PptxGenJS stored a picture given as data once per slide that shows it:
   a large logo on every slide, an icon on every card. A 25-slide deck with a large SVG logo: 15.6 MB → 1.0 MB, as
   Kelk writes it (fonts embedded).
+- **The logo and the icons stay SVG in a .pptx**, with a small PNG for programs that cannot draw SVG; they were large
+  PNGs (a logo: 2427×3144 pixels). The same deck: 1.0 MB → 366 KB.
 
 ### Fixed
 

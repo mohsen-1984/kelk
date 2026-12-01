@@ -134,6 +134,17 @@ async function runCase(c) {
         if (E.mediaOnce && new Set(sums).size !== sums.length) pp.push((sums.length - new Set(sums).size) + ' pictures stored twice');
         if (E.mediaMax != null && media.length > E.mediaMax) pp.push('pictures ' + media.length + ' > ' + E.mediaMax);
     }
+    if (E.svg != null) {
+        const svgs = files.filter(function (f) { return /^ppt\/media\/[^/]+\.svg$/.test(f); }).length;
+        const blips = (all.match(/<asvg:svgBlip /g) || []).length;
+        if (E.svg ? !svgs || !blips : svgs) pp.push('SVG pictures ' + svgs + ', svgBlip ' + blips);
+    }
+    if (E.pngMaxKB != null) {
+        const pngs = files.filter(function (f) { return /^ppt\/media\/[^/]+\.png$/.test(f); });
+        const sizes = await Promise.all(pngs.map(async function (f) { return (await zip.file(f).async('uint8array')).length; }));
+        const max = Math.max.apply(null, [0].concat(sizes));
+        if (max > E.pngMaxKB * 1024) pp.push('a PNG of ' + Math.round(max / 1024) + ' KB > ' + E.pngMaxKB + ' KB');
+    }
     if (E.oneParaCells) {
         const two = (all.match(/<a:tc[ >][\s\S]*?<\/a:tc>/g) || []).filter(function (tc) { return (tc.match(/<a:p>/g) || []).length !== 1; }).length;
         if (two) pp.push(two + ' table cells with more than one paragraph');

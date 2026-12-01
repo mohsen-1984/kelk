@@ -17,6 +17,8 @@
  *   preview      strings that must be in the preview's text
  *   mediaOnce    true: no two pictures in the file hold the same bytes
  *   mediaMax     at most this many pictures in ppt/media/
+ *   svg          true: SVG pictures (svgBlip) are in the file; false: none
+ *   pngMaxKB     no PNG in ppt/media/ is larger than this many KB
  *   logo         a piece of the logo's source that every logo shape has; false: no logo at all
  */
 /** A second logo (the page's: Kelk's logo in Settings), for the logo cases. */
@@ -85,7 +87,7 @@ var SLIDES_CORPUS = [
         // each picture written once (3.9.0): a logo on every slide and the same icon on many cards were stored again each time
         name: 'pictures-once',
         md: '---\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTYwIj48cmVjdCB4PSIxMCIgeT0iMTAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQwIiByeD0iMTgiIGZpbGw9IiMyRjhGMzQiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjcwIiByPSIzMCIgZmlsbD0iI0ZGRkZGRiIvPjxwYXRoIGQ9Ik0zMCAxMzBoNjAiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSI4Ii8+PC9zdmc+\n---\n\n# Pictures\n## Slide 1\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n\n## Slide 2\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n\n## Slide 3\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n\n## Slide 4\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n\n## Slide 5\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n\n## Slide 6\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n',
-        expect: { slides: 7, mediaOnce: true, mediaMax: 4 }
+        expect: { slides: 7, mediaOnce: true, mediaMax: 10, svg: true, pngMaxKB: 20 }
     },
     {
         // the title slide's subtitle lines (3.9.0): front matter subtitle: first, then a ### under the title, then paragraphs; no
