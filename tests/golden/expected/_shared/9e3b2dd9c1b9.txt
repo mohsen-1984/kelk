@@ -88,7 +88,7 @@
 	panose-1:2 4 5 3 5 4 6 3 2 4;
 }
 @font-face {
-	font-family:"Vazirmatn";
+	font-family:"Sahel";
 }
 @font-face {
 	font-family:"Vazir Code Hack";
@@ -143,10 +143,10 @@ table.MsoNormalTable, table.headerFooterTable {
   mso-pagination:widow-orphan;
   mso-bidi-language:FA;
   unicode-bidi:embed;
-  font-family:"Vazirmatn",sans-serif;
-  mso-ascii-font-family:"Vazirmatn";
-  mso-hansi-font-family:"Vazirmatn";
-  mso-bidi-font-family:"Vazirmatn";
+  font-family:"Sahel",sans-serif;
+  mso-ascii-font-family:"Sahel";
+  mso-hansi-font-family:"Sahel";
+  mso-bidi-font-family:"Sahel";
   font-size:11.5pt;
   mso-bidi-font-size:12.0pt;
   line-height:100%;
@@ -191,10 +191,10 @@ p.MsoNormal, div.MsoNormal {
   mso-pagination:widow-orphan;
   mso-bidi-language:FA;
   unicode-bidi:embed;
-  font-family:"Vazirmatn",sans-serif;
-  mso-ascii-font-family:"Vazirmatn";
-  mso-hansi-font-family:"Vazirmatn";
-  mso-bidi-font-family:"Vazirmatn";
+  font-family:"Sahel",sans-serif;
+  mso-ascii-font-family:"Sahel";
+  mso-hansi-font-family:"Sahel";
+  mso-bidi-font-family:"Sahel";
   font-size:11.5pt;
   mso-bidi-font-size:12.0pt;
   line-height:110%;
@@ -214,10 +214,10 @@ li.MsoNormal {
   mso-pagination:widow-orphan;
   mso-bidi-language:FA;
   unicode-bidi:embed;
-  font-family:"Vazirmatn",sans-serif;
-  mso-ascii-font-family:"Vazirmatn";
-  mso-hansi-font-family:"Vazirmatn";
-  mso-bidi-font-family:"Vazirmatn";
+  font-family:"Sahel",sans-serif;
+  mso-ascii-font-family:"Sahel";
+  mso-hansi-font-family:"Sahel";
+  mso-bidi-font-family:"Sahel";
   font-size:11.5pt;
   mso-bidi-font-size:12.0pt;
   line-height:100%;
@@ -233,10 +233,10 @@ a:link, span.MsoHyperlink {
   text-underline:single;
   mso-bidi-language:FA;
   unicode-bidi:embed;
-  font-family:"Vazirmatn",sans-serif;
-  mso-ascii-font-family:"Vazirmatn";
-  mso-hansi-font-family:"Vazirmatn";
-  mso-bidi-font-family:"Vazirmatn";
+  font-family:"Sahel",sans-serif;
+  mso-ascii-font-family:"Sahel";
+  mso-hansi-font-family:"Sahel";
+  mso-bidi-font-family:"Sahel";
   font-size:11.5pt;
   mso-bidi-font-size:12.0pt;
   line-height:110%;
@@ -251,10 +251,10 @@ a:visited, span.MsoHyperlinkFollowed {
   text-underline:single;
   mso-bidi-language:FA;
   unicode-bidi:embed;
-  font-family:"Vazirmatn",sans-serif;
-  mso-ascii-font-family:"Vazirmatn";
-  mso-hansi-font-family:"Vazirmatn";
-  mso-bidi-font-family:"Vazirmatn";
+  font-family:"Sahel",sans-serif;
+  mso-ascii-font-family:"Sahel";
+  mso-hansi-font-family:"Sahel";
+  mso-bidi-font-family:"Sahel";
   font-size:11.5pt;
   mso-bidi-font-size:12.0pt;
   line-height:110%;
@@ -268,10 +268,10 @@ a:visited, span.MsoHyperlinkFollowed {
 span.MsoStrong, strong {
   mso-bidi-language:FA;
   unicode-bidi:embed;
-  font-family:"Vazirmatn",sans-serif;
-  mso-ascii-font-family:"Vazirmatn";
-  mso-hansi-font-family:"Vazirmatn";
-  mso-bidi-font-family:"Vazirmatn";
+  font-family:"Sahel",sans-serif;
+  mso-ascii-font-family:"Sahel";
+  mso-hansi-font-family:"Sahel";
+  mso-bidi-font-family:"Sahel";
   font-size:11.5pt;
   mso-bidi-font-size:12.0pt;
   line-height:110%;
@@ -281,10 +281,10 @@ span.MsoStrong, strong {
 span.MsoEmphasis, em {
   mso-bidi-language:FA;
   unicode-bidi:embed;
-  font-family:"Vazirmatn",sans-serif;
-  mso-ascii-font-family:"Vazirmatn";
-  mso-hansi-font-family:"Vazirmatn";
-  mso-bidi-font-family:"Vazirmatn";
+  font-family:"Sahel",sans-serif;
+  mso-ascii-font-family:"Sahel";
+  mso-hansi-font-family:"Sahel";
+  mso-bidi-font-family:"Sahel";
   font-size:11.5pt;
   mso-bidi-font-size:12.0pt;
   line-height:110%;
@@ -299,10 +299,10 @@ p.MsoTOCHeading {
   font-weight: bold;
   mso-bidi-language:FA;
   unicode-bidi:embed;
-  font-family:"Vazirmatn",sans-serif;
-  mso-ascii-font-family:"Vazirmatn";
-  mso-hansi-font-family:"Vazirmatn";
-  mso-bidi-font-family:"Vazirmatn";
+  font-family:"Sahel",sans-serif;
+  mso-ascii-font-family:"Sahel";
+  mso-hansi-font-family:"Sahel";
+  mso-bidi-font-family:"Sahel";
   line-height:110%;
   mso-line-height-rule:auto;
 }
@@ -323,10 +323,10 @@ p.MsoTableText {
   mso-pagination: widow-orphan;
   mso-bidi-language:FA;
   unicode-bidi:embed;
-  font-family:"Vazirmatn",sans-serif;
-  mso-ascii-font-family:"Vazirmatn";
-  mso-hansi-font-family:"Vazirmatn";
-  mso-bidi-font-family:"Vazirmatn";
+  font-family:"Sahel",sans-serif;
+  mso-ascii-font-family:"Sahel";
+  mso-hansi-font-family:"Sahel";
+  mso-bidi-font-family:"Sahel";
   font-size:11.5pt;
   mso-bidi-font-size:12.0pt;
   line-height:100%;
@@ -349,10 +349,10 @@ p.MsoToc3, li.MsoToc3, div.MsoToc3 {
   mso-pagination: widow-orphan;
   mso-bidi-language:FA;
   unicode-bidi:embed;
-  font-family:"Vazirmatn",sans-serif;
-  mso-ascii-font-family:"Vazirmatn";
-  mso-hansi-font-family:"Vazirmatn";
-  mso-bidi-font-family:"Vazirmatn";
+  font-family:"Sahel",sans-serif;
+  mso-ascii-font-family:"Sahel";
+  mso-hansi-font-family:"Sahel";
+  mso-bidi-font-family:"Sahel";
   line-height:110%;
   mso-line-height-rule:auto;
 }
@@ -362,16 +362,17 @@ p.MsoToc3, li.MsoToc3, div.MsoToc3 { margin-right: 22pt; }
 p.MsoTitle {
   margin-top: 6pt;
   margin-bottom: 6pt;
-  font-size: 15.0pt;
+  font-size: 28.0pt;
+  mso-bidi-font-size: 28.0pt;
   font-weight: bold;
   direction:rtl;
   text-align:justify;
   mso-bidi-language:FA;
   unicode-bidi:embed;
-  font-family:"Vazirmatn",sans-serif;
-  mso-ascii-font-family:"Vazirmatn";
-  mso-hansi-font-family:"Vazirmatn";
-  mso-bidi-font-family:"Vazirmatn";
+  font-family:"Sahel",sans-serif;
+  mso-ascii-font-family:"Sahel";
+  mso-hansi-font-family:"Sahel";
+  mso-bidi-font-family:"Sahel";
   line-height:110%;
   mso-line-height-rule:auto;
 }
@@ -379,16 +380,17 @@ p.MsoTitle {
 p.MsoSubtitle {
   margin-top: 6pt;
   margin-bottom: 6pt;
-  font-size: 13.0pt;
-  font-style: italic;
+  font-size: 15.0pt;
+  mso-bidi-font-size: 15.0pt;
+  color: #595959;
   direction:rtl;
   text-align:justify;
   mso-bidi-language:FA;
   unicode-bidi:embed;
-  font-family:"Vazirmatn",sans-serif;
-  mso-ascii-font-family:"Vazirmatn";
-  mso-hansi-font-family:"Vazirmatn";
-  mso-bidi-font-family:"Vazirmatn";
+  font-family:"Sahel",sans-serif;
+  mso-ascii-font-family:"Sahel";
+  mso-hansi-font-family:"Sahel";
+  mso-bidi-font-family:"Sahel";
   line-height:110%;
   mso-line-height-rule:auto;
 }
@@ -406,10 +408,10 @@ h1, p.MsoHeading1 {
   text-align:justify;
   mso-bidi-language:FA;
   unicode-bidi:embed;
-  font-family:"Vazirmatn",sans-serif;
-  mso-ascii-font-family:"Vazirmatn";
-  mso-hansi-font-family:"Vazirmatn";
-  mso-bidi-font-family:"Vazirmatn";
+  font-family:"Sahel",sans-serif;
+  mso-ascii-font-family:"Sahel";
+  mso-hansi-font-family:"Sahel";
+  mso-bidi-font-family:"Sahel";
   line-height:110%;
   mso-line-height-rule:auto;
 }
@@ -425,10 +427,10 @@ h2, p.MsoHeading2 {
   text-align:justify;
   mso-bidi-language:FA;
   unicode-bidi:embed;
-  font-family:"Vazirmatn",sans-serif;
-  mso-ascii-font-family:"Vazirmatn";
-  mso-hansi-font-family:"Vazirmatn";
-  mso-bidi-font-family:"Vazirmatn";
+  font-family:"Sahel",sans-serif;
+  mso-ascii-font-family:"Sahel";
+  mso-hansi-font-family:"Sahel";
+  mso-bidi-font-family:"Sahel";
   line-height:110%;
   mso-line-height-rule:auto;
 }
@@ -444,10 +446,10 @@ h3, p.MsoHeading3 {
   text-align:justify;
   mso-bidi-language:FA;
   unicode-bidi:embed;
-  font-family:"Vazirmatn",sans-serif;
-  mso-ascii-font-family:"Vazirmatn";
-  mso-hansi-font-family:"Vazirmatn";
-  mso-bidi-font-family:"Vazirmatn";
+  font-family:"Sahel",sans-serif;
+  mso-ascii-font-family:"Sahel";
+  mso-hansi-font-family:"Sahel";
+  mso-bidi-font-family:"Sahel";
   line-height:110%;
   mso-line-height-rule:auto;
 }
@@ -463,10 +465,10 @@ h4, p.MsoHeading4 {
   text-align:justify;
   mso-bidi-language:FA;
   unicode-bidi:embed;
-  font-family:"Vazirmatn",sans-serif;
-  mso-ascii-font-family:"Vazirmatn";
-  mso-hansi-font-family:"Vazirmatn";
-  mso-bidi-font-family:"Vazirmatn";
+  font-family:"Sahel",sans-serif;
+  mso-ascii-font-family:"Sahel";
+  mso-hansi-font-family:"Sahel";
+  mso-bidi-font-family:"Sahel";
   line-height:110%;
   mso-line-height-rule:auto;
 }
@@ -482,10 +484,10 @@ h5, p.MsoHeading5 {
   text-align:justify;
   mso-bidi-language:FA;
   unicode-bidi:embed;
-  font-family:"Vazirmatn",sans-serif;
-  mso-ascii-font-family:"Vazirmatn";
-  mso-hansi-font-family:"Vazirmatn";
-  mso-bidi-font-family:"Vazirmatn";
+  font-family:"Sahel",sans-serif;
+  mso-ascii-font-family:"Sahel";
+  mso-hansi-font-family:"Sahel";
+  mso-bidi-font-family:"Sahel";
   line-height:110%;
   mso-line-height-rule:auto;
 }
@@ -502,10 +504,10 @@ h6, p.MsoHeading6 {
   text-align:justify;
   mso-bidi-language:FA;
   unicode-bidi:embed;
-  font-family:"Vazirmatn",sans-serif;
-  mso-ascii-font-family:"Vazirmatn";
-  mso-hansi-font-family:"Vazirmatn";
-  mso-bidi-font-family:"Vazirmatn";
+  font-family:"Sahel",sans-serif;
+  mso-ascii-font-family:"Sahel";
+  mso-hansi-font-family:"Sahel";
+  mso-bidi-font-family:"Sahel";
   line-height:110%;
   mso-line-height-rule:auto;
 }
@@ -542,23 +544,23 @@ p.MsoQuote, li.MsoQuote, div.MsoQuote {
   margin-right: 14.15pt;
   margin-left: 0cm;
   border: none;
-  border-right: solid #2F5496 5pt;
+  border-right: solid #1F6F5C 3.5pt;
   border-left: solid #F6F9F8 .25pt;
   padding-top: 2pt;
   padding-bottom: 2pt;
   padding-right: 12pt;
   padding-left: 12pt;
   background: #F6F9F8;
-  color: #1F3864;
+  color: #4A4A4A;
   font-style: italic;
   direction:rtl;
   text-align:justify;
   mso-bidi-language:FA;
   unicode-bidi:embed;
-  font-family:"Vazirmatn",sans-serif;
-  mso-ascii-font-family:"Vazirmatn";
-  mso-hansi-font-family:"Vazirmatn";
-  mso-bidi-font-family:"Vazirmatn";
+  font-family:"Sahel",sans-serif;
+  mso-ascii-font-family:"Sahel";
+  mso-hansi-font-family:"Sahel";
+  mso-bidi-font-family:"Sahel";
   font-size:11.5pt;
   mso-bidi-font-size:12.0pt;
   line-height:110%;
@@ -573,23 +575,23 @@ blockquote {
   margin-right: 14.15pt;
   margin-left: 0cm;
   border: none;
-  border-right: solid #2F5496 5pt;
+  border-right: solid #1F6F5C 3.5pt;
   border-left: solid #F6F9F8 .25pt;
   padding-top: 2pt;
   padding-bottom: 2pt;
   padding-right: 12pt;
   padding-left: 12pt;
   background: #F6F9F8;
-  color: #1F3864;
+  color: #4A4A4A;
   font-style: italic;
   direction:rtl;
   text-align:justify;
   mso-bidi-language:FA;
   unicode-bidi:embed;
-  font-family:"Vazirmatn",sans-serif;
-  mso-ascii-font-family:"Vazirmatn";
-  mso-hansi-font-family:"Vazirmatn";
-  mso-bidi-font-family:"Vazirmatn";
+  font-family:"Sahel",sans-serif;
+  mso-ascii-font-family:"Sahel";
+  mso-hansi-font-family:"Sahel";
+  mso-bidi-font-family:"Sahel";
   font-size:11.5pt;
   mso-bidi-font-size:12.0pt;
   line-height:110%;
@@ -624,9 +626,9 @@ pre, code {
 }
 
 pre {
-  border: 1px solid #2F3B52;
+  border: 0.75pt solid #D4D0C8;
   padding: 6px;
-  background-color: #F7F9FC;
+  background-color: #FCFCFC;
   width: 98%;
   margin-top: 6pt;
   margin-bottom: 6pt;

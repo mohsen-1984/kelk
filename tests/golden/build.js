@@ -81,7 +81,7 @@ async function buildCase(page, name, kinds) {
         for (let i = 0; i < u8.length; i += 0x8000) s += String.fromCharCode.apply(null, u8.subarray(i, i + 0x8000));
         return btoa(s);
       };
-      const out = { source: html, pages: c.pages || null, sections: c.sections || null }; // c.pages, c.sections: checked by run.js // the case's input HTML (its pictures: normalize.js hashes those carried unchanged)
+      const out = { source: html, pages: c.pages || null, sections: c.sections || null, docxStyles: c.docxStyles || null }; // checked by run.js // the case's input HTML (its pictures: normalize.js hashes those carried unchanged)
       const attempt = async (key, fn) => {
         try {
           out[key] = await fn();

@@ -110,15 +110,15 @@
 
 /* Page Setup */
 @page WordSection1 {
-  size: 21.0cm 29.7cm;
-  margin:1.5cm;
-  mso-page-orientation: portrait;
+  size: 29.7cm 21.0cm;
+  margin:2cm;
+  mso-page-orientation: landscape;
   mso-gutter: 0cm;
   mso-header-margin:0.7cm;
   mso-footer-margin:0.7cm;
   mso-paper-source:0;
-  mso-header: h1;
-  mso-footer: f1;
+  mso-header: url("document_files/header.htm") h1;
+  mso-footer: url("document_files/header.htm") f1;
 }
 
 div.WordSection1 {page:WordSection1;}
@@ -147,8 +147,8 @@ table.MsoNormalTable, table.headerFooterTable {
   mso-ascii-font-family:"Vazirmatn";
   mso-hansi-font-family:"Vazirmatn";
   mso-bidi-font-family:"Vazirmatn";
-  font-size:11.5pt;
-  mso-bidi-font-size:12.0pt;
+  font-size:11pt;
+  mso-bidi-font-size:12pt;
   line-height:100%;
   mso-line-height-rule:auto;
 }
@@ -195,8 +195,8 @@ p.MsoNormal, div.MsoNormal {
   mso-ascii-font-family:"Vazirmatn";
   mso-hansi-font-family:"Vazirmatn";
   mso-bidi-font-family:"Vazirmatn";
-  font-size:11.5pt;
-  mso-bidi-font-size:12.0pt;
+  font-size:11pt;
+  mso-bidi-font-size:12pt;
   line-height:110%;
   mso-line-height-rule:auto;
 }
@@ -218,8 +218,8 @@ li.MsoNormal {
   mso-ascii-font-family:"Vazirmatn";
   mso-hansi-font-family:"Vazirmatn";
   mso-bidi-font-family:"Vazirmatn";
-  font-size:11.5pt;
-  mso-bidi-font-size:12.0pt;
+  font-size:11pt;
+  mso-bidi-font-size:12pt;
   line-height:100%;
   mso-line-height-rule:auto;
 }
@@ -237,8 +237,8 @@ a:link, span.MsoHyperlink {
   mso-ascii-font-family:"Vazirmatn";
   mso-hansi-font-family:"Vazirmatn";
   mso-bidi-font-family:"Vazirmatn";
-  font-size:11.5pt;
-  mso-bidi-font-size:12.0pt;
+  font-size:11pt;
+  mso-bidi-font-size:12pt;
   line-height:110%;
   mso-line-height-rule:auto;
 }
@@ -255,8 +255,8 @@ a:visited, span.MsoHyperlinkFollowed {
   mso-ascii-font-family:"Vazirmatn";
   mso-hansi-font-family:"Vazirmatn";
   mso-bidi-font-family:"Vazirmatn";
-  font-size:11.5pt;
-  mso-bidi-font-size:12.0pt;
+  font-size:11pt;
+  mso-bidi-font-size:12pt;
   line-height:110%;
   mso-line-height-rule:auto;
 }
@@ -272,8 +272,8 @@ span.MsoStrong, strong {
   mso-ascii-font-family:"Vazirmatn";
   mso-hansi-font-family:"Vazirmatn";
   mso-bidi-font-family:"Vazirmatn";
-  font-size:11.5pt;
-  mso-bidi-font-size:12.0pt;
+  font-size:11pt;
+  mso-bidi-font-size:12pt;
   line-height:110%;
   mso-line-height-rule:auto;
 }
@@ -285,8 +285,8 @@ span.MsoEmphasis, em {
   mso-ascii-font-family:"Vazirmatn";
   mso-hansi-font-family:"Vazirmatn";
   mso-bidi-font-family:"Vazirmatn";
-  font-size:11.5pt;
-  mso-bidi-font-size:12.0pt;
+  font-size:11pt;
+  mso-bidi-font-size:12pt;
   line-height:110%;
   mso-line-height-rule:auto;
 }
@@ -327,8 +327,8 @@ p.MsoTableText {
   mso-ascii-font-family:"Vazirmatn";
   mso-hansi-font-family:"Vazirmatn";
   mso-bidi-font-family:"Vazirmatn";
-  font-size:11.5pt;
-  mso-bidi-font-size:12.0pt;
+  font-size:11pt;
+  mso-bidi-font-size:12pt;
   line-height:100%;
   mso-line-height-rule:auto;
 }
@@ -362,7 +362,8 @@ p.MsoToc3, li.MsoToc3, div.MsoToc3 { margin-left: 22pt; }
 p.MsoTitle {
   margin-top: 6pt;
   margin-bottom: 6pt;
-  font-size: 15.0pt;
+  font-size: 28.0pt;
+  mso-bidi-font-size: 28.0pt;
   font-weight: bold;
   direction:ltr;
   text-align:justify;
@@ -379,8 +380,9 @@ p.MsoTitle {
 p.MsoSubtitle {
   margin-top: 6pt;
   margin-bottom: 6pt;
-  font-size: 13.0pt;
-  font-style: italic;
+  font-size: 15.0pt;
+  mso-bidi-font-size: 15.0pt;
+  color: #595959;
   direction:ltr;
   text-align:justify;
   mso-bidi-language:FA;
@@ -559,8 +561,8 @@ p.MsoQuote, li.MsoQuote, div.MsoQuote {
   mso-ascii-font-family:"Vazirmatn";
   mso-hansi-font-family:"Vazirmatn";
   mso-bidi-font-family:"Vazirmatn";
-  font-size:11.5pt;
-  mso-bidi-font-size:12.0pt;
+  font-size:11pt;
+  mso-bidi-font-size:12pt;
   line-height:110%;
   mso-line-height-rule:auto;
 }
@@ -590,8 +592,8 @@ blockquote {
   mso-ascii-font-family:"Vazirmatn";
   mso-hansi-font-family:"Vazirmatn";
   mso-bidi-font-family:"Vazirmatn";
-  font-size:11.5pt;
-  mso-bidi-font-size:12.0pt;
+  font-size:11pt;
+  mso-bidi-font-size:12pt;
   line-height:110%;
   mso-line-height-rule:auto;
 }

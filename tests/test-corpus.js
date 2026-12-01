@@ -824,7 +824,10 @@ An inline picture ![green bar](${PNG}) inside a sentence.
   // header/footer's start side — in an RTL header all four lines stay at the right, the English ones reading right.
   // The HTML export drops the {page}/{pages} line (its words with it) and keeps {title} and the cells' text ({date} is
   // left out of the goldens: it changes every day).
-  CORPUS.push({ name: 'hf-rules', md: '# گزارش\n\nمتن گزارش.\n', setup: function (b) {
+  // docxStyles: the gallery's Title and Subtitle as the DOC's (28pt bold; 15pt regular #595959; Kelk's fonts, no theme)
+  CORPUS.push({ name: 'hf-rules', md: '# گزارش\n\nمتن گزارش.\n',
+    docxStyles: { Title: { sz: 56, szCs: 56, bold: true, italic: false }, Subtitle: { sz: 30, szCs: 30, bold: false, italic: false, color: '595959' } },
+    setup: function (b) {
     b.setHeader({ html: '<p>Kelk Handbook</p><p>ISO 2000 Report گزارش</p>' +
       '<table><tr><td>1405/09/10</td><td style="text-align:center">مرکز فناوری</td></tr></table>' })
      .setFooter({ html: '<table><tr><td>Kelk</td><td style="text-align:center">صفحهٔ {page} از {pages}<br>کلک</td></tr></table>' +
