@@ -51,6 +51,11 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   Kelk writes it (fonts embedded).
 - **The logo and the icons stay SVG in a .pptx**, with a small PNG for programs that cannot draw SVG; they were large
   PNGs (a logo: 2427×3144 pixels). The same deck: 1.0 MB → 366 KB.
+- **The PowerPoint prompt** (Settings → Slides → «Copy the PowerPoint prompt», was «Copy the prompt») shows the logo
+  forms (`logo: logo`, an https address, a data URI the user gives; never an invented one), says a table may be a
+  designed HTML table and that a deck has no cover page, and names `subtitle`. At most 5,500 characters (a test checks
+  it, and that it names the same themes, layouts, charts and logo forms as `lib/SLIDES.md`); it loads on the first
+  click, so the page starts 5.5 KB lighter.
 
 ### Fixed
 

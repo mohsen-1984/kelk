@@ -238,4 +238,5 @@ IntersectionObserver). `markOverflow(el)` accepts the whole preview or one `.kel
   pasted images), or a URL that allows CORS.
 - Text that still does not fit at `minScale` overflows — the preview marks it, a warning names it.
 
-For AI models, Kelk's Settings → Slides copies this convention as a short English prompt.
+For AI models, Kelk's Settings → Slides → «Copy the PowerPoint prompt» copies this convention as a short English
+prompt (`scripts/slidesprompt.js`, loaded on the first click; at most 5,500 characters).

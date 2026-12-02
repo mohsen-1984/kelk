@@ -264,8 +264,9 @@
         });
         on('#btn-slides-prompt', 'click', function () {          // Settings → Slides: the convention as a prompt for AI models
             if (!navigator.clipboard || !navigator.clipboard.writeText) return;
-            navigator.clipboard.writeText(K.slides.prompt).then(function () { K.ui.toast(K.i18n.t('promptCopied')); },
-                function (e) { K.ui.toast(K.i18n.t('failed', e && e.message || ''), 'error'); });
+            K.libs.need('slidesprompt').then(function (p) { return navigator.clipboard.writeText(p.text); })
+                .then(function () { K.ui.toast(K.i18n.t('promptCopied')); },
+                    function (e) { K.ui.toast(K.i18n.t('failed', e && e.message || ''), 'error'); });
         });
         K.$$('[data-export]').forEach(function (b) {
             b.addEventListener('click', function () { K.exporter.run(b.getAttribute('data-export'), b); });

@@ -36,7 +36,8 @@ under the same number. A new feature raises the minor (3.9.0), a breaking change
       `node tools/build-samples.js`.
 - [ ] `lib/README.md`, `lib/SLIDES.md`, `lib/PDFIMPORT.md`, `lib/LATEX.md`: the API and the numbers they quote.
 - [ ] `TODO.md`: done items out, new findings in, priorities (High / Medium / Optional) still true.
-- [ ] Settings → Slides prompt (`scripts/slides.js` `prompt`) and `lib/SLIDES.md` say the same convention.
+- [ ] Settings → Slides prompt (`scripts/slidesprompt.js`, at most 5,500 characters) and `lib/SLIDES.md` say the same
+      convention (`tests/unit/slidesprompt.test.js` checks the limit and the lists: themes, layouts, charts, logo forms).
 - [ ] Settings → App → Markdown cover prompt (`scripts/coverprompt.js`) and `lib/DESIGNED.md` say the same convention
       (its section «The prompt» holds the prompt word for word: `tests/unit/designed.test.js` checks it).
 
