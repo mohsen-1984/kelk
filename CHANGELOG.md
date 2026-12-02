@@ -5,6 +5,11 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ## [Unreleased]
 
+## [3.9.1] — 2026-12-02
+
+A patch: decks that some PowerPoint versions could not open, Word files with large pictures that held the page, and
+the slides samples' designed table as the PowerPoint prompt writes it.
+
 ### Fixed
 
 - **Word files with large pictures no longer hold or crash the page.** A .docx came in with every picture written
