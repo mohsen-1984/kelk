@@ -1,3 +1,15 @@
+<table style="width:100%;border:1pt solid #1F6F5C">
+<tr><td colspan="2" style="background:#1F6F5C;color:#FFFFFF;text-align:center;vertical-align:middle;padding:28pt 12pt">
+<p style="font-size:30pt;font-weight:bold">كِلك</p>
+<p style="font-size:15pt">من ماركداون إلى مستند جاهز</p>
+<p style="font-size:11pt">تعريف ودليل</p>
+</td></tr>
+<tr><td style="background:#E8F1EE;width:50%;padding:8pt;text-align:center"><p style="font-weight:bold">Word · PDF · HTML</p><p>PowerPoint · Excel</p></td>
+<td style="background:#E8F1EE;width:50%;padding:8pt;text-align:center"><p style="font-weight:bold">في المتصفح، دون إنترنت</p><p>الفارسية والعربية والإنجليزية</p></td></tr>
+<tr><td colspan="2" style="padding:8pt;text-align:center;color:#555555;font-size:9pt"><p>هذه الصفحة غلاف (cover page): جدول مصمَّم وفاصل صفحة (الإعدادات ← التطبيق ← ماركداون).</p></td></tr>
+</table>
+<div style="page-break-after:always"></div>
+
 # كِلك: من ماركداون إلى مستند جاهز، تعريف ودليل — Kelk: from Markdown to a finished document
 
 يقوم هذا المستند بثلاث مهام معًا: يعرّف بكِلك، ويشرح طريقة استخدامه، وهو في الوقت نفسه نموذج اختبار لكل قدراته. يمكن رؤية كل قسم في المعاينة وتصديره إلى الصيغ الأربع؛ وما تراه في Word أو Acrobat أو المتصفح ينبغي أن يطابق ما تراه هنا.
@@ -435,7 +447,7 @@ $$
 | 2 | PDF | Own layout engine: shaping, diacritics and embedded fonts. |
 | 3 | HTML | ملف واحد مستقل. |
 
-الجدول المكتوب بـHTML مع `style` عليه أو على خلاياه **جدول مصمَّم (designed table)** (جديد في 3.8.0): يحتفظ بلونه وخطوطه وحشوته وعرضه ونصه، ولا يُطبَّق عليه نمط الجداول. لكل سطر في الخلية اتجاهه. و`<div style="page-break-after:always"></div>` يبدأ صفحة جديدة (فاصل صفحة)؛ والمستند الذي يبدأ بجدول مصمَّم وفاصل صفحة له **غلاف (cover)**: بلا رأس ولا تذييل، وترقيم الصفحات من بعده. الاتفاقية وموجّه ليكتب نموذج ذكاء اصطناعي الغلاف في *الإعدادات ← التطبيق ← ماركداون*.
+الجدول المكتوب بـHTML مع `style` عليه أو على خلاياه **جدول مصمَّم (designed table)** (جديد في 3.8.0): يحتفظ بلونه وخطوطه وحشوته وعرضه ونصه، ولا يُطبَّق عليه نمط الجداول. لكل سطر في الخلية اتجاهه. و`<div style="page-break-after:always"></div>` يبدأ صفحة جديدة (فاصل صفحة)؛ والمستند الذي يبدأ بجدول مصمَّم وفاصل صفحة له **غلاف (cover page)**: بلا رأس ولا تذييل، وترقيم الصفحات من بعده — وهذا المستند يبدأ بغلاف. وفي PowerPoint شريحة العنوان هي الغلاف. الاتفاقية وموجّه ليكتب نموذج ذكاء اصطناعي الغلاف في *الإعدادات ← التطبيق ← ماركداون*.
 
 <table style="width:100%;border:1pt solid #1F3864">
 <tr><td colspan="2" style="background:#1F3864;color:#FFFFFF;text-align:center;padding:6pt">
