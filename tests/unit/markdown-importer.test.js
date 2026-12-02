@@ -63,7 +63,10 @@ const STYLES = [
   ['character', 'InlineCode', 'Inline Code']
 ];
 
-/** body: the XML inside <w:body>; opts.compression 'STORE' | 'DEFLATE', opts.comment, opts.streamFiles */
+/**
+ * body: the XML inside <w:body>; opts.compression 'STORE' | 'DEFLATE', opts.comment, opts.streamFiles; opts.media
+ * { 'image1.png': bytes } — pictures in word/media/, each related as rIdImg1, rIdImg2 … in the order given
+ */
 async function docx(body, opts) {
   opts = opts || {};
   const zip = new JSZip();
@@ -71,6 +74,7 @@ async function docx(body, opts) {
     '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">' +
     '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>' +
     '<Default Extension="xml" ContentType="application/xml"/>' +
+    '<Default Extension="png" ContentType="image/png"/>' +
     '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>' +
     '<Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/>' +
     '<Override PartName="/word/numbering.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.numbering+xml"/>' +
@@ -83,7 +87,11 @@ async function docx(body, opts) {
     '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' +
     '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>' +
     '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/numbering" Target="numbering.xml"/>' +
+    Object.keys(opts.media || {}).map(function (name, i) {
+      return '<Relationship Id="rIdImg' + (i + 1) + '" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="media/' + name + '"/>';
+    }).join('') +
     '</Relationships>');
+  Object.keys(opts.media || {}).forEach(function (name) { zip.file('word/media/' + name, opts.media[name]); });
   zip.file('word/styles.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="' + W + '">' +
     STYLES.map(function (s) { return '<w:style w:type="' + s[0] + '" w:styleId="' + s[1] + '"><w:name w:val="' + s[2] + '"/></w:style>'; }).join('') +
     '</w:styles>');
@@ -94,7 +102,11 @@ async function docx(body, opts) {
     '</w:numbering>');
   zip.file('word/document.xml', '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>' +
     '<w:document xmlns:w="' + W + '" xmlns:m="http://schemas.openxmlformats.org/officeDocument/2006/math"' +
-    ' xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office"><w:body>' + body + '</w:body></w:document>');
+    ' xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office"' +
+    ' xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"' +
+    ' xmlns:wp="http://schemas.openxmlformats.org/drawingml/2006/wordprocessingDrawing"' +
+    ' xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"' +
+    ' xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><w:body>' + body + '</w:body></w:document>');
   const buf = await zip.generateAsync({
     type: 'uint8array',
     compression: opts.compression || 'DEFLATE',
@@ -258,4 +270,74 @@ test('style map: numbered and bulleted paragraphs in the Quote style stay list i
   assert.match(out, /^> 1\. +first$/m);
   assert.match(out, /^> 2\. +second$/m);
   assert.match(out, /^> - +a bullet$/m);
+});
+
+// ── pictures (3.9.1): a short name from options.onImage, never read when dropped, VML's o:gfxdata taken out ──
+
+// a 1×1 PNG, and another (one byte apart in its pixel): two different pictures
+const PNG = Uint8Array.from(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64'));
+const PNG2 = Uint8Array.from(Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8DwHwAFBQIAX8jx0gAAAABJRU5ErkJggg==', 'base64'));
+/** a picture in its own paragraph: Word's inline drawing, its alternative text in docPr's descr */
+const PIC = function (rid, alt) {
+  return '<w:p><w:r><w:drawing><wp:inline><wp:extent cx="9525" cy="9525"/><wp:docPr id="1" name="Picture" descr="' + alt + '"/>' +
+    '<a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic>' +
+    '<pic:nvPicPr><pic:cNvPr id="1" name="p"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="' + rid + '"/></pic:blipFill>' +
+    '<pic:spPr/></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>';
+};
+
+test('pictures: onImage names each picture; the same bytes twice are handed over once', async function () {
+  const calls = [];
+  const imp = win.MarkdownImporter.create({
+    onImage: function (img) { calls.push(img); return 'pic-' + img.index; }
+  });
+  // image1 and image2 are the same bytes (as Word keeps a picture in both parts of mc:AlternateContent); image3 differs
+  const r = await imp.fromDocx(await docx(p('Before') + PIC('rIdImg1', 'one') + PIC('rIdImg2', 'again') + PIC('rIdImg3', 'two') + p('After'),
+    { media: { 'image1.png': PNG, 'image2.png': PNG, 'image3.png': PNG2 } }));
+  assert.equal(calls.length, 2, 'one call a picture');
+  assert.equal(calls[0].contentType, 'image/png');
+  assert.equal(calls[0].bytes.length, PNG.length);
+  assert.equal(r.markdown, 'Before\n\n![one](pic-1)\n\n![again](pic-1)\n\n![two](pic-2)\n\nAfter\n');
+  assert.doesNotMatch(r.markdown, /data:/);
+});
+
+test('pictures: images "html" keeps the short name in <img>', async function () {
+  const imp = win.MarkdownImporter.create({ images: 'html', onImage: function () { return 'pic-1'; } });
+  const out = (await imp.fromDocx(await docx(PIC('rIdImg1', 'one'), { media: { 'image1.png': PNG } }))).markdown;
+  assert.match(out, /<img [^>]*src="pic-1"/);
+  assert.doesNotMatch(out, /data:/);
+});
+
+test('pictures: images "drop" never reads a picture (onImage not called) and leaves no trace', async function () {
+  let called = 0;
+  const imp = win.MarkdownImporter.create({ images: 'drop', onImage: function () { called++; return 'x'; } });
+  const out = (await imp.fromDocx(await docx(p('Text') + PIC('rIdImg1', 'one'), { media: { 'image1.png': PNG } }))).markdown;
+  assert.equal(called, 0);
+  assert.equal(out, 'Text\n');
+});
+
+test('pictures: onImage failing or answering null → that picture is a data URI, as before', async function () {
+  for (const onImage of [function () { return null; }, function () { throw new Error('storage refused'); }]) {
+    const out = (await win.MarkdownImporter.create({ onImage: onImage }).fromDocx(await docx(PIC('rIdImg1', 'one'), { media: { 'image1.png': PNG } }))).markdown;
+    assert.match(out, /^!\[one\]\(data:image\/png;base64,iVBORw0KGgo/);
+  }
+});
+
+test('pictures: without onImage the library writes data URIs, as before', async function () {
+  const out = (await win.MarkdownImporter.create().fromDocx(await docx(PIC('rIdImg1', 'one'), { media: { 'image1.png': PNG } }))).markdown;
+  assert.match(out, /^!\[one\]\(data:image\/png;base64,/);
+});
+
+test('VML o:gfxdata (a shape\'s base64 copy for old Word) is taken out before mammoth; the text is unchanged', async function () {
+  const shape = function (gfx) {
+    return '<w:p><w:r><w:t xml:space="preserve">Before the shape</w:t></w:r><w:r><w:pict>' +
+      '<v:shape id="s1" style="width:20pt;height:20pt"' + (gfx ? ' o:gfxdata="' + 'UEsDBBQABgAIAAAAIQ'.repeat(gfx) + '"' : '') + '/>' +
+      '</w:pict></w:r></w:p>';
+  };
+  const plain = await md(shape(0) + p('After'));
+  for (const opts of [{}, { compression: 'STORE' }]) {
+    assert.equal(await md(shape(20000) + p('After'), opts), plain, JSON.stringify(opts));
+    // with an equation as well: both pre-steps in one pass
+    const eq = '<w:p>' + OMATH + '</w:p>';
+    assert.equal(await md(shape(20000) + eq, opts), await md(shape(0) + eq, opts));
+  }
 });

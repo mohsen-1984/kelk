@@ -91,9 +91,12 @@
 
         isImage: function (file) { return !!file && /^image\//.test(file.type); },
 
-        /** Register a File; resolves to its name. */
-        add: async function (file) {
-            if (file.size > K.config.maxImageMB * 1024 * 1024) throw new Error(K.i18n.t('tooLarge', K.config.maxImageMB));
+        /**
+         * Register a File; resolves to its name. o.anySize: no size limit — a picture of a document being imported (the
+         * file itself passed Settings → App's limit), not one dropped or pasted on its own.
+         */
+        add: async function (file, o) {
+            if (!(o && o.anySize) && file.size > K.config.maxImageMB * 1024 * 1024) throw new Error(K.i18n.t('tooLarge', K.config.maxImageMB));
             const uri = await readUri(file);
             let name = slug(file.name), n = 2;
             const base = name;
