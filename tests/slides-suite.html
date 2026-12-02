@@ -85,6 +85,11 @@ async function packageProblems(zip, files) {
     for (const f of Array.from(have).filter(function (n) { return /^ppt\/slideLayouts\/slideLayout\d+\.xml$/.test(n); })) {
         if (/<p:cSld name="DEFAULT"/.test(await zip.file(f).async('string'))) out.push('the DEFAULT layout is still there');
     }
+    // PptxGenJS's order, sldIdLst before notesMasterIdLst: the schema's order made PowerPoint Professional Plus 2024
+    // offer a repair or refuse the deck (3.9.0 → 3.9.1, lib/SLIDES.md §9)
+    const pres = await zip.file('ppt/presentation.xml').async('string');
+    const si = pres.indexOf('<p:sldIdLst'), ni = pres.indexOf('<p:notesMasterIdLst');
+    if (si >= 0 && ni >= 0 && ni < si) out.push('presentation.xml: notesMasterIdLst before sldIdLst (PowerPoint 2024 cannot read it)');
     return out;
 }
 

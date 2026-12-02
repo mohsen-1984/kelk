@@ -243,6 +243,15 @@ IntersectionObserver). `markOverflow(el)` accepts the whole preview or one `.kel
 - Picture addresses must be readable by the page: a data URI, a registered name (Kelk's dropped and
   pasted images), or a URL that allows CORS.
 - Text that still does not fit at `minScale` overflows — the preview marks it, a warning names it.
+- **`presentation.xml` keeps PptxGenJS's order, not the schema's** (3.9.1). 3.9.0 moved `notesMasterIdLst` before
+  `sldIdLst`, as the ECMA-376 schema orders them. The schema check passed, and the decks opened in the PowerPoint
+  Kelk was checked with, but on two PCs with Office Professional Plus 2024 one offered a repair («PowerPoint found
+  a problem with content…») and the other could not read the deck at all («Sorry, PowerPoint can't read…»), for
+  every deck. Found by building the same deck with one change at a time; only putting the order back opened it on
+  both. So `dropDefaultLayout` leaves the order alone, `tests/pptx-validate.js` allows that one schema message, and
+  the slides suite fails when the schema's order comes back. A valid schema is not proof that PowerPoint opens a
+  deck: a change to a deck's package (its parts, their order, its relationships) is checked in PowerPoint before a
+  release, on more than one version where possible.
 
 For AI models, Kelk's Settings → Slides → «Copy the PowerPoint prompt» (or «Download …», a .md file) gives this convention as a short English
 prompt (`scripts/slidesprompt.js`, loaded on the first click; at most 5,500 characters).
