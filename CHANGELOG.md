@@ -68,9 +68,9 @@ slides, a real slide master with the logo kept as SVG, and the slides prompt.
   click, so the page starts 5.5 KB lighter.
 - **The samples**: the about documents open with a designed cover; the slides samples show `subtitle:`, a designed
   table and the logo given as a data URI (34 slides).
-- **The startup budget**: 1,114,000 → 1,119,000 bytes — 1,121,000 (text coming in: startup 1,120,253), 1,122,000 (the
-  report's buttons, the cover warning: 1,121,851), 1,124,000 (which logo: 1,123,752), then 1,119,000 with the
-  PowerPoint prompt loaded on its first click (1,118,608).
+- **The startup budget**: 1,114,000 → 1,119,500 bytes — 1,121,000 (text coming in: startup 1,120,253), 1,122,000 (the
+  report's buttons, the cover warning: 1,121,851), 1,124,000 (which logo: 1,123,752), 1,119,000 with the PowerPoint
+  prompt loaded on its first click (1,118,608), then 1,119,500 (the two download buttons: 1,119,110).
 - **The cover's words** (Settings → App → Markdown): the hint says what a cover is and that PowerPoint leaves it out
   (the title slide is the cover); in Persian «page break» and «مارک‌داون (GFM)». The cover prompt asks for the rest in
   GFM, with no styled HTML after the cover (`<br>` in a table cell is fine); `lib/DESIGNED.md` says the same.
