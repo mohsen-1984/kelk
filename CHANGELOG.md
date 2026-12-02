@@ -55,11 +55,10 @@ slides, a real slide master with the logo kept as SVG, and the slides prompt.
   SHA-256 checked and never ships. `presentation.xml`'s lists are now in the schema's order.
 - **Timeline labels**: the large part is the label's first token holding a digit («decade 1980»: 1980), else its first
   word; it was always the first word.
-- **Each picture is written once in a .pptx.** PptxGenJS stored a picture given as data once per slide that shows it:
-  a large logo on every slide, an icon on every card. A 25-slide deck with a large SVG logo: 15.6 MB → 1.0 MB, as
-  Kelk writes it (fonts embedded).
-- **The logo and the icons stay SVG in a .pptx**, with a small PNG for programs that cannot draw SVG; they were large
-  PNGs (a logo: 2427×3144 pixels). The same deck: 1.0 MB → 366 KB.
+- **Each picture is written once in a .pptx**, and **the logo and the icons stay SVG**, with a small PNG for programs
+  that cannot draw SVG. 3.8.0 wrote a picture once per slide that shows it, as a large PNG (a logo: 2427×3144
+  pixels). A 25-slide deck with a large SVG logo, as Kelk writes it with its fonts embedded: 15,632,300 bytes in
+  3.8.0, 334,346 bytes in 3.9.0.
 - **«Download the PowerPoint prompt» and «Download the cover prompt»** beside the copy buttons: the same text saved as
   a .md file (`kelk-powerpoint-prompt.md`, `kelk-cover-prompt.md`), from file:// too; each prompt loads on first use.
 - **The PowerPoint prompt** (Settings → Slides → «Copy the PowerPoint prompt», was «Copy the prompt») shows the logo
