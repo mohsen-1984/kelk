@@ -5,6 +5,13 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ## [Unreleased]
 
+### Fixed
+
+- **Decks that some PowerPoint versions could not open** (3.9.0). On Office Professional Plus 2024, every .pptx from
+  3.9.0 asked for a repair or could not be read at all. The cause was 3.9.0's change to `presentation.xml`: its lists
+  put in the schema's order (`notesMasterIdLst` before `sldIdLst`). PptxGenJS's own order is back; the schema check
+  allows it, and the slides suite fails if the schema's order returns. Nothing else of 3.9.0 changes.
+
 ## [3.9.0] — 2026-12-02
 
 PowerPoint: text from AI chats repaired as it comes in, decks that open in Slides by themselves, designed tables on
