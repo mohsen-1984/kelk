@@ -232,16 +232,19 @@ $$P(w_i) = \frac{e^{z_i}}{\sum_{j} e^{z_j}}$$
 
 ## كم من المراجعة؟
 
+كلفة الخطأ تحدد قدر المراجعة التي يحتاجها كل جواب.
+
 <table style="width:100%;border:1pt solid #1F6F5C">
-<tr><td colspan="3" style="background:#1F6F5C;color:#FFFFFF;text-align:center;padding:8pt;font-size:18pt"><p style="font-weight:bold">كلفة الخطأ تحدد قدر المراجعة</p></td></tr>
-<tr><td style="background:#E8F1EE;font-weight:bold;padding:8pt;font-size:16pt;width:22%">الخطر</td><td style="background:#E8F1EE;font-weight:bold;padding:8pt;font-size:16pt;width:40%">مثال</td><td style="background:#E8F1EE;font-weight:bold;padding:8pt;font-size:16pt;width:38%">المراجعة</td></tr>
+<tr><td colspan="3" style="background-color:#1F6F5C;color:#FFFFFF;text-align:center;font-weight:bold;padding:8pt;font-size:18pt">المراجعة على قدر الخطر</td></tr>
+<tr><td style="background-color:#E8F1EE;font-weight:bold;padding:8pt;font-size:16pt;width:22%">الخطر</td><td style="background-color:#E8F1EE;font-weight:bold;padding:8pt;font-size:16pt;width:40%">مثال</td><td style="background-color:#E8F1EE;font-weight:bold;padding:8pt;font-size:16pt;width:38%">المراجعة</td></tr>
 <tr><td style="padding:8pt;font-size:16pt">منخفض</td><td style="padding:8pt;font-size:16pt">الأفكار والمسودات الأولى</td><td style="padding:8pt;font-size:16pt;color:#2E7D32;font-weight:bold">قراءة سريعة</td></tr>
-<tr><td style="padding:8pt;font-size:16pt">متوسط</td><td style="padding:8pt;font-size:16pt">الملخصات والترجمات</td><td style="padding:8pt;font-size:16pt;color:#B26A00;font-weight:bold">مقارنة بالمصدر</td></tr>
-<tr><td style="padding:8pt;font-size:16pt">مرتفع</td><td style="padding:8pt;font-size:16pt">الطب والقانون والمال</td><td style="padding:8pt;font-size:16pt;color:#B3261E;font-weight:bold">القرار لمختص</td></tr>
+<tr><td style="padding:8pt;font-size:16pt">متوسط</td><td style="padding:8pt;font-size:16pt">الملخصات والترجمات</td><td style="padding:8pt;font-size:16pt;color:#B26A00;font-weight:bold">المقارنة بالمصدر</td></tr>
+<tr><td rowspan="2" style="padding:8pt;font-size:16pt;vertical-align:middle;background-color:#FBEAE8;font-weight:bold">مرتفع</td><td style="padding:8pt;font-size:16pt">الأسئلة الطبية والقانونية</td><td rowspan="2" style="padding:8pt;font-size:16pt;vertical-align:middle;background-color:#FBEAE8;color:#B3261E;font-weight:bold">يقرر الخبير</td></tr>
+<tr><td style="padding:8pt;font-size:16pt">المال والعقود</td></tr>
 </table>
 
 <!--
-هذا جدول مصمَّم (designed table): جدول HTML بأنماط مضمَّنة — ألوان الخلفية والنص والعرض وخلية على ثلاثة أعمدة — كما في مستندات كِلك. يصبح جدولًا أصليًا في PowerPoint، ولا يُقسَم بين شريحتين أبدًا.
+هذا جدول مصمَّم (designed table) مكتوب كما يطلب موجّه PowerPoint: جدول HTML بأنماط على الجدول وخلاياه فقط — ألوان الخلفية والنص والخط العريض والحشوة والعرض بالنسبة المئوية — مع صف عنوان على الأعمدة الثلاثة، وصف الخطر المرتفع على مثالين. يصبح جدولاً أصلياً في PowerPoint، ولا يُقسَم أبداً بين شريحتين. أما جدول الشريحة السابقة فهو ماركداون (GFM): معظم الجداول لا تحتاج إلى أكثر من ذلك.
 -->
 
 ## موجّه جيد في أربع خطوات

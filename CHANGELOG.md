@@ -5,12 +5,33 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ## [Unreleased]
 
+## [3.9.1] — 2026-12-02
+
+A patch: decks that some PowerPoint versions could not open, Word files with large pictures that held the page, and
+the slides samples' designed table as the PowerPoint prompt writes it.
+
 ### Fixed
+
+- **Word files with large pictures no longer hold or crash the page.** A .docx came in with every picture written
+  into the text as a data URI: a file with a few large pictures made a text of 10 MB that every step went through —
+  minutes, then the tab crashed. Each picture is now stored once (the same picture twice, once) and named by a short
+  name in the text, as PDF import does for figures, in both Settings → Import → Images modes «Markdown» and «HTML»;
+  with «Drop» the pictures are not even read. Word's `o:gfxdata` (a shape's base64 copy for older Word versions) is
+  taken out before the conversion. A 24 MB Word file with four large pictures: «Markdown» and «HTML» about 175 s →
+  3 s, «Drop» 5.6 s → 0.6 s, the same text. `MarkdownImporter`'s new `onImage` option; without it the library writes
+  data URIs, as before.
 
 - **Decks that some PowerPoint versions could not open** (3.9.0). On Office Professional Plus 2024, every .pptx from
   3.9.0 asked for a repair or could not be read at all. The cause was 3.9.0's change to `presentation.xml`: its lists
   put in the schema's order (`notesMasterIdLst` before `sldIdLst`). PptxGenJS's own order is back; the schema check
   allows it, and the slides suite fails if the schema's order returns. Nothing else of 3.9.0 changes.
+
+### Changed
+
+- **The slides samples' designed table is written the way the PowerPoint prompt asks** (fa / en / ar): one short
+  sentence before it; styles only on the table and its cells (`background-color`, colors, bold, padding, widths in
+  percent); a title row over the three columns and the high-risk row over two examples (`colspan`, `rowspan`). The
+  slide before keeps a plain Markdown table: not every table is a designed one.
 
 ## [3.9.0] — 2026-12-02
 

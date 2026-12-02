@@ -232,16 +232,19 @@ $$P(w_i) = \frac{e^{z_i}}{\sum_{j} e^{z_j}}$$
 
 ## چقدر بازبینی؟
 
+هزینهٔ خطا تعیین می‌کند هر پاسخ چقدر بازبینی بخواهد.
+
 <table style="width:100%;border:1pt solid #1F6F5C">
-<tr><td colspan="3" style="background:#1F6F5C;color:#FFFFFF;text-align:center;padding:8pt;font-size:18pt"><p style="font-weight:bold">هزینهٔ خطا میزان بازبینی را تعیین می‌کند</p></td></tr>
-<tr><td style="background:#E8F1EE;font-weight:bold;padding:8pt;font-size:16pt;width:22%">ریسک</td><td style="background:#E8F1EE;font-weight:bold;padding:8pt;font-size:16pt;width:40%">نمونه</td><td style="background:#E8F1EE;font-weight:bold;padding:8pt;font-size:16pt;width:38%">بازبینی</td></tr>
+<tr><td colspan="3" style="background-color:#1F6F5C;color:#FFFFFF;text-align:center;font-weight:bold;padding:8pt;font-size:18pt">بازبینی به اندازهٔ ریسک</td></tr>
+<tr><td style="background-color:#E8F1EE;font-weight:bold;padding:8pt;font-size:16pt;width:22%">ریسک</td><td style="background-color:#E8F1EE;font-weight:bold;padding:8pt;font-size:16pt;width:40%">نمونه</td><td style="background-color:#E8F1EE;font-weight:bold;padding:8pt;font-size:16pt;width:38%">بازبینی</td></tr>
 <tr><td style="padding:8pt;font-size:16pt">کم</td><td style="padding:8pt;font-size:16pt">ایده‌ها و پیش‌نویس‌های اول</td><td style="padding:8pt;font-size:16pt;color:#2E7D32;font-weight:bold">یک بار خواندن</td></tr>
 <tr><td style="padding:8pt;font-size:16pt">متوسط</td><td style="padding:8pt;font-size:16pt">خلاصه‌ها و ترجمه‌ها</td><td style="padding:8pt;font-size:16pt;color:#B26A00;font-weight:bold">مقایسه با منبع</td></tr>
-<tr><td style="padding:8pt;font-size:16pt">زیاد</td><td style="padding:8pt;font-size:16pt">پزشکی، حقوقی و مالی</td><td style="padding:8pt;font-size:16pt;color:#B3261E;font-weight:bold">تصمیم با متخصص</td></tr>
+<tr><td rowspan="2" style="padding:8pt;font-size:16pt;vertical-align:middle;background-color:#FBEAE8;font-weight:bold">زیاد</td><td style="padding:8pt;font-size:16pt">پرسش‌های پزشکی و حقوقی</td><td rowspan="2" style="padding:8pt;font-size:16pt;vertical-align:middle;background-color:#FBEAE8;color:#B3261E;font-weight:bold">تصمیم با متخصص</td></tr>
+<tr><td style="padding:8pt;font-size:16pt">پول و قراردادها</td></tr>
 </table>
 
 <!--
-این یک جدول طراحی‌شده (designed table) است: جدول HTML با سبک‌های درون‌خطی — رنگ زمینه، رنگ متن، پهنا و خانه‌ای روی سه ستون — مانند سندهای کِلک. در PowerPoint جدول خود PowerPoint می‌شود و هرگز میان دو اسلاید شکسته نمی‌شود.
+این یک جدول طراحی‌شده (designed table) است، همان‌طور که پرامپت PowerPoint می‌خواهد: جدول HTML با سبک‌هایی فقط روی خود جدول و خانه‌هایش — رنگ زمینه، رنگ متن، پررنگ، فاصلهٔ درونی و پهنا به درصد — با یک ردیف عنوان روی سه ستون، و ردیف ریسک زیاد روی دو نمونه. در PowerPoint جدول خود PowerPoint می‌شود و هرگز میان دو اسلاید شکسته نمی‌شود. جدول اسلاید پیش، مارک‌داون (GFM) است: بیشتر جدول‌ها بیش از این نمی‌خواهند.
 -->
 
 ## پرامپت خوب در چهار گام

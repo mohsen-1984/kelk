@@ -273,6 +273,16 @@ Found with the scan report PR (a real scan in the app, 2026-11-24), left for lat
   others come from the session's cache): reading the new pages and putting them in place would take seconds.
 - **The OCR cache lives in memory**, for the session: a reload reads the pages again.
 
+**Left from 3.9.1** (released 2026-12-02):
+
+- **A change to a deck's package is opened in PowerPoint before a release**, on more than one version where possible
+  (`lib/SLIDES.md` §9): 3.9.0's schema order passed every check and still broke Office Professional Plus 2024.
+- **Duplicate shape ids on a slide** (low): PptxGenJS gives the slide number `id="25"` on every slide, so a slide with
+  24 shapes or more (cards with icons, a process) has two shapes with id 25. PowerPoint opened such decks in the
+  owner's checks; give the number a free id anyway, and let the slides suite check that ids are unique.
+- **Word pictures a browser cannot show** (EMF, WMF, TIFF): stored as they are, as before, and the preview shows an
+  empty picture — convert them to PNG on import, or say so in the import report (medium).
+
 **Left from 3.9.0** (released 2026-12-02; its decisions are in `CHANGELOG.md`, `lib/SLIDES.md` and `lib/DESIGNED.md`):
 
 - **Checks in PowerPoint and other programs**, listed under Backlog → Slides: the logo's backdrop and the scrim, the

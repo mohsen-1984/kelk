@@ -119,7 +119,7 @@ A code block whose fence says `text` (or `txt`, `plaintext`) is labelled so (`Bi
 fallback label.
 
 File properties: `configure({ meta: { title, author, subject, keywords, creator } })` (or `setMeta`) — PDF Info,
-the .docx core properties, HTML `<meta name="author">`; the creator is "Kelk " + `BuilderBase.version` (3.9.0 now) unless set, the title the
+the .docx core properties, HTML `<meta name="author">`; the creator is "Kelk " + `BuilderBase.version` (3.9.1 now) unless set, the title the
 header's or the first H1 when left out.
 
 ## The builders
@@ -319,6 +319,17 @@ the meaning (headings by style, lists, tables, bold, italic, links, images; `fro
 LaTeX first) and drops direct formatting, and the builder decides every block's direction and alignment itself and
 writes one set of real Word styles. What Markdown does not hold — page layout, text boxes, the file's own header and
 footer, comments, tracked changes — does not come back.
+
+Pictures (3.9.1): by default `fromDocx` writes each picture as a data URI, as mammoth does. Give `onImage` to name
+them instead — `async ({ bytes, contentType, alt, index }) → src`, called once a picture (the same bytes twice are
+handed over once); a null answer or an error leaves that picture a data URI. Kelk's app stores each one and writes
+its short name, as PDF import does for figures: a Word file with a few large pictures no longer makes a text of
+megabytes. With `images: 'drop'` the pictures are never read. Word's `o:gfxdata` (a shape's copy for older Word, in
+VML) is taken out of `document.xml` before mammoth reads it.
+
+```js
+const imp = MarkdownImporter.create({ images: 'markdown', onImage: async (img) => store(img.bytes, img.contentType) });
+```
 
 Merged cells: Markdown has no spans, so a table's grid is filled out — a cell merged over columns is written once,
 the cells after it empty; a cell merged over rows is left to its first row (`mergedRows: 'empty'`, the default since

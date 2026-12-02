@@ -15,16 +15,30 @@
 (function (K) {
     'use strict';
 
-    function importer() {
+    function importer(extra) {
         const o = K.store.getUi('importer');
-        return MarkdownImporter.create({
+        return MarkdownImporter.create(Object.assign({
             nestedTables: o.nestedTables,
             mergedRows: o.mergedRows === 'repeat' ? 'repeat' : 'empty',
             images: o.images,
             // (numbers and letters written out in every import and rich paste — not in typed text or an opened .md)
             asciiNumbers: o.asciiNumbers !== false, persianLetters: o.persianLetters !== false,
             labels: labels()
-        });
+        }, extra || {}));
+    }
+
+    /**
+     * A Word file's pictures as stored images (3.9.1), as PDF import's figures: the text names each by a short name
+     * («report-1»), not a data URI — a few large pictures made a text of megabytes that held the page for minutes and
+     * crashed the tab. The same picture twice is stored once (MarkdownImporter). → MarkdownImporter's onImage
+     */
+    function docxImages(name) {
+        const base = name.replace(/\.[^.]+$/, '');
+        return async function (img) {
+            const m = /^image\/(png|jpe?g|gif|webp|bmp|svg)/.exec(img.contentType || ''), ext = m ? m[1].replace('jpeg', 'jpg') : 'png';
+            const file = new File([img.bytes], base + '-' + img.index + '.' + ext, { type: img.contentType || 'image/png' });
+            return K.images.add(file, { anySize: true });
+        };
     }
 
     /** The words the importer writes into the text (nested-table references), in the interface's language. */
@@ -181,7 +195,9 @@
             const info = await fileInfo(step, function (fi) { return fi.fromOffice(new Uint8Array(buf)); });   // docProps
             step('convert', 0, 1);
             await K.ui.paint();
-            const r = await importer().fromDocx(buf);
+            K.images.hold();                         // its pictures stored once, at the end
+            let r;
+            try { r = await importer({ onImage: docxImages(name) }).fromDocx(buf); } finally { K.images.flush(); }
             if (r.messages && r.messages.length) console.info('mammoth:', r.messages);
             return { md: r.markdown, converted: true, info: info, kind: 'docx' };
         }
