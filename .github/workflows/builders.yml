@@ -53,7 +53,8 @@ env:
 jobs:
   builders:
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    # about 18 minutes as a rule; a slow runner reached 30 with three browsers' incoming checks (#128): room to 45
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with: { lfs: false, persist-credentials: false }

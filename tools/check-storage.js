@@ -180,7 +180,12 @@ const idbNames = (page) => page.evaluate(async () => Object.keys(await (await Ke
       await c.bringToFront();
       await c.waitForFunction((n) => !!Kelk.images.get(n), name, { timeout: 20000 }).catch(() => null);
       const has = await c.evaluate((n) => !!Kelk.images.get(n), name);
-      if (!has && attempt === 1 && !(await c.evaluate(() => localStorage.getItem('kelk.ui')))) { await ctx.close(); return true; }
+      // the second page's storage apart from the first: tab A's kelk.ui missing there, or — when tab B, shown the welcome
+      // sample, wrote a kelk.ui of its own — tab A's picture revision missing (#127's run: rev null, where '')
+      const keys = function () { return { ui: localStorage.getItem('kelk.ui'), rev: localStorage.getItem('kelk.imagesRev') }; };
+      const ka = await a.evaluate(keys), kc = await c.evaluate(keys);
+      const apartNow = !kc.ui || (ka.rev != null && kc.rev == null);
+      if (!has && attempt === 1 && apartNow) { await ctx.close(); return true; }
       check(has, '4. the other tab has the picture');
       if (!has) console.log('     ' + JSON.stringify(await c.evaluate(async (n) => ({ where: Kelk.store.imagesIn(), rev: Kelk.store.get ? localStorage.getItem('kelk.imagesRev') : '', text: Kelk.editor.value(), map: Object.keys(Kelk.images.all()), idb: Object.keys(await (await Kelk.libs.need('idbstore')).images()) }), name)));
       await ctx.close();
