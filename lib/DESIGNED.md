@@ -68,7 +68,10 @@ Inside a list, a quote or a table it is ignored. Two breaks in a row make one; n
 
 The cover (cover page) is the start of a document: one or more designed tables, then a page break before the rest.
 Everything up to that first break is the cover (designed tables, and an empty block holding the break); it may run to
-two pages. There is no marker of its own (`BidiCore.coverOf`).
+two pages. There is no marker of its own (`BidiCore.coverOf`). The rest of the document is GitHub Flavored Markdown
+(GFM): the cover prompt asks for no styled HTML after the cover, while plain GFM uses such as `<br>` in a table cell
+are fine (Kelk itself accepts a designed table anywhere). A slides deck has no cover page: its title slide is the
+cover.
 
 | Output | The cover |
 |---|---|

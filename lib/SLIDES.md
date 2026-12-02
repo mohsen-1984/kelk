@@ -111,6 +111,7 @@ deck the first category stands on the right and horizontal bars grow to the left
 ```markdown
 ---
 title: AI Literacy
+subtitle: Generative AI for everyone
 footer: AI literacy | a Kelk slides sample
 dir: ltr
 theme: corporate-blue
@@ -124,7 +125,7 @@ date: …
 ---
 ```
 
-`title` (the file's title and the default footer), `footer` (`''` for none), `dir` (`rtl` | `ltr`;
+`title` (the file's title and the default footer), `subtitle` (the title slide's first subtitle line), `footer` (`''` for none), `dir` (`rtl` | `ltr`;
 otherwise from the text, BidiCore), `theme`, `primary` / `accent` (`#RRGGBB`), `aspect` (`16:9` | `4:3`),
 `presenter` (a line "Presenter: …" on the title slide, the label in the deck's language — ارائه‌دهنده,
 المقدِّم), `author` and `date` (a line under it), `tagline` (the brand line at the foot of the title and
@@ -165,7 +166,9 @@ that document only.
 | `icons` | — | `function (name) → the inner markup of a 24×24 SVG` (Kelk passes Lucide; without it `:name:` icons warn) |
 
 Fonts come from `fonts` (`bidi`, `latin`, `code`) as for Word: PowerPoint names fonts, so they must be
-installed where the deck is shown. Each run is split by script, so Persian/Arabic text takes the bidi
+installed where the deck is shown — or embedded: Kelk's export (Settings → Fonts → Embed fonts, on by default)
+embeds the fonts it ships that the deck uses, regular and bold, as Embedded OpenType (`lib/FontEmbed.js`); the
+library itself only names them. Each run is split by script, so Persian/Arabic text takes the bidi
 font and English the Latin font, each with its own language tag.
 
 ## 6. API
@@ -199,7 +202,8 @@ graphics, not the slides'; footer and slide number are real placeholders in the 
 slides (`footer=off`, `number=off` leave a slide without them), so Insert → Header & Footer works.
 The logo's alternative text is the deck's title in its language («{title} logo», «لوگوی {title}», «شعار {title}»).
 The layouts' shapes are named for the Selection Pane: `Logo`, `Logo plate`, `Classification`, `Title`, `Footer`, `Slide Number`; the logo is
-one SVG part shared by every layout. **To change the logo in PowerPoint:** View → Slide Master, then on each `KELK_`
+one SVG part shared by every layout. Every picture is stored once in the file, however many slides show it (PptxGenJS
+stored one copy per slide), and an SVG keeps its drawing with a small PNG beside it for programs without SVG. **To change the logo in PowerPoint:** View → Slide Master, then on each `KELK_`
 layout right-click the logo → Change Picture; every slide follows.
 
 ## 7. Direction (BiDi) in PowerPoint
@@ -234,7 +238,8 @@ IntersectionObserver). `markOverflow(el)` accepts the whole preview or one `.kel
 
 - Equations are drawn by PowerPoint (Cambria Math): their width can differ a little from the preview's.
 - No animations or transitions; no speaker-notes formatting (plain text).
-- Fonts are named, not embedded (PowerPoint's rule); the preview uses the page's fonts.
+- The library names fonts; Kelk's export embeds the fonts it ships (§5). A font that is neither installed nor
+  embedded is replaced by PowerPoint. The preview uses the page's fonts.
 - Picture addresses must be readable by the page: a data URI, a registered name (Kelk's dropped and
   pasted images), or a URL that allows CORS.
 - Text that still does not fit at `minScale` overflows — the preview marks it, a warning names it.
