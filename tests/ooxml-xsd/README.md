@@ -11,6 +11,11 @@ official source; fetched 1405-08-11 (Solar Hijri).
 | `opc/` | ECMA-376 5th edition, Part 2 (Open Packaging Conventions, December 2021): <https://ecma-international.org/wp-content/uploads/ECMA-376-2_5th_edition_december_2021.zip> → `OpenPackagingConventions-XMLSchema.zip` | outer `1d489dc491168ea1f9e9a59063acc8dd5f02b4ad1d21aa7ec19ba9a58d020c70`, inner `e5a0a7c1f43ac8b8f66d850f48545c2ead09f6d632bb8539fab79962c7fd55df` |
 | `w3c/xml.xsd` | <https://www.w3.org/2001/xml.xsd> (the `xml:` namespace: `xml:space` on `w:t`) | `61960fb3131e38022caad5360e2f33a3382578ab3c80cd58bd74320ede61b20c` |
 
+**PresentationML** (`pptx.xsd`, Kelk's entry schema for `tests/pptx-validate.js`): `transitional/pml.xsd` is not
+kept. CI fetches it from the Part 4 archive above and checks both archives' SHA-256 (`tools/fetch-pml-xsd.sh`); it is
+git-ignored, used in CI only and never ships in the app zip (`tools/build-release.sh` leaves `tests/` out). It imports
+`dml-main.xsd`, `shared-relationshipReference.xsd` and `shared-commonSimpleTypes.xsd`, kept here.
+
 Only the schemas a `.docx` needs are kept: the 20 of the 26 Transitional files reachable from `wml.xsd`,
 `vml-main.xsd` and the two document-properties schemas (no SpreadsheetML / PresentationML, no charts beyond what
 `wml.xsd` imports), and 2 of the 4 OPC files. `opc-coreProperties.xsd` is left out: it imports the Dublin Core

@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Kelk's entry schema for tests/pptx-validate.js: xmllint with this file as its schema validates any XML part of
+  a .pptx (PresentationML, DrawingML and its charts, extended properties, content types, relationships). It only
+  imports the official schemas. transitional/pml.xsd is not kept here: CI fetches it from ECMA-376 Part 4 and checks
+  the archives' SHA-256 (tools/fetch-pml-xsd.sh, README.md); it is used in CI only and never ships in the app zip.
+  The W3C xml.xsd is imported first, as in ooxml.xsd.
+-->
+<xsd:schema xmlns:xsd="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:kelk:pptx-validate">
+  <xsd:import namespace="http://www.w3.org/XML/1998/namespace" schemaLocation="w3c/xml.xsd"/>
+  <xsd:import namespace="http://schemas.openxmlformats.org/presentationml/2006/main" schemaLocation="transitional/pml.xsd"/>
+  <xsd:import namespace="http://schemas.openxmlformats.org/drawingml/2006/main" schemaLocation="transitional/dml-main.xsd"/>
+  <xsd:import namespace="http://schemas.openxmlformats.org/drawingml/2006/chart" schemaLocation="transitional/dml-chart.xsd"/>
+  <xsd:import namespace="http://schemas.openxmlformats.org/officeDocument/2006/extended-properties" schemaLocation="transitional/shared-documentPropertiesExtended.xsd"/>
+  <xsd:import namespace="http://schemas.openxmlformats.org/package/2006/content-types" schemaLocation="opc/opc-contentTypes.xsd"/>
+  <xsd:import namespace="http://schemas.openxmlformats.org/package/2006/relationships" schemaLocation="opc/opc-relationships.xsd"/>
+</xsd:schema>

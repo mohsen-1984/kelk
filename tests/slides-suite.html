@@ -59,6 +59,35 @@ const ICONS = function (name) {
 const FONTS = { bidi: 'Vazirmatn', latin: 'Vazirmatn', code: 'Consolas' };
 
 /** One case: model, preview, .pptx → { problems: [], model, blob }. */
+/** The package's own consistency (a part missing or untyped makes PowerPoint offer a repair). */
+async function packageProblems(zip, files) {
+    const out = [], have = new Set(files.filter(function (f) { return !zip.files[f].dir; }));
+    const ct = await zip.file('[Content_Types].xml').async('string');
+    const defaults = new Set((ct.match(/<Default Extension="[^"]+"/g) || []).map(function (d) { return d.slice(20, -1).toLowerCase(); }));
+    const overrides = (ct.match(/<Override PartName="[^"]+"/g) || []).map(function (o) { return o.slice(20, -1).replace(/^\//, ''); });
+    overrides.forEach(function (o) { if (!have.has(o)) out.push('content type for a missing part: ' + o); });
+    have.forEach(function (f) {
+        if (f === '[Content_Types].xml') return;
+        if (overrides.indexOf(f) < 0 && !defaults.has(f.split('.').pop().toLowerCase())) out.push('a part with no content type: ' + f);
+    });
+    for (const r of Array.from(have).filter(function (f) { return /\.rels$/.test(f); })) {
+        const base = r.replace(/_rels\/[^/]*\.rels$/, '');
+        const xml = await zip.file(r).async('string');
+        (xml.match(/<Relationship [^>]*>/g) || []).forEach(function (rel) {
+            if (/TargetMode="External"/.test(rel)) return;
+            const t = (/Target="([^"]+)"/.exec(rel) || [])[1];
+            if (!t) return;
+            const parts = (t.charAt(0) === '/' ? t.slice(1) : base + t).split('/'), norm = [];
+            parts.forEach(function (p) { if (p === '..') norm.pop(); else if (p !== '.' && p !== '') norm.push(p); });
+            if (!have.has(norm.join('/'))) out.push(r + ' → missing ' + norm.join('/'));
+        });
+    }
+    for (const f of Array.from(have).filter(function (n) { return /^ppt\/slideLayouts\/slideLayout\d+\.xml$/.test(n); })) {
+        if (/<p:cSld name="DEFAULT"/.test(await zip.file(f).async('string'))) out.push('the DEFAULT layout is still there');
+    }
+    return out;
+}
+
 async function runCase(c) {
     const problems = [];
     const r = PptxBuilder.markdownToHtml(c.md);
@@ -113,6 +142,8 @@ async function runCase(c) {
     const all = xml.join('\n');
     const pp = [];
     if (slideFiles.length !== model.slides.length) pp.push('slides in file ' + slideFiles.length);
+    // every case: the package opens clean — no DEFAULT layout, every relationship's part there, every part typed
+    (await packageProblems(zip, files)).forEach(function (p) { pp.push(p); });
     const charts = files.filter(function (f) { return /^ppt\/charts\/chart\d+\.xml$/.test(f); }).length;
     if (E.charts != null && charts !== E.charts) pp.push('charts ' + charts + ' ≠ ' + E.charts);
     const notesFiles = files.filter(function (f) { return /^ppt\/notesSlides\/notesSlide\d+\.xml$/.test(f); });

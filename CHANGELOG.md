@@ -37,6 +37,12 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   Header & Footer turns them on and off; `slide: footer=off` and `number=off` still leave a slide without them. The
   layouts share one SVG of the logo, and the shapes are named for the Selection Pane (Logo, Logo plate,
   Classification, Title, Footer, Slide Number).
+- **No «DEFAULT» layout in a deck.** PptxGenJS added one that no slide used; it showed in PowerPoint's Layout menu with
+  a slide number of its own. The content types it listed for slide masters it never wrote go too.
+- **The logo's alternative text** is the deck's title: «AI Literacy logo», «لوگوی …», «شعار …» (it was «Logo»).
+- **Every .pptx is checked against the OOXML schemas in CI** (`tests/pptx-validate.js`, the *builders* check): each slides
+  case and sample, every XML part with xmllint, as the .docx files are. PresentationML's schema is fetched in CI with its
+  SHA-256 checked and never ships. `presentation.xml`'s lists are now in the schema's order.
 
 ### Changed
 
@@ -51,6 +57,14 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   Kelk writes it (fonts embedded).
 - **The logo and the icons stay SVG in a .pptx**, with a small PNG for programs that cannot draw SVG; they were large
   PNGs (a logo: 2427×3144 pixels). The same deck: 1.0 MB → 366 KB.
+- **The PowerPoint prompt** (Settings → Slides → «Copy the PowerPoint prompt», was «Copy the prompt») shows the logo
+  forms (`logo: logo`, an https address, a data URI the user gives; never an invented one), says a table may be a
+  designed HTML table and that a deck has no cover page, and names `subtitle`. At most 5,500 characters (a test checks
+  it, and that it names the same themes, layouts, charts and logo forms as `lib/SLIDES.md`); it loads on the first
+  click, so the page starts 5.5 KB lighter.
+- **The cover's words** (Settings → App → Markdown): the hint says what a cover is and that PowerPoint leaves it out
+  (the title slide is the cover); in Persian «page break» and «مارک‌داون (GFM)». The cover prompt asks for the rest in
+  GFM, with no styled HTML after the cover (`<br>` in a table cell is fine); `lib/DESIGNED.md` says the same.
 
 ### Fixed
 
