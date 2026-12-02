@@ -1,5 +1,6 @@
 ---
 title: محو الأمية في الذكاء الاصطناعي
+subtitle: الذكاء الاصطناعي التوليدي للجميع — من المفهوم إلى الاستخدام المسؤول
 footer: محو الأمية في الذكاء الاصطناعي | نموذج شرائح كِلك
 dir: rtl
 presenter: كِلك (Kelk)
@@ -11,15 +12,13 @@ logo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9z
 
 # محو الأمية في الذكاء الاصطناعي
 
-الذكاء الاصطناعي التوليدي للجميع — من المفهوم إلى الاستخدام المسؤول
-
 *AI Literacy · Generative AI for everyone*
 
 نموذج شرائح كِلك: كل شريحة في هذا العرض جزء من ملف ماركداون
 
 <!--
 مرحبًا. نرى في هذا العرض ما الذكاء الاصطناعي التوليدي، وكيف تعمل النماذج اللغوية، وفيمَ تنفع في العمل اليومي، وكيف نستعملها بمسؤولية.
-هذا العرض أيضًا نموذج شرائح كِلك: اقرأ نص ماركداون في المحرّر وقارن كل جزء بشريحته. الشعار (logo) والعبارة التعريفية (tagline) والمقدِّم (presenter) والتصنيف (classification) من رأس الملف؛ يظهر الشعار على الغلاف وفي ترويسة كل شريحة، وكل # يصبح قسمًا (Section) في PowerPoint أيضًا.
+هذا العرض أيضًا نموذج شرائح كِلك: اقرأ نص ماركداون في المحرّر وقارن كل جزء بشريحته. العنوان الفرعي (subtitle) والشعار (logo) والعبارة التعريفية (tagline) والمقدِّم (presenter) والتصنيف (classification) من رأس الملف (front matter) — الشعار هنا data URI، وlogo: logo يعرض شعار إعدادات كِلك؛ يظهر الشعار على الغلاف وفي ترويسة كل شريحة، وكل # يصبح قسمًا (Section) في PowerPoint أيضًا.
 -->
 
 ## عن هذا النموذج
@@ -230,6 +229,20 @@ $$P(w_i) = \frac{e^{z_i}}{\sum_{j} e^{z_j}}$$
 > قاعدة بسيطة: كلما زادت **كلفة الخطأ** زادت الحاجة إلى مراجعة بشرية.
 
 <!-- في العرض من اليمين إلى اليسار يبدأ الجدول من اليمين: العمود الأول على اليمين. -->
+
+## كم من المراجعة؟
+
+<table style="width:100%;border:1pt solid #1F6F5C">
+<tr><td colspan="3" style="background:#1F6F5C;color:#FFFFFF;text-align:center;padding:8pt;font-size:18pt"><p style="font-weight:bold">كلفة الخطأ تحدد قدر المراجعة</p></td></tr>
+<tr><td style="background:#E8F1EE;font-weight:bold;padding:8pt;font-size:16pt;width:22%">الخطر</td><td style="background:#E8F1EE;font-weight:bold;padding:8pt;font-size:16pt;width:40%">مثال</td><td style="background:#E8F1EE;font-weight:bold;padding:8pt;font-size:16pt;width:38%">المراجعة</td></tr>
+<tr><td style="padding:8pt;font-size:16pt">منخفض</td><td style="padding:8pt;font-size:16pt">الأفكار والمسودات الأولى</td><td style="padding:8pt;font-size:16pt;color:#2E7D32;font-weight:bold">قراءة سريعة</td></tr>
+<tr><td style="padding:8pt;font-size:16pt">متوسط</td><td style="padding:8pt;font-size:16pt">الملخصات والترجمات</td><td style="padding:8pt;font-size:16pt;color:#B26A00;font-weight:bold">مقارنة بالمصدر</td></tr>
+<tr><td style="padding:8pt;font-size:16pt">مرتفع</td><td style="padding:8pt;font-size:16pt">الطب والقانون والمال</td><td style="padding:8pt;font-size:16pt;color:#B3261E;font-weight:bold">القرار لمختص</td></tr>
+</table>
+
+<!--
+هذا جدول مصمَّم (designed table): جدول HTML بأنماط مضمَّنة — ألوان الخلفية والنص والعرض وخلية على ثلاثة أعمدة — كما في مستندات كِلك. يصبح جدولًا أصليًا في PowerPoint، ولا يُقسَم بين شريحتين أبدًا.
+-->
 
 ## موجّه جيد في أربع خطوات
 

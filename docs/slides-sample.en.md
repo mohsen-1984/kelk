@@ -1,5 +1,6 @@
 ---
 title: AI Literacy
+subtitle: Generative AI for everyone — from the idea to responsible use
 footer: AI literacy | a Kelk slides sample
 dir: ltr
 presenter: Kelk
@@ -11,15 +12,13 @@ logo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9z
 
 # AI Literacy
 
-Generative AI for everyone — from the idea to responsible use
-
 *سواد هوش مصنوعی · محو الأمية في الذكاء الاصطناعي*
 
 A Kelk slides sample: every slide of this deck is one part of a Markdown file
 
 <!--
 Hello. In this talk we look at what generative AI is, how language models work, what they are good for in everyday work, and how to use them responsibly.
-This deck is also Kelk's slides sample: read its Markdown in the editor and compare each part with its slide. The logo, tagline, presenter and classification come from the front matter: the logo stands on the cover and in every slide's header, and each # heading also becomes a PowerPoint section.
+This deck is also Kelk's slides sample: read its Markdown in the editor and compare each part with its slide. The subtitle, logo, tagline, presenter and classification come from the front matter (the logo here is a data URI; logo: logo would show the logo set in Kelk's Settings): the logo stands on the cover and in every slide's header, and each # heading also becomes a PowerPoint section.
 -->
 
 ## About this sample
@@ -230,6 +229,20 @@ The address placeholder draws an image frame. Put the picture in later in PowerP
 > A simple rule: the higher **the cost of a mistake**, the more a human review is needed.
 
 <!-- The table's first column holds the tasks; column widths follow the content. -->
+
+## How much review?
+
+<table style="width:100%;border:1pt solid #1F6F5C">
+<tr><td colspan="3" style="background:#1F6F5C;color:#FFFFFF;text-align:center;padding:8pt;font-size:18pt"><p style="font-weight:bold">The cost of a mistake sets the review</p></td></tr>
+<tr><td style="background:#E8F1EE;font-weight:bold;padding:8pt;font-size:16pt;width:22%">Risk</td><td style="background:#E8F1EE;font-weight:bold;padding:8pt;font-size:16pt;width:40%">Example</td><td style="background:#E8F1EE;font-weight:bold;padding:8pt;font-size:16pt;width:38%">Review</td></tr>
+<tr><td style="padding:8pt;font-size:16pt">Low</td><td style="padding:8pt;font-size:16pt">Ideas and first drafts</td><td style="padding:8pt;font-size:16pt;color:#2E7D32;font-weight:bold">A quick read</td></tr>
+<tr><td style="padding:8pt;font-size:16pt">Medium</td><td style="padding:8pt;font-size:16pt">Summaries and translations</td><td style="padding:8pt;font-size:16pt;color:#B26A00;font-weight:bold">Check against the source</td></tr>
+<tr><td style="padding:8pt;font-size:16pt">High</td><td style="padding:8pt;font-size:16pt">Medical, legal and money matters</td><td style="padding:8pt;font-size:16pt;color:#B3261E;font-weight:bold">An expert decides</td></tr>
+</table>
+
+<!--
+This is a designed table: an HTML table with inline styles — its own fills, colors, widths and a cell over three columns — as in Kelk's documents. It becomes a native PowerPoint table, and is never split across slides.
+-->
 
 ## A good prompt in four steps
 

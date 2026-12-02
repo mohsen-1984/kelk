@@ -217,7 +217,7 @@ async function runAll() {
     tb.innerHTML = '';
     const cases = SLIDES_CORPUS.slice();
     Object.keys(window.KelkSlideSamples || {}).forEach(function (l) {
-        cases.push({ name: 'sample-' + l, md: KelkSlideSamples[l].markdown, expect: { slides: 33, notes: 28, noWarn: true, charts: 2, eqs: 3, sections: 6, xml: ['<p:pic>'], dir: l === 'en' ? 'ltr' : 'rtl' }, sample: true });
+        cases.push({ name: 'sample-' + l, md: KelkSlideSamples[l].markdown, expect: { slides: 34, notes: 29, noWarn: true, charts: 2, eqs: 3, sections: 6, xml: ['<p:pic>'], dir: l === 'en' ? 'ltr' : 'rtl' }, sample: true });
     });
     let ok = 0, fail = 0;
     const t0 = performance.now();
