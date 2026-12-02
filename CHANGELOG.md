@@ -37,6 +37,8 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   Header & Footer turns them on and off; `slide: footer=off` and `number=off` still leave a slide without them. The
   layouts share one SVG of the logo, and the shapes are named for the Selection Pane (Logo, Logo plate,
   Classification, Title, Footer, Slide Number).
+- **No «DEFAULT» layout in a deck.** PptxGenJS added one that no slide used; it showed in PowerPoint's Layout menu with
+  a slide number of its own. The content types it listed for slide masters it never wrote go too.
 
 ### Changed
 
