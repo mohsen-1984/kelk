@@ -232,16 +232,19 @@ The address placeholder draws an image frame. Put the picture in later in PowerP
 
 ## How much review?
 
+The cost of a mistake decides how much review an answer needs.
+
 <table style="width:100%;border:1pt solid #1F6F5C">
-<tr><td colspan="3" style="background:#1F6F5C;color:#FFFFFF;text-align:center;padding:8pt;font-size:18pt"><p style="font-weight:bold">The cost of a mistake sets the review</p></td></tr>
-<tr><td style="background:#E8F1EE;font-weight:bold;padding:8pt;font-size:16pt;width:22%">Risk</td><td style="background:#E8F1EE;font-weight:bold;padding:8pt;font-size:16pt;width:40%">Example</td><td style="background:#E8F1EE;font-weight:bold;padding:8pt;font-size:16pt;width:38%">Review</td></tr>
+<tr><td colspan="3" style="background-color:#1F6F5C;color:#FFFFFF;text-align:center;font-weight:bold;padding:8pt;font-size:18pt">Match the review to the risk</td></tr>
+<tr><td style="background-color:#E8F1EE;font-weight:bold;padding:8pt;font-size:16pt;width:22%">Risk</td><td style="background-color:#E8F1EE;font-weight:bold;padding:8pt;font-size:16pt;width:40%">Example</td><td style="background-color:#E8F1EE;font-weight:bold;padding:8pt;font-size:16pt;width:38%">Review</td></tr>
 <tr><td style="padding:8pt;font-size:16pt">Low</td><td style="padding:8pt;font-size:16pt">Ideas and first drafts</td><td style="padding:8pt;font-size:16pt;color:#2E7D32;font-weight:bold">A quick read</td></tr>
 <tr><td style="padding:8pt;font-size:16pt">Medium</td><td style="padding:8pt;font-size:16pt">Summaries and translations</td><td style="padding:8pt;font-size:16pt;color:#B26A00;font-weight:bold">Check against the source</td></tr>
-<tr><td style="padding:8pt;font-size:16pt">High</td><td style="padding:8pt;font-size:16pt">Medical, legal and money matters</td><td style="padding:8pt;font-size:16pt;color:#B3261E;font-weight:bold">An expert decides</td></tr>
+<tr><td rowspan="2" style="padding:8pt;font-size:16pt;vertical-align:middle;background-color:#FBEAE8;font-weight:bold">High</td><td style="padding:8pt;font-size:16pt">Medical and legal questions</td><td rowspan="2" style="padding:8pt;font-size:16pt;vertical-align:middle;background-color:#FBEAE8;color:#B3261E;font-weight:bold">An expert decides</td></tr>
+<tr><td style="padding:8pt;font-size:16pt">Money and contracts</td></tr>
 </table>
 
 <!--
-This is a designed table: an HTML table with inline styles — its own fills, colors, widths and a cell over three columns — as in Kelk's documents. It becomes a native PowerPoint table, and is never split across slides.
+This is a designed table, written the way the PowerPoint prompt asks: an HTML table with styles only on the table and its cells — fill colors, text colors, bold, padding and widths in percent — a title row over the three columns, and the high-risk row over two examples. It becomes a native PowerPoint table, and is never split across slides. The table on the slide before is plain Markdown: most tables need nothing more.
 -->
 
 ## A good prompt in four steps

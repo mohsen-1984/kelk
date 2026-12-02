@@ -21,6 +21,13 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   put in the schema's order (`notesMasterIdLst` before `sldIdLst`). PptxGenJS's own order is back; the schema check
   allows it, and the slides suite fails if the schema's order returns. Nothing else of 3.9.0 changes.
 
+### Changed
+
+- **The slides samples' designed table is written the way the PowerPoint prompt asks** (fa / en / ar): one short
+  sentence before it; styles only on the table and its cells (`background-color`, colors, bold, padding, widths in
+  percent); a title row over the three columns and the high-risk row over two examples (`colspan`, `rowspan`). The
+  slide before keeps a plain Markdown table: not every table is a designed one.
+
 ## [3.9.0] — 2026-12-02
 
 PowerPoint: text from AI chats repaired as it comes in, decks that open in Slides by themselves, designed tables on
