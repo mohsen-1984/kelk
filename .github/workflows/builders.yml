@@ -121,12 +121,31 @@ jobs:
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: node tests/run-slides-suite.js 2>&1 | tee "$RUNNER_TEMP/logs/slides-suite.log"
 
-      - name: PPTX validation (pptx-validate.js — every slides case and sample, OOXML XSD with xmllint)
+      # PresentationML's schema (CI only, never in the app zip): restored from the cache, keyed by its own SHA-256
+      # (tools/fetch-pml-xsd.sh's PML), so a run does not need ECMA's site; fetched and checked only on a miss
+      - name: PresentationML schema from the cache
+        id: pml-cache
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
-        # pml.xsd is fetched here, its archives' SHA-256 checked (tools/fetch-pml-xsd.sh): CI only, never in the app zip
-        run: |
-          sh tools/fetch-pml-xsd.sh 2>&1 | tee "$RUNNER_TEMP/logs/pptx-validate.log"
-          node tests/pptx-validate.js 2>&1 | tee -a "$RUNNER_TEMP/logs/pptx-validate.log"
+        uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: tests/ooxml-xsd/transitional/pml.xsd
+          key: pml-xsd-39c6396b7b1f096885c3ceba5dab30e3ee14291c45a1d6fa6038ec4db69d88d0
+
+      - name: PresentationML schema (the cached copy when its SHA-256 matches, else fetched and checked)
+        id: pml-fetch
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: sh tools/fetch-pml-xsd.sh 2>&1 | tee "$RUNNER_TEMP/logs/pptx-validate.log"
+
+      - name: PresentationML schema into the cache (a miss only, once checked)
+        if: ${{ !cancelled() && steps.pml-fetch.outcome == 'success' && steps.pml-cache.outputs.cache-hit != 'true' }}
+        uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        with:
+          path: tests/ooxml-xsd/transitional/pml.xsd
+          key: pml-xsd-39c6396b7b1f096885c3ceba5dab30e3ee14291c45a1d6fa6038ec4db69d88d0
+
+      - name: PPTX validation (pptx-validate.js — every slides case and sample, OOXML XSD with xmllint)
+        if: ${{ !cancelled() && steps.pml-fetch.outcome == 'success' }}
+        run: node tests/pptx-validate.js 2>&1 | tee -a "$RUNNER_TEMP/logs/pptx-validate.log"
 
       - name: Text coming in, Chromium (tests/run-incoming.js — from file:// and http://localhost)
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}

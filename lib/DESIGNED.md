@@ -2,7 +2,7 @@
 
 Kelk 3.8.0. HTML written inside the Markdown — a table with a `style` on itself or its cells, a page break, a cover —
 comes out the same in the preview and in every export. This file is the convention; the cover prompt
-(Settings → App → Markdown → «Copy the cover prompt», `scripts/coverprompt.js`) says the same in a few lines, and its
+(Settings → App → Markdown → «Copy the cover prompt», or «Download the cover prompt» as a .md file, `scripts/coverprompt.js`) says the same in a few lines, and its
 text is the last section here, word for word. The API (`designedTables`, `coverSection`, `BidiCore.designHtml`) is in
 [`README.md`](README.md); what is left to do is in [`TODO.md`](../TODO.md).
 
@@ -68,7 +68,10 @@ Inside a list, a quote or a table it is ignored. Two breaks in a row make one; n
 
 The cover (cover page) is the start of a document: one or more designed tables, then a page break before the rest.
 Everything up to that first break is the cover (designed tables, and an empty block holding the break); it may run to
-two pages. There is no marker of its own (`BidiCore.coverOf`).
+two pages. There is no marker of its own (`BidiCore.coverOf`). The rest of the document is GitHub Flavored Markdown
+(GFM): the cover prompt asks for no styled HTML after the cover, while plain GFM uses such as `<br>` in a table cell
+are fine (Kelk itself accepts a designed table anywhere). A slides deck has no cover page: its title slide is the
+cover.
 
 | Output | The cover |
 |---|---|

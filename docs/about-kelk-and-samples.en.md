@@ -1,3 +1,15 @@
+<table style="width:100%;border:1pt solid #1F6F5C">
+<tr><td colspan="2" style="background:#1F6F5C;color:#FFFFFF;text-align:center;vertical-align:middle;padding:28pt 12pt">
+<p style="font-size:30pt;font-weight:bold">Kelk</p>
+<p style="font-size:15pt">From Markdown to a finished document</p>
+<p style="font-size:11pt">About and guide</p>
+</td></tr>
+<tr><td style="background:#E8F1EE;width:50%;padding:8pt;text-align:center"><p style="font-weight:bold">Word · PDF · HTML</p><p>PowerPoint · Excel</p></td>
+<td style="background:#E8F1EE;width:50%;padding:8pt;text-align:center"><p style="font-weight:bold">In the browser, offline</p><p>Persian, Arabic and English</p></td></tr>
+<tr><td colspan="2" style="padding:8pt;text-align:center;color:#555555;font-size:9pt"><p>This page is a cover: a designed table and a page break (Settings → App → Markdown).</p></td></tr>
+</table>
+<div style="page-break-after:always"></div>
+
 # Kelk: from Markdown to a finished document — about and guide
 
 This document does three things at once: it introduces Kelk, it is the guide to using it, and it is a test sample of everything Kelk can do. Every section can be seen in the preview and exported to all four formats; what you see in Word, Acrobat or a browser should be what you see here.
@@ -427,7 +439,7 @@ The look of these tables — lines, fill and colors — is the **table style** i
 | 2 | PDF | موتور چیدمان خود کِلک: شکل‌دهی حروف، حرکت‌گذاری و قلم‌های جاسازی‌شده. |
 | 3 | HTML | One standalone file. |
 
-A table written in HTML, with `style` on itself or its cells, is a **designed table** (new in 3.8.0): it keeps its own fill, lines, padding, widths and text, and the table style does not apply. Each line of a cell has its own direction. A `<div style="page-break-after:always"></div>` starts a new page; a document that opens with a designed table and a page break has a **cover**, without a header or footer, the page numbers starting after it. The convention, and a prompt to have a model write a cover, are in *Settings → App → Markdown*.
+A table written in HTML, with `style` on itself or its cells, is a **designed table** (new in 3.8.0): it keeps its own fill, lines, padding, widths and text, and the table style does not apply. Each line of a cell has its own direction. A `<div style="page-break-after:always"></div>` starts a new page; a document that opens with a designed table and a page break has a **cover**, without a header or footer, the page numbers starting after it — this document opens with one. In PowerPoint the title slide is the cover. The convention, and a prompt to have a model write a cover, are in *Settings → App → Markdown*.
 
 <table style="width:100%;border:1pt solid #1F3864">
 <tr><td colspan="2" style="background:#1F3864;color:#FFFFFF;text-align:center;padding:6pt">

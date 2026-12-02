@@ -5,6 +5,11 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ## [Unreleased]
 
+## [3.9.0] — 2026-12-02
+
+PowerPoint: text from AI chats repaired as it comes in, decks that open in Slides by themselves, designed tables on
+slides, a real slide master with the logo kept as SVG, and the slides prompt.
+
 ### Added
 
 - **Text coming in is repaired** (a paste, the Paste button, an opened .md or .txt file; never typing or a Shift paste).
@@ -37,12 +42,7 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   Header & Footer turns them on and off; `slide: footer=off` and `number=off` still leave a slide without them. The
   layouts share one SVG of the logo, and the shapes are named for the Selection Pane (Logo, Logo plate,
   Classification, Title, Footer, Slide Number).
-- **No «DEFAULT» layout in a deck.** PptxGenJS added one that no slide used; it showed in PowerPoint's Layout menu with
-  a slide number of its own. The content types it listed for slide masters it never wrote go too.
 - **The logo's alternative text** is the deck's title: «AI Literacy logo», «لوگوی …», «شعار …» (it was «Logo»).
-- **Every .pptx is checked against the OOXML schemas in CI** (`tests/pptx-validate.js`, the *builders* check): each slides
-  case and sample, every XML part with xmllint, as the .docx files are. PresentationML's schema is fetched in CI with its
-  SHA-256 checked and never ships. `presentation.xml`'s lists are now in the schema's order.
 
 ### Changed
 
@@ -50,24 +50,35 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   a paste into an empty editor or over all of the text. A paste of a fragment no longer moves a deck to the document
   view.
 - **The slides suite runs in CI** (the *builders* check): the PowerPoint output had no automatic check.
+- **Every .pptx is checked against the OOXML schemas in CI** (`tests/pptx-validate.js`, the *builders* check): each slides
+  case and sample, every XML part with xmllint, as the .docx files are. PresentationML's schema is fetched in CI with its
+  SHA-256 checked and never ships. `presentation.xml`'s lists are now in the schema's order.
 - **Timeline labels**: the large part is the label's first token holding a digit («decade 1980»: 1980), else its first
   word; it was always the first word.
-- **Each picture is written once in a .pptx.** PptxGenJS stored a picture given as data once per slide that shows it:
-  a large logo on every slide, an icon on every card. A 25-slide deck with a large SVG logo: 15.6 MB → 1.0 MB, as
-  Kelk writes it (fonts embedded).
-- **The logo and the icons stay SVG in a .pptx**, with a small PNG for programs that cannot draw SVG; they were large
-  PNGs (a logo: 2427×3144 pixels). The same deck: 1.0 MB → 366 KB.
+- **Each picture is written once in a .pptx**, and **the logo and the icons stay SVG**, with a small PNG for programs
+  that cannot draw SVG. 3.8.0 wrote a picture once per slide that shows it, as a large PNG (a logo: 2427×3144
+  pixels). A 25-slide deck with a large SVG logo, as Kelk writes it with its fonts embedded: 15,632,300 bytes in
+  3.8.0, 334,346 bytes in 3.9.0.
+- **«Download the PowerPoint prompt» and «Download the cover prompt»** beside the copy buttons: the same text saved as
+  a .md file (`kelk-powerpoint-prompt.md`, `kelk-cover-prompt.md`), from file:// too; each prompt loads on first use.
 - **The PowerPoint prompt** (Settings → Slides → «Copy the PowerPoint prompt», was «Copy the prompt») shows the logo
   forms (`logo: logo`, an https address, a data URI the user gives; never an invented one), says a table may be a
   designed HTML table and that a deck has no cover page, and names `subtitle`. At most 5,500 characters (a test checks
   it, and that it names the same themes, layouts, charts and logo forms as `lib/SLIDES.md`); it loads on the first
   click, so the page starts 5.5 KB lighter.
+- **The samples**: the about documents open with a designed cover; the slides samples show `subtitle:`, a designed
+  table and the logo given as a data URI (34 slides).
+- **The startup budget**: 1,114,000 → 1,119,500 bytes — 1,121,000 (text coming in: startup 1,120,253), 1,122,000 (the
+  report's buttons, the cover warning: 1,121,851), 1,124,000 (which logo: 1,123,752), 1,119,000 with the PowerPoint
+  prompt loaded on its first click (1,118,608), then 1,119,500 (the two download buttons: 1,119,110).
 - **The cover's words** (Settings → App → Markdown): the hint says what a cover is and that PowerPoint leaves it out
   (the title slide is the cover); in Persian «page break» and «مارک‌داون (GFM)». The cover prompt asks for the rest in
   GFM, with no styled HTML after the cover (`<br>` in a table cell is fine); `lib/DESIGNED.md` says the same.
 
 ### Fixed
 
+- **No «DEFAULT» layout in a deck.** PptxGenJS added one that no slide used; it showed in PowerPoint's Layout menu with
+  a slide number of its own. The content types it listed for slide masters it never wrote go too.
 - **Ctrl+Z and Ctrl+Y work wherever the focus is**, not only inside the editor (older than 3.9.0): after a click on a
   message, a button or the preview, they did nothing when Kelk itself had put the text in (a rich paste, an import).
   A field of its own, such as a setting, keeps the browser's undo.
