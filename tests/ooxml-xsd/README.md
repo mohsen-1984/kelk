@@ -14,7 +14,9 @@ official source; fetched 1405-08-11 (Solar Hijri).
 **PresentationML** (`pptx.xsd`, Kelk's entry schema for `tests/pptx-validate.js`): `transitional/pml.xsd` is not
 kept. CI fetches it from the Part 4 archive above and checks both archives' SHA-256 (`tools/fetch-pml-xsd.sh`); it is
 git-ignored, used in CI only and never ships in the app zip (`tools/build-release.sh` leaves `tests/` out). It imports
-`dml-main.xsd`, `shared-relationshipReference.xsd` and `shared-commonSimpleTypes.xsd`, kept here.
+`dml-main.xsd`, `shared-relationshipReference.xsd` and `shared-commonSimpleTypes.xsd`, kept here. Its own SHA-256,
+`39c6396b7b1f096885c3ceba5dab30e3ee14291c45a1d6fa6038ec4db69d88d0`, keys CI's cache (*builders*): a run restores it from
+the cache and fetches it only on a miss, so CI does not need ECMA's site.
 
 Only the schemas a `.docx` needs are kept: the 20 of the 26 Transitional files reachable from `wml.xsd`,
 `vml-main.xsd` and the two document-properties schemas (no SpreadsheetML / PresentationML, no charts beyond what
