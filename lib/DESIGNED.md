@@ -66,7 +66,7 @@ Inside a list, a quote or a table it is ignored. Two breaks in a row make one; n
 
 ## The cover
 
-A cover is a document that opens with a designed table, followed by a page break before any other content.
+The cover (cover page) is the start of a document: one or more designed tables, then a page break before the rest.
 Everything up to that first break is the cover (designed tables, and an empty block holding the break); it may run to
 two pages. There is no marker of its own (`BidiCore.coverOf`).
 
@@ -104,7 +104,7 @@ Add a cover page to this document, in Markdown for Kelk (it converts Markdown to
 Put the cover at the very start: one or more HTML tables with inline style="" on the table and its cells.
 Right after the cover, this line on its own:
 <div style="page-break-after:always"></div>
-Then the rest of the document in plain Markdown (GFM), with no HTML.
+Then the rest of the document in GitHub Flavored Markdown (GFM). After the cover, no styled HTML; plain GFM uses such as <br> in a table cell are fine.
 
 Allowed CSS: text-align, vertical-align, color, background-color, font-size, font-weight, font-style,
 padding, border, border-top, border-right, border-bottom, border-left, width.

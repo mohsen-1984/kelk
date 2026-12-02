@@ -56,6 +56,9 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   designed HTML table and that a deck has no cover page, and names `subtitle`. At most 5,500 characters (a test checks
   it, and that it names the same themes, layouts, charts and logo forms as `lib/SLIDES.md`); it loads on the first
   click, so the page starts 5.5 KB lighter.
+- **The cover's words** (Settings → App → Markdown): the hint says what a cover is and that PowerPoint leaves it out
+  (the title slide is the cover); in Persian «page break» and «مارک‌داون (GFM)». The cover prompt asks for the rest in
+  GFM, with no styled HTML after the cover (`<br>` in a table cell is fine); `lib/DESIGNED.md` says the same.
 
 ### Fixed
 

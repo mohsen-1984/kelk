@@ -13,7 +13,7 @@
             'Put the cover at the very start: one or more HTML tables with inline style="" on the table and its cells.',
             'Right after the cover, this line on its own:',
             '<div style="page-break-after:always"></div>',
-            'Then the rest of the document in plain Markdown (GFM), with no HTML.',
+            'Then the rest of the document in GitHub Flavored Markdown (GFM). After the cover, no styled HTML; plain GFM uses such as <br> in a table cell are fine.',
             '',
             'Allowed CSS: text-align, vertical-align, color, background-color, font-size, font-weight, font-style,',
             'padding, border, border-top, border-right, border-bottom, border-left, width.',
