@@ -60,6 +60,8 @@ slides, a real slide master with the logo kept as SVG, and the slides prompt.
   Kelk writes it (fonts embedded).
 - **The logo and the icons stay SVG in a .pptx**, with a small PNG for programs that cannot draw SVG; they were large
   PNGs (a logo: 2427×3144 pixels). The same deck: 1.0 MB → 366 KB.
+- **«Download the PowerPoint prompt» and «Download the cover prompt»** beside the copy buttons: the same text saved as
+  a .md file (`kelk-powerpoint-prompt.md`, `kelk-cover-prompt.md`), from file:// too; each prompt loads on first use.
 - **The PowerPoint prompt** (Settings → Slides → «Copy the PowerPoint prompt», was «Copy the prompt») shows the logo
   forms (`logo: logo`, an https address, a data URI the user gives; never an invented one), says a table may be a
   designed HTML table and that a deck has no cover page, and names `subtitle`. At most 5,500 characters (a test checks
