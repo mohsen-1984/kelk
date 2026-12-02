@@ -46,14 +46,14 @@ function args() {
 async function buildParts(page, name) {
   return page.evaluate(async (name) => {
     const MC = 'http://schemas.openxmlformats.org/markup-compatibility/2006';
-    const l = /^sample-(\w+)$/.exec(name);
-    const c = l ? { name: name, md: KelkSlideSamples[l[1]].markdown, expect: {} } : SLIDES_CORPUS.find((x) => x.name === name);
-    const r = await runCase(c);
-    const zip = await JSZip.loadAsync(await r.blob.arrayBuffer());
+    const l = /^sample-(\w+)$/.exec(name), W = window;
+    const c = l ? { name: name, md: W.KelkSlideSamples[l[1]].markdown, expect: {} } : W.SLIDES_CORPUS.find((x) => x.name === name);
+    const r = await W.runCase(c);
+    const zip = await W.JSZip.loadAsync(await r.blob.arrayBuffer());
     const out = [], errors = [];
     for (const n of Object.keys(zip.files).filter((f) => !zip.files[f].dir && /\.(xml|rels)$/.test(f))) {
       if (n === 'docProps/core.xml') continue;
-      const doc = new DOMParser().parseFromString(await zip.file(n).async('string'), 'application/xml');
+      const doc = new W.DOMParser().parseFromString(await zip.file(n).async('string'), 'application/xml');
       if (doc.getElementsByTagName('parsererror').length) { errors.push(n + ': not well-formed'); continue; }
       const ignorable = new Set();
       const all = [doc.documentElement].concat(Array.from(doc.getElementsByTagName('*')));
@@ -77,7 +77,7 @@ async function buildParts(page, name) {
         Array.from(el.children).forEach(strip);
       };
       strip(doc.documentElement);
-      out.push({ name: n, xml: new XMLSerializer().serializeToString(doc) });
+      out.push({ name: n, xml: new W.XMLSerializer().serializeToString(doc) });
     }
     return { parts: out, errors: errors, problems: r.problems || [] };
   }, name);
@@ -122,8 +122,8 @@ async function main() {
   const pageErrors = [];
   page.on('pageerror', (e) => pageErrors.push(e.message));
   await page.goto('file://' + path.join(__dirname, 'slides-suite.html'));
-  await page.waitForFunction(() => typeof runCase === 'function' && window.SLIDES_CORPUS);
-  const names = o.cases || await page.evaluate(() => SLIDES_CORPUS.map((c) => c.name).concat(Object.keys(window.KelkSlideSamples || {}).map((l) => 'sample-' + l)));
+  await page.waitForFunction(() => typeof window.runCase === 'function' && window.SLIDES_CORPUS);
+  const names = o.cases || await page.evaluate(() => window.SLIDES_CORPUS.map((c) => c.name).concat(Object.keys(window.KelkSlideSamples || {}).map((l) => 'sample-' + l)));
   let fail = 0;
   const files = [];
   for (const name of names) {
