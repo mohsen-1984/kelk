@@ -273,57 +273,14 @@ Found with the scan report PR (a real scan in the app, 2026-11-24), left for lat
   others come from the session's cache): reading the new pages and putting them in place would take seconds.
 - **The OCR cache lives in memory**, for the session: a reload reads the pages again.
 
-**3.9.0: PowerPoint** (the owner's scope and decisions, 2026-12-01; four pull requests: text coming in and the views →
-the deck's content → the logo and the slide master → release). Decided:
+**Left from 3.9.0** (released 2026-12-02; its decisions are in `CHANGELOG.md`, `lib/SLIDES.md` and `lib/DESIGNED.md`):
 
-- **Text coming in is repaired** (a paste, the Paste button, an opened .md or .txt file; never typing, never a
-  Shift paste): over-escaped Markdown (`\#`, `\-`, `\*\*`, `\|`, `\<!--`, a trailing `\` on most lines, `&#x20;`
-  indents, `\(` and `\:` in links) only when several signs agree, never inside a real fenced block; a whole text
-  wrapped in one fence (```` ```markdown ```` or ```` ``` ````) whose content is a deck or a document is taken out of
-  it; when the clipboard has HTML and its plain text is the Markdown that HTML shows rendered, the plain text is pasted.
-  A message says what was repaired, and Undo gives the text as it came. The escaping comes from the program the text
-  is copied from (remark's style: `&#x20;`, `https\:`, `\<`) and from Kelk's own rich paste of Markdown shown as
-  plain text (Turndown's style); both are repaired. Users are never told to copy in one particular way.
-- **Only a whole text coming in may switch the view**, in either direction (an import, an opened file, Clear & paste,
-  a paste into an empty editor or over all of it); a fragment paste never does. Document or Excel → Slides when the
-  text has strong signs (a front-matter key only slides read — theme, tagline, presenter, classification, aspect,
-  decoration, bullet, contact — or a layout, chart, diagram or slide comment), at least three short `##` slides and
-  the slide check passing; a message with Undo.
-- **The logo**: Settings → Slides → Logo: the document's, else the one in Settings (the default) | always the one in
-  Settings | the document's only | none. Kelk's logo is the one in Settings → Document (empty by default); `logo: logo`
-  names it. A data URI stays allowed; a name Kelk cannot resolve warns and falls back. One logo only, never recolored:
-  a soft plate behind it where its outer edge (its silhouette, not its average color) gives it less than 4.5:1
-  against what is under it on that slide (`bg=dark` slides included), never for a logo with an opaque background of
-  its own; the theme's light or dark color, 85–90% opaque, rounded, about 12% padding, the rule computed with the
-  plate's blended color (2026-12-01). Polarity (the owner's choice, 2026-12-01): a light plate on dark areas, a dark
-  plate on light ones, placed when the logo's edge is under 4.5:1, the plate stands out from the slide and it keeps at
-  least 85% of the logo's contrast. Kept as SVG (svgBlip) with a small PNG fallback; Lucide icons the same.
-- **The slide master**: the logo and the classification badge as layout graphics; the footer and the slide number as
-  real `ftr` / `sldNum` placeholders (Insert → Header & Footer works). One model for the preview and the file;
-  `slide: footer=off` / `number=off` keep working. One media part for the logo in every layout; the shapes named
-  «Logo», «Logo plate», «Classification» for the Selection Pane; `lib/SLIDES.md` and the guide say how to change the
-  logo (View → Slide Master, each KELK_ layout, Change Picture).
-- **The timeline**: the label's first token holding a digit is its large part («decade 1980»: 1980), else its first word.
-- **Designed tables** (3.8.0) as native PowerPoint tables where they fit, never split across slides. A document's
-  cover is left out of a deck with a warning (the title slide is the deck's cover); page breaks are ignored.
-- **Front matter `subtitle:`** and a `###` right under the title become subtitle lines of the title slide.
-- **Pictures written once**: 3.8.0 wrote the logo on every slide (a 25-slide deck with a large SVG logo: about 15.5 MB,
-  most of it the same PNG). The size before and after is reported for the file as Kelk writes it and after a save in
-  PowerPoint.
-- **Persian and English mixed on a slide**: our own cases for Latin terms in brackets inside Persian, «فارسی — English»
-  table cells (a break before the English part: the wrap, or a break the run split forces?) and digits after Latin,
-  checked in the preview and the .pptx and reported before any fix.
-- **The slides prompt**: at most 4,000 characters (a test checks it), in a file of its own loaded on the first click;
-  it shows the three logo forms; `lib/SLIDES.md` says the same.
-- **The slides suite runs in CI** (the *builders* check).
-- **In the release PR too** (the owner, 2026-12-01):
-  - the cover prompt says «Then the rest of the document in GitHub Flavored Markdown (GFM). After the cover, no
-    styled HTML; plain GFM uses such as <br> in a table cell are fine.», and `lib/DESIGNED.md` the same;
-  - Settings → App → Markdown in fa: «page break», not «شکست صفحه»; «مارک‌داون (GFM)», not «مارک‌داون ساده»; the
-    cover's hint as the owner wrote it in fa, with the same meaning in en and ar;
-  - Settings → Slides: the button reads «Copy the PowerPoint prompt» («کپی پرامپت PowerPoint», ar to match);
-  - the about documents open with a designed cover; the slides samples get a designed table, `subtitle:` and one logo
-    form (no cover); what the sample text feeds is regenerated and the PR says so.
+- **Checks in PowerPoint and other programs**, listed under Backlog → Slides: the logo's backdrop and the scrim, the
+  process layout's chevron labels, the logo on the slide master itself, Google Slides / Keynote / PowerPoint 2013, an
+  Arabic deck end to end, an Accessibility Checker pass.
+- **Escaped or fenced copies from other AI apps** (Gemini, Copilot …) to check the repair's detection (Backlog → Slides).
+- **A deck's size after a save in PowerPoint**, beside the size as Kelk writes it (335 KB for a 25-slide deck with a
+  large SVG logo, fonts embedded): measured only with a PowerPoint-like estimate so far.
 
 **Left from 3.8.0** (released 2026-12-01):
 
