@@ -40,6 +40,9 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 - **No «DEFAULT» layout in a deck.** PptxGenJS added one that no slide used; it showed in PowerPoint's Layout menu with
   a slide number of its own. The content types it listed for slide masters it never wrote go too.
 - **The logo's alternative text** is the deck's title: «AI Literacy logo», «لوگوی …», «شعار …» (it was «Logo»).
+- **Every .pptx is checked against the OOXML schemas in CI** (`tests/pptx-validate.js`, the *builders* check): each slides
+  case and sample, every XML part with xmllint, as the .docx files are. PresentationML's schema is fetched in CI with its
+  SHA-256 checked and never ships. `presentation.xml`'s lists are now in the schema's order.
 
 ### Changed
 
