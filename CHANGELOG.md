@@ -39,6 +39,7 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   Classification, Title, Footer, Slide Number).
 - **No «DEFAULT» layout in a deck.** PptxGenJS added one that no slide used; it showed in PowerPoint's Layout menu with
   a slide number of its own. The content types it listed for slide masters it never wrote go too.
+- **The logo's alternative text** is the deck's title: «AI Literacy logo», «لوگوی …», «شعار …» (it was «Logo»).
 
 ### Changed
 

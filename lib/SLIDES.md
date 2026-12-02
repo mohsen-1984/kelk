@@ -197,6 +197,7 @@ Titles sit in real title placeholders (slide layouts `KELK_TITLE`, `KELK_SECTION
 `KELK_CONTENT_2` … where slides of a kind differ). The logo, its plate and the classification badge are the layouts'
 graphics, not the slides'; footer and slide number are real placeholders in the master, the layouts and the
 slides (`footer=off`, `number=off` leave a slide without them), so Insert → Header & Footer works.
+The logo's alternative text is the deck's title in its language («{title} logo», «لوگوی {title}», «شعار {title}»).
 The layouts' shapes are named for the Selection Pane: `Logo`, `Logo plate`, `Classification`, `Title`, `Footer`, `Slide Number`; the logo is
 one SVG part shared by every layout. **To change the logo in PowerPoint:** View → Slide Master, then on each `KELK_`
 layout right-click the logo → Change Picture; every slide follows.

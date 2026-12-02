@@ -32,6 +32,13 @@
 var LOGO_B = 'data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj48Y2lyY2xlIGN4PSI0MCIgY3k9IjQwIiByPSIzNiIgZmlsbD0iIzFGNEU5OSIvPjwvc3ZnPg==';
 
 var SLIDES_CORPUS = [
+    {
+        // the logo's alternative text from the deck's title, in its language (3.9.0): «لوگوی …», «… logo»
+        name: 'logo-alt-text',
+        md: '---\ndir: rtl\n---\n\n# باغ گل\n\n## یک\n\n- الف\n',
+        config: { slides: { logoSrc: LOGO_B } },
+        expect: { noWarn: true, layoutXml: ['name="Logo" descr="لوگوی باغ گل"'] }
+    },
     // the slide master (3.9.0): the logo and the classification badge are the layouts' graphics (on no slide); footer and
     // slide number are real placeholders (ftr idx 11, sldNum idx 12) in the master, the layouts and the slides —
     // Insert → Header & Footer works; footer=off / number=off leave a slide without them
@@ -39,10 +46,10 @@ var SLIDES_CORPUS = [
         name: 'slide-master',
         md: '---\nclassification: Internal\nfooter: Garden club\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCAxMjAgNjAiPjxyZWN0IHdpZHRoPSIxMjAiIGhlaWdodD0iNjAiIHJ4PSIxMiIgZmlsbD0iIzFGNEU5OSIvPjwvc3ZnPg==\n---\n\n# Master\n\n## One\n\n- a\n\n## Two\n<!-- slide: footer=off -->\n\n- b\n\n## Three\n<!-- slide: number=off -->\n\n- c\n',
         expect: { slides: 4, noWarn: true, titles: ['Master', 'One', 'Two', 'Three'],
-            noXml: ['descr="Logo"', '<a:t>Internal</a:t>', 'idx="4294967295"'],
+            noXml: ['descr="Master logo"', '<a:t>Internal</a:t>', 'idx="4294967295"'],
             xml: ['name="Title"', '<p:ph type="ftr" sz="quarter" idx="11"/>(?:(?!</p:sp>)[\\s\\S])*<a:t>Garden club</a:t>', '<p:ph type="sldNum" sz="quarter" idx="12"/>'],
             svgMax: 1,
-            layoutXml: ['<asvg:svgBlip ', 'name="Title"', '<p:cNvPr id="\\d+" name="Logo" descr="Logo"', '<p:cNvPr id="\\d+" name="Classification"[^>]*>(?:(?!</p:sp>)[\\s\\S])*prst="roundRect"(?:(?!</p:sp>)[\\s\\S])*<a:t>Internal</a:t>', '<p:ph type="ftr" sz="quarter" idx="11"/>', '<p:ph type="sldNum" sz="quarter" idx="12"/>'],
+            layoutXml: ['<asvg:svgBlip ', 'name="Title"', '<p:cNvPr id="\\d+" name="Logo" descr="Master logo"', '<p:cNvPr id="\\d+" name="Classification"[^>]*>(?:(?!</p:sp>)[\\s\\S])*prst="roundRect"(?:(?!</p:sp>)[\\s\\S])*<a:t>Internal</a:t>', '<p:ph type="ftr" sz="quarter" idx="11"/>', '<p:ph type="sldNum" sz="quarter" idx="12"/>'],
             masterXml: ['name="Footer"/>', 'name="Slide Number"/>', '<p:ph type="ftr" sz="quarter" idx="3"/>', '<p:ph type="sldNum" sz="quarter" idx="4"/>', '<p:hf hdr="0" dt="0"/>'],
             footers: [false, true, false, true], numbers: [false, true, true, false], preview: ['Garden club', 'Internal'] }
     },
