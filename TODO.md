@@ -939,6 +939,22 @@ mixed-direction lists and tables)
   **subtle scrim**, distinct from the 88% plate: for a logo that passes the plate rule yet still blends in (the green
   #2F8F34 on white, 4.2:1, no plate), e.g. a 20% gray, semi-transparent backdrop — when it applies, its look, and that
   it never reads as a second plate.
+- **The process layout's chevron labels** broke inside a word in LibreOffice; not closed — the PowerPoint screenshot was
+  never sent: check it in PowerPoint (the owner, 2026-12-02).
+- **The logo in one place**: changing it takes each of the four KELK_ layouts; consider putting the content slides'
+  logo on the slide master itself (the title, section and closing layouts place it elsewhere).
+- **Compatibility of 3.9.0's output** in Google Slides, Keynote and PowerPoint 2013 or older: SVG with its PNG fallback,
+  the footer and number placeholders, the semi-transparent plate.
+- **An Arabic deck end to end**: the sample and a deck of our own, through the preview, the .pptx and PowerPoint.
+- **Escaped or fenced copies from other AI apps** (Gemini, Copilot and others): collect them to check the repair's
+  detection (text coming in, 3.9.0).
+- **Real body placeholders** on plain bullet slides, so PowerPoint's outline view, Reset Slide and a change of layout
+  work with the text (large).
+- **Selection Pane names for every shape** (Card 1, Step 2, Chart), not only the master's (medium).
+- **A PowerPoint Accessibility Checker pass** on the samples: reading order with the title first, alternative texts,
+  table headers (medium; needs PowerPoint).
+- **PptxGenJS's chart XML in the schema's order** (c:axId, c:varyColors, c:invertIfNegative; and a:buSzPct's
+  thousandths, as PowerPoint writes): allowed in `tests/pptx-validate.js` until written in order.
 - Transitions and simple builds (one bullet at a time): written into the slide XML after PptxGenJS
 - Speaker notes with formatting (bold, lists), and notes per callout
 - Pictures as backgrounds (`slide: image=…`, a dark veil under the title)
