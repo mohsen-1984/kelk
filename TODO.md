@@ -933,6 +933,12 @@ mixed-direction lists and tables)
 ### Slides (`lib/PptxBuilder.js`; convention: `lib/SLIDES.md`; tests: `tests/slides-suite.html`)
 
 - Equations (`a14:m`) checked in more PowerPoint versions (Mac, the web) and with \text{…} in Persian
+- **The logo's backdrop, tuned on many more logos** (the owner, 2026-12-02): colors, thin lines, detailed and
+  two-tone marks, light and dark logos, on light and dark slides, checked in PowerPoint (not only LibreOffice); the
+  polarity plate's thresholds (4.5:1, 3:1 apart, 85% kept, luminance 0.18) and the edge measure revisited. And a
+  **subtle scrim**, distinct from the 88% plate: for a logo that passes the plate rule yet still blends in (the green
+  #2F8F34 on white, 4.2:1, no plate), e.g. a 20% gray, semi-transparent backdrop — when it applies, its look, and that
+  it never reads as a second plate.
 - Transitions and simple builds (one bullet at a time): written into the slide XML after PptxGenJS
 - Speaker notes with formatting (bold, lists), and notes per callout
 - Pictures as backgrounds (`slide: image=…`, a dark veil under the title)
