@@ -9,13 +9,13 @@ seconds, so it can be run after every change. The why of the importer is in
 ```text
 corpus/    the sources: Markdown documents and the office files (.docx, .xlsx, .csv, .pptx) — each with
            the Markdown it should come back as
-pdf/       the PDFs made from them: <producer>--<doc>.pdf (295 files), in six folders by what they test:
+pdf/       the PDFs made from them: <producer>--<doc>.pdf (302 files), in six folders by what they test:
              en/         the English corpus through every producer we run (61)
              rtl/        the right-to-left corpus through the same producers, and our scans (58)
              office/     the office files — sheets, a deck, Word documents — through LibreOffice (13)
-             pages/      one document a layout problem: web layouts, layers, forms, templates, pictures, a letterhead, a booklet, a printed mail (37)
+             pages/      one document a layout problem: web layouts, layers, forms, templates, pictures, a letterhead, a booklet, a printed mail (42)
              producers/  producers we cannot run here, imitated glyph by glyph: Word, PowerPoint, Prince,
-                         iText, Acrobat, Adobe PDF Library, a print driver, Distiller (82)
+                         iText, Acrobat, Adobe PDF Library, a print driver, Distiller (84)
              real-producers/  the real programs on Windows (make-real.ps1, make-real.js): Word, Excel, PowerPoint
                          2024 "Save as PDF", Microsoft Print to PDF, Edge, Chromium (chrome--: Playwright's, not a desktop Chrome), Firefox — our own CC0 documents
                          (corpus/real-*, sources in corpus/real-src/) and the lab's Word and Excel files (44)
@@ -82,9 +82,11 @@ after a script that writes a key (below).
 | `slides-rtl.md` | a three-slide Persian deck: a title, two paragraphs (one drawn without space glyphs), an agenda, a link to an attached file — the Markdown `make-slides-rtl.py` writes with its PDF |
 | `deck-arial.md` | a three-slide Persian deck in Arial: a title box, a justified paragraph beside a dot grid with ZWNJs drawn and not, a Latin run, a bracketed word; a slide whose only text is its framed title; a list beside the grid — the Markdown `make-deck-arial.py` writes with its PDF |
 | `letter-dash.md`, `plan-fa.md` | a Persian letter (a justified paragraph with a number range broken at its dash, a copy list of dash items) and a research plan's form (a cover in a border of bands with a calligraphic title, framed field boxes, a row of options with box pictures) — the Markdown `make-plan-rtl.py` writes with their PDFs |
+| `cards-*-fa.md`, `cards-one-en.md`, `contents-dots-fa.md`, `numbers-fa.md` | cards of label and value, alone and side by side, with a colon and without; a contents page with dotted rules, no table; negative numbers and percents in a right-to-left table, and a numbered column (`make-pairs311.js`); cards whose frames are pictures, with a code turned on its side (`make-pairs311-rtl.py`) |
+| `contact-nocolon-fa.md` | a letter's foot with labels and addresses and no colon between them, a phone number in Persian digits (`make-pairs311-rtl.py`) |
 | `payslip-*.md`, `invoice-rows-fa.md`, `invoice-total-fa.md`, `invoice-cols-en.md`, `receipt-shop-fa.md` | tables ruled in part (3.11.0): payslips whose column rules stop at the last item, rules between rows or columns only, a total over several columns; `payslip-wrap-fa` (a wrapped label) is not read yet (`make-grids311.js`) |
 | `rowbox-order-fa.md`, `frame-invoice-fa.md` | the same as report tools draw them: a box a row, rules stroked cell by cell in a frame, a totals box ruled in groups (`make-grids311-rtl.py`) |
-| `zebra-*.md`, `callouts-fa.md`, `sections-fa.md`, `float-text-fa.md` | striped tables as Word tints them (3.11.0): one column with and without rules, wrapped columns, a number column outside the tints, left to right; and what is no stripe: tinted quotes between prose, bold section bands (its first band still comes back a quote), a paragraph beside a picture (`make-stripes311.py`) |
+| `zebra-*.md`, `callouts-fa.md`, `sections-fa.md`, `float-text-fa.md` | striped tables as Word tints them (3.11.0): one column with and without rules, wrapped columns, a number column outside the tints, left to right; and what is no stripe: tinted quotes between prose, bold section bands, a paragraph beside a picture (`make-stripes311.py`) |
 | `digits-swapped-fa.md`, `digits-form-fa.md`, `digits-nocmap-fa.md` | numbers the ToUnicode names by other digits (3.11.0): in prose, in a form (dates, codes, amounts), and with no cmap to set them right — that one must be reported `garbledText`; its key holds the numbers as drawn (`make-digits311-rtl.py`) |
 | `circular-fa.md` | a three-page Persian circular: a deep letterhead on every page (its number, date and time fields come back once, from page 1), justified paragraphs, articles with «مرحله N:» clauses, a diagram and its caption — the Markdown `make-itext-rtl.py` writes with its PDF |
 | `cells-fa.md` | a Persian call for proposals: a ruled table whose middle column's cells hold lists (an item a line, one wrapped), bold numbered titles in the first column, a running head and foot with their border rules — the Markdown `make-cells-rtl.py` writes with its PDF |
@@ -692,6 +694,8 @@ python3 scripts/make-cells-rtl.py     # word-cells--cells-fa (and corpus/cells-f
 python3 scripts/make-word22-rtl.py    # word-frame--frame-table-fa, word-form--form-box-fa, word-form--form-row-fa, word-nitro--scrambled-fa (and their corpus files)
 python3 scripts/make-word23-rtl.py    # word-longcells--long-cells-fa, word-merged--merged-cells-fa (and their corpus files)
 python3 scripts/make-fonts29-rtl.py   # word-bfonts--faces-fa, --tounicode-fa, --parens-fa, driver-print--renumbered-fa (the B fonts; and their corpus files)
+node scripts/make-pairs311.js          # chrome-form--cards-*, --contents-dots-fa, --numbers-fa (and their corpus files)
+python3 scripts/make-pairs311-rtl.py   # pdflib-cards--cards-pictures-fa, word-contact--contact-nocolon-fa (and their corpus files)
 node scripts/make-grids311.js          # chrome-form--payslip-*, --invoice-*, --receipt-shop-fa (and their corpus files)
 python3 scripts/make-grids311-rtl.py   # itext-grid--rowbox-order-fa, itext-grid--frame-invoice-fa (and their corpus files)
 python3 scripts/make-stripes311.py     # word-stripes--*, word-float--float-text-fa (and their corpus files)

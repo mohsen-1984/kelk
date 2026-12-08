@@ -5,8 +5,17 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ## [Unreleased]
 
+### Changed
+
+- **PDF import: numbers in right-to-left tables are written as numbers**: «-14.5» and «48%», where they came in as «14.5-» and
+  «%48». Excel reads them as numbers. In the preview the minus of such a cell may stand at the number's right.
+
 ### Fixed
 
+- **PDF import: cards and receipts.** Boxes of labels and values (a policy, a booking, a receipt) came in as quotes, or mixed
+  line by line when they stood side by side. Each is now its title and a two-column table.
+- **PDF import: contact lines.** «تلفن», «رایانامه» and the like stay before their number or address with no colon between them.
+- **PDF import: contents pages** whose leaders are dotted rules are no longer tables.
 - **PDF import: payslips.** When one side had far fewer items than the other, all the items came in as one row. Each item is
   now a row, whatever the counts.
 - **PDF import: tables ruled in part.** Tables with rules between their rows only, between their columns only, or with a box
