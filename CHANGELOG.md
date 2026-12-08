@@ -7,6 +7,10 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ### Fixed
 
+- **PDF import: striped tables.** Every other row came in as a quote when the rows had different heights, or when a page had
+  two such tables. A one-column striped table is now a heading and a list. One with columns is a table again, with wrapped rows,
+  its header, and a number column outside the stripes.
+- **PDF import: text beside a picture** no longer comes in as a quote when the picture stands at the far end of its lines.
 - **PDF import: numbers a file names wrong.** Some PDFs give one digit to several different digits, so a year, a date or an
   amount came in as another number with no warning. Kelk now reads such numbers from the font itself. Where the font does
   not say, the import report warns that its text cannot be relied on.

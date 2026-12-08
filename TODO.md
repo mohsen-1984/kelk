@@ -450,7 +450,7 @@ arithmetic coder, template 0) in the lab's tools, writing a long book of our tex
 **A session of its own: real Arabic PDFs and Arabic fonts** (the owner's request, 2026-11-18) — «Left from 3.1» below.
 
 **3.11.0, under way** (the owner's decisions, 2026-12-08). Five pull requests, in this order: `pdf/3.11-lab-digits` (the table
-sets, wrong digits), `pdf/3.11-stripes`, `pdf/3.11-grids`, `pdf/3.11-pairs`, `release/3.11.0` (borderless tables, tables side by
+sets, wrong digits; done), `pdf/3.11-stripes` (done), `pdf/3.11-grids`, `pdf/3.11-pairs`, `release/3.11.0` (borderless tables, tables side by
 side, the doubtful-table warning, then the release). Decided:
 
 - The table sets measure the release (`tests/pdf-lab/README.md`). The aim: held-out 95, no family under 90; a family that
@@ -462,14 +462,13 @@ side, the doubtful-table warning, then the release). Decided:
 
 Found, with a lab file to come in each pull request:
 
-- stripes: rows of unequal height, one or two tinted rows, two striped tables on a page, a cell's fill drawn twice (the cell's
-  and the paragraph's), a number column outside the frame; text beside a picture read as a quote;
 - grids: column rules that stop at the last item (a payslip whose deductions are fewer: under 60 % of the frame's height the
   columns are lost, `regTabCoveredShare`) — aligned with the header's columns they are columns, whatever their height;
+  a table's last row alone at the top of the next page, right to left;
   rows drawn as stroked boxes with no horizontal rule; columns shown only by the breaks in the row rules; empty columns
   dropped; a wide gap inside a cell making a column; a white header fill read as a code block's label strip; a closing
   line cut inside a word, its first letter taken for a label;
-- pairs: cards side by side read across; label and value with no colon; a totals box; contact lines with no colon, whose
+- pairs: the first of two section bands a quote (`word-stripes--sections-fa`, 76.0); cards side by side read across; label and value with no colon; a totals box; contact lines with no colon, whose
   direction is settled once for all of them;
 - borderless: a lab result's two tables side by side, section bands, ranges over several lines, highlighted rows.
 
