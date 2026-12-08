@@ -12,6 +12,8 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ### Fixed
 
+- **PDF import: numbers turned into letters.** In files that write one font twice, embedded for the letters and not for the
+  digits, every number came in as letters though the file names it right. The numbers stay now.
 - **PDF import: cards and receipts.** Boxes of labels and values (a policy, a booking, a receipt) came in as quotes, or mixed
   line by line when they stood side by side. Each is now its title and a two-column table.
 - **PDF import: contact lines.** «تلفن», «رایانامه» and the like stay before their number or address with no colon between them.

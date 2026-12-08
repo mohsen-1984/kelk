@@ -44,6 +44,7 @@ class Renum:
 class Doc2:
     def __init__(self, fonts, w=595.28, h=841.89, lang='fa-IR'):
         self.fonts, self.w, self.h, self.lang, self.pages, self.links = fonts, w, h, lang, {}, []
+        self.notembedded = None
     def op(self, page, s): self.pages.setdefault(page, []).append(s)
     def width(self, gl, size, f): return sum(self.fonts[f].adv(c, size) for c, _ in gl)
     def put(self, page, gl, x, y, size, f, extra=0.0, color=None, mode=None):
@@ -96,6 +97,10 @@ class Doc2:
             adv = lambda g: round(src.font['hmtx'][src.font.getGlyphName(g)][0] * 1000 / src.upem)
             if isinstance(F, Renum):
                 prog = F.program(); ff = obj(stream(prog, '/Length1 %d' % len(prog)))
+                if self.notembedded:                  # (/H drawn in a font the file names and does not embed, its descriptor right before the embedded one's)
+                    w = [278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278] + [556] * 10 + [278]
+                    desc = obj('<< /Type /FontDescriptor /FontName /%s /Flags 32 /FontBBox [-200 -250 1100 950] /ItalicAngle 0 /Ascent 905 /Descent -212 /CapHeight 716 /StemV 80 >>' % self.notembedded)
+                    ref['H'] = obj('<< /Type /Font /Subtype /TrueType /BaseFont /%s /Encoding /WinAnsiEncoding /FirstChar 32 /LastChar 58 /Widths [%s] /FontDescriptor %d 0 R >>' % (self.notembedded, ' '.join(map(str, w)), desc))
                 desc = obj('<< /Type /FontDescriptor /FontName /%s /Flags 4 /FontBBox [%d %d %d %d] /ItalicAngle 0 /Ascent 928 /Descent -236 /CapHeight 729 /StemV 80 /FontFile2 %d 0 R >>' % ((F.ps,) + box + (ff,)))
                 by = {code: g for g, code in F.code.items()}; last = max(by)
                 tu = ''
