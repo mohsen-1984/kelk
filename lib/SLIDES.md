@@ -173,7 +173,7 @@ itself. The preview shows Kelk's shapes.
 |---|---|
 | `timeline` | dots on a line, horizontal or vertical; the `highlight=N` item in the accent color |
 | `timeline numbered`, `steps` | numbered circles on a line |
-| `process` | Office's Basic Chevron Process |
+| `process` | Office's Basic Chevron Process, its text at most 24 and 18 pt |
 | `cycle` | Office's Basic Cycle |
 | `pyramid` | a pyramid, each detail in a block beside its level; `pyramid list`: Office's Pyramid List |
 | `hierarchy` | Office's Organization Chart; names and titles (`- **Name** — title`) when every item has a detail, or with `hierarchy titles` |

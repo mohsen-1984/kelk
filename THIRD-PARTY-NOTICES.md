@@ -43,7 +43,7 @@ T. Eckart, U. Quasthoff (2012), *Building Large Monolingual Dictionaries at the 
 to 200 Languages*, Proceedings of LREC 2012.
 
 The SmartArt definitions are unchanged but for the `#1` at the end of two layouts' `uniqueId`; `lib/SmartArtLayouts.js`
-adds title boxes to a copy of Organization Chart, under a name of its own. Their license:
+changes copies of two, under names of its own: title boxes on Organization Chart, a cap on Basic Chevron Process's text. Their license:
 
 ```
 The MIT License (MIT)
