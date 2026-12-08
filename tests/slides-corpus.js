@@ -352,6 +352,27 @@ var SLIDES_CORPUS = [
         expect: { warn: ['layout-content'], charts: 1 }
     },
     {
+        name: 'smartart-rtl',
+        md: '## فرایند\n<!-- layout: process -->\n\n- **طرح** — دامنه و PR\n- **ساخت** — کد\n- **انتشار** — tag\n\nیک توضیح زیر نمودار\n\n## ساختار\n<!-- layout: hierarchy -->\n\n- **مرکز**\n  - **زیرساخت** — Infrastructure\n    - شبکه (LAN/WAN)\n  - امنیت\n\n## چرخه\n<!-- layout: cycle -->\n\n- **Plan** — هدف\n- **Do** — اجرا\n- **Check** — سنجش\n',
+        expect: { slides: 3, dir: 'rtl', noWarn: true, smartArt: 3, text: ['زیرساخت', 'Infrastructure', '(LAN/WAN)', 'سنجش', 'یک توضیح زیر نمودار'], xml: ['<dgm:dir val="rev"/>', 'uri="http://schemas.openxmlformats.org/drawingml/2006/diagram"'] }
+    },
+    {
+        name: 'smartart-ltr-dark',
+        md: '---\ntheme: tech-dark\n---\n\n## P\n<!-- layout: process -->\n\n- **A & B** — a < b\n- **C**\n',
+        expect: { smartArt: 1, text: ['A & B', 'a < b'], xml: ['<dgm:dir/>', 'val="E2E8F0"'], noXml: ['<dgm:dir val="rev"/>'] }
+    },
+    {
+        name: 'smartart-kept-as-shapes',     // an icon, a link, vertical steps, the word shapes
+        md: '## P1\n<!-- layout: process -->\n\n- :box: **A** — a\n- :check: **B** — b\n\n## P2\n<!-- layout: process -->\n\n- **A** — [site](https://example.com)\n- **B** — b\n\n## P3\n<!-- layout: process vertical -->\n\n- **A** — a\n- **B** — b\n\n## P4\n<!-- layout: cycle shapes -->\n\n- **A** — a\n- **B** — b\n- **C** — c\n',
+        expect: { smartArt: 0, noWarn: true }
+    },
+    {
+        name: 'smartart-off',                // the option off; the word smartart still asks for it
+        md: '## P1\n<!-- layout: process -->\n\n- **A** — a\n- **B** — b\n\n## P2\n<!-- layout: process smartart -->\n\n- **A** — a\n- **B** — b\n',
+        config: { slides: { smartArt: false } },
+        expect: { smartArt: 1, noWarn: true }
+    },
+    {
         name: 'fonts-from-word-settings',
         md: '## فارسی\n\n- متن\n',
         config: { fonts: { bidi: 'B Nazanin', latin: 'Calibri', code: 'Consolas' } },

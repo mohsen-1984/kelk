@@ -35,11 +35,40 @@ The license text of each library is in its file header or at its source.
 |---|---|---|---|---|
 | Tesseract's Persian model `fas` (tessdata_best, in base64 by `tools/vendor-ocr-model.js`, bytes unchanged) | https://github.com/tesseract-ocr/tessdata_best | Apache-2.0 | OCR of scanned Persian pages (3.4), loaded only when needed | `vendor/tesseract/fas-best.js` |
 | Persian language model (letter and word counts) | Kelk's own text and the Leipzig Corpora Collection's Iranian Persian corpora `pes-ir_web-public_2019_100K` and `pes_wikipedia_2021_100K` (https://wortschatz.uni-leipzig.de/en/download/pes) | the corpora: CC BY (https://wortschatz.uni-leipzig.de/en/usage); the Wikipedia corpus's source text is CC BY-SA | OCR's post-correction (3.4) and the decipherment of fonts Kelk does not know (3.5), loaded only when needed | `tools/lm/lm.json`, `lib/pdfimport/lm-fa.js` |
+| Microsoft Office's SmartArt definitions: the layouts Organization Chart, Basic Chevron Process and Basic Cycle, the colors `accent1_2`, the style `simple1` | the test documents of https://github.com/dotnet/Open-XML-SDK, commit `431ab05cf160248cc3885a4a766026d4f8243792` | MIT, (c) .NET Foundation and Contributors (below) | SmartArt in a .pptx (3.10.0): copied into the decks that use it | `lib/SmartArtParts.js` |
 
 The model holds counts only — letter n-grams and the words seen at least ten times — no sentence of the corpora,
 which are not in the repository; `tools/build-lm.js` rebuilds it from them. As the collection asks: D. Goldhahn,
 T. Eckart, U. Quasthoff (2012), *Building Large Monolingual Dictionaries at the Leipzig Corpora Collection: From 100
 to 200 Languages*, Proceedings of LREC 2012.
+
+The SmartArt definitions are unchanged but for the `#1` at the end of two layouts' `uniqueId`. Their license:
+
+```
+The MIT License (MIT)
+
+Copyright (c) .NET Foundation and Contributors
+
+All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```
 
 ## Test documents (not shipped)
 

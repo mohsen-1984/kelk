@@ -48,6 +48,8 @@ const KELK_LIB = {
   PdfImporter: 'readonly',
   PptxBuilder: 'readonly',
   PreviewBuilder: 'readonly',
+  SmartArt: 'readonly',
+  SmartArtParts: 'readonly',
   WordHtmlBuilder: 'readonly',
   XlsxBuilder: 'readonly',
   SheetImporter: 'readonly',

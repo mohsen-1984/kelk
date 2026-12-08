@@ -5,6 +5,14 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ## [Unreleased]
 
+### Added
+
+- **Process, hierarchy and cycle slides as SmartArt in the .pptx.** A step or a box added in PowerPoint is laid out by
+  itself, and the graphic's design can be changed from PowerPoint's gallery. Right-to-left decks run from the right.
+  On by default, in Settings → Slides; `smartart` or `shapes` in a slide's layout comment chooses for that slide. The
+  preview keeps showing Kelk's shapes, and so do slides SmartArt could not hold in full (icons, formulas, links, a
+  vertical process). LibreOffice draws SmartArt only roughly: turn it off for decks opened there.
+
 ### Fixed
 
 - **A shape id is used once on each slide.** The slide number shared its id with a shape on slides with many shapes.

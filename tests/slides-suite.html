@@ -42,6 +42,8 @@
 <script src="../lib/MathCore.js"></script>
 <script src="../lib/BidiCore.js"></script>
 <script src="../lib/BuilderBase.js"></script>
+<script src="../lib/SmartArtParts.js"></script>
+<script src="../lib/SmartArt.js"></script>
 <script src="../lib/PptxBuilder.js"></script>
 <script src="slides-corpus.js"></script>
 <script src="../docs/slides-samples.js"></script>
@@ -144,11 +146,21 @@ async function runCase(c) {
     const slideFiles = files.filter(function (f) { return /^ppt\/slides\/slide\d+\.xml$/.test(f); })
         .sort(function (a, b) { return +a.match(/\d+/)[0] - +b.match(/\d+/)[0]; });
     const xml = await Promise.all(slideFiles.map(function (f) { return zip.file(f).async('string'); }));
-    const all = xml.join('\n');
+    // SmartArt's text is in its data parts
+    const dgm = await Promise.all(files.filter(function (f) { return /^ppt\/diagrams\/data\d+\.xml$/.test(f); }).map(function (f) { return zip.file(f).async('string'); }));
+    const all = xml.concat(dgm).join('\n');
     const pp = [];
     if (slideFiles.length !== model.slides.length) pp.push('slides in file ' + slideFiles.length);
     // every case: the package opens clean — no DEFAULT layout, every relationship's part there, every part typed
     (await packageProblems(zip, files)).forEach(function (p) { pp.push(p); });
+    if (E.smartArt != null && dgm.length !== E.smartArt) pp.push('SmartArt ' + dgm.length + ' ≠ ' + E.smartArt);
+    if (dgm.length !== (xml.join('').match(/<dgm:relIds /g) || []).length) pp.push('SmartArt frames and data parts differ');
+    if (/KelkSmartArt|<!--/.test(xml.join('')) && dgm.length) pp.push('a shape SmartArt replaced is still there');
+    dgm.forEach(function (x, i) {
+        const ids = (x.match(/ modelId="[^"]+"/g) || []).map(function (m) { return m.slice(10, -1); }), have = new Set(ids);
+        if (have.size !== ids.length) pp.push('SmartArt ' + (i + 1) + ': a modelId twice');
+        if ((x.match(/ (?:srcId|destId|presAssocID|cxnId|parTransId|sibTransId)="[^"]+"/g) || []).some(function (m) { return !have.has(/"([^"]+)"/.exec(m)[1]); })) pp.push('SmartArt ' + (i + 1) + ': an unknown modelId');
+    });
     // a shape id once on each slide (the slide number's id 25 was a shape's too)
     xml.forEach(function (x, i) {
         const ids = x.match(/<p:cNvPr id="\d+"/g) || [];

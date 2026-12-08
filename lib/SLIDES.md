@@ -157,6 +157,7 @@ that document only.
 | `bullet` | `'•'` | the list bullet (a second level takes `–` or `•`); a symbol other than • – is drawn in Segoe UI Symbol |
 | `logo`, `logoSrc`, `logoFrom` | `'all'`, `null`, `'auto'` | where the logo goes (`all`, `cover`; `none` as `logoFrom: 'none'`); `logoSrc`: the page's logo; which logo: `auto` (the deck's `logo:`, else `logoSrc`), `page` (`logoSrc` only), `deck` (the deck's only), `none` |
 | `sections` | `true` | PowerPoint sections: the slides before the first section under the deck's title, then one for each `#` |
+| `smartArt` | `true` | `process`, `hierarchy` and `cycle` as PowerPoint's SmartArt (below); `false`: shapes. Needs `SmartArtParts.js` and `SmartArt.js` loaded; without them, shapes |
 | `codeLanguage` | `true` | the language over a code block (`configure({ codeBlock: { showLanguage, fallbackLabel } })` as for the other builders) |
 | `equations` | `true` | formulas as PowerPoint equations (`false`: pictures only) |
 | `footer` | `null` | `null` → the deck's title; `''` → none |
@@ -164,6 +165,14 @@ that document only.
 | `timeline` | `'auto'` | `horizontal`, `vertical` |
 | `labels` | by language | `{ rtl: { continued, image, agenda, part, presenter, intro }, ar: {…}, ltr: {…} }` — `ar` for an Arabic deck |
 | `icons` | — | `function (name) → the inner markup of a 24×24 SVG` (Kelk passes Lucide; without it `:name:` icons warn) |
+
+**SmartArt** (3.10.0): in the .pptx, a `process`, `hierarchy` or `cycle` slide is an Office SmartArt graphic (Basic
+Chevron Process, Organization Chart, Basic Cycle), so a step or a box added in PowerPoint is laid out by itself. The
+preview shows Kelk's shapes. `smartart` or `shapes` in the layout comment (`<!-- layout: process shapes -->`) chooses
+for one slide, whatever the option says. Shapes stay where SmartArt could not hold everything: icons (but on a
+hierarchy, which draws none), formulas, links, struck, underlined, raised, lowered, highlighted or colored text, a
+vertical process, a process of one item, a cycle of fewer than three. A process's caption and the text beside a cycle
+are text boxes. The theme's accents 1 and 2 become the deck's colors.
 
 Fonts come from `fonts` (`bidi`, `latin`, `code`) as for Word: PowerPoint names fonts, so they must be
 installed where the deck is shown — or embedded: Kelk's export (Settings → Fonts → Embed fonts, on by default)
@@ -243,6 +252,12 @@ IntersectionObserver). `markOverflow(el)` accepts the whole preview or one `.kel
 - Picture addresses must be readable by the page: a data URI, a registered name (Kelk's dropped and
   pasted images), or a URL that allows CORS.
 - Text that still does not fit at `minScale` overflows — the preview marks it, a warning names it.
+- SmartArt is laid out by PowerPoint when it opens the deck: LibreOffice draws it only roughly (chevrons pointing the
+  wrong way, text left out), Google Slides and Keynote are unchecked — `smartArt: false` for those. PowerPoint also
+  picks the text's size, so short steps come out large.
+- **SmartArt has no drawing part, and Office's own definitions** (3.10.0). Two other ways were tried in PowerPoint
+  (2026-12-08), and both asked for a repair: a drawing part made of Kelk's shapes, for programs without a SmartArt
+  engine, and a small definition of our own under the Office layout's name. Both had passed the schema.
 - **`presentation.xml` keeps PptxGenJS's order, not the schema's** (3.9.1). 3.9.0 moved `notesMasterIdLst` before
   `sldIdLst`, as the ECMA-376 schema orders them. The schema check passed, and the decks opened in the PowerPoint
   Kelk was checked with, but on two PCs with Office Professional Plus 2024 one offered a repair («PowerPoint found
