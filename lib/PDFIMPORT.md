@@ -482,6 +482,13 @@ What stays unknown after the repairs is **dropped**: a stray Latin Extended lett
      Dana-Regular in the same file names it "(" — «)نمونه(». The **outline** decides (glyf, simple glyphs):
      a bracket whose ink at mid-height lies left of its middle looks like ( [ { < «, the other way like its
      mirror; the shape is what step 3 mirrors.
+9a. **A ToUnicode that gives one digit to different digits** (`_gsubWrongDigits`, 3.11.0). Some files name «1» and «8» both
+   «3»: a year 1381 comes out 3133, an amount another amount, and it reads as a number all the same. No sound map does
+   that. When two glyphs of a font carry one digit and the font's own cmap names them as two, the cmap names every digit of
+   that font, and every ASCII letter or sign, that the ToUnicode names otherwise. This is the one exception to «a digit the
+   file names stays» (2.9). A map that only swaps digits, each used once, gives no such proof and stays.
+   Where no cmap helps, `_digitsDoubtful` looks inside the numbers: two neighbours carrying the same digit that are not the
+   same glyph, twice or more, and the font is reported (`garbledText`; its text counts half garbled). Lab: `digits-*`.
 10. **What cannot be repaired is shown, not hidden**: a glyph still mapped to a control character
    (wkhtmltopdf's colour emoji) becomes U+FFFD in the output.
 

@@ -5,6 +5,12 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ## [Unreleased]
 
+### Fixed
+
+- **PDF import: numbers a file names wrong.** Some PDFs give one digit to several different digits, so a year, a date or an
+  amount came in as another number with no warning. Kelk now reads such numbers from the font itself. Where the font does
+  not say, the import report warns that its text cannot be relied on.
+
 ## [3.10.0] — 2026-12-08
 
 Slides: diagrams as real SmartArt, a fuller prompt for AI models, and steadier reading of the decks they write.
