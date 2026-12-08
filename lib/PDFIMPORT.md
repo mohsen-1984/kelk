@@ -1658,6 +1658,18 @@ with boxes, badges and pieces of drawing. Lab: `chrome-booklet--booklet-cards-fa
   them all — a card of three lines has too few pitches of its own.
 - **A link drawn as a button** (`order.boxButton`, `blocks.buttonLink`): one centred line, all of it one link, in a
   filled box narrower than the column, is a link paragraph — no quote, no heading; its bold is the button's style.
+- **Striped tables** (`_pbTints`, `_pbStriped`, 3.11.0). A page's tints come first: fills of one colour that touch and fill a
+  rectangle together are one band (Word tiles a cell's tint, or draws the cell's and the paragraph's). Tints of one colour and
+  width, one under another, are one table's rows while the text between two of them is a row like theirs: in their style, its
+  lines a wrap apart, starting where theirs start, as far from the tints' edges as theirs is. Heights do not matter. A
+  callout's neighbours are prose at the column's edge, a section's band is bold over plain rows, two tables have a heading
+  between them: none of these is a stripe. The plain row over the first tint and the one under the last are found the same way.
+  - **One column** (`order.stripedList`): each row a list item, under the table's title as a heading (the owner, 2026-12-08). A
+    tint alone counts when it is dressed as a striped table met before, with rules down both sides.
+  - **Columns whose rows wrap** (`order.stripedGrid`): the tints are the rows' bounds, the gutters no text crosses the columns';
+    the header over them may be wider than its column, and a head rule wider than the tints takes in a number column beside
+    them. `_tableBlock` reads the grid, its gutters join it over pages. Rows of one line each stay the table finder's.
+  Lab: `word-stripes--*`. Numbered or bulleted rows stay with the rule below.
 - **Tinted rows every other one** (`_pbFences`, `order.stripedRows`): three fills or more of one size and colour,
   stacked at a steady pitch, one line in each and one line of the same pattern in each gap, are a list's or a table's
   row backgrounds, no quotes. A mail's list came out in five pieces, every other one a quote.
