@@ -1,5 +1,5 @@
 'use strict';
-// The slides prompt (scripts/slidesprompt.js, Settings → Slides → «Copy the PowerPoint prompt»): at most 5,500
+// The slides prompt (scripts/slidesprompt.js, Settings → Slides → «Copy the PowerPoint prompt»): at most 6,000
 // characters (the owner, 2026-12-02), and it names the same themes, layouts, charts and logo forms as lib/SLIDES.md
 // and lib/PptxBuilder.js (docs/RELEASING.md's checklist).
 const test = require('node:test');
@@ -19,8 +19,8 @@ const listAfter = function (re) {
   return m[1].split(/,\s*/).map(function (s) { return s.trim(); }).filter(Boolean);
 };
 
-test('the slides prompt is at most 5,500 characters', function () {
-  assert.ok(prompt.length <= 5500, prompt.length + ' characters');
+test('the slides prompt is at most 6,000 characters', function () {
+  assert.ok(prompt.length <= 6000, prompt.length + ' characters');
 });
 
 test('the themes: the prompt names every theme, and lib/SLIDES.md too', function () {
@@ -58,4 +58,12 @@ test('a deck has no cover page, and a table may be a designed HTML table — in 
   assert.match(prompt, /designed HTML table/);
   assert.match(doc, /cover/i);
   assert.match(doc, /designed table/i);
+});
+
+test('the layout words the prompt offers are in lib/SLIDES.md: timeline numbered, pyramid list, blocks, names and titles', function () {
+  ['timeline numbered', 'pyramid list', 'blocks'].forEach(function (w) {
+    assert.ok(prompt.indexOf(w) >= 0, 'the prompt: ' + w);
+    assert.ok(doc.indexOf('`' + w + '`') >= 0, 'lib/SLIDES.md: ' + w);
+  });
+  assert.ok(prompt.indexOf('**Name** — title') >= 0);
 });

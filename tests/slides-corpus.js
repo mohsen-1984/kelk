@@ -379,6 +379,27 @@ var SLIDES_CORPUS = [
         expect: { smartArt: 1, noWarn: true }
     },
     {
+        name: 'front-matter-bare',           // its --- lines left out
+        md: 'title: X\ntheme: tech-dark\nfooter: foot\n\n# T\n\n## A\n\n- a\n',
+        expect: { slides: 2, noWarn: true, text: ['foot'], xml: ['0F172A'] }
+    },
+    {
+        name: 'front-matter-not',            // a first line with a colon is text, not a key
+        md: 'Note: read this first\n\n# T\n\n## A\n\n- a\n',
+        expect: { slides: 3, text: ['read this first'] }
+    },
+    {
+        name: 'note-arrows',                 // --> typed as an arrow in a note; code and directives untouched
+        md: '## A\n\n- a\n\n<!-- Go from A --> B --> C. -->\n\n## B\n<!-- layout: process -->\n\n- **x** — 1\n- **y** — 2\n\n```html\n<!-- one --> two -->\n```\n',
+        expect: { slides: 2, notes: 1, noXml: ['B → C', 'B --&gt; C'] }
+    },
+    {
+        name: 'diagram-groups',              // shapes: one group for each diagram; connectors glued to the boxes
+        md: '## H\n<!-- layout: hierarchy -->\n\n- ریشه\n  - یک\n    - الف\n  - دو\n\n## V\n<!-- layout: venn -->\n\n- **A** — a\n- **B** — b\n\nboth\n\n## C\n<!-- layout: cards -->\n\n- **A** — a\n- **B** — b\n',
+        config: { slides: { smartArt: false } },
+        expect: { slides: 3, noWarn: true, text: ['ریشه', 'both'], xml: ['<p:grpSp><p:nvGrpSpPr><p:cNvPr id="\\d+" name="Hierarchy"', 'name="Venn"', '<a:stCxn id="\\d+" idx="2"/><a:endCxn id="\\d+" idx="0"/>', 'bentConnector3', 'name="Cards 1"'], noXml: ['KelkGroup', '<!--'] }
+    },
+    {
         name: 'fonts-from-word-settings',
         md: '## فارسی\n\n- متن\n',
         config: { fonts: { bidi: 'B Nazanin', latin: 'Calibri', code: 'Consolas' } },

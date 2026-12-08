@@ -15,8 +15,18 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   showing Kelk's shapes, and so do slides SmartArt could not hold in full (icons, formulas, links, a vertical process).
   LibreOffice draws SmartArt only roughly: turn it off for decks opened there.
 
+### Changed
+
+- **The PowerPoint prompt** (at most 6,000 characters, was 5,500) names the new layout words and gives a guide to the
+  mix of forms in a deck: cards, plain bullets, diagrams, tables and charts. It also says how front matter is written,
+  how long a bullet may be, what never to invent, and to ask when there is no topic.
+- **A diagram drawn as shapes is one group in the .pptx**, moved and sized together, and a hierarchy's lines are
+  connectors that follow their boxes. Shapes have names in the Selection Pane («Cards 1»).
+
 ### Fixed
 
+- **Front matter written without its `---` lines** is read as front matter; it made an extra first slide.
+- **An arrow typed as `-->` in a speaker note** no longer ends the note there and puts the rest on the slide.
 - **A shape id is used once on each slide.** The slide number shared its id with a shape on slides with many shapes.
 
 ## [3.9.1] — 2026-12-02

@@ -186,6 +186,12 @@ blocks, a vertical process, more than eight items on a horizontal timeline, a cy
 under a process or a timeline and the text beside a cycle are text boxes. The theme's accents 1 and 2 become the
 deck's colors.
 
+**Diagrams that stay shapes** (3.10.0) are one group in the .pptx, unless an equation is on the slide; a hierarchy's
+lines are connectors glued to their boxes. What a layout draws is named for the Selection Pane («Cards 1»).
+
+Front matter written without its `---` lines is read too, when every line is a known key and a heading follows. An
+arrow typed as `-->` in a speaker note is read as →.
+
 Fonts come from `fonts` (`bidi`, `latin`, `code`) as for Word: PowerPoint names fonts, so they must be
 installed where the deck is shown — or embedded: Kelk's export (Settings → Fonts → Embed fonts, on by default)
 embeds the fonts it ships that the deck uses, regular and bold, as Embedded OpenType (`lib/FontEmbed.js`); the
@@ -282,4 +288,4 @@ IntersectionObserver). `markOverflow(el)` accepts the whole preview or one `.kel
   release, on more than one version where possible.
 
 For AI models, Kelk's Settings → Slides → «Copy the PowerPoint prompt» (or «Download …», a .md file) gives this convention as a short English
-prompt (`scripts/slidesprompt.js`, loaded on the first click; at most 5,500 characters).
+prompt (`scripts/slidesprompt.js`, loaded on the first click; at most 6,000 characters).
