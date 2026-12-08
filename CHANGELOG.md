@@ -5,6 +5,10 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ## [Unreleased]
 
+## [3.10.0] — 2026-12-08
+
+Slides: diagrams as real SmartArt, a fuller prompt for AI models, and steadier reading of the decks they write.
+
 ### Added
 
 - **Diagrams as SmartArt in the .pptx**: timelines, numbered steps, process, cycle, pyramid and hierarchy. An item added
