@@ -43,6 +43,7 @@
 <script src="../lib/BidiCore.js"></script>
 <script src="../lib/BuilderBase.js"></script>
 <script src="../lib/SmartArtParts.js"></script>
+<script src="../lib/SmartArtLayouts.js"></script>
 <script src="../lib/SmartArt.js"></script>
 <script src="../lib/PptxBuilder.js"></script>
 <script src="slides-corpus.js"></script>
@@ -158,6 +159,8 @@ async function runCase(c) {
     if (/KelkSmartArt|<!--/.test(xml.join('')) && dgm.length) pp.push('a shape SmartArt replaced is still there');
     dgm.forEach(function (x, i) {
         const ids = (x.match(/ modelId="[^"]+"/g) || []).map(function (m) { return m.slice(10, -1); }), have = new Set(ids);
+        // ids that count up made PowerPoint ask for a repair (3.10.0): each must start its own way
+        if (new Set(ids.map(function (m) { return m.slice(0, 9); })).size !== ids.length) pp.push('SmartArt ' + (i + 1) + ': ids that do not look random');
         if (have.size !== ids.length) pp.push('SmartArt ' + (i + 1) + ': a modelId twice');
         if ((x.match(/ (?:srcId|destId|presAssocID|cxnId|parTransId|sibTransId)="[^"]+"/g) || []).some(function (m) { return !have.has(/"([^"]+)"/.exec(m)[1]); })) pp.push('SmartArt ' + (i + 1) + ': an unknown modelId');
     });

@@ -49,6 +49,7 @@ const KELK_LIB = {
   PptxBuilder: 'readonly',
   PreviewBuilder: 'readonly',
   SmartArt: 'readonly',
+  SmartArtLayouts: 'readonly',
   SmartArtParts: 'readonly',
   WordHtmlBuilder: 'readonly',
   XlsxBuilder: 'readonly',

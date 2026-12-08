@@ -66,16 +66,16 @@ colon — chooses explicitly. Flags are bare words, options `key=value`:
 |---|---|---|
 | `bullets` | anything | — |
 | `statement` | paragraphs | — |
-| `cards` | lead items (sub-items, icons) | `cols=N` |
+| `cards` (`blocks`) | lead items (sub-items, icons) | `cols=N`, `blocks` |
 | `steps` | a list of lead items | — |
 | `stats` | lead items whose label holds a number → big tiles; the rest beside them | `row`, `column` |
-| `timeline` | lead items: label = date (its first token holding a digit large — «decade 1980»: 1980 — else its first word), detail = event; a paragraph after it is a caption | `horizontal`, `vertical`, `highlight=N` — automatic: vertical above 6 items or with long text (`slides.timeline` sets the default) |
+| `timeline` | lead items: label = date (its first token holding a digit large — «decade 1980»: 1980 — else its first word), detail = event; a paragraph after it is a caption | `horizontal`, `vertical`, `numbered`, `highlight=N` — automatic: vertical above 6 items or with long text (`slides.timeline` sets the default) |
 | `agenda` | a list — or **nothing**: then the section titles (`#`) that follow, numbered | — |
 | `columns` (`two-column`, `three-column`) | `###` headings, or the blocks split evenly | `cols=N` |
 | `process` | lead items → chevrons with the detail under them | `vertical` |
 | `cycle` | lead items around a circle, arrows from each to the next; details listed beside | — |
-| `pyramid`, `funnel` | lead items, top first; details beside each level | — |
-| `hierarchy` (`org`, `tree`) | a nested list → a tree (up to 4 levels) | — |
+| `pyramid`, `funnel` | lead items, top first; details beside each level | `pyramid`: `list` |
+| `hierarchy` (`org`, `tree`) | a nested list → a tree (up to 4 levels) | `titles` |
 | `matrix` | four lead items, or four `###` | — |
 | `venn` | two or three lead items; a paragraph after the list is what they share | — |
 | `quote`, `image`, `table`, `chart` | as their names say | `image`: `full`, `start` |
@@ -157,7 +157,7 @@ that document only.
 | `bullet` | `'•'` | the list bullet (a second level takes `–` or `•`); a symbol other than • – is drawn in Segoe UI Symbol |
 | `logo`, `logoSrc`, `logoFrom` | `'all'`, `null`, `'auto'` | where the logo goes (`all`, `cover`; `none` as `logoFrom: 'none'`); `logoSrc`: the page's logo; which logo: `auto` (the deck's `logo:`, else `logoSrc`), `page` (`logoSrc` only), `deck` (the deck's only), `none` |
 | `sections` | `true` | PowerPoint sections: the slides before the first section under the deck's title, then one for each `#` |
-| `smartArt` | `true` | `process`, `hierarchy` and `cycle` as PowerPoint's SmartArt (below); `false`: shapes. Needs `SmartArtParts.js` and `SmartArt.js` loaded; without them, shapes |
+| `smartArt` | `true` | diagrams as PowerPoint's SmartArt (below); `false`: shapes. Needs `SmartArtParts.js`, `SmartArtLayouts.js` and `SmartArt.js` loaded; without them, shapes |
 | `codeLanguage` | `true` | the language over a code block (`configure({ codeBlock: { showLanguage, fallbackLabel } })` as for the other builders) |
 | `equations` | `true` | formulas as PowerPoint equations (`false`: pictures only) |
 | `footer` | `null` | `null` → the deck's title; `''` → none |
@@ -166,13 +166,25 @@ that document only.
 | `labels` | by language | `{ rtl: { continued, image, agenda, part, presenter, intro }, ar: {…}, ltr: {…} }` — `ar` for an Arabic deck |
 | `icons` | — | `function (name) → the inner markup of a 24×24 SVG` (Kelk passes Lucide; without it `:name:` icons warn) |
 
-**SmartArt** (3.10.0): in the .pptx, a `process`, `hierarchy` or `cycle` slide is an Office SmartArt graphic (Basic
-Chevron Process, Organization Chart, Basic Cycle), so a step or a box added in PowerPoint is laid out by itself. The
-preview shows Kelk's shapes. `smartart` or `shapes` in the layout comment (`<!-- layout: process shapes -->`) chooses
-for one slide, whatever the option says. Shapes stay where SmartArt could not hold everything: icons (but on a
-hierarchy, which draws none), formulas, links, struck, underlined, raised, lowered, highlighted or colored text, a
-vertical process, a process of one item, a cycle of fewer than three. A process's caption and the text beside a cycle
-are text boxes. The theme's accents 1 and 2 become the deck's colors.
+**SmartArt** (3.10.0): in the .pptx these slides are SmartArt graphics, so an item added in PowerPoint is laid out by
+itself. The preview shows Kelk's shapes.
+
+| Slide | Graphic |
+|---|---|
+| `timeline` | dots on a line, horizontal or vertical; the `highlight=N` item in the accent color |
+| `timeline numbered`, `steps` | numbered circles on a line |
+| `process` | Office's Basic Chevron Process |
+| `cycle` | Office's Basic Cycle |
+| `pyramid` | a pyramid, each detail in a block beside its level; `pyramid list`: Office's Pyramid List |
+| `hierarchy` | Office's Organization Chart; names and titles (`- **Name** — title`) when every item has a detail, or with `hierarchy titles` |
+| `blocks` (or `cards blocks`) | Office's Basic Block List; plain `cards` stay shapes |
+
+`smartart` or `shapes` in the layout comment (`<!-- layout: process shapes -->`) chooses for one slide, whatever the
+option says. Shapes stay where SmartArt could not hold everything: icons (but on a hierarchy, which draws none),
+formulas, links, struck, underlined, raised, lowered, highlighted or colored text, sub-items outside a hierarchy or
+blocks, a vertical process, more than eight items on a horizontal timeline, a cycle of fewer than three. A caption
+under a process or a timeline and the text beside a cycle are text boxes. The theme's accents 1 and 2 become the
+deck's colors.
 
 Fonts come from `fonts` (`bidi`, `latin`, `code`) as for Word: PowerPoint names fonts, so they must be
 installed where the deck is shown — or embedded: Kelk's export (Settings → Fonts → Embed fonts, on by default)
@@ -252,12 +264,13 @@ IntersectionObserver). `markOverflow(el)` accepts the whole preview or one `.kel
 - Picture addresses must be readable by the page: a data URI, a registered name (Kelk's dropped and
   pasted images), or a URL that allows CORS.
 - Text that still does not fit at `minScale` overflows — the preview marks it, a warning names it.
-- SmartArt is laid out by PowerPoint when it opens the deck: LibreOffice draws it only roughly (chevrons pointing the
-  wrong way, text left out), Google Slides and Keynote are unchecked — `smartArt: false` for those. PowerPoint also
-  picks the text's size, so short steps come out large.
-- **SmartArt has no drawing part, and Office's own definitions** (3.10.0). Two other ways were tried in PowerPoint
-  (2026-12-08), and both asked for a repair: a drawing part made of Kelk's shapes, for programs without a SmartArt
-  engine, and a small definition of our own under the Office layout's name. Both had passed the schema.
+- SmartArt is laid out by PowerPoint when it opens the deck: LibreOffice draws it only roughly (chevrons the wrong way,
+  pyramids missing, only the first number), Google Slides and Keynote are unchecked — `smartArt: false` for those. In
+  Office's own graphics PowerPoint also picks the text's size, so short steps come out large.
+- **SmartArt's ids must look random** (3.10.0). The same deck, with the same graphics, opened clean with random GUIDs as
+  `modelId` and asked for a repair with GUIDs that counted up (the owner's checks, 2026-12-08: nine decks, one change at
+  a time). The schema allows both. `SmartArt.js` draws them from a seeded generator, so a deck still gives the same
+  file, and the slides suite fails on ids that start alike.
 - **`presentation.xml` keeps PptxGenJS's order, not the schema's** (3.9.1). 3.9.0 moved `notesMasterIdLst` before
   `sldIdLst`, as the ECMA-376 schema orders them. The schema check passed, and the decks opened in the PowerPoint
   Kelk was checked with, but on two PCs with Office Professional Plus 2024 one offered a repair («PowerPoint found

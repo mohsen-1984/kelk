@@ -26,7 +26,7 @@ lib         ImageCore.js        images: registered names, data URIs, URLs, SVG �
             HtmlBuilder.js      .html (standalone page, fonts and images embedded)
             PreviewBuilder.js   a live preview on HtmlBuilder's logic and stylesheet (after HtmlBuilder)
             PptxBuilder.js      .pptx slides (PptxGenJS): a slide convention on GFM, its own layout model and preview (see SLIDES.md)
-            SmartArt.js         process, hierarchy and cycle slides as PowerPoint's SmartArt; SmartArtParts.js: Office's definitions (optional)
+            SmartArt.js         diagrams as PowerPoint's SmartArt; SmartArtParts.js: Office's definitions, SmartArtLayouts.js: Kelk's (optional)
             XlsxBuilder.js      .xlsx and CSV: each GFM table a sheet (SheetJS + its own styling step), and a preview
             SheetImporter.js    .csv / .xlsx → Markdown: a heading and a table per sheet (PapaParse, SheetJS)
             MarkdownImporter.js .docx / HTML / pasted rich text → Markdown
