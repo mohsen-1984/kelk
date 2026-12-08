@@ -9,13 +9,13 @@ seconds, so it can be run after every change. The why of the importer is in
 ```text
 corpus/    the sources: Markdown documents and the office files (.docx, .xlsx, .csv, .pptx) — each with
            the Markdown it should come back as
-pdf/       the PDFs made from them: <producer>--<doc>.pdf (244 files), in six folders by what they test:
+pdf/       the PDFs made from them: <producer>--<doc>.pdf (275 files), in six folders by what they test:
              en/         the English corpus through every producer we run (61)
-             rtl/        the right-to-left corpus through the same producers, and our scans (44)
+             rtl/        the right-to-left corpus through the same producers, and our scans (58)
              office/     the office files — sheets, a deck, Word documents — through LibreOffice (13)
              pages/      one document a layout problem: web layouts, layers, forms, templates, pictures, a letterhead, a booklet, a printed mail (27)
              producers/  producers we cannot run here, imitated glyph by glyph: Word, PowerPoint, Prince,
-                         iText, Acrobat, Adobe PDF Library, a print driver, Distiller (55)
+                         iText, Acrobat, Adobe PDF Library, a print driver, Distiller (72)
              real-producers/  the real programs on Windows (make-real.ps1, make-real.js): Word, Excel, PowerPoint
                          2024 "Save as PDF", Microsoft Print to PDF, Edge, Chromium (chrome--: Playwright's, not a desktop Chrome), Firefox — our own CC0 documents
                          (corpus/real-*, sources in corpus/real-src/) and the lab's Word and Excel files (44)
@@ -28,6 +28,7 @@ out/       (made when run) the imported Markdown / HTML and _scores.json (golden
 fuzz/      (made when run) style-fuzzed PDFs: dev/ and heldout/, each with its manifest.json (and the sources
            whose digits a style rewrote, <name>.md)
            (their results go to out/fuzz-dev/, out/fuzz-heldout/)
+           tables-dev/ and tables-heldout/: the table sets (make-tables.js; results in out/tables-dev/, out/tables-heldout/)
 meta/      (made when run) the metamorphic net: meta/<transform>/<seed>.pdf and manifest.json
            (results in out/meta/)
 baseline.json  the scores the gate compares with (scripts/gate.js --update writes it)
@@ -81,6 +82,7 @@ after a script that writes a key (below).
 | `slides-rtl.md` | a three-slide Persian deck: a title, two paragraphs (one drawn without space glyphs), an agenda, a link to an attached file — the Markdown `make-slides-rtl.py` writes with its PDF |
 | `deck-arial.md` | a three-slide Persian deck in Arial: a title box, a justified paragraph beside a dot grid with ZWNJs drawn and not, a Latin run, a bracketed word; a slide whose only text is its framed title; a list beside the grid — the Markdown `make-deck-arial.py` writes with its PDF |
 | `letter-dash.md`, `plan-fa.md` | a Persian letter (a justified paragraph with a number range broken at its dash, a copy list of dash items) and a research plan's form (a cover in a border of bands with a calligraphic title, framed field boxes, a row of options with box pictures) — the Markdown `make-plan-rtl.py` writes with their PDFs |
+| `digits-swapped-fa.md`, `digits-form-fa.md`, `digits-nocmap-fa.md` | numbers the ToUnicode names by other digits (3.11.0): in prose, in a form (dates, codes, amounts), and with no cmap to set them right — that one must be reported `garbledText`; its key holds the numbers as drawn (`make-digits311-rtl.py`) |
 | `circular-fa.md` | a three-page Persian circular: a deep letterhead on every page (its number, date and time fields come back once, from page 1), justified paragraphs, articles with «مرحله N:» clauses, a diagram and its caption — the Markdown `make-itext-rtl.py` writes with its PDF |
 | `cells-fa.md` | a Persian call for proposals: a ruled table whose middle column's cells hold lists (an item a line, one wrapped), bold numbered titles in the first column, a running head and foot with their border rules — the Markdown `make-cells-rtl.py` writes with its PDF |
 | `booklet-fa.md` | two pages of a Persian booklet: a quote, a heading, clauses (one wrapped with a hanging indent), a line with «نیروی», a framed table — the Markdown `make-acrobat-rtl.py` writes with its PDF |
@@ -341,6 +343,27 @@ The first run of it (October 2026) found 7 of 100 files read differently. Six we
 two-column page was taken for right-to-left — its columns reversed, "2026-10-01" read "-2026 10-01" — in
 an English document. Fixed (PDFIMPORT.md §6); one file is left: flags and keycaps drawn through the emoji
 font's supplementary private-use codes, which only the tagged file's `/ActualText` names (TODO).
+
+## The table sets: `make-tables.js`, `run-tables.js`
+
+The fuzz sets dress nine documents in many styles; the tables in them are always the same few. The table sets (3.11.0)
+vary the table itself: ten families (payslip, invoice, receipt, lab order, lab result, policy cards, bank statement, school
+marks, report, and pages with no table), their rows and columns, rules, fills, wrapped and empty cells, a total row, two
+tables stacked or side by side, what stands around them, Persian, Arabic and English. 150 files a split, made in seconds.
+
+```sh
+node scripts/make-tables.js dev            # fuzz/tables-dev/: the PDFs, their keys (.md), manifest.json
+node scripts/run-tables.js dev             # means per family and style value, the weakest files
+node scripts/make-tables.js heldout && node scripts/run-tables.js heldout    # means only
+node scripts/run-tables.js dev --against <another run's LAB_OUT>             # the gate, with the files that got worse
+```
+
+`fit` is what a file is about: its table cells, the items of a one-column striped table, or, on a page with no table,
+whether none was found. `nums` is the share of the page's numbers found whole. The rule of the two splits holds here too.
+CI draws both sets and reads them with both importers; a drop of more than 1 point in a split, or 3 in a family, fails.
+
+Where Kelk 3.10.0 stood: dev 71.3 (weakest: policy cards 33.3, payslips 49.5, reports 58.3), held-out 72.0 (receipts 26.7,
+reports 41.3, policy cards 46.7). The aim of 3.11.0: held-out 95, no family under 90.
 
 ## Metamorphic testing: `make-meta.js`, `run-meta.js`
 
@@ -666,6 +689,7 @@ python3 scripts/make-cells-rtl.py     # word-cells--cells-fa (and corpus/cells-f
 python3 scripts/make-word22-rtl.py    # word-frame--frame-table-fa, word-form--form-box-fa, word-form--form-row-fa, word-nitro--scrambled-fa (and their corpus files)
 python3 scripts/make-word23-rtl.py    # word-longcells--long-cells-fa, word-merged--merged-cells-fa (and their corpus files)
 python3 scripts/make-fonts29-rtl.py   # word-bfonts--faces-fa, --tounicode-fa, --parens-fa, driver-print--renumbered-fa (the B fonts; and their corpus files)
+python3 scripts/make-digits311-rtl.py # word-digits--digits-swapped-fa, pdflib-digits--digits-form-fa, pdflib-digits--digits-nocmap-fa (and their corpus files)
 python3 scripts/make-lab29-rtl.py     # driver-print--renumbered-en, word-hidden--hidden-fa, word-contact--contact-fa, word-labels--labels-fa (and their corpus files)
 python3 scripts/make-lists29-rtl.py   # word-lists--markers-fa, --markers-en (and their corpus files)
 python3 scripts/make-cover29-rtl.py   # word-cover--glyph-index-fa (and its corpus file)

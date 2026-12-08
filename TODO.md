@@ -449,6 +449,30 @@ arithmetic coder, template 0) in the lab's tools, writing a long book of our tex
 
 **A session of its own: real Arabic PDFs and Arabic fonts** (the owner's request, 2026-11-18) — «Left from 3.1» below.
 
+**3.11.0, under way** (the owner's decisions, 2026-12-08). Five pull requests, in this order: `pdf/3.11-lab-digits` (the table
+sets, wrong digits), `pdf/3.11-stripes`, `pdf/3.11-grids`, `pdf/3.11-pairs`, `release/3.11.0` (borderless tables, tables side by
+side, the doubtful-table warning, then the release). Decided:
+
+- The table sets measure the release (`tests/pdf-lab/README.md`). The aim: held-out 95, no family under 90; a family that
+  does not get there is named.
+- A digit the file names stays, except where its ToUnicode gives one digit to different digits: then the font's cmap.
+- A one-column striped table is a heading (its title) and a list, an item a row.
+- A doubtful table (many amounts in one cell) is reported, the Markdown unchanged. Its words, and words of their own for
+  doubtful numbers (now `garbledText`'s), need room in the startup budget (385 bytes left): asked for in the release PR.
+
+Found, with a lab file to come in each pull request:
+
+- stripes: rows of unequal height, one or two tinted rows, two striped tables on a page, a cell's fill drawn twice (the cell's
+  and the paragraph's), a number column outside the frame; text beside a picture read as a quote;
+- grids: column rules that stop at the last item (a payslip whose deductions are fewer: under 60 % of the frame's height the
+  columns are lost, `regTabCoveredShare`) — aligned with the header's columns they are columns, whatever their height;
+  rows drawn as stroked boxes with no horizontal rule; columns shown only by the breaks in the row rules; empty columns
+  dropped; a wide gap inside a cell making a column; a white header fill read as a code block's label strip; a closing
+  line cut inside a word, its first letter taken for a label;
+- pairs: cards side by side read across; label and value with no colon; a totals box; contact lines with no colon, whose
+  direction is settled once for all of them;
+- borderless: a lab result's two tables side by side, section bands, ranges over several lines, highlighted rows.
+
 **3.11.0: tables in digitally born PDFs** (a session of its own, with the owner's samples; proposed 2026-11-24, renumbered from 3.8 on 2026-11-30 and from 3.9.0 on 2026-12-01, one more step on 2026-12-08). The items
 that belong to it:
 
