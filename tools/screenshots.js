@@ -101,18 +101,18 @@ const SHOTS = {
 
 /** Pictures made of other things than the page's window: { name: async (browser, file) }. */
 const MADE = {
-  /** Eight slides of the English slides sample, as the preview draws them, two in a row. */
+  /** Ten slides of the English slides sample, as the preview draws them, two in a row. */
   'kelk-slides-gallery-en': async (b, file) => {
     const p = await app(b, 'en');
     await p.evaluate(() => Kelk.slides.setView('slides', true));
     await wait(p, 4000);
-    await p.setViewportSize({ width: 2030, height: 2340 });
+    await p.setViewportSize({ width: 2030, height: 2920 });
     await p.evaluate(async () => {
       const all = Array.from(document.querySelectorAll('.kelk-slide-wrap')), used = new Set(), box = document.createElement('div');
       box.id = 'gallery';
       box.className = 'kelk-slides';
       box.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#e9edeb;display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px;max-width:none;align-content:start';
-      for (const want of ['title', 'timeline horizontal', 'process', 'pyramid', 'hierarchy', 'cycle', 'chart', 'cards']) {
+      for (const want of ['title', 'timeline horizontal', 'process', 'timeline vertical', 'pyramid', 'hierarchy', 'cycle', 'chart', 'cards', 'matrix']) {
         const w = all.find((x) => !used.has(x) && Array.from(x.querySelectorAll('.kelk-slide-meta code')).some((c) => c.textContent.trim() === want)) ||
           all.find((x) => !used.has(x) && x.querySelector('.kelk-slide-meta code').textContent.indexOf(want.split(' ')[0]) === 0);
         if (!w) { console.error('no slide: ' + want); continue; }

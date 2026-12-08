@@ -26,11 +26,13 @@ Slides: diagrams as real SmartArt, a fuller prompt for AI models, and steadier r
   how long a bullet may be, what never to invent, and to ask when there is no topic.
 - **A diagram drawn as shapes is one group in the .pptx**, moved and sized together, and a hierarchy's lines are
   connectors that follow their boxes. Shapes have names in the Selection Pane («Cards 1»).
+- **The slides samples** show every SmartArt diagram: five new slides, 39 in all.
 
 ### Fixed
 
 - **Front matter written without its `---` lines** is read as front matter; it made an extra first slide.
 - **An arrow typed as `-->` in a speaker note** no longer ends the note there and puts the rest on the slide.
+- **Straight lines in a small slides preview** (a hierarchy's) no longer vanish.
 - **A shape id is used once on each slide.** The slide number shared its id with a shape on slides with many shapes.
 
 ## [3.9.1] — 2026-12-02

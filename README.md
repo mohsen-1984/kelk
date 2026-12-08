@@ -76,7 +76,7 @@ English come out in the right order, and left-to-right languages work just as we
 <details>
 <summary><strong>More pictures: a deck and a PDF made by Kelk</strong></summary>
 
-<img src="docs/screenshots/kelk-slides-gallery-en.png" alt="Eight slides made by Kelk: a title, a timeline, a process, a pyramid, a hierarchy, a cycle, a chart and cards">
+<img src="docs/screenshots/kelk-slides-gallery-en.png" alt="Ten slides made by Kelk: a title, timelines, a process, a pyramid, a hierarchy, a cycle, a chart, cards and a matrix">
 
 <img src="docs/screenshots/kelk-pdf.png" alt="Two pages of a PDF made by Kelk: mixed Persian and English, tables">
 

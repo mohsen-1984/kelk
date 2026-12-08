@@ -26,11 +26,26 @@ This deck is also Kelk's slides sample: read its Markdown in the editor and comp
 
 - :file-text: **One Markdown file** — each `##` is a slide, each `#` a section
 - :layout-template: **Layouts from the content** — cards, steps, timelines, charts and diagrams
-- :pencil-ruler: **Everything editable** — text, shapes and charts in PowerPoint
+- :pencil-ruler: **Everything editable** — text, SmartArt and charts in PowerPoint
 - :messages-square: **Speaker notes** — from `<!-- … -->` comments
 
 <!--
 This slide holds four cards with Lucide icons: the icon's name, between colons, comes before each item's label — like :file-text:.
+-->
+
+## Diagrams become SmartArt
+
+| In the Markdown | In PowerPoint | Good for |
+|---|---|---|
+| `timeline` | Dots on a line | Dates |
+| `timeline numbered` | Numbered circles | Steps, 3 to 6 |
+| `process`, `cycle` | Chevrons, a circle | A flow, a loop |
+| `pyramid`, `pyramid list` | A pyramid | Levels |
+| `hierarchy` | An organization chart | A tree, people |
+| `blocks` | A block list | Short facts |
+
+<!--
+Each word goes into a layout comment under the slide's title. In the .pptx these slides are PowerPoint's own SmartArt: click one, add an item, and it arranges itself. The preview shows Kelk's own shapes. The deck uses every one of them.
 -->
 
 ## The road ahead
@@ -269,6 +284,17 @@ Format: A table — question, options A–D, the right answer.
 The same four steps in a real prompt. A code block keeps the lines as they are written.
 -->
 
+## Check an answer in five steps
+<!-- layout: timeline numbered vertical -->
+
+- **Read** — does it answer the question?
+- **Trace** — where does each claim come from?
+- **Compare** — look at a second source
+- **Test** — run the code, redo the sum
+- **Decide** — use it, fix it or drop it
+
+<!-- Steps along a line: timeline numbered, vertical here. On one line, three to five steps fit best. -->
+
 # Responsible use
 
 Accuracy, privacy and human judgment
@@ -294,6 +320,17 @@ Accuracy, privacy and human judgment
 Hallucination comes with predicting tokens: the model builds a sentence that sounds likely. That is why a fluent answer is no proof of a right one.
 -->
 
+## What a good answer has
+<!-- layout: blocks -->
+
+- **Accuracy** — facts that hold up
+- **Sources** — links you can open
+- **Clarity** — short and well ordered
+- **Fairness** — no group left out
+- **Limits** — says what it does not know
+
+<!-- Blocks are for short facts with no order: a Basic Block List in PowerPoint. -->
+
 ## Risks
 <!-- layout: hierarchy -->
 
@@ -309,6 +346,16 @@ Hallucination comes with predicting tokens: the model builds a sentence that sou
     - **Unequal access**
 
 <!-- The tree comes from a nested list: each level of the list is a level of the tree. -->
+
+## Which data may go in?
+<!-- layout: pyramid list -->
+
+- **Never** — passwords, health and bank records
+- **Only with permission** — contracts, customer lists
+- **After removing names** — reports, survey answers
+- **Freely** — public texts and your own ideas
+
+<!-- A pyramid list keeps longer texts readable: the narrow top is what should never be shared. -->
 
 ## Where to take care
 <!-- layout: matrix -->
@@ -332,6 +379,17 @@ Hallucination comes with predicting tokens: the model builds a sentence that sou
 <!--
 The same kind of list as a timeline, this time vertical. The AI Act is the first comprehensive AI law, and it defines general-purpose models on their own.
 -->
+
+## Who is responsible for AI here?
+<!-- layout: hierarchy -->
+
+- **Sara** — AI lead
+  - **Daniel** — Data quality
+    - **Mina** — Privacy
+  - **Laura** — Training
+  - **Omar** — Security
+
+<!-- When every item reads name, dash, title, the tree becomes a name and title organization chart. The names are invented. -->
 
 ## The cycle of responsible use
 <!-- layout: cycle -->
