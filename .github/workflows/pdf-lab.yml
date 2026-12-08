@@ -132,6 +132,13 @@ jobs:
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
         run: node tests/pdf-lab/scripts/make-fuzz.js heldout 2>&1 | tee "$RUNNER_TEMP/logs/make-fuzz-heldout.log"
 
+      # the table sets (3.11.0): drawn here too, read by both importers
+      - name: Table PDFs, dev and held-out
+        id: make_tables
+        if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
+        run: |
+          { node tests/pdf-lab/scripts/make-tables.js dev; node tests/pdf-lab/scripts/make-tables.js heldout; } 2>&1 | tee "$RUNNER_TEMP/logs/make-tables.log"
+
       - name: Metamorphic PDFs
         id: make_meta
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
@@ -181,6 +188,13 @@ jobs:
         env: { KELK: '${{ github.workspace }}/base', LAB_OUT: '${{ runner.temp }}/base' }
         run: node tests/pdf-lab/scripts/run-meta.js 2>&1 | tee "$RUNNER_TEMP/logs/base-meta.log"
 
+      - name: Base importer, tables (held-out as means only)
+        if: ${{ !cancelled() && steps.base_checkout.outcome == 'success' && steps.make_tables.outcome == 'success' }}
+        continue-on-error: true
+        env: { KELK: '${{ github.workspace }}/base', LAB_OUT: '${{ runner.temp }}/base' }
+        run: |
+          { node tests/pdf-lab/scripts/run-tables.js dev; node tests/pdf-lab/scripts/run-tables.js heldout; } 2>&1 | tee "$RUNNER_TEMP/logs/base-tables.log"
+
       # ── head importer: a failure fails the job ─────────────────────────────
       - name: Head importer, corpus
         id: head_corpus
@@ -212,6 +226,16 @@ jobs:
         if: ${{ !cancelled() && steps.make_meta.outcome == 'success' }}
         env: { LAB_OUT: '${{ runner.temp }}/head' }
         run: node tests/pdf-lab/scripts/run-meta.js 2>&1 | tee "$RUNNER_TEMP/logs/head-meta.log"
+
+      # the table sets' own gate: a mean or a family that drops against base fails here (run-tables.js)
+      - name: Head importer, tables (held-out as means only)
+        if: ${{ !cancelled() && steps.make_tables.outcome == 'success' }}
+        env: { LAB_OUT: '${{ runner.temp }}/head' }
+        run: |
+          rc=0
+          for s in dev heldout; do node tests/pdf-lab/scripts/run-tables.js $s --against "$RUNNER_TEMP/base" 2>&1 | tee "$RUNNER_TEMP/logs/head-tables-$s.log" || rc=1; done
+          { echo '## Tables'; echo '```'; cat "$RUNNER_TEMP"/logs/head-tables-*.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          exit "$rc"
 
       - name: Stress (a long file, injected faults, an abort)
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
