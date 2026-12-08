@@ -7,6 +7,13 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ### Fixed
 
+- **PDF import: payslips.** When one side had far fewer items than the other, all the items came in as one row. Each item is
+  now a row, whatever the counts.
+- **PDF import: tables ruled in part.** Tables with rules between their rows only, between their columns only, or with a box
+  around each row are tables now; they came in as text, quotes or code. Empty columns under a header stay, and a total's label
+  over several columns stands in the first one.
+- **PDF import: rows at a page break.** A row the page break cuts is read whole. A table's first row on a page is no longer lost
+  as a running head when its numbers look like the other pages'.
 - **PDF import: striped tables.** Every other row came in as a quote when the rows had different heights, or when a page had
   two such tables. A one-column striped table is now a heading and a list. One with columns is a table again, with wrapped rows,
   its header, and a number column outside the stripes.
