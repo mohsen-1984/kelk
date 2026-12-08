@@ -450,7 +450,7 @@ arithmetic coder, template 0) in the lab's tools, writing a long book of our tex
 **A session of its own: real Arabic PDFs and Arabic fonts** (the owner's request, 2026-11-18) — «Left from 3.1» below.
 
 **3.11.0, under way** (the owner's decisions, 2026-12-08). Five pull requests, in this order: `pdf/3.11-lab-digits` (the table
-sets, wrong digits; done), `pdf/3.11-stripes` (done), `pdf/3.11-grids` (done), `pdf/3.11-pairs`, `release/3.11.0` (borderless tables, tables side by
+sets, wrong digits; done), `pdf/3.11-stripes` (done), `pdf/3.11-grids` (done), `pdf/3.11-pairs` (done), `release/3.11.0` (borderless tables, tables side by
 side, the doubtful-table warning, then the release). Decided:
 
 - The table sets measure the release (`tests/pdf-lab/README.md`). The aim: held-out 95, no family under 90; a family that
@@ -464,8 +464,9 @@ Found, with a lab file to come in each pull request:
 
 - left from grids: a payslip whose label wraps (`chrome-form--payslip-wrap-fa`, 90.6: the halves' rows no longer stand side by
   side; pair them by their order); a table's last row alone at the top of the next page, right to left;
-- pairs: the first of two section bands a quote (`word-stripes--sections-fa`, 76.0); cards side by side read across; label and value with no colon; a totals box; contact lines with no colon, whose
-  direction is settled once for all of them;
+- left from pairs: how a negative number in a right-to-left table is shown — it is written «-14.5» (the owner, 2026-12-08: a
+  number keeps its nature, the look comes second), and the preview draws its minus at the right; look at the preview and each
+  export. A percent in a pair outside a table still comes «%10» (`chrome-form--cards-colon-fa`, 96.0);
 - borderless: a lab result's two tables side by side, section bands, ranges over several lines, highlighted rows.
 
 **3.11.0: tables in digitally born PDFs** (a session of its own, with the owner's samples; proposed 2026-11-24, renumbered from 3.8 on 2026-11-30 and from 3.9.0 on 2026-12-01, one more step on 2026-12-08). The items

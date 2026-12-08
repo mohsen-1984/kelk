@@ -1658,6 +1658,20 @@ with boxes, badges and pieces of drawing. Lab: `chrome-booklet--booklet-cards-fa
   them all — a card of three lines has too few pitches of its own.
 - **A link drawn as a button** (`order.boxButton`, `blocks.buttonLink`): one centred line, all of it one link, in a
   filled box narrower than the column, is a link paragraph — no quote, no heading; its bold is the button's style.
+- **Cards** of label and value (`_pbPairCards`, 3.11.0): a frame — a stroked box, four rules, or one of two or more pictures of
+  one size behind the text — whose rows are mostly pairs: a label at the start edge and its value across the row, or «label:
+  value». A column rule inside makes it a grid, not a card. Each card is read on its own, its title first, then a table of two
+  columns (colon pairs are list items, as a form's are); cards side by side come from the start side. One card of colon pairs
+  alone stays the form rule's; a frame around the first part of an invoice's totals is no card. Text turned on its side in a
+  card, a line a glyph, is laid flat after its rows (`_turnedText`).
+- **Numbers in cells** (`_cellNumbers`, 3.11.0; the owner, 2026-12-08): a number keeps its nature, how it looks comes second. In a
+  right-to-left table a cell that is a number is written «-14.5» and «48%», never «14.5-» or «%48», so a spreadsheet reads it.
+  A column of «1-», «2-», «3-» is numbering and stays.
+- **Contents with dotted rules** (`_pbLeaderRules`, 3.11.0): an entry, a rule on its baseline and a page number, three rows or
+  more, are lines, not a table's two columns.
+- **Contact lines with no colon** (`rtlLabelAddress`, 3.11.0): a right-to-left label and one phone number, e-mail or site beside
+  it read label first, and the number stays whole (`isoL`).
+- **Section bands alike** (3.11.0): a bold line in one of two or more fills of one colour and size is a section's heading.
 - **Tables ruled in part** (3.11.0), each made a grid for `_tableBlock`:
   - **Row rules** (`_pbRowGrids`): three rules or more of one width, one under another — strokes, thin fills, the edges of boxes
     drawn row by row. Columns: where most of the rules drawn cell by cell break, or a column rule stands; else the gutters no
