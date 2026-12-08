@@ -1658,6 +1658,23 @@ with boxes, badges and pieces of drawing. Lab: `chrome-booklet--booklet-cards-fa
   them all — a card of three lines has too few pitches of its own.
 - **A link drawn as a button** (`order.boxButton`, `blocks.buttonLink`): one centred line, all of it one link, in a
   filled box narrower than the column, is a link paragraph — no quote, no heading; its bold is the button's style.
+- **Tables ruled in part** (3.11.0), each made a grid for `_tableBlock`:
+  - **Row rules** (`_pbRowGrids`): three rules or more of one width, one under another — strokes, thin fills, the edges of boxes
+    drawn row by row. Columns: where most of the rules drawn cell by cell break, or a column rule stands; else the gutters no
+    row crosses. A header over the first rule and a last row under the last one are taken in. A part between two rules whose
+    cells all hold the same baselines is split at them (a totals box ruled in groups). Not a table: text in one column, rows
+    mostly taller than four lines in two columns, a header that does not name its columns (a chart's grid lines), a bold line
+    under plain ones or a larger one between two rules (the next table's heading).
+  - **Column rules** (`_pbColGrids`): three or more from one height down, no text across them, no rule between rows. Each
+    baseline is a row; where pitches differ, lines at the least pitch are a wrap's. An empty strip parts two tables.
+  - In a full grid (`_tableSpans`): a column rule from a row's top that stops at its last item parts the columns all the way
+    down when no text stands across it (a payslip's fewer deductions; it took 60 % of the height before). An edge ruled in half
+    the other rows and missing in one is a merged cell there, whatever the breaks in the rules say.
+  - `_tableRowSplit`: a column of amounts as long as the fullest cell makes its lines items, two lines or more.
+  - `_tables`: column rules that run on past the last rule, or from over the first, to one height are a row the page break cut.
+  - Two tables side by side, their first rows at one height, stay two. A table's first row of figures at a page's top is no
+    running head (`lines.furnitureFigureRowKept`): with their numbers normalised such rows repeated, and the row was lost.
+  Lab: `chrome-form--payslip-*`, `--invoice-*`, `itext-grid--*`, `chrome-cutrow--cut-row`; the table sets.
 - **Striped tables** (`_pbTints`, `_pbStriped`, 3.11.0). A page's tints come first: fills of one colour that touch and fill a
   rectangle together are one band (Word tiles a cell's tint, or draws the cell's and the paragraph's). Tints of one colour and
   width, one under another, are one table's rows while the text between two of them is a row like theirs: in their style, its
