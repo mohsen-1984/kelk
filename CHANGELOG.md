@@ -5,6 +5,10 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ## [Unreleased]
 
+### Fixed
+
+- **A shape id is used once on each slide.** The slide number shared its id with a shape on slides with many shapes.
+
 ## [3.9.1] — 2026-12-02
 
 A patch: decks that some PowerPoint versions could not open, Word files with large pictures that held the page, and

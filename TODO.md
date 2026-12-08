@@ -277,17 +277,13 @@ Found with the scan report PR (a real scan in the app, 2026-11-24), left for lat
 
 - **A change to a deck's package is opened in PowerPoint before a release**, on more than one version where possible
   (`lib/SLIDES.md` §9): 3.9.0's schema order passed every check and still broke Office Professional Plus 2024.
-- **Duplicate shape ids on a slide** (low): PptxGenJS gives the slide number `id="25"` on every slide, so a slide with
-  24 shapes or more (cards with icons, a process) has two shapes with id 25. PowerPoint opened such decks in the
-  owner's checks; give the number a free id anyway, and let the slides suite check that ids are unique.
 - **Word pictures a browser cannot show** (EMF, WMF, TIFF): stored as they are, as before, and the preview shows an
   empty picture — convert them to PNG on import, or say so in the import report (medium).
 
 **Left from 3.9.0** (released 2026-12-02; its decisions are in `CHANGELOG.md`, `lib/SLIDES.md` and `lib/DESIGNED.md`):
 
 - **Checks in PowerPoint and other programs**, listed under Backlog → Slides: the logo's backdrop and the scrim, the
-  process layout's chevron labels, the logo on the slide master itself, Google Slides / Keynote / PowerPoint 2013, an
-  Arabic deck end to end, an Accessibility Checker pass.
+  logo on the slide master itself, Google Slides / Keynote / PowerPoint 2013, an Arabic deck end to end, an Accessibility Checker pass.
 - **Escaped or fenced copies from other AI apps** (Gemini, Copilot …) to check the repair's detection (Backlog → Slides).
 - **A deck's size after a save in PowerPoint**, beside the size as Kelk writes it (335 KB for a 25-slide deck with a
   large SVG logo, fonts embedded): measured only with a PowerPoint-like estimate so far.
@@ -906,8 +902,6 @@ mixed-direction lists and tables)
   **subtle scrim**, distinct from the 88% plate: for a logo that passes the plate rule yet still blends in (the green
   #2F8F34 on white, 4.2:1, no plate), e.g. a 20% gray, semi-transparent backdrop — when it applies, its look, and that
   it never reads as a second plate.
-- **The process layout's chevron labels** broke inside a word in LibreOffice; not closed — the PowerPoint screenshot was
-  never sent: check it in PowerPoint (the owner, 2026-12-02).
 - **The logo in one place**: changing it takes each of the four KELK_ layouts; consider putting the content slides'
   logo on the slide master itself (the title, section and closing layouts place it elsewhere).
 - **Compatibility of 3.9.0's output** in Google Slides, Keynote and PowerPoint 2013 or older: SVG with its PNG fallback,

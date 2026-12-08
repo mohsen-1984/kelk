@@ -149,6 +149,11 @@ async function runCase(c) {
     if (slideFiles.length !== model.slides.length) pp.push('slides in file ' + slideFiles.length);
     // every case: the package opens clean — no DEFAULT layout, every relationship's part there, every part typed
     (await packageProblems(zip, files)).forEach(function (p) { pp.push(p); });
+    // a shape id once on each slide (the slide number's id 25 was a shape's too)
+    xml.forEach(function (x, i) {
+        const ids = x.match(/<p:cNvPr id="\d+"/g) || [];
+        if (new Set(ids).size !== ids.length) pp.push('slide ' + (i + 1) + ': a shape id twice');
+    });
     const charts = files.filter(function (f) { return /^ppt\/charts\/chart\d+\.xml$/.test(f); }).length;
     if (E.charts != null && charts !== E.charts) pp.push('charts ' + charts + ' ≠ ' + E.charts);
     const notesFiles = files.filter(function (f) { return /^ppt\/notesSlides\/notesSlide\d+\.xml$/.test(f); });
