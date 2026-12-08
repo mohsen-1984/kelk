@@ -5,6 +5,20 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ## [Unreleased]
 
+### Added
+
+- **Diagrams as SmartArt in the .pptx**: timelines, numbered steps, process, cycle, pyramid and hierarchy. An item added
+  in PowerPoint is laid out by itself, and the graphic can be changed from PowerPoint's gallery. Right-to-left decks run
+  from the right. New in the layout comment: `timeline numbered`, `pyramid list`, `blocks` (Basic Block List) and
+  `hierarchy titles`; a hierarchy whose items all read «**Name** — title» gets title boxes by itself. On by default, in
+  Settings → Slides; `smartart` or `shapes` in a slide's layout comment chooses for that slide. The preview keeps
+  showing Kelk's shapes, and so do slides SmartArt could not hold in full (icons, formulas, links, a vertical process).
+  LibreOffice draws SmartArt only roughly: turn it off for decks opened there.
+
+### Fixed
+
+- **A shape id is used once on each slide.** The slide number shared its id with a shape on slides with many shapes.
+
 ## [3.9.1] — 2026-12-02
 
 A patch: decks that some PowerPoint versions could not open, Word files with large pictures that held the page, and

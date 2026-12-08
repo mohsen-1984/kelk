@@ -168,6 +168,7 @@ var SLIDES_CORPUS = [
         // a timeline's large part (3.9.0): the label's first token holding a digit, else its first word
         name: 'timeline-labels',
         md: '## مسیر\n\n<!-- layout: timeline horizontal -->\n\n- **دهه 1980** — سامانه‌های اطلاعات مدیران\n- **28 آذر** — اتصال منابع\n- **Q3 2025** — release\n- **امروز** — هوش مصنوعی\n',
+        config: { slides: { smartArt: false } },      // the shapes' circles
         expect: { layouts: { 0: 'timeline' }, noWarn: true,
             xml: ['<a:rPr[^>]*sz="2000"[^>]*>(?:(?!<a:t>|<a:rPr|<a:endParaRPr)[\\s\\S])*?<a:t>1980</a:t>', '<a:rPr[^>]*sz="900"[^>]*>(?:(?!<a:t>|<a:rPr|<a:endParaRPr)[\\s\\S])*?<a:t>دهه</a:t>',
                 '<a:rPr[^>]*sz="2000"[^>]*>(?:(?!<a:t>|<a:rPr|<a:endParaRPr)[\\s\\S])*?<a:t>28</a:t>', '<a:rPr[^>]*sz="2000"[^>]*>(?:(?!<a:t>|<a:rPr|<a:endParaRPr)[\\s\\S])*?<a:t>Q3</a:t>', '<a:rPr[^>]*sz="2000"[^>]*>(?:(?!<a:t>|<a:rPr|<a:endParaRPr)[\\s\\S])*?<a:t>امروز</a:t>'] }
@@ -350,6 +351,32 @@ var SLIDES_CORPUS = [
         name: 'statement-with-chart',
         md: '## Dashboard\n<!-- layout: statement -->\n\nScores from 1 to 5.\n\n<!-- chart: radar -->\n| a | b |\n|---|---|\n| x | 3 |\n| y | 4 |\n| z | 2 |\n',
         expect: { warn: ['layout-content'], charts: 1 }
+    },
+    {
+        name: 'smartart-rtl',
+        md: '## فرایند\n<!-- layout: process -->\n\n- **طرح** — دامنه و PR\n- **ساخت** — کد\n- **انتشار** — tag\n\nیک توضیح زیر نمودار\n\n## ساختار\n<!-- layout: hierarchy -->\n\n- **مرکز**\n  - **زیرساخت** — Infrastructure\n    - شبکه (LAN/WAN)\n  - امنیت\n\n## چرخه\n<!-- layout: cycle -->\n\n- **Plan** — هدف\n- **Do** — اجرا\n- **Check** — سنجش\n',
+        expect: { slides: 3, dir: 'rtl', noWarn: true, smartArt: 3, text: ['زیرساخت', 'Infrastructure', '(LAN/WAN)', 'سنجش', 'یک توضیح زیر نمودار'], xml: ['<dgm:dir val="rev"/>', 'uri="http://schemas.openxmlformats.org/drawingml/2006/diagram"'] }
+    },
+    {
+        name: 'smartart-more',               // one slide for each graphic; nothing of the text is lost
+        md: '## T1\n<!-- layout: timeline horizontal highlight=2 -->\n\n- **1402** — شروع\n- **1403** — آزمایش\n\nعنوان زیر خط زمان\n\n## T2\n<!-- layout: timeline vertical -->\n\n- **1402** — شروع\n- **1403** — آزمایش\n\n## T3\n<!-- layout: timeline numbered horizontal -->\n\n- **گام یک** — شروع\n- **گام دو** — پایان\n\n## T4\n<!-- layout: timeline numbered vertical -->\n\n- **گام یک** — شروع\n- **گام دو** — پایان\n\n## S\n\n1. **الف** — یک\n2. **ب** — دو\n3. **پ** — سه\n\n## P1\n<!-- layout: pyramid -->\n\n- **راهبرد** — هدف\n- **عملیات** — اجرا\n\n## P2\n<!-- layout: pyramid list -->\n\n- **راهبرد** — هدف\n- **عملیات** — اجرا\n\n## B\n<!-- layout: blocks -->\n\n- **کیفیت** — خوب\n  - زیرمورد\n- **زمان** — کم\n\n## N\n<!-- layout: hierarchy -->\n\n- **مریم** — مدیر\n  - **Ali** — CTO\n  - **سارا** — مالی\n',
+        expect: { slides: 9, smartArt: 9, noWarn: true, text: ['عنوان زیر خط زمان', 'آزمایش', 'زیرمورد', 'CTO', 'راهبرد'], xml: ['urn:kelk/smartart/timeline"', 'timeline-vertical"', 'smartart/steps"', 'steps-vertical"', 'smartart/pyramid"', 'layout/pyramid2"', 'layout/default"', 'smartart/names"', '<a:schemeClr val="accent2"/>'] }
+    },
+    {
+        name: 'smartart-ltr-dark',
+        md: '---\ntheme: tech-dark\n---\n\n## P\n<!-- layout: process -->\n\n- **A & B** — a < b\n- **C**\n',
+        expect: { smartArt: 1, text: ['A & B', 'a < b'], xml: ['<dgm:dir/>', 'val="E2E8F0"'], noXml: ['<dgm:dir val="rev"/>'] }
+    },
+    {
+        name: 'smartart-kept-as-shapes',     // an icon, a link, vertical steps, the word shapes
+        md: '## P1\n<!-- layout: process -->\n\n- :box: **A** — a\n- :check: **B** — b\n\n## P2\n<!-- layout: process -->\n\n- **A** — [site](https://example.com)\n- **B** — b\n\n## P3\n<!-- layout: process vertical -->\n\n- **A** — a\n- **B** — b\n\n## P4\n<!-- layout: cycle shapes -->\n\n- **A** — a\n- **B** — b\n- **C** — c\n',
+        expect: { smartArt: 0, noWarn: true }
+    },
+    {
+        name: 'smartart-off',                // the option off; the word smartart still asks for it
+        md: '## P1\n<!-- layout: process -->\n\n- **A** — a\n- **B** — b\n\n## P2\n<!-- layout: process smartart -->\n\n- **A** — a\n- **B** — b\n',
+        config: { slides: { smartArt: false } },
+        expect: { smartArt: 1, noWarn: true }
     },
     {
         name: 'fonts-from-word-settings',
