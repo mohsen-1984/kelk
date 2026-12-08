@@ -273,6 +273,12 @@ Found with the scan report PR (a real scan in the app, 2026-11-24), left for lat
   others come from the session's cache): reading the new pages and putting them in place would take seconds.
 - **The OCR cache lives in memory**, for the session: a reload reads the pages again.
 
+**Left from 3.10.0** (released 2026-12-08):
+
+- **SmartArt for funnel, matrix and Venn** (the owner asked for more SmartArt, 2026-12-08): they stay grouped shapes.
+- **SmartArt outside PowerPoint**: Google Slides and Keynote unchecked; LibreOffice draws it only roughly. A drawing part
+  made of Kelk's shapes would help them; the one tried asked for a repair, but with ids that counted up, so try it again.
+
 **Left from 3.9.1** (released 2026-12-02):
 
 - **A change to a deck's package is opened in PowerPoint before a release**, on more than one version where possible
@@ -381,7 +387,7 @@ versions (`docs/RELEASING.md`). The release notes list the three startup budget 
   localStorage): count them in CI's summary, to see how often it happens.
 - **Firefox's slower store**: the storage check stored its 80 MB in 4.5 s once (1 s before) — noted, nothing more.
 - **OCR's confidence on a phone against a desktop** for the same file (a real one-page receipt: 81 % on a phone, 78 % on
-  a desktop, different enough to cross a check's limits) — 3.12.0.
+  a desktop, different enough to cross a check's limits) — 3.13.0.
 - **GitHub Pages** still serves `main` (High below).
 
 **3.7: the app and large documents** (the owner's scope, 2026-11-24; four pull requests: the report's actions and the
@@ -398,7 +404,7 @@ check's margin):
    OCR's pixels at 300 dpi) — keeping its pixels from the reading until OCR runs would cost about 4 MB a page, 1.2 GB
    for a whole book read with OCR; OCR's own time (about 2.6 s a page) is most of it anyway. With Settings → Scanned
    pages «Read with OCR» the cost is the same: OCR runs as one pass after every page is read (`_ladOcrRead`), so a
-   page's pixels would wait for it there too — reading each page with OCR as it is read would remove it (3.12.0 below).
+   page's pixels would wait for it there too — reading each page with OCR as it is read would remove it (3.13.0 below).
 3. **Large documents kept**: pictures as files (Blobs) and the OCR cache in IndexedDB instead of base64 text in
    `localStorage`. The logo stays in `localStorage`. The move from `localStorage` deletes the old copy only once the
    new one is stored and read back; any failure keeps the user's document (the owner, 2026-11-24). Where IndexedDB
@@ -443,7 +449,7 @@ arithmetic coder, template 0) in the lab's tools, writing a long book of our tex
 
 **A session of its own: real Arabic PDFs and Arabic fonts** (the owner's request, 2026-11-18) — «Left from 3.1» below.
 
-**3.10.0: tables in digitally born PDFs** (a session of its own, with the owner's samples; proposed 2026-11-24, renumbered from 3.8 on 2026-11-30 and from 3.9.0 on 2026-12-01). The items
+**3.11.0: tables in digitally born PDFs** (a session of its own, with the owner's samples; proposed 2026-11-24, renumbered from 3.8 on 2026-11-30 and from 3.9.0 on 2026-12-01, one more step on 2026-12-08). The items
 that belong to it:
 
 - «Left from 3.1»: a table row cut by the page break is dropped (`chrome-cutrow--cut-row`).
@@ -462,7 +468,7 @@ that belong to it:
 - «Infrastructure» below: two columns — the rows at a table's ends, small headings beside a table's rows; the fuzz
   files' two-column tables (a zebra table cut by the column break, a wrapped row cut by a page break).
 
-**3.11.0: fonts, with old Persian PDFs** (a session of its own, with the owner's samples; proposed 2026-11-24, renumbered from 3.9 on 2026-11-30 and from 3.10.0 on 2026-12-01). Real
+**3.12.0: fonts, with old Persian PDFs** (a session of its own, with the owner's samples; proposed 2026-11-24, renumbered from 3.9 on 2026-11-30 and from 3.10.0 on 2026-12-01, one more step on 2026-12-08). Real
 Arabic fonts keep their own session (above). The items that belong to it:
 
 - «Left from 3.2»: short fonts alone (`word-cover--glyph-index-fa` stays reported garbled unless the owner decides
@@ -479,7 +485,7 @@ Arabic fonts keep their own session (above). The items that belong to it:
 - «Digits and form boxes» and «Medium»: Persian digits that share a glyph with Arabic-Indic ones come back
   Arabic-Indic; fonts with no ToUnicode at all in Type 3 programs.
 
-**3.12.0: OCR** (the owner, 2026-11-24; renumbered from 4.0 on 2026-11-30 and from 3.11.0 on 2026-12-01 — not breaking, so a minor): the layout quality of scanned pages, then Arabic and English OCR. The items that
+**3.13.0: OCR** (the owner, 2026-11-24; renumbered from 4.0 on 2026-11-30 and from 3.11.0 on 2026-12-01, one more step on 2026-12-08 — not breaking, so a minor): the layout quality of scanned pages, then Arabic and English OCR. The items that
 belong to it:
 
 - «Open from 3.6» above: a bold title in the body's size (its stroke width would tell bold from regular); running heads
@@ -603,7 +609,7 @@ belong to it:
 **Optional, later**
 
 - A layout model as an optional download (http(s) only, never from `file://`), as a second opinion on headings and tables
-- **Arabic and English OCR** (placed in 3.12.0 above, the owner, 2026-11-24; lower priority, 2026-11-22): Persian OCR done in 3.4 and laid
+- **Arabic and English OCR** (placed in 3.13.0 above, the owner, 2026-11-24; lower priority, 2026-11-22): Persian OCR done in 3.4 and laid
   out in 3.6. Arabic and English models (each about 10 MB with `best`) come only once Persian OCR is stable and its
   quality is checked.
 

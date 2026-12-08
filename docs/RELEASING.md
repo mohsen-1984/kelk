@@ -43,8 +43,8 @@ under the same number. A new feature raises the minor (3.9.0), a breaking change
 
 ## 4. Pictures
 
-- [ ] `docs/screenshots/*.png` — again when the interface changed visibly (1280 × 800, the about-and-samples
-      document, light theme; fa / en / ar).
+- [ ] `node tools/screenshots.js` → `docs/screenshots/*.png`, after the version is set: every picture of the page shows
+      it (1280 × 800, light theme; en / fa / ar).
 - [ ] `tools/og-image.html` → `assets/og-image.png` (1200 × 630) when the features it names changed.
 
 ## 5. Generated files and checks

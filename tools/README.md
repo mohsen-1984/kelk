@@ -16,6 +16,7 @@ Build scripts and development utilities.  None of these ship to the end user —
 | **build-shapes.js** | Writes `lib/pdfimport/shapes.js`: the glyph shapes (`lib/pdfimport/shape.js`) of the fonts Kelk ships — Vazirmatn, Sahel and the B fonts from `assets/fonts/download/persian-fonts-ttf.zip`, DejaVu Sans from its PdfBuilder font file — for reading a font Kelk does not know (3.2). `npm run check:fresh` runs it. |
 | **pdf-lab.html** | Minimal HTML page that loads PDF.js and PdfImporter for headless (Playwright) testing. Used by the scripts of `tests/pdf-lab/` (`run-import.js`, `dump.js`, the inspection tools) — not a user-facing tool. |
 | **bidi-lab.html** | Interactive BiDi playground: paste or type mixed RTL/LTR text and see BidiCore + BidiView direction decisions in real time. A development/debugging tool. |
+| **screenshots.js** | Takes the README's pictures (`docs/screenshots/*.png`) from the app, in English, Persian and Arabic: run it in a release's pull request, after the version is set. |
 | **og-image.html** | Source page for `assets/og-image.png` (the Open Graph / social-media link preview). Screenshot this at 1200 × 630 px after visual changes. |
 
 ## Relationships

@@ -157,14 +157,14 @@ module.exports = [
   {
     // tests/unit: Node's test runner + jsdom (the page's objects are reached through the jsdom window `w`)
     files: ['tools/*.js', 'eslint.config.js', 'tests/unit/**/*.js'],
-    ignores: ['tools/pdfjs-polyfills.js'],
+    ignores: ['tools/pdfjs-polyfills.js', 'tools/screenshots.js'],
     languageOptions: { ecmaVersion: 2022, sourceType: 'commonjs', globals: { ...globals.node } },
   },
   {
     // tests/docx-validate.js, tests/pptx-validate.js and tests/golden/: Node scripts driving tests/builder-suite.html with Playwright,
     // like the lab's
     files: ['tests/pdf-lab/scripts/**/*.js', 'tests/docx-validate.js', 'tests/pptx-validate.js', 'tests/golden/**/*.js', 'tests/run-slides-suite.js',
-      'tests/run-incoming.js', 'tests/incoming/**/*.js'],
+      'tests/run-incoming.js', 'tests/incoming/**/*.js', 'tools/screenshots.js'],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'commonjs',
