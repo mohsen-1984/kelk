@@ -911,7 +911,6 @@ mixed-direction lists and tables)
   detection (text coming in, 3.9.0).
 - **Real body placeholders** on plain bullet slides, so PowerPoint's outline view, Reset Slide and a change of layout
   work with the text (large).
-- **Selection Pane names for every shape** (Card 1, Step 2, Chart), not only the master's (medium).
 - **A PowerPoint Accessibility Checker pass** on the samples: reading order with the title first, alternative texts,
   table headers (medium; needs PowerPoint).
 - **PptxGenJS's chart XML in the schema's order** (c:axId, c:varyColors, c:invertIfNegative; and a:buSzPct's
