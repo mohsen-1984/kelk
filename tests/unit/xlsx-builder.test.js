@@ -65,6 +65,23 @@ test('numbers: digits become numbers; leading zeros, more than 15 digits and a l
   assert.equal(XlsxBuilder._cellClass('Ann'), 'en');
 });
 
+test('numbers written with their look are numbers, the look a number format (3.11.0)', async function () {
+  const c = XlsxBuilder._coerceLook;
+  assert.deepEqual(c('31,000,000'), { v: 31000000, f: '#,##0' });
+  assert.deepEqual(c('-1,234.50'), { v: -1234.5, f: '#,##0.00' });
+  assert.deepEqual(c('48%'), { v: 0.48, f: '0%' });
+  assert.deepEqual(c('12.5%'), { v: 0.125, f: '0.0%' });
+  assert.deepEqual(c('+14.5'), { v: 14.5, f: '+0.0;-0.0;0.0' });
+  for (const t of ['-14.5', '1200', '0012', '051-3880', '1405/09/04', '+98', '1,2345', '12,345,678,901,234,567']) assert.equal(c(t), null, t);
+  const md = '| Item | Amount | Share | Change | Code |\n|---|---|---|---|---|\n| Tape | 31,000,000 | 48% | +14.5 | 0012 |\n';
+  const { wb, xml } = await read(XlsxBuilder.create().addFromMarkdown(md, { marked }));
+  const ws = wb.Sheets[wb.SheetNames[0]];
+  assert.equal(ws.B2.v, 31000000); assert.equal(ws.B2.t, 'n');
+  assert.equal(ws.C2.v, 0.48); assert.equal(ws.D2.v, 14.5); assert.equal(ws.E2.v, '0012');
+  const styles = await xml('xl/styles.xml');
+  for (const f of ['#,##0', '0%', '+0.0;-0.0;0.0']) assert.ok(styles.indexOf('formatCode="' + f + '"') >= 0, f);
+});
+
 test('the workbook: values, a right-to-left Persian sheet, header style, frozen row, filter, print setup', async function () {
   const { wb, xml } = await read(build());
   assert.deepEqual(wb.SheetNames, ['فروش ۱۴۰۴', 'Staff']);

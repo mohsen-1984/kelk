@@ -57,6 +57,7 @@ module.exports = {
         { code: 'fontOcr', pages: [5] },
         { code: 'toUnicodeDoubt', pages: [8] },
         { code: 'garbledText', pages: [5] },
+        { code: 'doubtfulTable', pages: [6] },
         { code: 'hiddenText', pages: [2, 6] },
         { code: 'lostText', pages: [4] },
         { code: 'pageSimplified', pages: [3, 4, 11] },

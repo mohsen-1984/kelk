@@ -65,8 +65,8 @@ const CHECKS = [
     { file: 'tools/bidi-lab.html', re: /<title>BiDi Lab ([^ ]+) /g, form: 'release', why: 'page title' },
     { file: 'tools/bidi-lab.html', re: HEADER, form: 'release', why: 'inlined BidiCore / BidiView headers', count: 2 },
     { file: 'tools/bidi-lab.html', re: /var BidiView = \{ version: '([^']+)'/g, form: 'release', why: 'inlined BidiView.version' },
-    { file: 'lib/PdfImporter.js', re: HEADER, fixed: '1.7', why: 'PdfImporter\'s own version, not Kelk\'s (1.0 from Kelk 2.0, 1.1 from 3.1, 1.2 from 3.2, 1.3 from 3.3, 1.4 from 3.4, 1.5 from 3.5, 1.6 from 3.6, 1.7 from 3.7: the owner\'s decision, 2026-11-17)' },
-    { file: 'lib/PdfImporter.js', re: /PdfImporter\.VERSION = '([^']+)'/g, fixed: '1.7', why: 'PdfImporter.VERSION, as above' }
+    { file: 'lib/PdfImporter.js', re: HEADER, fixed: '1.8', why: 'PdfImporter\'s own version, not Kelk\'s (1.0 from Kelk 2.0, 1.1 from 3.1, 1.2 from 3.2, 1.3 from 3.3, 1.4 from 3.4, 1.5 from 3.5, 1.6 from 3.6, 1.7 from 3.7, 1.8 from 3.11.0: the owner\'s decision, 2026-11-17)' },
+    { file: 'lib/PdfImporter.js', re: /PdfImporter\.VERSION = '([^']+)'/g, fixed: '1.8', why: 'PdfImporter.VERSION, as above' }
 ];
 
 let bad = 0;
