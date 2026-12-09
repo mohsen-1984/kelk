@@ -26,6 +26,8 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 - **PDF import: Word 2016's renumbered CIDs.** Word 2016 numbers a font's CIDs anew and maps them to glyphs by a
   CIDToGIDMap stream. Kelk read the font's joining forms and outlines at the wrong glyphs, so a ZWNJ drawn one letter off
   stayed inside the word. The stream is read now.
+- **PDF import: a ZWNJ drawn one letter off.** Word 2016 draws a ZWNJ before the letter it follows («خانواد‌ه‌ها»,
+  «پ‌لاک»). The misplaced ZWNJ is dropped now, and the one the letters call for is kept.
 
 ## [3.11.0] — 2026-12-09
 

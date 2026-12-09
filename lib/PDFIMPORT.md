@@ -1203,6 +1203,10 @@ stays one run (the algorithm would have put the comma at the other number's left
   follows, or the next letter does not join backward — read from the letters that meet at the join: Word
   names its lam-alef glyph «لا», and its first letter (a dual-joining lam) had put a ZWNJ after every
   lam-alef («اطلا‌عات»);
+- **a drawn ZWNJ one letter before its place** (3.12.0): Word 2016 draws a ZWNJ before the letter it follows
+  («خانواد‌ه‌ها»). After a letter that never joins forward, with the ZWNJ the shapes put back one letter
+  on, it is the same ZWNJ and goes. A drawn ZWNJ with no ZWNJ of the shapes after it stays (Foxit's «نوآور‌ی»). A
+  lam-alef named «لا» after a form that joins on is joined: a ZWNJ before it goes too («پ‌لاک»);
 - **a drawn ZWNJ where it cannot be is dropped**: between two forms that join each other (Word draws it as a
   zero-width glyph at its origin, «پ‌یش» for «پیش‌بینی» — the shapes put it back after ش), or not between
   two letters (a space, a digit, Latin, the line's edge: there it shapes nothing). Between two letters it
