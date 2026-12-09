@@ -12,6 +12,8 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ### Fixed
 
+- **PDF import: a table's last row on the next page.** A row with no rules of its own alone at the top of the next page came in
+  as paragraphs, right to left too. It joins its table now.
 - **PDF import: a note beside a table.** A cell beside every row of a table («شرح حکم») is a paragraph before it now, and long
   clauses across a table are no longer set in bold as section titles.
 - **PDF import: a decree's fields over its table.** Numbered fields in a frame over a table of amounts came after the table, some
