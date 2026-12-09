@@ -12,6 +12,8 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ### Fixed
 
+- **PDF import: tables with two title rows.** An item list with two merged rows over its header took the second as its header.
+  Both are now titles before the table.
 - **PDF import: signs and ranges in right-to-left tables.** «<15», «≥10», «±3» and the like came out with the sign after the
   number, «≤5» sometimes as «≥5», and a range «60 - 120» as «120 - 60». The sign now stands before its number with its sense
   kept, and a range rises. A label's percentage, «10%», is written as a number outside tables too.

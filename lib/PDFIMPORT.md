@@ -1695,6 +1695,7 @@ with boxes, badges and pieces of drawing. Lab: `chrome-booklet--booklet-cards-fa
   - Two tables side by side, their first rows at one height, stay two. A table's first row of figures at a page's top is no
     running head (`lines.furnitureFigureRowKept`): with their numbers normalised such rows repeated, and the row was lost.
   Lab: `chrome-form--payslip-*`, `--invoice-*`, `itext-grid--*`, `chrome-cutrow--cut-row`; the table sets.
+- **Title rows** (`_tableTitle`): a row across the whole table under the first one, over rows with cells, is a second title.
 - **Striped tables** (`_pbTints`, `_pbStriped`, 3.11.0). A page's tints come first: fills of one colour that touch and fill a
   rectangle together are one band (Word tiles a cell's tint, or draws the cell's and the paragraph's). Tints of one colour and
   width, one under another, are one table's rows while the text between two of them is a row like theirs: in their style, its
