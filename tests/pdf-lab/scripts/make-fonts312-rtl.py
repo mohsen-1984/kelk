@@ -183,7 +183,7 @@ for k, p in enumerate(P6):
     # (its first line justified by kashidas, as OpenOffice stretches a line: one before each joining-on form)
     ls = C.wrap(z(p), 13, 'N', M); gl = brackets(visual(ls[0])); F = C.fonts['N']
     JOIN = {v[k2] for v in FORMS.values() if len(v) == 4 for k2 in (2, 3)}
-    nk = int((M - C.width(gl, 13, 'N')) / F.adv(0x640, 13)); slots = [i for i, (c, _) in enumerate(gl) if c in JOIN]
+    nk = max(3, int((M - C.width(gl, 13, 'N')) / F.adv(0x640, 13))); slots = [i for i, (c, _) in enumerate(gl) if c in JOIN]
     for i in sorted(slots[::max(1, len(slots) // max(1, nk))][:nk], reverse=True): gl.insert(i, (0x640, 'ـ'))
     C.line(1, ls[0], y, 13, R, 'N', gl=gl); y -= 13 * 1.6
     y = C.para(1, ' '.join(ls[1:]), y, 13, R, M, 'N') - 10
