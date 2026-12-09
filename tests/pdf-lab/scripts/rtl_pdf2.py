@@ -52,7 +52,9 @@ class Doc2:
         for c, n in gl:
             if isinstance(F, Renum): code = '<%02X>' % F.byte(c)
             else:
-                g = F.gid(c); F.tounicode.setdefault(g, n); code = '<%04X>' % g
+                g = F.gid(c)
+                if getattr(F, 'cids', None) is not None: g = F.cids.setdefault(g, len(F.cids) + 1)   # renumbered CIDs (below)
+                F.tounicode.setdefault(g, n); code = '<%04X>' % g
             self.op(page, 'BT %s/%s %.2f Tf 1 0 0 1 %.3f %.3f Tm %s Tj ET' % (pre, f, size, x, y, code))
             x += F.adv(c, size) + (extra if c == 0x20 else 0)
         if color or mode is not None: self.op(page, '0 g 0 Tr')
@@ -101,7 +103,7 @@ class Doc2:
                     w = [278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278] + [556] * 10 + [278]
                     desc = obj('<< /Type /FontDescriptor /FontName /%s /Flags 32 /FontBBox [-200 -250 1100 950] /ItalicAngle 0 /Ascent 905 /Descent -212 /CapHeight 716 /StemV 80 >>' % self.notembedded)
                     ref['H'] = obj('<< /Type /Font /Subtype /TrueType /BaseFont /%s /Encoding /WinAnsiEncoding /FirstChar 32 /LastChar 58 /Widths [%s] /FontDescriptor %d 0 R >>' % (self.notembedded, ' '.join(map(str, w)), desc))
-                desc = obj('<< /Type /FontDescriptor /FontName /%s /Flags 4 /FontBBox [%d %d %d %d] /ItalicAngle 0 /Ascent 928 /Descent -236 /CapHeight 729 /StemV 80 /FontFile2 %d 0 R >>' % ((F.ps,) + box + (ff,)))
+                desc = obj('<< /Type /FontDescriptor /FontName /%s /Flags %d /FontBBox [%d %d %d %d] /ItalicAngle 0 /Ascent 928 /Descent -236 /CapHeight 729 /StemV 80 /FontFile2 %d 0 R >>' % ((F.ps, getattr(F, 'flags', 4)) + box + (ff,)))
                 by = {code: g for g, code in F.code.items()}; last = max(by)
                 tu = ''
                 if F.names:
@@ -112,11 +114,18 @@ class Doc2:
                 ref[k] = obj('<< /Type /Font /Subtype /TrueType /BaseFont /%s /FirstChar 32 /LastChar %d /Widths [%s] /FontDescriptor %d 0 R%s >>'
                              % (F.ps, last, ' '.join(str(adv(by[c])) if c in by else '0' for c in range(32, last + 1)), desc, tu))
                 continue
-            F.tounicode.setdefault(F.gid(0x20), ' ')
+            # (a font with F.cids — {glyph id: CID}, CIDs from 1 in order of first use, as Word 2016 writes some files — has a
+            # CIDToGIDMap stream; its ToUnicode and /W are by CID)
+            cids = getattr(F, 'cids', None)
+            if cids is not None: cids.setdefault(F.gid(0x20), len(cids) + 1)
+            F.tounicode.setdefault(cids[F.gid(0x20)] if cids is not None else F.gid(0x20), ' ')
+            if cids is not None:
+                inv = {k: g for g, k in cids.items()}; gadv = adv; adv = lambda k, inv=inv, gadv=gadv: gadv(inv[k])
+                c2g = obj(stream(b''.join(inv.get(k, 0).to_bytes(2, 'big') for k in range(max(inv) + 1))))
             ff = obj(stream(F.bytes, '/Length1 %d' % len(F.bytes)))
             desc = obj('<< /Type /FontDescriptor /FontName /%s /Flags 32 /FontBBox [%d %d %d %d] /ItalicAngle 0 /Ascent 928 /Descent -236 /CapHeight 729 /StemV 80 /FontFile2 %d 0 R >>' % ((F.ps,) + box + (ff,)))
-            cid = obj('<< /Type /Font /Subtype /CIDFontType2 /BaseFont /%s /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor %d 0 R /CIDToGIDMap /Identity /W [%s] >>'
-                      % (F.ps, desc, ' '.join('%d [%d]' % (g, adv(g)) for g in sorted(F.tounicode))))
+            cid = obj('<< /Type /Font /Subtype /CIDFontType2 /BaseFont /%s /CIDSystemInfo << /Registry (Adobe) /Ordering (Identity) /Supplement 0 >> /FontDescriptor %d 0 R /CIDToGIDMap %s /W [%s] >>'
+                      % (F.ps, desc, '%d 0 R' % c2g if cids is not None else '/Identity', ' '.join('%d [%d]' % (g, adv(g)) for g in sorted(F.tounicode))))
             cm = ('/CIDInit /ProcSet findresource begin 12 dict begin begincmap /CIDSystemInfo << /Registry (Adobe) /Ordering (UCS) /Supplement 0 >> def '
                   '/CMapName /Adobe-Identity-UCS def /CMapType 2 def 1 begincodespacerange <0000> <FFFF> endcodespacerange\n%d beginbfchar\n%s\nendbfchar\n'
                   'endcmap CMapName currentdict /CMap defineresource pop end end') % (len(F.tounicode), '\n'.join('<%04X> <%s>' % (g, u16(t)) for g, t in sorted(F.tounicode.items())))
