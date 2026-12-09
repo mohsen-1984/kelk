@@ -1100,7 +1100,7 @@ pure) and asks whether they are language:
 
 | Measure | What it is | Clean, at most (the lab, 2026-11) | Garbled |
 |---|---|---|---|
-| `ar.unseen` | letter pairs inside Arabic-script words that neither our Persian nor our Arabic text writes (`letterstats.js`, from our own corpus; the language that fits best) | 0.04 | 0.14 and more |
+| `ar.unseen` | letter pairs inside Arabic-script words that neither our Persian nor our Arabic text writes (`letterstats.js`, from our own corpus, and for Persian the frequent pairs of the language model too — 3.12.0; the language that fits best) | 0.04 | 0.14 and more |
 | `ar.single` | one-letter words but «و» (forms named by spaces split words) | 0.03 | 0.13 and more |
 | `ar.punct` | words with an ASCII or Latin-1 sign between two Arabic letters | 0.06 | 0.09 and more |
 | `la.unseen` | the same share of pairs for Latin words, against our English | 0.01 | 0.18 |
@@ -1171,6 +1171,11 @@ sound: blocks do not all carry their page, and one glyph can hold several letter
 golden file is reported; a random-style file and `chrome-cutrow--cut-row` are: a ruled table's row cut by Chrome's
 page break, its first lines at a page's foot under no closing rule, is dropped — a fault the finding brought out, to
 fix in a later release (**lab:** `chrome-cutrow--cut-row`).
+
+**The judge's Persian pairs** (3.12.0). Our own text is small: it had never written «انرژی», and a report set in a
+font read right was judged garbled for its «رژ» and «ژی». The Persian pairs now take the language model's frequent
+pairs too (`tools/build-letterstats.js`: a share of 1/10,000 of its pairs or more; the model's frozen text holds none
+of the lab's answers). The approximate reading uses the same pairs: a deciphered font now reads «انرژی», not «انرزی».
 
 ## 6. Lines and segments
 

@@ -30,6 +30,9 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   «پ‌لاک»). The misplaced ZWNJ is dropped now, and the one the letters call for is kept.
 - **PDF import: InDesign's tracked spaces.** InDesign's tracked Persian draws each word space a little back over the letter
   before it. Kelk dropped those spaces as hidden under ink, and the words ran together. They are kept now.
+- **PDF import: a font read right judged garbled for «انرژی».** The judge measured a font's Persian against the letter pairs
+  of Kelk's own text, which had never written «انرژی»: a report's titles were said to be unreadable. It now knows the frequent
+  pairs of Persian too, and the approximate reading of an unknown font reads «انرژی», no longer «انرزی».
 
 ## [3.11.0] — 2026-12-09
 
