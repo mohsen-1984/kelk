@@ -12,6 +12,9 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ### Fixed
 
+- **PDF import: a decree's fields over its table.** Numbered fields in a frame over a table of amounts came after the table, some
+  numbers apart from their labels, and the table took the last field row as its header. The fields now come first, each with
+  its number, and the table keeps its header.
 - **PDF import: forms in a box.** A value of two lines centred on its row lost its second line, and the box's first row, a title
   and a date, came in as a quote. Both are part of the form now.
 - **PDF import: fields far apart on one line.** In a right-to-left page, «شماره صفحه :» and its number, or two fields at the two

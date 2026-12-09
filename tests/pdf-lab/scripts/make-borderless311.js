@@ -6,6 +6,7 @@
 //   lab-result-fa      the same in a right-to-left page, its signs before the numbers
 //   lab-result-two-en  two result tables side by side under one line of text
 //   lab-result-none-fa no rule at all
+//   tail-row-fa        a striped table, right to left, its last row (untinted) alone at the top of the next page
 //   request-form-fa    a test request: a box of field rows, a title in its first (a value of two lines centred on its row), a box of three
 //                      fields on one line (a quote, right to left), a
 //                      ruled table whose long names wrap and hold a word split at its mark («کم یّ»), then a line of two fields far apart, and a
@@ -38,15 +39,36 @@ const DOCS = {
       md: '**' + T[0] + '**\n\n**' + T[1] + '**\n\n' + grid([['گروه', 'شرح', 'واحد']].concat(...G.map(([g, rs]) => rs.map((r, i) => [i ? '' : g].concat(r))))) }];
   })(),
   'decree-form-fa': (() => {
-    const F = [['نام خانوادگی', 'کوهستانی'], ['نام', 'آرمان'], ['شماره کارمندی', '40917'], ['نام پدر', 'بهرام'], ['محل تولد', 'بندر انزلی'], ['تاریخ تولد', '1370/02/14'], ['رشته', 'نقشه‌کشی ساختمان'], ['وضعیت تأهل', 'مجرد'], ['شمار فرزندان', '0']];
-    const A = [['شرح', 'ضریب', 'مبلغ (ریال)'], ['حقوق پایه', '9000', '47,700,000'], ['فوق‌العاده شغل', '2100', '11,130,000'], ['کمک هزینه مسکن', '1500', '7,950,000'], ['جمع', '', '66,780,000']];
-    const C = ['مبلغ این برگه از آغاز ماه آینده پرداخت می‌شود.', 'هر دو طرف می‌توانند با یک ماه آگاهی پیشین این برگه را پایان دهند.'];
-    let n = 0;
-    const rows = []; for (let k = 0; k < F.length; k += 3) rows.push(F.slice(k, k + 3));
-    return [h1('برگه کارگزینی کارکنان کارگاه'), { html: `<div class="form">${rows.map((r) => '<div>' + r.map(([a, b]) => `<span>${++n}- ${a}: <b>${ltr(b)}</b></span>`).join('') + '</div>').join('')}</div>`,
-      md: (n = 0, rows.map((r) => r.map(([a, b]) => `- ${++n}- ${a}: **${b}**`).join('\n')).join('\n')) },
-      { html: `<table class="full amounts">${A.map((r, i) => '<tr>' + r.map((c) => i ? `<td>${ltr(c)}</td>` : `<th>${c}</th>`).join('') + '</tr>').join('')}</table>`, md: grid(A) },
-      { html: C.map((c, k) => `<p>${n + 1 + k}- ${c}</p>`).join(''), md: C.map((c, k) => `${n + 1 + k}- ${c}`).join('\n\n') }];
+    // one frame: a row of numbered items, rows of numbered fields (each number in another face, close to its label), then a ruled
+    // table of amounts with a note beside all its rows, then numbered clauses in rows of one cell across
+    const F = [[['نام خانوادگی', 'کوهستانی'], ['نام', 'آرمان'], ['شماره کارمندی', '40917']], [['نام پدر', 'بهرام'], ['محل تولد', 'بندر انزلی'], ['تاریخ تولد', '1370/02/14']],
+      [['رشته', 'نقشه‌کشی ساختمان'], ['وضعیت تأهل', 'مجرد'], ['شمار فرزندان', '0']]];
+    const A = [['حقوق پایه', '9000', '47,700,000'], ['فوق‌العاده شغل', '2100', '11,130,000'], ['کمک هزینه مسکن', '1500', '7,950,000'], ['کمک هزینه خوراک', '800', '4,240,000'], ['جمع', '', '71,020,000']];
+    const C = ['مبلغ این برگه از آغاز ماه آینده و پس از کسر بیمه و مالیات پرداخت می‌شود.', 'هر دو طرف می‌توانند با یک ماه آگاهی پیشین این برگه را پایان دهند.'];
+    const fa = (n) => String(n).replace(/\d/g, (d) => '۰۱۲۳۴۵۶۷۸۹'[d]);
+    let n = 3;
+    const field = ([a, b]) => `<span class="fd"><span class="no">${fa(++n)}-</span><span>${a}: <b>${ltr(b)}</b></span></span>`;
+    const note = 'با توجه به آیین‌نامه کارگاه، حقوق و مزایای شما به شرح زیر است.';
+    const html = `<table class="frame"><tr><td colspan="4"><div class="row3"><span>۱- کارگاه نجاری شهر</span><span>۲- بخش ساخت و نصب</span><span>۳-</span></div></td></tr>` +
+      F.map((r) => `<tr><td colspan="4"><div class="row3">${r.map(field).join('')}</div></td></tr>`).join('') +
+      `<tr><td rowspan="${A.length + 1}" class="note">${fa(n + 1)}- شرح: ${note}</td><th>${fa(n + 2)}- حقوق و مزایا</th><th>ضریب</th><th>مبلغ (ریال)</th></tr>` +
+      A.map((r) => `<tr>${r.map((c) => `<td>${ltr(c)}</td>`).join('')}</tr>`).join('') +
+      C.map((c, k) => `<tr><td colspan="4">${fa(n + 3 + k)}- ${c}</td></tr>`).join('') + '</table>';
+    n = 3;
+    const md = '1- کارگاه نجاری شهر 2- بخش ساخت و نصب 3-\n\n' + F.map((r) => r.map(([a, b]) => `- ${++n}- ${a}: **${b}**`).join('\n')).join('\n') +
+      `\n\n${n + 1}- شرح: ${note}\n\n` + grid([[`${n + 2}- حقوق و مزایا`, 'ضریب', 'مبلغ (ریال)']].concat(A)) + '\n\n' + C.map((c, k) => `${n + 3 + k}- ${c}`).join('\n\n');
+    return [h1('برگه کارگزینی کارکنان کارگاه'), { html, md }];
+  })(),
+  'tail-row-fa': (() => {
+    const R = [['ردیف', 'نیاز', 'راه'], ['1', 'نگهداری بذرها در جای خشک', 'قفسه‌های چوبی با کیسه‌های پارچه‌ای و برچسب سال برداشت برای هر کیسه، دور از نور و رطوبت انبار'],
+      ['2', 'آبیاری منظم در تابستان', 'لوله‌کشی قطره‌ای با زمان‌سنج ساده که هر روز پیش از برآمدن آفتاب و پس از غروب آب می‌دهد و آب کمتری هدر می‌رود'],
+      ['3', 'کود طبیعی برای باغچه‌ها', 'گودال کمپوست در گوشه باغ برای برگ‌های خشک و پوست میوه‌ها که پس از شش ماه خاکی نرم و سیاه می‌دهد'],
+      ['4', 'آموزش اعضای تازه', 'نشست‌های ماهانه در گلخانه با نمایش کار و یک دفترچه کوچک از کارهای هر فصل که به هر عضو داده می‌شود'],
+      ['5', 'نگهداری ابزارها', 'جای آویز ابزار در انبار با نام هر ابزار و دفتر امانت که هر کس ابزاری می‌برد نام خود را در آن بنویسد'],
+      ['6', 'جمع‌آوری آب باران', 'دو بشکه بزرگ زیر ناودان گلخانه با شیر پایین برای پر کردن آب‌پاش‌ها']];
+    const P = 'باشگاه باغبانی محله هر سال نیازهای باغ را بررسی می‌کند و برای هر کدام راهی ساده و کم‌هزینه پیشنهاد می‌دهد. این گزارش نیازهای امسال را با راه پیشنهادی هر یک نشان می‌دهد و پس از بررسی در نشست سالانه اعضا به کار گرفته می‌شود.';
+    return [h1('نیازهای باغ'), { html: Array(11).fill(`<p>${P}</p>`).join(''), md: Array(11).fill(P).join('\n\n') },
+      { html: `<table class="zeb">${R.map((r, i) => '<tr>' + r.map((c) => i ? `<td>${ltr(c)}</td>` : `<th>${c}</th>`).join('') + '</tr>').join('')}</table>`, md: grid(R) }, p('همه راه‌ها پیش از پایان بهار آماده می‌شوند.')];
   })(),
   'request-form-fa': (() => {
     const T = ['سنجش کم یّ آهن - Fe - 2201-4 در آب چاه', 'سنجش کم یّ نیترات - NO3 - 3307-2 در آب آشامیدنی', 'سنجش کم یّ سختی کل - TH - 1180-9 در آب لوله‌کشی', 'شمارش باکتری - CFU - 4415-6 در نمونه برکه', 'سنجش کم یّ کلر آزاد - CL - 2290-1 در آب استخر', 'سنجش کم یّ سولفات - SO4 - 3012-8 در آب چاه', 'سنجش کم یّ فلوراید - F - 1703-5 در آب آشامیدنی', 'سنجش کم یّ کدورت - NTU - 2655-0 در آب برکه', 'سنجش کم یّ منگنز - Mn - 3390-7 در آب چاه', 'سنجش کم یّ مس - Cu - 1847-2 در لوله‌های کهنه'];
@@ -75,7 +97,7 @@ const DOCS = {
     if (process.argv[2] && process.argv[2] !== name) continue;
     const en = /-en$/.test(name), f = path.join(tmp, name + '.html');
     fs.writeFileSync(f, `<!doctype html><html lang="${en ? 'en' : 'fa'}" dir="${en ? 'ltr' : 'rtl'}"><head><meta charset="utf-8"><title>${name}</title><style>${faces}@page{size:A4;margin:16mm}body{font:10pt/1.5 V;margin:0}h1{font-size:19pt}table{border-collapse:collapse;width:100%}td,th{padding:3px 8px;text-align:start;vertical-align:top}
-.full td,.full th{border:1px solid #333;padding:4px 8px}.mid td,.mid th{text-align:center}.mid .grp{vertical-align:middle;width:16%}.head thead th{border-bottom:1.5px solid #222}.band td{font-weight:700;background:#e4e8ee}.mark td{background:#fbe3c8}.num{display:inline-block}.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;font-size:8.5pt}.two td,.two th{padding:3px 4px}.box{border:1px solid #333;margin-bottom:10px}.box .row{display:flex;align-items:center;border-bottom:1px solid #333;padding:10px 8px}.box .row:last-child{border:0}.box span{flex:1}.box .lb{flex:0 0 18%}.box .mid{flex:2;text-align:center}.hbox{display:flex;border:1px solid #333;margin-bottom:10px}.hbox>div{flex:1;padding:8px;border-inline-start:1px solid #333}.hbox>div:first-child{border:0}.hbox .mid{text-align:center}.pair{display:flex;justify-content:space-between}.fbox{border:1px solid #333;padding:8px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 20px;margin-bottom:10px}.req td:nth-child(2){width:46%}.sbox{display:flex;justify-content:space-between;padding:10px 8px 40px;margin-top:10px}.gap{margin-inline-start:5em}.foot{text-align:center;margin-top:30px}.foot .gap{margin-inline-start:2.5em}.form{margin-bottom:12px;border:1px solid #333}.form div{border-bottom:1px solid #333;padding:3px 8px}.form div:last-child{border:0}.form span{margin-inline-end:60px}.amounts{width:70%;margin-bottom:12px}</style></head><body>${parts.map((x) => x.html).join('\n')}</body></html>`);
+.full td,.full th{border:1px solid #333;padding:4px 8px}.mid td,.mid th{text-align:center}.mid .grp{vertical-align:middle;width:16%}.head thead th{border-bottom:1.5px solid #222}.band td{font-weight:700;background:#e4e8ee}.mark td{background:#fbe3c8}.num{display:inline-block}.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;font-size:8.5pt}.two td,.two th{padding:3px 4px}.zeb td,.zeb th{padding:10px 8px;vertical-align:top}.zeb tr:nth-child(even) td{background:#e6dcdc}.zeb tr{break-inside:avoid}.zeb td:first-child{width:8%}.zeb td:nth-child(2){width:28%;border-inline-end:1px solid #999}.box{border:1px solid #333;margin-bottom:10px}.box .row{display:flex;align-items:center;border-bottom:1px solid #333;padding:10px 8px}.box .row:last-child{border:0}.box span{flex:1}.box .lb{flex:0 0 18%}.box .mid{flex:2;text-align:center}.hbox{display:flex;border:1px solid #333;margin-bottom:10px}.hbox>div{flex:1;padding:8px;border-inline-start:1px solid #333}.hbox>div:first-child{border:0}.hbox .mid{text-align:center}.pair{display:flex;justify-content:space-between}.fbox{border:1px solid #333;padding:8px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 20px;margin-bottom:10px}.req td:nth-child(2){width:46%}.sbox{display:flex;justify-content:space-between;padding:10px 8px 40px;margin-top:10px}.gap{margin-inline-start:5em}.foot{text-align:center;margin-top:30px}.foot .gap{margin-inline-start:2.5em}.frame{border:1px solid #333}.frame td,.frame th{border:1px solid #333;padding:4px 8px}.frame{width:100%}.frame .row3{display:flex;justify-content:space-between;padding-inline-end:20%}.fd .no{font-family:'DejaVu Sans';font-size:9pt;margin-inline-end:3px}.note{width:28%;vertical-align:top}</style></head><body>${parts.map((x) => x.html).join('\n')}</body></html>`);
     await page.goto(fileUrl(f)); await page.evaluate(() => document.fonts.ready);
     await page.pdf({ path: pdfPath('chrome-form--' + name + '.pdf'), preferCSSPageSize: true, printBackground: true });
     fs.writeFileSync(path.join(LAB, 'corpus', name + '.md'), parts.map((x) => x.md).join('\n\n') + '\n');
