@@ -1,5 +1,5 @@
 {
-  "_about": "What the import report must say of a lab file (scripts/report-expect.js; the gate checks it). Codes: garbledText (a font's text is not language: lib/pdfimport/trust.js, the judge), hiddenText (text no reader sees, given in the hidden-text block), fontprintRead (a font's characters read from its outlines: the font arbiter). lostText (letters the layout dropped with no known reason: trust.js _lostOut, 3.1).",
+  "_about": "What the import report must say of a lab file (scripts/report-expect.js; the gate checks it). Codes: garbledText (a font's text is not language: lib/pdfimport/trust.js, the judge), hiddenText (text no reader sees, given in the hidden-text block), fontprintRead (a font's characters read from its outlines: the font arbiter). cidLayout (fonts read through the glyph layout they share, 3.12.0). lostText (letters the layout dropped with no known reason: trust.js _lostOut, 3.1).",
   "never": ["garbledText", "fontApprox"],
   "neverExcept": ["wk-rtl--"],
   "files": {
@@ -68,6 +68,6 @@
     "oo-names--oo-clusters-fa": { "not": ["garbledText", "fontApprox"], "_note": "OpenOffice 3.3's cluster names (make-fonts312-rtl.py): silent in 3.11.0 though letters are added and lost" },
     "pdffactory--symbol-bullets-fa": { "not": ["garbledText", "fontApprox"], "_note": "a Symbol bullet read «∑» (make-fonts312-rtl.py)" },
     "jaws-names--glyph-names-fa": { "has": ["fontprintRead"], "not": ["garbledText", "fontApprox"], "_note": "named glyphs, no ToUnicode (make-fonts312-rtl.py): read approximately by its shapes in 3.11.0; read by its glyph names since 3.12.0 (fontprintRead) — turned around in the names PR, for the owner's approval" },
-    "distiller-cidcff--cid-layout-fa": { "has": ["fontprintRead", "fontApprox", "garbledText"], "_note": "CID-keyed CFF fonts sharing one layout (make-fonts312-rtl.py): in 3.11.0 the redrawn digits and final waw are lost and the font is reported garbled; read through the shared layout in 3.12.0 — turned around then only with the owner's approval" }
+    "distiller-cidcff--cid-layout-fa": { "has": ["fontprintRead", "cidLayout"], "not": ["garbledText", "fontApprox"], "_note": "CID-keyed CFF fonts sharing one layout (make-fonts312-rtl.py): its redrawn digits and final waw were lost and the font reported garbled in 3.11.0; read through the shared layout since 3.12.0 (cidLayout) — turned around in the cidorder PR, for the owner's approval" }
   }
 }
