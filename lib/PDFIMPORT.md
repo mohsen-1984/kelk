@@ -1695,6 +1695,18 @@ with boxes, badges and pieces of drawing. Lab: `chrome-booklet--booklet-cards-fa
   - Two tables side by side, their first rows at one height, stay two. A table's first row of figures at a page's top is no
     running head (`lines.furnitureFigureRowKept`): with their numbers normalised such rows repeated, and the row was lost.
   Lab: `chrome-form--payslip-*`, `--invoice-*`, `itext-grid--*`, `chrome-cutrow--cut-row`; the table sets.
+- **Two readings** (`_pbSecondReading`, 3.11.0; the owner, 2026-12-09: a new rule must make no file worse). Tables with a header
+  and no grid are proposed, not taken: `_pbHeadGrids` (one rule as wide as the table under a row of cells, the rows under it
+  unruled) and `_pbBoldHeadGrids` (a baseline of three bold cells or more, plain rows under it; the names said twice: two tables
+  side by side). `_headGrid` takes the rows down to the first baseline that is no row — a gap wider than theirs, another size,
+  a line across the edge, the next table's header over its own rule — and `_headCols` the columns: the gutters the header and
+  the rows leave free (narrower than an em when four rows or more leave them), a name with no values beside values with no
+  name made one column, a total's label left out. The page is read as always; then, where a proposal stands, both readings'
+  faults are counted alike (`_readFaults`): a baseline left as text, words an em apart in one cell, figures on two baselines
+  of one cell, values under no name, two tables side by side read as one, a table read in pieces. The proposal takes the
+  place of what was read there only with fewer faults, and only when it holds every glyph that was read there; a tie keeps the
+  first reading. Whether it is a table at all: the first reading found one there, or a column is figures. Lab: the table sets,
+  `chrome-form--lab-result-*`.
 - **Title rows** (`_tableTitle`): a row across the whole table under the first one, over rows with cells, is a second title.
 - **Striped tables** (`_pbTints`, `_pbStriped`, 3.11.0). A page's tints come first: fills of one colour that touch and fill a
   rectangle together are one band (Word tiles a cell's tint, or draws the cell's and the paragraph's). Tints of one colour and

@@ -12,6 +12,10 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ### Fixed
 
+- **PDF import: tables with a header and no grid.** Tables ruled only under their header, or with no rule at all under a bold
+  header, came in with columns run together, rows cut, two tables side by side read as one, or as plain text. Kelk now reads
+  such a table a second way and keeps that reading only where it has fewer faults than the first: lab results, item lists,
+  marks, statements and invoices come in as tables.
 - **PDF import: tables with two title rows.** An item list with two merged rows over its header took the second as its header.
   Both are now titles before the table.
 - **PDF import: signs and ranges in right-to-left tables.** «<15», «≥10», «±3» and the like came out with the sign after the

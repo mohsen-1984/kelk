@@ -1,0 +1,68 @@
+// Kelk 3.11.0's borderless tables, lab results and title rows, printed by Chromium. Text and numbers of our own, the
+// repository's fonts.
+//   numbers-signs-fa   signs before numbers in right-to-left cells, drawn left to right and typed plainly
+//   titles-groups-fa   an item list as Excel prints it: two title rows over all columns, the header under them, groups merged down
+//   lab-result-en      a lab result with a rule under its header only: section bands, ranges over several lines, marked rows
+//   lab-result-fa      the same in a right-to-left page, its signs before the numbers
+//   lab-result-two-en  two result tables side by side under one line of text
+//   lab-result-none-fa no rule at all
+//   decree-form-fa     a form of numbered fields in a box, three to a row between rules, not in columns (a form: each field an item), over a ruled table of amounts and numbered clauses
+//   node scripts/make-borderless311.js   → pdf/pages/chrome-form--<doc>.pdf, corpus/<doc>.md
+const fs = require('fs'), os = require('os'), path = require('path');
+const { pdfPath, fileUrl, req, LAB, KELK } = require('./env.js');
+const { chromium } = req('playwright');
+const row = (r) => '| ' + r.join(' | ') + ' |', grid = (rows) => [row(rows[0]), '|' + ' --- |'.repeat(rows[0].length)].concat(rows.slice(1).map(row)).join('\n');
+const esc = (c) => c.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\n/g, '<br>'), cell = (c) => c.replace(/</g, '\\<').replace(/~/g, '\\~').replace(/\n/g, '<br>');
+const ltr = (c) => /\d/.test(c) && !/[\u0600-\u06FF]/.test(c) ? `<span dir="ltr" class="num">${esc(c)}</span>` : esc(c);
+const p = (t) => ({ html: `<p>${t}</p>`, md: t }), h1 = (t) => ({ html: `<h1>${t}</h1>`, md: '# ' + t });
+// a section band is a row of one string; a row whose first cell starts with «!» is marked
+const table = (cls, rows) => ({
+  html: `<table class="${cls}"><thead><tr>${rows[0].map((c) => `<th>${esc(c)}</th>`).join('')}</tr></thead>${rows.slice(1).map((r) => typeof r === 'string' ? `<tr class="band"><td colspan="${rows[0].length}">${r}</td></tr>` : `<tr${r[0][0] === '!' ? ' class="mark"' : ''}>${r.map((c, k) => `<td>${ltr(k ? c : c.replace('!', ''))}</td>`).join('')}</tr>`).join('')}</table>`,
+  md: grid([rows[0]].concat(rows.slice(1).map((r) => typeof r === 'string' ? ['**' + r + '**'].concat(rows[0].slice(1).map(() => '')) : r.map((c, k) => cell(k ? c : c.replace('!', '')))))) });
+const EN = [['Test', 'Result', 'Unit', 'Normal range'], 'Pond water', ['Clarity', '84', 'cm', '60 - 120'], ['!Iron', '0.72', 'mg/l', '<0.30'], ['Oxygen', '8.1', 'mg/l', 'Summer: >5.0\nWinter: >7.5\nFrozen: >4.0'], ['Acidity', '7.4', 'pH', '6.5 - 8.5'], 'Well water', ['Hardness', '11.6', 'dH', '4.0 - 14.0'], ['!Nitrate', '63', 'mg/l', 'Adults: <50\nInfants: <10'], ['Salt', '38', 'mg/l', '<200'], ['Colour', 'Clear', '', 'Clear']];
+const FA = [['آزمایش', 'نتیجه', 'یکا', 'محدوده مجاز'], 'آب برکه', ['شفافیت', '84', 'cm', '60 - 120'], ['!آهن', '0.72', 'mg/l', '<0.30'], ['اکسیژن', '8.1', 'mg/l', '≥5.0'], ['اسیدی بودن', '7.4', 'pH', '6.5 - 8.5'], 'آب چاه', ['سختی', '11.6', 'dH', '4.0 - 14.0'], ['!نیترات', '63', 'mg/l', '≤50'], ['نمک', '38', 'mg/l', '<200'], ['رنگ', 'بی‌رنگ', '', 'بی‌رنگ']];
+const two = (a, b) => ({ html: `<div class="two">${a.html}${b.html}</div>`, md: a.md + '\n\n' + b.md });
+const DOCS = {
+  'numbers-signs-fa': (() => {
+    const V = ['±3', '<15', '>240', '≤5', '≥10', '≈12', '=8', '√2', '10^9', '<15 mg/l'], R = [['اندازه', 'رسم چپ به راست', 'تایپ ساده']].concat(V.map((v, i) => ['نمونه ' + 'آبتثجچحخدر'[i], v, v === '10^9' ? '7' : v]));
+    return [h1('علامت‌های پیش از عدد'), { html: `<table class="full">${R.map((r, i) => '<tr>' + r.map((c, k) => i ? `<td>${k === 1 ? `<bdi dir="ltr">${esc(c)}</bdi>` : esc(c)}</td>` : `<th>${c}</th>`).join('') + '</tr>').join('')}</table>`, md: grid(R.map((r) => r.map(cell))) }, p('هر علامت باید پیش از عدد خود بماند.')];
+  })(),
+  'titles-groups-fa': (() => {
+    const G = [['گیاهان', [['بذر ریحان', 'بسته'], ['نشای گوجه', 'گلدان'], ['پیاز نرگس', 'عدد'], ['نهال انجیر', 'اصله']]], ['ابزار باغ و آبیاری', [['بیلچه دسته چوبی', 'عدد'], ['شلنگ 20 متری', 'حلقه'], ['آب‌پاش فلزی', 'عدد'], ['دستکش چرمی', 'جفت'], ['داس کوچک', 'عدد']]], ['خاک', [['خاک برگ الک شده', 'کیسه']]]];
+    const T = ['اقلام پرمصرف باغ - سال 1405', 'خرید بهاره'];
+    return [{ html: `<table class="full mid">${T.map((t) => `<tr><th colspan="3">${t}</th></tr>`).join('')}<tr><th>گروه</th><th>شرح</th><th>واحد</th></tr>${G.map(([g, rs]) => rs.map((r, i) => `<tr>${i ? '' : `<td rowspan="${rs.length}" class="grp">${g}</td>`}<td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')).join('')}</table>`,
+      md: '**' + T[0] + '**\n\n**' + T[1] + '**\n\n' + grid([['گروه', 'شرح', 'واحد']].concat(...G.map(([g, rs]) => rs.map((r, i) => [i ? '' : g].concat(r))))) }];
+  })(),
+  'decree-form-fa': (() => {
+    const F = [['نام خانوادگی', 'کوهستانی'], ['نام', 'آرمان'], ['شماره کارمندی', '40917'], ['نام پدر', 'بهرام'], ['محل تولد', 'بندر انزلی'], ['تاریخ تولد', '1370/02/14'], ['رشته', 'نقشه‌کشی ساختمان'], ['وضعیت تأهل', 'مجرد'], ['شمار فرزندان', '0']];
+    const A = [['شرح', 'ضریب', 'مبلغ (ریال)'], ['حقوق پایه', '9000', '47,700,000'], ['فوق‌العاده شغل', '2100', '11,130,000'], ['کمک هزینه مسکن', '1500', '7,950,000'], ['جمع', '', '66,780,000']];
+    const C = ['مبلغ این برگه از آغاز ماه آینده پرداخت می‌شود.', 'هر دو طرف می‌توانند با یک ماه آگاهی پیشین این برگه را پایان دهند.'];
+    let n = 0;
+    const rows = []; for (let k = 0; k < F.length; k += 3) rows.push(F.slice(k, k + 3));
+    return [h1('برگه کارگزینی کارکنان کارگاه'), { html: `<div class="form">${rows.map((r) => '<div>' + r.map(([a, b]) => `<span>${++n}- ${a}: <b>${ltr(b)}</b></span>`).join('') + '</div>').join('')}</div>`,
+      md: (n = 0, rows.map((r) => r.map(([a, b]) => `- ${++n}- ${a}: **${b}**`).join('\n')).join('\n')) },
+      { html: `<table class="full amounts">${A.map((r, i) => '<tr>' + r.map((c) => i ? `<td>${ltr(c)}</td>` : `<th>${c}</th>`).join('') + '</tr>').join('')}</table>`, md: grid(A) },
+      { html: C.map((c, k) => `<p>${n + 1 + k}- ${c}</p>`).join(''), md: C.map((c, k) => `${n + 1 + k}- ${c}`).join('\n\n') }];
+  })(),
+  'lab-result-en': [h1('Water report'), p('Samples taken on 2026-05-14 by the garden club.'), table('head', EN), p('Marked rows are outside their range.')],
+  'lab-result-fa': [h1('گزارش آزمایش آب'), p('نمونه‌ها را باشگاه باغبانی در 1405/02/24 برداشته است.'), table('head', FA), p('ردیف‌های رنگی بیرون از محدوده‌اند.')],
+  'lab-result-two-en': [h1('Water report'), p('The pond at the left, the well at the right, both taken on the same morning.'), two(table('head', [EN[0]].concat(EN.slice(2, 6).map((r) => r.map((c) => c.replace(/\n[^]*/, ''))))), table('head', [EN[0]].concat(EN.slice(7).map((r) => r.map((c) => c.replace(/\n[^]*/, '')))))), p('Marked rows are outside their range.')],
+  'lab-result-none-fa': [h1('گزارش آزمایش آب'), p('نمونه‌ها را باشگاه باغبانی در 1405/02/24 برداشته است.'), table('none', FA.filter((r) => typeof r !== 'string').map((r) => r.map((c) => c.replace('!', '')))), p('گزارش بعدی در پایان تابستان نوشته می‌شود.')]
+};
+(async () => {
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'kelk-borderless-')), zip = await require(path.join(KELK, 'vendor', 'jszip.min_3.10.2.js')).loadAsync(fs.readFileSync(path.join(LAB, '..', '..', 'assets', 'fonts', 'download', 'persian-fonts-ttf.zip')));
+  let faces = '';
+  for (const w of ['Regular', 'Bold']) { const f = path.join(tmp, w + '.ttf'); fs.writeFileSync(f, await zip.file('vazirmatn/Vazirmatn-' + w + '.ttf').async('nodebuffer')); faces += `@font-face{font-family:V;src:url("${fileUrl(f)}");font-weight:${w === 'Bold' ? 700 : 400}}`; }
+  const b = await chromium.launch(), page = await b.newPage();
+  for (const [name, parts] of Object.entries(DOCS)) {
+    if (process.argv[2] && process.argv[2] !== name) continue;
+    const en = /-en$/.test(name), f = path.join(tmp, name + '.html');
+    fs.writeFileSync(f, `<!doctype html><html lang="${en ? 'en' : 'fa'}" dir="${en ? 'ltr' : 'rtl'}"><head><meta charset="utf-8"><title>${name}</title><style>${faces}@page{size:A4;margin:16mm}body{font:10pt/1.5 V;margin:0}h1{font-size:19pt}table{border-collapse:collapse;width:100%}td,th{padding:3px 8px;text-align:start;vertical-align:top}
+.full td,.full th{border:1px solid #333;padding:4px 8px}.mid td,.mid th{text-align:center}.mid .grp{vertical-align:middle;width:16%}.head thead th{border-bottom:1.5px solid #222}.band td{font-weight:700;background:#e4e8ee}.mark td{background:#fbe3c8}.num{display:inline-block}.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;font-size:8.5pt}.two td,.two th{padding:3px 4px}.form{margin-bottom:12px;border:1px solid #333}.form div{border-bottom:1px solid #333;padding:3px 8px}.form div:last-child{border:0}.form span{margin-inline-end:60px}.amounts{width:70%;margin-bottom:12px}</style></head><body>${parts.map((x) => x.html).join('\n')}</body></html>`);
+    await page.goto(fileUrl(f)); await page.evaluate(() => document.fonts.ready);
+    await page.pdf({ path: pdfPath('chrome-form--' + name + '.pdf'), preferCSSPageSize: true, printBackground: true });
+    fs.writeFileSync(path.join(LAB, 'corpus', name + '.md'), parts.map((x) => x.md).join('\n\n') + '\n');
+  }
+  await b.close(); fs.rmSync(tmp, { recursive: true, force: true });
+  console.log(Object.keys(DOCS).length + ' PDFs');
+})();
