@@ -353,7 +353,9 @@ pdf.js does not expose the ToUnicode map, so "no Unicode" is inferred per glyph:
 - `unicode === ''`;
 - a **composite font** (Identity-H CID) whose glyph came back as `String.fromCharCode(cid)` with the code
   in 0x100–0x2FF: pdf.js fell back to the CID as a code point. That is how an InDesign book's ligatures
-  and small capitals read "Ŏśśŗśţ.ŏśř" — Latin Extended letters that were never in the text;
+  and small capitals read "Ŏśśŗśţ.ŏśř" — Latin Extended letters that were never in the text. Whatever its
+  width (3.12.0): the other tests ask for an advance, but a mark has none, and a tanwin of a large font's subset
+  (CID 0x130) had come in as «İ»;
 - a **Private Use Area** code in a **text** font: Adobe fonts give OpenType ligatures their own PUA code
   (AGaramond Pro: "Th" → U+E053). Symbol, icon and emoji fonts use the PUA on purpose, so they are
   excluded by name (emoji, symbol, wingding, webding, dingbat, awesome, icon, material, zapf, marlett);
@@ -1171,6 +1173,13 @@ sound: blocks do not all carry their page, and one glyph can hold several letter
 golden file is reported; a random-style file and `chrome-cutrow--cut-row` are: a ruled table's row cut by Chrome's
 page break, its first lines at a page's foot under no closing rule, is dropped — a fault the finding brought out, to
 fix in a later release (**lab:** `chrome-cutrow--cut-row`).
+
+**Glyphs no reading names** (3.12.0, `unreadGlyphs`). A glyph still unmapped after every reading — the arbiter, the
+shared layout, the approximate reading, `_repairUnmapped`'s widths and pairs — is dropped before the layout counts its
+letters, so it was never lost text and never said. It is counted now, by font and page, and the note `unreadGlyphs`
+says how many and where («Compare them with the PDF»). A long report's fonts left a tanwin, «ؤ», a final kaf and two
+small letters unread (208 glyphs): no font of the file names them, and no print knows them. **Lab:**
+`distiller-cidcff--unread-glyphs-fa` (its tanwin and «ؤ» redrawn, CIDs past 0xFF).
 
 **The judge's Persian pairs** (3.12.0). Our own text is small: it had never written «انرژی», and a report set in a
 font read right was judged garbled for its «رژ» and «ژی». The Persian pairs now take the language model's frequent
