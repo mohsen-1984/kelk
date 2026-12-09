@@ -67,7 +67,7 @@
     "indesign-tracked--tracked-spaces-fa": { "not": ["garbledText", "fontApprox"], "_note": "InDesign's tracked spaces (make-fonts312-rtl.py)" },
     "oo-names--oo-clusters-fa": { "not": ["garbledText", "fontApprox"], "_note": "OpenOffice 3.3's cluster names (make-fonts312-rtl.py): silent in 3.11.0 though letters are added and lost" },
     "pdffactory--symbol-bullets-fa": { "not": ["garbledText", "fontApprox"], "_note": "a Symbol bullet read «∑» (make-fonts312-rtl.py)" },
-    "jaws-names--glyph-names-fa": { "has": ["fontApprox"], "not": ["garbledText"], "_note": "named glyphs, no ToUnicode (make-fonts312-rtl.py): in 3.11.0 the body (FreeSerif) is read approximately by its shapes; read by its glyph names in 3.12.0 — turned around then only with the owner's approval" },
+    "jaws-names--glyph-names-fa": { "has": ["fontprintRead"], "not": ["garbledText", "fontApprox"], "_note": "named glyphs, no ToUnicode (make-fonts312-rtl.py): read approximately by its shapes in 3.11.0; read by its glyph names since 3.12.0 (fontprintRead) — turned around in the names PR, for the owner's approval" },
     "distiller-cidcff--cid-layout-fa": { "has": ["fontprintRead", "fontApprox", "garbledText"], "_note": "CID-keyed CFF fonts sharing one layout (make-fonts312-rtl.py): in 3.11.0 the redrawn digits and final waw are lost and the font is reported garbled; read through the shared layout in 3.12.0 — turned around then only with the owner's approval" }
   }
 }
