@@ -12,6 +12,8 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   in wrong. It is read by those names now, and the import report says so.
 - **PDF import: a Symbol bullet read «∑».** A second-level list's bullets, drawn with a Symbol subset, came in as «∑» and
   their items ran onto one line. They are bullets again, each item on a line of its own.
+- **PDF import: brackets in Word's B Nazanin.** Word's regular B Nazanin names one bracket a space: it was lost, and the
+  brackets of a bold label beside it («الف)») came in turned round. Both are right now.
 
 ## [3.11.0] — 2026-12-09
 

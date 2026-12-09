@@ -478,6 +478,12 @@ What stays unknown after the repairs is **dropped**: a stray Latin Extended lett
      and a line with none (a span broken across lines) follows what the same fonts' earlier lines showed, else the
      shapes, as before. ( ) [ ] { } only. Lab: `lohtml-rtl--*`, `kelkdocx-lo--*` (brackets 0 → 100),
      `*--fa-brackets` (pairs, nesting, square brackets, braces, a span over two lines, lists, a table);
+     **a bracket its font named by its shape is no evidence there** (3.12.0, `g.brShape`): one the font's own cmap or
+     outline names, or the font arbiter's face, is mirrored as a shape whatever the line's pairs say. Word names a sound bold
+     B Nazanin's brackets logically, the repairs above name them by shape; its regular face names the «(» glyph a space,
+     and the one bracket left of that pair read as a logical pair with the bold label's «)» — the line was not mirrored, and
+     the per-font memory turned later lines round too («الف(», «)سهامی …»: since 2.9, when the arbiter gave the «م» back
+     as «)»). Lab: `word-bfonts--lead-brackets-fa`;
    - **a bracket the ToUnicode names by the other of its pair**: InDesign's Dana-Bold names the "(" glyph ")",
      Dana-Regular in the same file names it "(" — «)نمونه(». The **outline** decides (glyf, simple glyphs):
      a bracket whose ink at mid-height lies left of its middle looks like ( [ { < «, the other way like its
@@ -1015,6 +1021,9 @@ subset per run of pages — the one whose advances are the font's widths):
 | a face names under 0.8 of the glyphs it draws, or under 12 of them | nothing: the file's names stand (and the judge reports the font if its text is no language) |
 | known, and the file agrees with the face on 0.85 of them or more — **the map is sound** | only a glyph named as *another kind* of character takes the face's: a letter where the face has a sign (a bracket read «م», a comma read «ک»), a sign or a blank where the face has a letter («(» for «ل»), one ASCII sign for another (a stop for a comma). An ASCII letter or digit where the face has an Arabic letter is of another kind too (wkhtmltopdf's ToUnicode names some of Vazirmatn's forms «H», «c», «4», 3.1). A letter for a letter stays the file's (a form's outline is often several letters': ه ە ھ), as do a digit the file names, a ZWNJ, a blank where the face has a mark, and the signs beyond ASCII |
 | known, and they agree on less — **the map is not this font's** (codes renumbered by a print driver, a ToUnicode of another subset) | every glyph the face knows takes the face's character; a glyph with no outline is a space (with no advance, a ZWNJ) |
+
+Since 3.12.0 a blank where the face has a sign takes the face's too (Word's regular B Nazanin names the «(» glyph a space:
+the bracket was lost; lab `word-bfonts--lead-brackets-fa`, `word-bfonts--parens-fa`).
 
 The file and the face agree on a glyph when they give the same character after folding, when the file's is one of
 the letters and digits that share the outline (ي and ی, ك and ک, 4 ٤ ۴: no outline tells them apart, the file's word
