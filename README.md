@@ -16,7 +16,7 @@ Right-to-left first. No server, no upload, no account, no installation.</p>
 
 <p>
 <a href="https://mohsen-1984.github.io/kelk/"><strong>▶ Open Kelk</strong></a> &nbsp;·&nbsp;
-<a href="https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.11.0.zip"><strong>⬇ Download kelk_3.11.0.zip</strong></a> &nbsp;·&nbsp;
+<a href="https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.12.0.zip"><strong>⬇ Download kelk_3.12.0.zip</strong></a> &nbsp;·&nbsp;
 <a href="lib/README.md">Library docs</a> &nbsp;·&nbsp;
 <a href="CHANGELOG.md">Changelog</a>
 </p>
@@ -51,8 +51,9 @@ English come out in the right order, and left-to-right languages work just as we
   processes, cycles, pyramids and organization charts are PowerPoint's own SmartArt. A
   [prompt for AI models](lib/SLIDES.md) is one click away in Settings.
 - **PDF import built for Persian and Arabic.** Headings, lists, tables, code and links come back; wrong letters and
-  digits are repaired. A report says what was recovered only approximately, and what could not be read. **New in 3.11.0:**
-  tables with few or no rules, striped and side by side, forms and cards; numbers stay numbers, in the Markdown and in Excel.
+  digits are repaired. A report says what was recovered only approximately, and what could not be read. **New in 3.12.0:**
+  fonts read by their glyph names and by the glyph layout a file's fonts share; brackets, ZWNJs and spaces right in Word,
+  InDesign and OpenOffice files; one verdict per font in the report, and characters no reading names counted there.
 - **OCR for scanned Persian pages**, in the browser, only when you ask for it.
 - **Formulas.** LaTeX becomes editable equations in Word and PowerPoint, vectors in PDF, SVG or MathML in HTML.
 - **Full GitHub Flavored Markdown**, with alerts, highlighted code, [designed tables and covers](lib/DESIGNED.md).
@@ -86,7 +87,7 @@ English come out in the right order, and left-to-right languages work just as we
 ## Get started
 
 - **Online:** open [mohsen-1984.github.io/kelk](https://mohsen-1984.github.io/kelk/).
-- **Offline:** download [kelk_3.11.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.11.0.zip) (about 22 MB), unpack it and open `index.html`.
+- **Offline:** download [kelk_3.12.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.12.0.zip) (about 22 MB), unpack it and open `index.html`.
 - **On your own host:** upload the folder to any static web host.
 
 The guide opens on the first visit: [English](docs/about-kelk-and-samples.en.md) ·
@@ -132,7 +133,7 @@ published license, see borna-rayaneh/NOTICE.txt ([`lib/pdf-base64-ttf-fonts/born
 
 کِلک مارک‌داون (Markdown) را، که زبان پاسخ مدل‌های هوش مصنوعی است، به فایل آماده تبدیل می‌کند و فایل‌ها را هم به مارک‌داون تمیز برمی‌گرداند. همه‌چیز روی رایانهٔ خودتان انجام می‌شود، حتی بدون اینترنت و از `file://`. متن فارسی، عربی، عبری، اردو و کردی در کنار انگلیسی با ترتیب درست درمی‌آید و زبان‌های چپ‌به‌راست هم به همان خوبی کار می‌کنند.
 
-**▶ [کِلک برخط](https://mohsen-1984.github.io/kelk/)** · **⬇ [دریافت kelk_3.11.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.11.0.zip)**
+**▶ [کِلک برخط](https://mohsen-1984.github.io/kelk/)** · **⬇ [دریافت kelk_3.12.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.12.0.zip)**
 
 <img src="docs/screenshots/kelk-fa.png" alt="کِلک با رابط فارسی: ویرایشگر مارک‌داون، پیش‌نمایش با جلد طراحی‌شده و تنظیمات">
 
@@ -149,7 +150,7 @@ published license, see borna-rayaneh/NOTICE.txt ([`lib/pdf-base64-ttf-fonts/born
 ### ویژگی‌های شاخص
 
 - **اسلاید از متن.** هر `##` یک اسلاید است و چیدمان از محتوا پیروی می‌کند. **تازه در 3.10.0:** خط زمان، گام‌ها، فرایند، چرخه، هرم و نمودار سازمانی به‌صورت SmartArt خود PowerPoint ساخته می‌شوند. [پرامپت آماده برای مدل‌های هوش مصنوعی](lib/SLIDES.md) در تنظیمات یک کلیک فاصله دارد.
-- **ورود PDF، ساخته‌شده برای فارسی و عربی.** عنوان‌ها، فهرست‌ها، جدول‌ها، کد و پیوندها برمی‌گردند و حروف و رقم‌های نادرست اصلاح می‌شوند. گزارش می‌گوید چه چیزی تقریبی بازیابی شده و چه چیزی خوانده نشده است. **تازه در 3.11.0:** جدول‌های کم‌خط یا بی‌خط، راه‌راه و کنار هم، فرم‌ها و کارت‌ها؛ عددها عدد می‌مانند، در Markdown و در Excel.
+- **ورود PDF، ساخته‌شده برای فارسی و عربی.** عنوان‌ها، فهرست‌ها، جدول‌ها، کد و پیوندها برمی‌گردند و حروف و رقم‌های نادرست اصلاح می‌شوند. گزارش می‌گوید چه چیزی تقریبی بازیابی شده و چه چیزی خوانده نشده است. **تازه در 3.12.0:** قلم‌ها از روی نام گلیف‌ها (glyph names) و چینش مشترک گلیف‌های قلم‌های یک فایل خوانده می‌شوند؛ پرانتزها، نیم‌فاصله‌ها و فاصله‌ها در فایل‌های Word، InDesign و OpenOffice درست می‌آیند؛ گزارش برای هر قلم یک حکم می‌دهد و نویسه‌هایی را که هیچ روشی نخواند می‌شمارد.
 - **تشخیص نویسه (OCR) برای صفحه‌های اسکن‌شدهٔ فارسی**، در مرورگر و فقط وقتی بخواهید.
 - **فرمول.** LaTeX در Word و PowerPoint معادلهٔ قابل ویرایش، در PDF برداری (vector) و در HTML به‌صورت SVG یا MathML است.
 - **پشتیبانی کامل از GitHub Flavored Markdown**، با هشدارها (alerts)، کد رنگی و [جدول و جلد طراحی‌شده](lib/DESIGNED.md).
@@ -174,7 +175,7 @@ published license, see borna-rayaneh/NOTICE.txt ([`lib/pdf-base64-ttf-fonts/born
 ### شروع کنید
 
 - **برخط:** [mohsen-1984.github.io/kelk](https://mohsen-1984.github.io/kelk/)
-- **بدون اینترنت:** [kelk_3.11.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.11.0.zip) (حدود 22 مگابایت) را دریافت و باز کنید و `index.html` را اجرا کنید.
+- **بدون اینترنت:** [kelk_3.12.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.12.0.zip) (حدود 22 مگابایت) را دریافت و باز کنید و `index.html` را اجرا کنید.
 - **روی میزبان خودتان:** پوشه را روی هر میزبان وب ایستا بارگذاری کنید.
 
 راهنما در نخستین بازدید باز می‌شود: [فارسی](docs/about-kelk-and-samples.fa.md) · [English](docs/about-kelk-and-samples.en.md) · [العربية](docs/about-kelk-and-samples.ar.md). مستندات کتابخانه به انگلیسی است: [`lib/README.md`](lib/README.md).
@@ -198,7 +199,7 @@ published license, see borna-rayaneh/NOTICE.txt ([`lib/pdf-base64-ttf-fonts/born
 
 يحوّل كِلك نص ماركداون (Markdown)، وهو لغة إجابات نماذج الذكاء الاصطناعي، إلى ملفات جاهزة، ويعيد الملفات إلى ماركداون نظيف. يجري كل شيء على حاسوبك، حتى دون إنترنت ومن `file://`. تخرج العربية والفارسية والعبرية والأردية والكردية مع الإنجليزية بالترتيب الصحيح، وتعمل اللغات المكتوبة من اليسار إلى اليمين بالجودة نفسها.
 
-**▶ [كِلك على الإنترنت](https://mohsen-1984.github.io/kelk/)** · **⬇ [تنزيل kelk_3.11.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.11.0.zip)**
+**▶ [كِلك على الإنترنت](https://mohsen-1984.github.io/kelk/)** · **⬇ [تنزيل kelk_3.12.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.12.0.zip)**
 
 <img src="docs/screenshots/kelk-ar.png" alt="كِلك بالواجهة العربية: محرّر ماركداون، والمعاينة بغلاف مصمَّم، والإعدادات">
 
@@ -215,7 +216,7 @@ published license, see borna-rayaneh/NOTICE.txt ([`lib/pdf-base64-ttf-fonts/born
 ### أبرز الميزات
 
 - **شرائح من النص.** كل `##` شريحة، والتخطيط يتبع المحتوى. **جديد في 3.10.0:** الخطوط الزمنية والخطوات والعمليات والدورات والأهرام والمخططات التنظيمية هي SmartArt الخاص بـ PowerPoint نفسه. و[موجّه جاهز لنماذج الذكاء الاصطناعي](lib/SLIDES.md) على بعد نقرة في الإعدادات.
-- **استيراد PDF مصمَّم للعربية والفارسية.** تعود العناوين والقوائم والجداول والشيفرة والروابط، وتُصلَح الحروف والأرقام الخاطئة. ويبيّن التقرير ما استُعيد تقريبيًا وما تعذّرت قراءته. **جديد في 3.11.0:** الجداول قليلة الخطوط أو بلا خطوط، المخطّطة والمتجاورة، والنماذج والبطاقات؛ وتبقى الأعداد أعدادًا، في Markdown وفي Excel.
+- **استيراد PDF مصمَّم للعربية والفارسية.** تعود العناوين والقوائم والجداول والشيفرة والروابط، وتُصلَح الحروف والأرقام الخاطئة. ويبيّن التقرير ما استُعيد تقريبيًا وما تعذّرت قراءته. **جديد في 3.12.0:** تُقرأ الخطوط من أسماء رموزها (glyph names) ومن ترتيب الرموز الذي تشترك فيه خطوط الملف الواحد؛ وتأتي الأقواس وفواصل نصف المسافة والمسافات صحيحة في ملفات Word وInDesign وOpenOffice؛ ويعطي التقرير حكمًا واحدًا لكل خط ويعدّ الحروف التي لم تقرأها أي طريقة.
 - **التعرّف الضوئي على الحروف (OCR) للصفحات الفارسية الممسوحة ضوئيًا**، في المتصفح وعند طلبك فقط.
 - **الصيغ الرياضية.** تصبح LaTeX معادلات قابلة للتحرير في Word وPowerPoint، ومتجهات (vector) في PDF، وSVG أو MathML في HTML.
 - **دعم كامل لـ GitHub Flavored Markdown**، مع التنبيهات (alerts) والشيفرة الملوّنة و[الجداول والأغلفة المصمَّمة](lib/DESIGNED.md).
@@ -240,7 +241,7 @@ published license, see borna-rayaneh/NOTICE.txt ([`lib/pdf-base64-ttf-fonts/born
 ### ابدأ
 
 - **على الإنترنت:** [mohsen-1984.github.io/kelk](https://mohsen-1984.github.io/kelk/)
-- **دون إنترنت:** نزّل [kelk_3.11.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.11.0.zip) (نحو 22 ميغابايت) وفكّ ضغطه ثم افتح `index.html`.
+- **دون إنترنت:** نزّل [kelk_3.12.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.12.0.zip) (نحو 22 ميغابايت) وفكّ ضغطه ثم افتح `index.html`.
 - **على استضافتك:** ارفع المجلد إلى أي استضافة ويب ثابتة.
 
 يُفتح الدليل في الزيارة الأولى: [العربية](docs/about-kelk-and-samples.ar.md) · [English](docs/about-kelk-and-samples.en.md) · [فارسی](docs/about-kelk-and-samples.fa.md). وتوثيق المكتبة بالإنجليزية: [`lib/README.md`](lib/README.md).

@@ -22,10 +22,13 @@
 #     face of the same layout no print knows (B Nazanin's outlines widened) for the titles;
 #   · distiller-cidcff--unread-glyphs-fa: the same fonts, with a tanwin and «ؤ» redrawn too and named by no other font: no
 #     reading names them (their CIDs past 0xFF, as a large font's subset numbers them), and they were dropped with no
-#     word in the report (3.12.0: counted and reported, unreadGlyphs).
+#     word in the report (3.12.0: counted and reported, unreadGlyphs);
+#   · word-lamalef--lam-alef-split-fa: Word 2016's B Nazanin, the lam-alef drawn as two glyphs — a lam form, then a final
+#     alef right beside it, left to right as Word writes the line — so in the page's order the alef comes before the lam
+#     («پالک» for «پلاک»); failing on purpose until fixed (TODO.md «Left from 3.12.0»).
 # IMITATED: we cannot run Word, InDesign, OpenOffice, pdfFactory, Jaws or Distiller here. The wrong ToUnicode tables,
 # the codes and the names are written by this script after the kinds of error such files show, not by those programs.
-#   python3 scripts/make-fonts312-rtl.py   → pdf/producers/<the eight files>.pdf and their corpus files
+#   python3 scripts/make-fonts312-rtl.py   → pdf/producers/<the nine files>.pdf and their corpus files
 # The text of these files stays out of letterstats.js (MEASURED in tools/build-letterstats.js). Lab files carry no
 # personal metadata: Producer, Creator and Title only.
 import io, os, sys
@@ -356,3 +359,24 @@ y = 730
 for p in P10: y = D8.para(1, p, y, 13, R, M, lambda c: 'A' if asc(c) else 'F') - 10
 D8.write(out('distiller-cidcff--unread-glyphs-fa.pdf'), b'Acrobat Distiller 6.0 (Windows)', 'unread-glyphs-fa')
 corpus('unread-glyphs-fa.md', '# %s\n\n%s\n' % (T8, '\n\n'.join(P10)))
+
+# ---- 9. word-lamalef--lam-alef-split-fa -------------------------------------------------------------------------------
+class WordLa(Doc2):
+    """Word 2016's lam-alef in B Nazanin: no ligature glyph, but a lam form and a final alef, the lam left of the alef"""
+    def put(self, page, gl, x, y, size, f, extra=0.0, **kw):
+        out = []
+        for c, n in gl:
+            if c in (0xFEFB, 0xFEFC): out += [(0xFEDF if c == 0xFEFB else 0xFEE0, 'ل'), (0xFE8E, 'ا')]
+            else: out.append((c, n))
+        return super().put(page, out, x, y, size, f, extra, **kw)
+T9 = 'کلاس‌های تابستانی'
+P11 = ['کلاس نقاشی بلافاصله پس از تعطیلات آغاز می‌شود و تا پایان ماه ادامه دارد. خانواده‌ها برای اطلاعات بیشتر می‌توانند '
+       'با دفتر مدرسه تماس بگیرند.',
+       'برای ملاقات با مربی هر کلاس، شماره پلاک ساختمان و ساعت جلسه در برگه ثبت‌نام آمده است. تلاش ما این است که هیچ '
+       'کلاسی بی‌برنامه نماند.']
+L9 = WordLa({'T': Font(NAZB, 'BCDEEE+BNazaninBold'), 'N': Font(NAZ, 'BCDFEE+BNazanin')})
+L9.line(1, T9, 770, 18, 0, 'T', center=L9.w / 2)
+y = 730
+for p in P11: y = L9.para(1, p, y, 13, R, M, 'N') - 10
+L9.write(out('word-lamalef--lam-alef-split-fa.pdf'), b'Microsoft\xae Word 2016', 'lam-alef-split-fa')
+corpus('lam-alef-split-fa.md', '# %s\n\n%s\n' % (T9, '\n\n'.join(P11)))

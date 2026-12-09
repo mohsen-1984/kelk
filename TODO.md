@@ -488,59 +488,56 @@ items not done yet, beside «Left from 3.11.0» above):
 - «Infrastructure» below: two columns — the rows at a table's ends, small headings beside a table's rows; the fuzz
   files' two-column tables (a zebra table cut by the column break, a wrapped row cut by a page break).
 
-**3.12.0: fonts, with old Persian PDFs** (a session of its own, with the owner's samples; proposed 2026-11-24, renumbered from 3.9 on 2026-11-30 and from 3.10.0 on 2026-12-01, one more step on 2026-12-08). Real
-Arabic fonts keep their own session (above). The items that belong to it:
+**3.12.0: fonts in digitally born PDFs — released** (2026-12-09; pull requests #143–#148 and the release's). Done: fonts read
+by their glyph names; Word's B Nazanin brackets and OpenOffice's cluster names; one family's fonts read through the CID layout
+they share; CIDToGIDMap streams, Word 2016's ZWNJ one letter off, InDesign's tracked spaces; the judge's Persian pairs; one
+verdict per font in the report, and characters no reading names reported (`unreadGlyphs`).
 
-The release's plan (the owner's approval, 2026-12-09; seven real files, old and new: font work ends with this release —
-every font problem in them fixed, or reported honestly). Eight pull requests at most; each fix with its lab file
-(`make-fonts312-rtl.py`, failing on purpose until fixed; `expect.json` entries changed only with the owner's approval):
+**Next: tables, and what 3.12.0 left** (the owner, 2026-12-09: 3.12.0's tables pull request moved here; its number is the
+owner's to set). The lab files marked «made» were made in the 3.12.0 session from the owner's samples, which a later session
+does not have: work from them and from the facts written here.
 
-1. `pdf/3.12-lab` — the lab files below.
-2. `pdf/3.12-names` — fonts with no usable ToUnicode whose glyphs are named (AGL names, Arabic descriptive names such as
-   «wawfinal» or «lamwithaleffinal», Wingdings' names such as «checkbld») are read by those names, before fontprints and
-   the shapes; a Symbol subset's code read by its own glyph name (code 0xB7, glyph «bullet», read as Mac Roman «∑» by
-   pdf.js: second-level bullets missed, their items run onto the parent's line). Lab: `jaws-names--glyph-names-fa`,
-   `pdffactory--symbol-bullets-fa`.
-3. `pdf/3.12-arbiter` — a blank glyph where the face has a sign takes the face's (Word's regular B Nazanin names «(» a
-   space); brackets the font itself named by shape are left out of `_bracketsLogical`, whose per-font memory had turned a
-   sound bold map's brackets round («الف(» since 2.9); a name of two letters or a ZWNJ and a letter where the face has one
-   form, a kashida or a lam-alef named by a letter (OpenOffice 3.3 names a glyph by the text it was first drawn in); Word's
-   ت in a short font. Lab: `word-bfonts--lead-brackets-fa`, `oo-names--oo-clusters-fa`.
-4. `pdf/3.12-cidorder` — CID-keyed fonts with no ToUnicode that share one CID layout (an old family's fonts, embedded by
-   Distiller): what one font's reading names a CID, a sibling's same CID is, where their shapes agree; a CID inside a known
-   run of digits or forms that no print knows is filled in by its place in the run. With it: «A shape's scale and split
-   subsets», «Many subsets of one font», and the speed of a long file of such fonts (measured). Lab:
-   `distiller-cidcff--cid-layout-fa`.
-5. `pdf/3.12-spaces` — done: a composite font's CIDToGIDMap stream read wherever its program is read by code; a ZWNJ
-   Word 2016 draws one letter early dropped; InDesign's tracked spaces kept. Lab: `word-cidmap--cidmap-zwnj-fa`,
-   `indesign-tracked--tracked-spaces-fa`. Left for later (below): wkhtmltopdf's ZWNJs and a blank glyph of no advance;
-   a lam-alef drawn as two glyphs; a ZWNJ before ی after a non-joining letter.
-6. `pdf/3.12-report` — done: one verdict per font in the import report; glyphs no reading names counted and reported
-   (`unreadGlyphs`); the judge's Persian pairs from the language model too (a font read right had been judged garbled for
-   «انرژی»); the real files checked again: their lost text is real (tables, item 7). Lab: `distiller-cidcff--unread-glyphs-fa`.
-7. `pdf/3.12-tables` — «Left from 3.11.0» below, its three new lab files first; a table that loses its last column and row.
-8. `release/3.12.0`.
+- **Tables** (3.12.0's PR 7): «Left from 3.11.0» above, its three lab files first (an invoice's totals box after the
+  signatures, text round two pictures, a decree's signature block: from the 3.11.0 session's files — ask the owner for them);
+  the second reading's empty column; a negative number in a right-to-left table in the preview and each export. And, made,
+  failing on purpose (`make-tables312-rtl.py`):
+  - `word-table--grouped-head-fa` (48.6): Word 2016, the last header cell a group of two columns over a second header row,
+    cells filled blue, the frame 2.2-pt pieces at each row line and corner, inner rules 0.5–1-pt pieces cell by cell. Kelk
+    keeps one header line of the group («(سال)» of a two-line cell), and loses both outer columns. The real file lost its
+    leftmost column and its last row (that row between a 0.5-pt rule and the 2.2-pt foot); the lab file keeps its last row:
+    the row's loss is not reproduced yet;
+  - `distiller-table--row-labels-fa` (52.0): Distiller, no column rules, a double rule under the header in pieces, white
+    header cells; two-line row labels (bold name, unit under it, a raised footnote number) beside six columns of Persian
+    numbers; numbered group headings across. Kelk loses the labels and runs the numbers together as quotes (the real
+    report: `lostText` on 333 pages of 500).
+- **Fonts left from 3.12.0:**
+  1. a lam-alef drawn as two glyphs (made: `word-lamalef--lam-alef-split-fa`, 65.4). The real file: Word 2016, B Nazanin as
+     a CID TrueType subset, the line written left to right; the lam form, then the final alef beside it (its origin the lam's
+     origin plus the lam's advance), so ordered by x the alef comes first («پالک»). The forms agree with the wrong order:
+     only the glyphs can tell — first find whether they are the font's lam-alef parts;
+  2. a Symbol bullet still read «∑» in a real file, though `pdffactory--symbol-bullets-fa` reads right. The real font:
+     `AIUXEM+Symbol`, TrueType, flags 6, no `/Encoding`, FirstChar 32, LastChar 255, no ToUnicode; tables `cmap` (only a
+     (1,0) format-0 subtable: 183 → `bullet`), `post` 2.0, `name`, `glyf`, no OS/2; glyph order `.notdef`, `.notdef.1`,
+     `bullet`. A variant of the lab file that keeps a name table (DejaVu's, or named «Symbol») reads right too: the cause
+     is elsewhere — make the lab file match the real font first (the second `.notdef`, the widths from 32 to 255);
+  3. wkhtmltopdf's ZWNJs and a blank glyph of no advance read as a ZWNJ («Left from 3.1»; `wk-rtl--*`);
+  4. a drawn ZWNJ before ی after a letter that never joins forward, with no ZWNJ of the shapes after it («پا‌یه»): the rule
+     that drops it would also drop Foxit's own «نوآور‌ی»; the source's habit has to be told apart first;
+  5. glyphs no reading names are reported (`unreadGlyphs`) but not read: their shapes could read them
+     (`distiller-cidcff--unread-glyphs-fa`, 95.2; the real file: a tanwin, «ؤ», a final kaf and two small raised letters);
+  6. a chart whose labels are drawn one letter at a time makes its font be judged garbled («letters»), though the letters
+     are right (no lab file: a chart's axis labels, each letter placed on its own, in a font read by the shared layout).
 
-Not in 3.12.0 (seen in none of the seven files; they stay below, unplaced): CFF inside OpenType, a plain CFF font remapped
-by `/Differences`, seac accents, Persian digits sharing a glyph with Arabic-Indic ones, Type 3 fonts with no ToUnicode, the
+Not in 3.12.0 (seen in none of its seven files; they stay below, unplaced): CFF inside OpenType, a plain CFF font remapped by
+`/Differences`, seac accents, Persian digits sharing a glyph with Arabic-Indic ones, Type 3 fonts with no ToUnicode, the
 offset solver, hollow faces, very short fonts, the closest reference family first and the serif readings, IranNastaliq,
 FreeSerif's alef, wkhtmltopdf's interleaved lines.
 
-- «Left from 3.12.0»: (1) a lam-alef drawn as two glyphs, a lam form and a final alef, with the alef's origin right of the
-  lam's: ordered by x, the alef comes first and the word reads «پالک» for «پلاک» (seen in a Word file with B Nazanin; no lab
-  file yet). (2) wkhtmltopdf's ZWNJs and a blank glyph of no advance read as a ZWNJ («Left from 3.1»; `wk-rtl--*`). (3) A
-  drawn ZWNJ before ی after a letter that never joins forward, with no ZWNJ of the shapes after it («پا‌یه»), stays: the
-  rule that drops it would also drop Foxit's own «نوآور‌ی». The source's habit has to be told apart first.
-  (4) Glyphs no reading names are reported (`unreadGlyphs`) but not read: a long report's tanwin, «ؤ» and a final kaf,
-  drawn in fonts read by the shared layout, could be read by their shapes. (5) A chart's labels drawn one letter at a time
-  make a font be judged garbled («letters»), though its letters are right. (6) A wide table's row labels lost (the report
-  says so: `lostText`); with item 7's table that loses its last column and row.
 - «Left from 3.2»: short fonts alone (`word-cover--glyph-index-fa` stays reported garbled unless the owner decides
   otherwise); FreeSerif's alef read «أ».
-- «Left from 3.3»: the serif shapes and the sans Latin readings; IranNastaliq still reported garbled; the Persian
-  letters folding checked on a real file; CFF not read yet (a CFF table inside OpenType, a plain CFF font remapped by
-  `/Differences`, seac accents); Word's ت in a short font; a real file with CID-keyed CFF fonts importing slowly.
-- «A shape's scale and split subsets» and «Many subsets of one font».
+- «Left from 3.3»: the serif shapes and the sans Latin readings; IranNastaliq still reported garbled; CFF not read yet (a
+  CFF table inside OpenType, a plain CFF font remapped by `/Differences`, seac accents). (Done in 3.12.0: the Persian letters
+  folding checked on real files, Word's ت in a short font, a long file of CID-keyed CFF fonts measured.)
 - «Open from 3.5»: the unknown-font step's speed; very short fonts that barely join; hollow (outline) faces; rough
   prints on few glyphs; a font in many subsets with very little text each; the closest reference family first; the
   offset solver for a ToUnicode that holds glyph ids.

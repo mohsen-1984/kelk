@@ -5,13 +5,28 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ## [Unreleased]
 
+## [3.12.0] — 2026-12-09
+
+PDF import: fonts in digitally born PDFs — read right where Kelk can, reported honestly where it cannot.
+
+### Added
+
+- **A note for characters no reading names** in the import report: how many, in which fonts and on which pages, to compare
+  with the PDF (they had been dropped with no word).
+- **The PDF lab's 3.12.0 files**: eleven PDFs — nine of font habits of Word, InDesign, OpenOffice, pdfFactory, Jaws and
+  Distiller, two of tables. Seven of them read 100 now, where 3.11.0 read 37 to 88; four are kept failing on purpose until the
+  next release (a lam-alef drawn as two glyphs, a table with a grouped header, a table of two-line row labels; one reports
+  its unread characters). No lab file reads worse than in 3.11.0; the corpus mean is 95.3 (94.5 in 3.11.0), the golden
+  files, the held-out files and the random-style sets unchanged.
+
 ### Fixed
 
 - **PDF import: fonts read by their glyph names.** A font with no ToUnicode whose glyphs are named («wawfinal»,
   «lamwithaleffinal», «extendedarabicindicdigitone») was read approximately by its shapes, and some letters and digits came
   in wrong. It is read by those names now, and the import report says so.
-- **PDF import: a Symbol bullet read «∑».** A second-level list's bullets, drawn with a Symbol subset, came in as «∑» and
-  their items ran onto one line. They are bullets again, each item on a line of its own.
+- **PDF import: a Symbol bullet read «∑».** A second-level list's bullets, drawn with a Symbol subset that has no name
+  table, came in as «∑» and their items ran onto one line. They are bullets again, each item on a line of its own. A subset
+  with a name table still reads «∑» (TODO).
 - **PDF import: brackets in Word's B Nazanin.** Word's regular B Nazanin names one bracket a space: it was lost, and the
   brackets of a bold label beside it («الف)») came in turned round. Both are right now.
 - **PDF import: OpenOffice's names of a glyph's first text.** OpenOffice 3.3 names some glyphs by the text they were first drawn
