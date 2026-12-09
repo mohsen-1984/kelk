@@ -12,6 +12,8 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ### Fixed
 
+- **PDF import: forms in a box.** A value of two lines centred on its row lost its second line, and the box's first row, a title
+  and a date, came in as a quote. Both are part of the form now.
 - **PDF import: fields far apart on one line.** In a right-to-left page, «شماره صفحه :» and its number, or two fields at the two
   ends of a line, came in reversed or as a table of one row. They read in order now, as text.
 - **PDF import: no false warning for a letter with its mark.** A word written apart from its mark, «کم يّ» for «کمّی», made the
