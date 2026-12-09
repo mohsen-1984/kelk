@@ -12,6 +12,8 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ### Fixed
 
+- **PDF import: fields far apart on one line.** In a right-to-left page, «شماره صفحه :» and its number, or two fields at the two
+  ends of a line, came in reversed or as a table of one row. They read in order now, as text.
 - **PDF import: no false warning for a letter with its mark.** A word written apart from its mark, «کم يّ» for «کمّی», made the
   import report call a sound font unreadable.
 - **PDF import: tables with a header and no grid.** Tables ruled only under their header, or with no rule at all under a bold
