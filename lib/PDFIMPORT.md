@@ -1060,6 +1060,20 @@ face or not: a space when it has an advance. A producer that names each glyph by
 U+0003 (the space is glyph 3 of a TrueType font); it came out «�», a line of them for each blank line of a cover
 page set in a bold font Word draws twice (**lab:** `word-cover--glyph-index-fa`).
 
+**Fonts that share one CID layout** (3.12.0, `_cidLayout`, after the arbiter's last word, before the approximate reading):
+CID-keyed fonts with no ToUnicode — pdf.js gives each code the character of its own number — whose CIDs are their source
+fonts' glyph ids number their glyphs alike when the fonts are one family's (an old family's «…PS» fonts through Distiller:
+the digits 0–9 at one place in every font, a letter's forms one after another). What the arbiter read of one names the same
+CID in the others: the layout is CID → character from the decided fonts (one character counted once in any digit system
+or form). A CID no face knows, between two known ones whose characters are that many steps apart, or after two
+consecutive ones, or after a form of a letter that has a next form, takes its place in the run — a digit by its value, a
+form by its code point, only where it stays the same letter or digit system (`trustLayoutGap`). A decided font's unknown
+CIDs take the layout's; a font no face read takes it whole when the layout names nine in ten of the CIDs it draws
+(`trustLayoutShare`) and what a face knows of it (a dozen glyphs at least) agrees more often than not. The note
+`cidLayout` names the fonts. Before, a print's unknown glyphs kept the CID's number as their character (digits «Î Ð Õ»,
+a final waw «Â» or a gap) and a family member no print knew was read approximately or reported garbled. Lab:
+`distiller-cidcff--cid-layout-fa`.
+
 **Many subsets of one name** (3.12.0): a font embedded as dozens of subsets (Distiller: a page or a section each) fits the
 page's widths in several programs at once; where they are alike on every code the page draws (the same outlines), the
 first is taken — the font was asked again on every page and never decided. And the decided fonts are applied to every

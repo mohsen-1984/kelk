@@ -19,6 +19,10 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   «اصطلحات») and nothing was reported. Where Kelk knows the font, the glyphs are read right now.
 - **PDF import: Word's ت in a title.** Word's «Save as PDF» names every form of ت «"»; a font with only a title in it was too
   short for the fix of 3.3 and kept «"اریخچه». It reads «تاریخچه» now.
+- **PDF import: old fonts of one family read together.** A long report set in an old family's fonts, with no ToUnicode,
+  had digits as letters («ÎÐÒ»), a final «و» lost and some fonts reported unreadable. What Kelk reads of one font of the
+  family now names the same glyphs in the others, a few digits and forms by their place among their neighbours; a font
+  decided on a later page is read on the pages before it too, and one font in many alike subsets is no longer left unread.
 
 ## [3.11.0] — 2026-12-09
 

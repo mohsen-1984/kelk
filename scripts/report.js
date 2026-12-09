@@ -74,6 +74,7 @@
         ocrLayer: { key: 'pdf_ocrLayer' },
         watermarkDropped: { key: 'pdf_watermarkDropped' },
         fontprintRead: { key: 'pdf_fontprintRead' },
+        cidLayout: { key: 'pdf_cidLayout' },
         fontApprox: { key: 'pdf_fontApprox', warn: true },
         garbledText: { key: 'pdf_garbledText', warn: true },
         doubtfulTable: { key: 'pdf_doubtfulTable', warn: true },
