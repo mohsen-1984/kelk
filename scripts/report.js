@@ -120,7 +120,9 @@
             if (!code || own(seen, code) || flags.some(function (f) { return f.code === code; })) return;
             seen[code] = true;
             const pages = n && typeof n === 'object' && n.pages ? pageNums(n.pages) : code === 'pageFailed' ? pageNums(failedPages) : null;
-            out.push(pages && pages.length ? { code: code, pages: pages } : { code: code });
+            const o = pages && pages.length ? { code: code, pages: pages } : { code: code };
+            if (n && n.digits === true) o.digits = true;           // (garbledText: only digits in doubt, words of their own)
+            out.push(o);
         });
         return out;
     }
