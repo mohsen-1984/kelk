@@ -23,6 +23,9 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   had digits as letters («ÎÐÒ»), a final «و» lost and some fonts reported unreadable. What Kelk reads of one font of the
   family now names the same glyphs in the others, a few digits and forms by their place among their neighbours; a font
   decided on a later page is read on the pages before it too, and one font in many alike subsets is no longer left unread.
+- **PDF import: Word 2016's renumbered CIDs.** Word 2016 numbers a font's CIDs anew and maps them to glyphs by a
+  CIDToGIDMap stream. Kelk read the font's joining forms and outlines at the wrong glyphs, so a ZWNJ drawn one letter off
+  stayed inside the word. The stream is read now.
 
 ## [3.11.0] — 2026-12-09
 
