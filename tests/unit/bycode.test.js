@@ -78,11 +78,13 @@ test('a composite font\'s codes are glyph ids by its own CIDToGIDMap, plain or i
   const fonts = { f: { composite: true, name: 'ArialMT' } }, gs = [{ glyphs: [glyph(81, 'Q'), glyph(117, 'u'), glyph(32, ' ')], fonts: fonts }];
   const dict = (map) => '<< /Type /Font /Subtype /CIDFontType2 /BaseFont /ArialMT /DW 1000 ' + W + map + ' >>';
   for (const packed of [false, true]) {
-    assert.deepEqual(await rawFile(dict(' /CIDToGIDMap 7 0 R'), packed, uni)._cidGlyphIds(gs, fonts), { f: false }, packed ? 'packed' : 'plain');
+    assert.deepEqual(await rawFile(dict(' /CIDToGIDMap 7 0 R'), packed, uni)._cidGlyphIds(gs, fonts), { f: { table: uni } }, packed ? 'packed' : 'plain');
     assert.deepEqual(await rawFile(dict(' /CIDToGIDMap 7 0 R'), packed, ident)._cidGlyphIds(gs, fonts), { f: true }, 'a stream that maps each code to itself');
     assert.deepEqual(await rawFile(dict(' /CIDToGIDMap /Identity'), packed, null)._cidGlyphIds(gs, fonts), { f: true });
     assert.deepEqual(await rawFile(dict(''), packed, null)._cidGlyphIds(gs, fonts), { f: true }, 'no map: Identity');
   }
   // (the guard of step 0: a font whose codes are no glyph ids is not read by its codes)
   assert.deepEqual(imp._gsubByCode(page([glyph(54), glyph(381), glyph(569)]), { f: { font: font } }, { f: false }), {});
+  // (nor one whose stream maps its codes elsewhere: the table is for its program's glyphs, not for reading it by code, 3.12.0)
+  assert.deepEqual(imp._gsubByCode(page([glyph(54), glyph(381), glyph(569)]), { f: { font: font } }, { f: { table: uni } }), {});
 });

@@ -392,8 +392,10 @@ What stays unknown after the repairs is **dropped**: a stray Latin Extended lett
    **A composite font with no ToUnicode at all** (`_gsubByCode`: every code read as the character of its own number,
    three codes at least and no more than one in fifty read otherwise; its codes its glyph ids — `_cidGlyphIds`, per
    font from its own CIDFont dictionary, packed or not: Identity or no map, or a CIDToGIDMap stream that maps every
-   code it draws to itself; a font whose CIDs are the Unicode values, mapped to glyphs by a stream, is read by no
-   program at all — its codes as glyph ids had turned a correct «Quarterly Report» into «nì~êíÉêäó oÉéçêí», and
+   code it draws to itself; a stream that maps codes elsewhere is read too (3.12.0, `_cidGid`: Word 2016 renumbers its
+   CIDs and maps them by a stream; the joining forms and the outlines were read at the wrong glyphs or not at all, so a
+   ZWNJ drawn one letter off stayed inside the word — lab `word-cidmap--cidmap-zwnj-fa` 64.5 → 100); a font whose CIDs
+   are the Unicode values, mapped to glyphs by a stream, is read by no program at all — its codes as glyph ids had turned a correct «Quarterly Report» into «nì~êíÉêäó oÉéçêí», and
    packed by qpdf the file-wide test before it saw no map: «nì~êíÉêäó=…») is named glyph by
    glyph from its program (`_gsubByCodeGlyph`): a ligature by its letters, a form by the glyph it replaces, then the
    cmap's character, the cmap's space a space where it has room — every glyph, not only the codes marked unmapped or
@@ -563,6 +565,10 @@ What stays unknown after the repairs is **dropped**: a stray Latin Extended lett
   it was joined to its cell's text with a space, inside the word («وضعی ت»). A row of nothing drawn (spaces and
   zero-width ZWNJ, ZWJ) is no line.
 A space the file draws with room of its own stays, as drawn (a word the page itself shows apart).
+**Tracked spaces** (3.12.0, the `chained` test of the space under ink): InDesign's tracked Persian kerns each word space
+back over the letter before it. A space wider than a hair whose next letter starts at or past the end of the letter
+before the space, or past the space's own end on a justified line, is a word gap: it stays (its words had run together,
+lab `indesign-tracked--tracked-spaces-fa` 36.9 → 100).
 
 `bidiLevels` follows the Unicode algorithm's weak rules for numbers, on visual input. **W2**: a number whose
 strong letter before it in the text (on a right-to-left line, the nearest one to its right; the search stops at
@@ -1201,6 +1207,10 @@ stays one run (the algorithm would have put the comma at the other number's left
   follows, or the next letter does not join backward — read from the letters that meet at the join: Word
   names its lam-alef glyph «لا», and its first letter (a dual-joining lam) had put a ZWNJ after every
   lam-alef («اطلا‌عات»);
+- **a drawn ZWNJ one letter before its place** (3.12.0): Word 2016 draws a ZWNJ before the letter it follows
+  («خانواد‌ه‌ها»). After a letter that never joins forward, with the ZWNJ the shapes put back one letter
+  on, it is the same ZWNJ and goes. A drawn ZWNJ with no ZWNJ of the shapes after it stays (Foxit's «نوآور‌ی»). A
+  lam-alef named «لا» after a form that joins on is joined: a ZWNJ before it goes too («پ‌لاک»);
 - **a drawn ZWNJ where it cannot be is dropped**: between two forms that join each other (Word draws it as a
   zero-width glyph at its origin, «پ‌یش» for «پیش‌بینی» — the shapes put it back after ش), or not between
   two letters (a space, a digit, Latin, the line's edge: there it shapes nothing). Between two letters it

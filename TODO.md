@@ -511,11 +511,10 @@ every font problem in them fixed, or reported honestly). Eight pull requests at 
    run of digits or forms that no print knows is filled in by its place in the run. With it: «A shape's scale and split
    subsets», «Many subsets of one font», and the speed of a long file of such fonts (measured). Lab:
    `distiller-cidcff--cid-layout-fa`.
-5. `pdf/3.12-spaces` — a composite font's CIDToGIDMap stream read wherever its program is read by code (Word 2016 renumbers
-   its CIDs: no joining forms were read, so a ZWNJ it draws one letter off stayed inside the word); InDesign's tracked
-   spaces neither dropped as a space over ink nor read as a ZWNJ for being narrow; wkhtmltopdf's ZWNJs and a blank glyph of no
-   advance read as a ZWNJ («Left from 3.1»); a lam-alef read «ال» in a few words of a Word file (cause not found yet). Lab:
-   `word-cidmap--cidmap-zwnj-fa`, `indesign-tracked--tracked-spaces-fa`, `wk-rtl--*`.
+5. `pdf/3.12-spaces` — done: a composite font's CIDToGIDMap stream read wherever its program is read by code; a ZWNJ
+   Word 2016 draws one letter early dropped; InDesign's tracked spaces kept. Lab: `word-cidmap--cidmap-zwnj-fa`,
+   `indesign-tracked--tracked-spaces-fa`. Left for later (below): wkhtmltopdf's ZWNJs and a blank glyph of no advance;
+   a lam-alef drawn as two glyphs; a ZWNJ before ی after a non-joining letter.
 6. `pdf/3.12-report` — one verdict per font in the import report (a font was named read, approximate and unreadable at once),
    glyphs left out because no reading names them counted with that reason, not as lost text; the Persian letters folding
    checked on the real files; the real files checked again.
@@ -527,6 +526,11 @@ by `/Differences`, seac accents, Persian digits sharing a glyph with Arabic-Indi
 offset solver, hollow faces, very short fonts, the closest reference family first and the serif readings, IranNastaliq,
 FreeSerif's alef, wkhtmltopdf's interleaved lines.
 
+- «Left from 3.12.0»: (1) a lam-alef drawn as two glyphs, a lam form and a final alef, with the alef's origin right of the
+  lam's: ordered by x, the alef comes first and the word reads «پالک» for «پلاک» (seen in a Word file with B Nazanin; no lab
+  file yet). (2) wkhtmltopdf's ZWNJs and a blank glyph of no advance read as a ZWNJ («Left from 3.1»; `wk-rtl--*`). (3) A
+  drawn ZWNJ before ی after a letter that never joins forward, with no ZWNJ of the shapes after it («پا‌یه»), stays: the
+  rule that drops it would also drop Foxit's own «نوآور‌ی». The source's habit has to be told apart first.
 - «Left from 3.2»: short fonts alone (`word-cover--glyph-index-fa` stays reported garbled unless the owner decides
   otherwise); FreeSerif's alef read «أ».
 - «Left from 3.3»: the serif shapes and the sans Latin readings; IranNastaliq still reported garbled; the Persian
