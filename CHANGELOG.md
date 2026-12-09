@@ -12,6 +12,8 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ### Fixed
 
+- **PDF import: no false warning for a letter with its mark.** A word written apart from its mark, «کم يّ» for «کمّی», made the
+  import report call a sound font unreadable.
 - **PDF import: tables with a header and no grid.** Tables ruled only under their header, or with no rule at all under a bold
   header, came in with columns run together, rows cut, two tables side by side read as one, or as plain text. Kelk now reads
   such a table a second way and keeps that reading only where it has fewer faults than the first: lab results, item lists,

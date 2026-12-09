@@ -6,6 +6,10 @@
 //   lab-result-fa      the same in a right-to-left page, its signs before the numbers
 //   lab-result-two-en  two result tables side by side under one line of text
 //   lab-result-none-fa no rule at all
+//   request-form-fa    a test request: a box of field rows, a title in its first (a value of two lines centred on its row), a box of three
+//                      fields on one line (a quote, right to left), a
+//                      ruled table whose long names wrap and hold a word split at its mark («کم یّ»), then a line of two fields far apart, and a
+//                      page number far from its label
 //   decree-form-fa     a form of numbered fields in a box, three to a row between rules, not in columns (a form: each field an item), over a ruled table of amounts and numbered clauses
 //   node scripts/make-borderless311.js   → pdf/pages/chrome-form--<doc>.pdf, corpus/<doc>.md
 const fs = require('fs'), os = require('os'), path = require('path');
@@ -44,6 +48,19 @@ const DOCS = {
       { html: `<table class="full amounts">${A.map((r, i) => '<tr>' + r.map((c) => i ? `<td>${ltr(c)}</td>` : `<th>${c}</th>`).join('') + '</tr>').join('')}</table>`, md: grid(A) },
       { html: C.map((c, k) => `<p>${n + 1 + k}- ${c}</p>`).join(''), md: C.map((c, k) => `${n + 1 + k}- ${c}`).join('\n\n') }];
   })(),
+  'request-form-fa': (() => {
+    const T = ['سنجش کم یّ آهن - Fe - 2201-4 در آب چاه', 'سنجش کم یّ نیترات - NO3 - 3307-2 در آب آشامیدنی', 'سنجش کم یّ سختی کل - TH - 1180-9 در آب لوله‌کشی', 'شمارش باکتری - CFU - 4415-6 در نمونه برکه', 'سنجش کم یّ کلر آزاد - CL - 2290-1 در آب استخر', 'سنجش کم یّ سولفات - SO4 - 3012-8 در آب چاه', 'سنجش کم یّ فلوراید - F - 1703-5 در آب آشامیدنی', 'سنجش کم یّ کدورت - NTU - 2655-0 در آب برکه', 'سنجش کم یّ منگنز - Mn - 3390-7 در آب چاه', 'سنجش کم یّ مس - Cu - 1847-2 در لوله‌های کهنه'];
+    const F = [['نام درخواست‌کننده', 'باشگاه باغبانی'], ['نوع نمونه', 'آب'], ['کد رهگیری', '51804']];
+    const H = ['ردیف', 'عنوان آزمایش', 'تعداد', 'روش'];
+    const cellbox = (a, b) => `<span class="pair"><span>${a} :</span><span>${ltr(b)}</span></span>`;
+    const B = [[['', 'سامانه درخواست آزمایش آب'], ['تاریخ صدور', '1405/03/02']], [['نام آزمایشگاه', 'آب‌سنج شمال'], ['شماره پروانه', '7724']], [['نوع نمونه', 'آب'], ['روش نگهداری', 'یخچال در دمای<br>چهار درجه']]];
+    return [{ html: `<div class="box">${B.map((r) => '<div class="row">' + r.map(([a, b]) => a ? `<span class="lb">${a} :</span><span class="vl">${/<br>/.test(b) ? b : ltr(b)}</span>` : `<span class="mid">${b}</span>`).join('') + '</div>').join('')}</div>
+<div class="fbox">${F.map(([a, b]) => `<span>${a} : ${ltr(b)}</span>`).join('')}</div>
+<table class="full req"><tr>${H.map((h) => `<th>${h}</th>`).join('')}</tr>${T.map((t, i) => `<tr><td>${i + 1}</td><td>${t}</td><td>1</td><td></td></tr>`).join('')}</table>
+<div class="sbox"><span>توضیحات :<span class="gap">ندارد</span></span><span>امضای آزمایشگاه :</span></div><div class="foot">شماره صفحه :<span class="gap">۱</span></div>`,
+      md: '- سامانه درخواست آزمایش آب\n- تاریخ صدور : 1405/03/02\n- نام آزمایشگاه : آب‌سنج شمال\n- شماره پروانه : 7724\n- نوع نمونه : آب\n- روش نگهداری : یخچال در دمای چهار درجه\n\n' + F.map(([a, b]) => `> ${a} : ${b}`).join('\n>\n') + '\n\n' + grid([H].concat(T.map((t, i) => [String(i + 1), t, '1', '']))) +
+        '\n\nتوضیحات : ندارد\n\nامضای آزمایشگاه :\n\nشماره صفحه : 1' }];
+  })(),
   'lab-result-en': [h1('Water report'), p('Samples taken on 2026-05-14 by the garden club.'), table('head', EN), p('Marked rows are outside their range.')],
   'lab-result-fa': [h1('گزارش آزمایش آب'), p('نمونه‌ها را باشگاه باغبانی در 1405/02/24 برداشته است.'), table('head', FA), p('ردیف‌های رنگی بیرون از محدوده‌اند.')],
   'lab-result-two-en': [h1('Water report'), p('The pond at the left, the well at the right, both taken on the same morning.'), two(table('head', [EN[0]].concat(EN.slice(2, 6).map((r) => r.map((c) => c.replace(/\n[^]*/, ''))))), table('head', [EN[0]].concat(EN.slice(7).map((r) => r.map((c) => c.replace(/\n[^]*/, '')))))), p('Marked rows are outside their range.')],
@@ -58,7 +75,7 @@ const DOCS = {
     if (process.argv[2] && process.argv[2] !== name) continue;
     const en = /-en$/.test(name), f = path.join(tmp, name + '.html');
     fs.writeFileSync(f, `<!doctype html><html lang="${en ? 'en' : 'fa'}" dir="${en ? 'ltr' : 'rtl'}"><head><meta charset="utf-8"><title>${name}</title><style>${faces}@page{size:A4;margin:16mm}body{font:10pt/1.5 V;margin:0}h1{font-size:19pt}table{border-collapse:collapse;width:100%}td,th{padding:3px 8px;text-align:start;vertical-align:top}
-.full td,.full th{border:1px solid #333;padding:4px 8px}.mid td,.mid th{text-align:center}.mid .grp{vertical-align:middle;width:16%}.head thead th{border-bottom:1.5px solid #222}.band td{font-weight:700;background:#e4e8ee}.mark td{background:#fbe3c8}.num{display:inline-block}.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;font-size:8.5pt}.two td,.two th{padding:3px 4px}.form{margin-bottom:12px;border:1px solid #333}.form div{border-bottom:1px solid #333;padding:3px 8px}.form div:last-child{border:0}.form span{margin-inline-end:60px}.amounts{width:70%;margin-bottom:12px}</style></head><body>${parts.map((x) => x.html).join('\n')}</body></html>`);
+.full td,.full th{border:1px solid #333;padding:4px 8px}.mid td,.mid th{text-align:center}.mid .grp{vertical-align:middle;width:16%}.head thead th{border-bottom:1.5px solid #222}.band td{font-weight:700;background:#e4e8ee}.mark td{background:#fbe3c8}.num{display:inline-block}.two{display:grid;grid-template-columns:1fr 1fr;gap:26px;font-size:8.5pt}.two td,.two th{padding:3px 4px}.box{border:1px solid #333;margin-bottom:10px}.box .row{display:flex;align-items:center;border-bottom:1px solid #333;padding:10px 8px}.box .row:last-child{border:0}.box span{flex:1}.box .lb{flex:0 0 18%}.box .mid{flex:2;text-align:center}.hbox{display:flex;border:1px solid #333;margin-bottom:10px}.hbox>div{flex:1;padding:8px;border-inline-start:1px solid #333}.hbox>div:first-child{border:0}.hbox .mid{text-align:center}.pair{display:flex;justify-content:space-between}.fbox{border:1px solid #333;padding:8px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px 20px;margin-bottom:10px}.req td:nth-child(2){width:46%}.sbox{display:flex;justify-content:space-between;padding:10px 8px 40px;margin-top:10px}.gap{margin-inline-start:5em}.foot{text-align:center;margin-top:30px}.foot .gap{margin-inline-start:2.5em}.form{margin-bottom:12px;border:1px solid #333}.form div{border-bottom:1px solid #333;padding:3px 8px}.form div:last-child{border:0}.form span{margin-inline-end:60px}.amounts{width:70%;margin-bottom:12px}</style></head><body>${parts.map((x) => x.html).join('\n')}</body></html>`);
     await page.goto(fileUrl(f)); await page.evaluate(() => document.fonts.ready);
     await page.pdf({ path: pdfPath('chrome-form--' + name + '.pdf'), preferCSSPageSize: true, printBackground: true });
     fs.writeFileSync(path.join(LAB, 'corpus', name + '.md'), parts.map((x) => x.md).join('\n\n') + '\n');
