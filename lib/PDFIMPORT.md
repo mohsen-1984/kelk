@@ -647,8 +647,11 @@ advance (`arTrust` in `_gsubRepair`).
 
 **An ASCII sign for a letter** (3.3): Word's «Save as PDF» names every form of ت «"» in its ToUnicode («م"ن» for
 «متن») while its cmap names them right. The rule above now also takes a glyph the file names by an ASCII sign — a real
-«"» keeps its name, its cmap naming it «"» too. A font with too few letters for the rule (a bold title alone) keeps
-the ToUnicode's names. Lab: `word-save--teh-fa` (60.5 → 74.1; its body's words 71.1 → 98.2).
+«"» keeps its name, its cmap naming it «"» too. A font with too few letters for the rule (a bold title alone) took
+the ToUnicode's names until 3.12.0. Lab: `word-save--teh-fa` (60.5 → 74.1; its body's words 71.1 → 98.2).
+**A short font** (3.12.0, `extArTrustShortAgree`): where it agrees with its cmap on three Arabic letters or more and every
+letter it disagrees on is named by an ASCII sign, only those signs take the cmap's letter — the title's «"اریخچه» is
+«تاریخچه» (`word-save--teh-fa` 74.1 → 100).
 
 **Wrong throughout** (Kelk 2.2, `_gsubFormPairs`): a Word subset of a Persian font through another PDF program names
 almost every Arabic glyph by a wrong letter or a mark («ثٝ» for «به») — the cmap disagrees on most letters, so the

@@ -17,6 +17,8 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 - **PDF import: OpenOffice's names of a glyph's first text.** OpenOffice 3.3 names some glyphs by the text they were first drawn
   in (a ZWNJ with the next letter, a kashida by a letter, a lam-alef by its lam): letters came in added or lost («باه»,
   «اصطلحات») and nothing was reported. Where Kelk knows the font, the glyphs are read right now.
+- **PDF import: Word's ت in a title.** Word's «Save as PDF» names every form of ت «"»; a font with only a title in it was too
+  short for the fix of 3.3 and kept «"اریخچه». It reads «تاریخچه» now.
 
 ## [3.11.0] — 2026-12-09
 

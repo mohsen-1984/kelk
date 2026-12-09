@@ -577,8 +577,8 @@ belong to it:
     in a Persian text has been seen yet; check it on the first one.
   - **CFF, not read yet**: a CFF table inside an OpenType program (FontFile3 `/OpenType`); a plain CFF font whose codes
     the PDF's `/Encoding /Differences` remaps; seac accents.
-  - **Word's ت in a short font**: a bold title's font has too few letters for the cmap rule and keeps «"اریخچه»
-    (`word-save--teh-fa`); real quotes around a Latin word in a right-to-left line come back «Ketabnama""».
+  - **Real quotes around a Latin word in a right-to-left line** come back «Ketabnama""» (`word-save--teh-fa`; its title's
+    «"اریخچه» is read since 3.12.0).
   - **A real file with CID-keyed CFF fonts imports about twice as slowly** (its body fonts now read by their shapes),
     and its report's confidence is lower: the fonts it cannot read are reported now, where 3.2 passed garbage through.
 - **A shape's scale and split subsets** (3.3): a shape is measured against the median height of its program's
