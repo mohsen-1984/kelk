@@ -10,7 +10,7 @@
  * must find and its accuracy is measured on: in the stats, the answer would help pick the letters and flatter the score.
  * 3.3's font files (tests/pdf-lab/scripts/make-cff33.py: the CFF programs, Word's ت, the tatweel ToUnicode) are left out
  * the same way, for good (the owner's decision, 2026-11-21), and so are 3.4's and 3.6's scans and 3.5's decipherment
- * files (tests/pdf-lab/scripts/make-decipher35.py).
+ * files (tests/pdf-lab/scripts/make-decipher35.py), and 3.12.0's font files (tests/pdf-lab/scripts/make-fonts312-rtl.py).
  */
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -27,7 +27,9 @@ const MEASURED = ['glyph-index-fa.md', 'renumbered-en.md', 'unknown-serif-fa.md'
   'decipher-short-fa.md', 'decipher-hollow-fa.md', 'decipher-cyrillic-ru.md', 'decipher-cross-fa.md',
   'decipher-ocr-terms-fa.md', 'decipher-ocr-digits-fa.md',
   'decipher-titr-small-fa.md', 'decipher-titr-large-fa.md',
-  'decipher-titr-alone-fa.md'];
+  'decipher-titr-alone-fa.md',
+  'lead-brackets-fa.md', 'cidmap-zwnj-fa.md', 'tracked-spaces-fa.md', 'oo-clusters-fa.md', 'symbol-bullets-fa.md', 'glyph-names-fa.md',
+  'cid-layout-fa.md'];
 const files = [];
 const take = (dir, re, lang) => fs.readdirSync(path.join(root, dir)).filter((f) => re.test(f) && !(dir === 'tests/pdf-lab/corpus' && MEASURED.indexOf(f) >= 0)).sort().forEach((f) => files.push([path.join(root, dir, f), lang(f)]));
 const byName = (f) => /[-.]fa\.md$/.test(f) ? 'fa' : /[-.]ar\.md$/.test(f) ? 'ar' : 'en';
