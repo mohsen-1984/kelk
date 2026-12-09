@@ -491,6 +491,42 @@ items not done yet, beside «Left from 3.11.0» above):
 **3.12.0: fonts, with old Persian PDFs** (a session of its own, with the owner's samples; proposed 2026-11-24, renumbered from 3.9 on 2026-11-30 and from 3.10.0 on 2026-12-01, one more step on 2026-12-08). Real
 Arabic fonts keep their own session (above). The items that belong to it:
 
+The release's plan (the owner's approval, 2026-12-09; seven real files, old and new: font work ends with this release —
+every font problem in them fixed, or reported honestly). Eight pull requests at most; each fix with its lab file
+(`make-fonts312-rtl.py`, failing on purpose until fixed; `expect.json` entries changed only with the owner's approval):
+
+1. `pdf/3.12-lab` — the lab files below.
+2. `pdf/3.12-names` — fonts with no usable ToUnicode whose glyphs are named (AGL names, Arabic descriptive names such as
+   «wawfinal» or «lamwithaleffinal», Wingdings' names such as «checkbld») are read by those names, before fontprints and
+   the shapes; a Symbol subset's code read by its own glyph name (code 0xB7, glyph «bullet», read as Mac Roman «∑» by
+   pdf.js: second-level bullets missed, their items run onto the parent's line). Lab: `jaws-names--glyph-names-fa`,
+   `pdffactory--symbol-bullets-fa`.
+3. `pdf/3.12-arbiter` — a blank glyph where the face has a sign takes the face's (Word's regular B Nazanin names «(» a
+   space); brackets the font itself named by shape are left out of `_bracketsLogical`, whose per-font memory had turned a
+   sound bold map's brackets round («الف(» since 2.9); a name of two letters or a ZWNJ and a letter where the face has one
+   form, a kashida or a lam-alef named by a letter (OpenOffice 3.3 names a glyph by the text it was first drawn in); Word's
+   ت in a short font. Lab: `word-bfonts--lead-brackets-fa`, `oo-names--oo-clusters-fa`.
+4. `pdf/3.12-cidorder` — CID-keyed fonts with no ToUnicode that share one CID layout (an old family's fonts, embedded by
+   Distiller): what one font's reading names a CID, a sibling's same CID is, where their shapes agree; a CID inside a known
+   run of digits or forms that no print knows is filled in by its place in the run. With it: «A shape's scale and split
+   subsets», «Many subsets of one font», and the speed of a long file of such fonts (measured). Lab:
+   `distiller-cidcff--cid-layout-fa`.
+5. `pdf/3.12-spaces` — a composite font's CIDToGIDMap stream read wherever its program is read by code (Word 2016 renumbers
+   its CIDs: no joining forms were read, so a ZWNJ it draws one letter off stayed inside the word); InDesign's tracked
+   spaces neither dropped as a space over ink nor read as a ZWNJ for being narrow; wkhtmltopdf's ZWNJs and a blank glyph of no
+   advance read as a ZWNJ («Left from 3.1»); a lam-alef read «ال» in a few words of a Word file (cause not found yet). Lab:
+   `word-cidmap--cidmap-zwnj-fa`, `indesign-tracked--tracked-spaces-fa`, `wk-rtl--*`.
+6. `pdf/3.12-report` — one verdict per font in the import report (a font was named read, approximate and unreadable at once),
+   glyphs left out because no reading names them counted with that reason, not as lost text; the Persian letters folding
+   checked on the real files; the real files checked again.
+7. `pdf/3.12-tables` — «Left from 3.11.0» below, its three new lab files first; a table that loses its last column and row.
+8. `release/3.12.0`.
+
+Not in 3.12.0 (seen in none of the seven files; they stay below, unplaced): CFF inside OpenType, a plain CFF font remapped
+by `/Differences`, seac accents, Persian digits sharing a glyph with Arabic-Indic ones, Type 3 fonts with no ToUnicode, the
+offset solver, hollow faces, very short fonts, the closest reference family first and the serif readings, IranNastaliq,
+FreeSerif's alef, wkhtmltopdf's interleaved lines.
+
 - «Left from 3.2»: short fonts alone (`word-cover--glyph-index-fa` stays reported garbled unless the owner decides
   otherwise); FreeSerif's alef read «أ».
 - «Left from 3.3»: the serif shapes and the sans Latin readings; IranNastaliq still reported garbled; the Persian
