@@ -449,35 +449,29 @@ arithmetic coder, template 0) in the lab's tools, writing a long book of our tex
 
 **A session of its own: real Arabic PDFs and Arabic fonts** (the owner's request, 2026-11-18) — «Left from 3.1» below.
 
-**3.11.0, under way** (the owner's decisions, 2026-12-08). Six pull requests, in this order: `pdf/3.11-lab-digits` (the table
-sets, wrong digits; done), `pdf/3.11-stripes` (done), `pdf/3.11-grids` (done), `pdf/3.11-pairs` (done), `pdf/3.11-borderless` (a font
-not embedded, signs and ranges in cells, title rows, tables with a header and no grid read a second way; done), `release/3.11.0`
-(numbers as numbers in Excel, the doubtful-table and doubtful-number warnings, then the release). Decided:
+**Left from 3.11.0** (the owner's samples of the 3.11.0 session; each has its lab file, and a rule that lowers another file is
+dropped). The next session on tables starts here:
 
-- The table sets measure the release (`tests/pdf-lab/README.md`). The aim: held-out 95, no family under 90; a family that
-  does not get there is named.
-- A digit the file names stays, except where its ToUnicode gives one digit to different digits: then the font's cmap.
-- A one-column striped table is a heading (its title) and a list, an item a row.
-- A doubtful table (many amounts in one cell) is reported, the Markdown unchanged. Its words, and words of their own for
-  doubtful numbers (now `garbledText`'s), need room in the startup budget (385 bytes left): asked for in the release PR.
+- a tinted band holding a section's bold title and its text is read as a quote (`chrome-form--band-title-fa`; its score barely
+  moves: compare the Markdown);
+- a card of «label :» fields: an address centred beside its lines and a postal code on the next heading's baseline run into the
+  card's table (`chrome-form--colon-card-fa`, 88.9 on structure);
+- an invoice's totals box beside a payment box, a line of signatures under both: the page is cut into columns first and the
+  totals come after the signatures (a real invoice; a lab file of our own did not reproduce it: make one from that file's
+  geometry first);
+- text that runs round two pictures loses its order where the lines narrow beside the first (a real two-column report);
+- a decree's signature block, two people side by side with their titles, comes as one paragraph;
+- a payslip whose label wraps (`chrome-form--payslip-wrap-fa`, 90.6);
+- two-column text over a table; LibreOffice's HTML tables and Chrome's browser-default style, right to left (their corpus files);
+- a number and its unit typed in a right-to-left cell («<15 mg/l» comes «<mg/l 15», `chrome-form--numbers-signs-fa` 98.1); lines
+  of one cell kept apart (`<br>`, `chrome-form--lab-result-en` 97.6); × ÷ and a star by a number are left as read;
+- the second reading: a column with a name and no values is no fault yet (one file of a 1,500-file dev draw, 70.0 → 68.0);
+- how a negative number in a right-to-left table is shown: written «-14.5» (the owner, 2026-12-08), the preview draws its minus
+  at the right; look at the preview and each export;
+- image-only pages (a scanned lab result): OCR's session (3.13.0).
 
-Left after `pdf/3.11-borderless` (each a lab file first; a rule that lowers another file is dropped):
-
-- a payslip whose label wraps (`chrome-form--payslip-wrap-fa`, 90.6: the halves' rows no longer stand side by side; pair them by
-  their order); a table's last row alone at the top of the next page, right to left;
-- a form whose field numbers are drawn apart from their labels («4-» an item of its own), its fields read after the table under
-  it; a long text over a table read as its header (a real decree; `chrome-form--decree-form-fa` holds the form, not yet this);
-- two-column text over a table; an insurance card's address over several lines and its postal code;
-- LibreOffice's HTML tables and Chrome's browser-default style, right to left;
-- a number and its unit typed in a right-to-left cell («<15 mg/l» came «<mg/l 15»: the space between them, `numbers-signs-fa`
-  98.1); lines of one cell kept apart (`<br>`, `lab-result-en` 97.6); × ÷ and a star by a number are left as read;
-- the second reading: a column with a name and no values is no fault yet — a header whose names stand off their columns put
-  values under the wrong name in one file of a 1,500-file dev draw (70.0 → 68.0; the CI sets lost none);
-- how a negative number in a right-to-left table is shown — written «-14.5» (the owner, 2026-12-08: a number keeps its nature,
-  the look comes second); the preview draws its minus at the right; look at the preview and each export (release PR).
-
-**3.11.0: tables in digitally born PDFs** (a session of its own, with the owner's samples; proposed 2026-11-24, renumbered from 3.8 on 2026-11-30 and from 3.9.0 on 2026-12-01, one more step on 2026-12-08). The items
-that belong to it:
+**Tables: what the 3.11.0 session did not reach** (its own session was 3.11.0, with the owner's samples; the lists below are its
+items not done yet, beside «Left from 3.11.0» above):
 
 - «Left from 3.0»: a table's outer double rules come out «---» around it (`word-report--span-header-fa`); a bar chart
   drawn of rules and bars as one picture (`word-report--chart-fa`).

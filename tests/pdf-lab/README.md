@@ -9,11 +9,11 @@ seconds, so it can be run after every change. The why of the importer is in
 ```text
 corpus/    the sources: Markdown documents and the office files (.docx, .xlsx, .csv, .pptx) — each with
            the Markdown it should come back as
-pdf/       the PDFs made from them: <producer>--<doc>.pdf (310 files), in six folders by what they test:
+pdf/       the PDFs made from them: <producer>--<doc>.pdf (316 files), in six folders by what they test:
              en/         the English corpus through every producer we run (61)
              rtl/        the right-to-left corpus through the same producers, and our scans (58)
              office/     the office files — sheets, a deck, Word documents — through LibreOffice (13)
-             pages/      one document a layout problem: web layouts, layers, forms, templates, pictures, a letterhead, a booklet, a printed mail (49)
+             pages/      one document a layout problem: web layouts, layers, forms, templates, pictures, a letterhead, a booklet, a printed mail (55)
              producers/  producers we cannot run here, imitated glyph by glyph: Word, PowerPoint, Prince,
                          iText, Acrobat, Adobe PDF Library, a print driver, Distiller (85)
              real-producers/  the real programs on Windows (make-real.ps1, make-real.js): Word, Excel, PowerPoint
@@ -90,6 +90,8 @@ after a script that writes a key (below).
 | `digits-swapped-fa.md`, `digits-form-fa.md`, `digits-nocmap-fa.md` | numbers the ToUnicode names by other digits (3.11.0): in prose, in a form (dates, codes, amounts), and with no cmap to set them right — that one must be reported `garbledText`; its key holds the numbers as drawn (`make-digits311-rtl.py`) |
 | `font-sound-map-fa.md` | one font name written twice, embedded for the letters and not for the digits (3.11.0): the digits' codes are other glyphs' in the embedded program; the numbers must stay numbers (`make-forms311-rtl.py`) |
 | `numbers-signs-fa.md`, `titles-groups-fa.md`, `decree-form-fa.md`, `lab-result-*.md` | signs before numbers in right-to-left cells (3.11.0); an item list with two title rows over its header and groups merged down; a form of numbered fields in ruled rows over a table of amounts; lab results with a rule under the header only, section bands, marked rows, ranges over several lines, two tables side by side, no rule at all (`make-borderless311.js`) |
+| `request-form-fa.md`, `tail-row-fa.md`, `policy-cards-fa.md`, `amounts-cell-fa.md` | a test request (a form box with a title row and a value of two lines centred on its row, fields side by side in a box, a word split at its mark, fields far apart on one line, a page number apart from its label); a striped table whose last row stands alone at the top of the next page; cards with a title between two pictures, an address centred beside its lines, a long label; a cell of four amounts — the report must call the table doubtful (`make-borderless311.js`, 3.11.0) |
+| `band-title-fa.md`, `colon-card-fa.md` | left for the next session (each scores below what it should): a tinted band holding a section's bold title and its text, read as a quote (the score barely weighs a quote: compare the Markdown); a card of «label :» fields whose address is centred beside its lines and whose postal code shares the next heading's baseline (`make-borderless311.js`) |
 | `circular-fa.md` | a three-page Persian circular: a deep letterhead on every page (its number, date and time fields come back once, from page 1), justified paragraphs, articles with «مرحله N:» clauses, a diagram and its caption — the Markdown `make-itext-rtl.py` writes with its PDF |
 | `cells-fa.md` | a Persian call for proposals: a ruled table whose middle column's cells hold lists (an item a line, one wrapped), bold numbered titles in the first column, a running head and foot with their border rules — the Markdown `make-cells-rtl.py` writes with its PDF |
 | `booklet-fa.md` | two pages of a Persian booklet: a quote, a heading, clauses (one wrapped with a hanging indent), a line with «نیروی», a framed table — the Markdown `make-acrobat-rtl.py` writes with its PDF |

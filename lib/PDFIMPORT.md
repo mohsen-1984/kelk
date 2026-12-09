@@ -1708,6 +1708,23 @@ with boxes, badges and pieces of drawing. Lab: `chrome-booklet--booklet-cards-fa
   first reading. Whether it is a table at all: the first reading found one there, or a column is figures. Lab: the table sets,
   `chrome-form--lab-result-*`.
 - **Title rows** (`_tableTitle`): a row across the whole table under the first one, over rows with cells, is a second title.
+- **A note beside a table** (`_tableBlock`, 3.11.0): in a table of three columns or more, a cell spanning every row from the first
+  with text to the last with cells side by side goes before the table as a paragraph, its column dropped. A long text across the
+  table, or a row of fields, is no band between rows (not set bold).
+- **A form inside a table's frame** (`_formRows`, `_inGridRow`, 3.11.0): the ruled tables are found first; a form's rows stop at a
+  grid row with cells side by side (a column rule through most of the row's height). Rules drawn cell by cell frame a form where
+  their pieces touch. A frame's one-cell rows over the form's last row are text where they stand, the table begins under the
+  form. A field's number set apart from its label (another face) is the label's, with a space where the gap shows one. A box
+  ruled row by row stays one form a little further apart; a value of two lines centred on its row keeps its second line.
+- **Cards** (`_cardParts`, 3.11.0): a label centred among its value's lines takes them; only a label's own colon makes colon pairs;
+  a bold label run into its value is parted where the bold ends; title rows of one size a line apart are one title.
+- **Fields far apart on one line** (`_joinLines`, `_oneRowTables`, 3.11.0): pieces of one baseline join from the block's start
+  side; a table of one row alone whose cells are fields is text, each value with its label.
+- **A table's last row on the next page** (`_joinTailCells`, 3.11.0): the paragraphs that open the page after a table that closed
+  the page before, at one height, each in one of its columns, are its next row.
+- **Doubtful tables** (`_doubtfulTables`, 3.11.0): a cell holding three amounts or more is reported (`doubtfulTable`), the
+  Markdown unchanged. A font whose digits alone are in doubt carries `digits` on its `garbledText` note: the report's own words.
+  The judge counts no lone letter that carries a mark («يّ», the writer's).
 - **Striped tables** (`_pbTints`, `_pbStriped`, 3.11.0). A page's tints come first: fills of one colour that touch and fill a
   rectangle together are one band (Word tiles a cell's tint, or draws the cell's and the paragraph's). Tints of one colour and
   width, one under another, are one table's rows while the text between two of them is a row like theirs: in their style, its
