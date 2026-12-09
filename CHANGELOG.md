@@ -36,6 +36,9 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 - **PDF import: characters no reading names.** A glyph that neither the file nor any reading of Kelk's names was dropped with
   no word: a long report lost tanwins, «ؤ» and a final kaf, and a mark whose CID is past 0xFF came in as «İ». Such glyphs are
   now counted and reported (how many, in which fonts, on which pages) for you to compare with the PDF.
+- **PDF import: one verdict per font in the report.** A font name can stand for several subsets, and the import report had named
+  one font read, approximate and not readable at once. Each font is now named once, under its most cautious verdict, with
+  the pages of the fonts each note keeps; a list of more than six fonts says how many more.
 
 ## [3.11.0] — 2026-12-09
 

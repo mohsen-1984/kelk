@@ -1181,6 +1181,12 @@ says how many and where («Compare them with the PDF»). A long report's fonts l
 small letters unread (208 glyphs): no font of the file names them, and no print knows them. **Lab:**
 `distiller-cidcff--unread-glyphs-fa` (its tanwin and «ؤ» redrawn, CIDs past 0xFF).
 
+**One verdict per font** (3.12.0, `_fontNote`, `_fontVerdicts` after `_trustReport`). A font's name can stand for
+several subsets in several states, and the report had named one font read, approximate and not readable at once. Each
+font now stays in its most cautious note only: `garbledText`, then `fontOcr`, then `fontApprox`, then read
+(`cidLayout` and `fontprintRead`, one level: they say how it was read, not how well). A note left with no font goes;
+one that keeps some is written again for them, with their pages. A list of more than six fonts says how many more.
+
 **The judge's Persian pairs** (3.12.0). Our own text is small: it had never written «انرژی», and a report set in a
 font read right was judged garbled for its «رژ» and «ژی». The Persian pairs now take the language model's frequent
 pairs too (`tools/build-letterstats.js`: a share of 1/10,000 of its pairs or more; the model's frozen text holds none
