@@ -1667,6 +1667,12 @@ with boxes, badges and pieces of drawing. Lab: `chrome-booklet--booklet-cards-fa
 - **Numbers in cells** (`_cellNumbers`, 3.11.0; the owner, 2026-12-08): a number keeps its nature, how it looks comes second. In a
   right-to-left table a cell that is a number is written «-14.5» and «48%», never «14.5-» or «%48», so a spreadsheet reads it.
   A column of «1-», «2-», «3-» is numbering and stays.
+- **Signs and ranges in cells** (`_cellSigns`, `_cellRange`, 3.11.0): in a right-to-left table, a cell with no right-to-left letter
+  and one sign that belongs before a number (< > ≤ ≥ = ~ ≈ ± √) is read left to right as drawn: a sign drawn at the left is
+  first already; one drawn at the right goes first, a comparison turned round with it (drawn «5≥»: «≤5»). «10^9» is read as
+  drawn. A range, two numbers and a dash, is read in the order that rises when only one of the two does. A label's value that is
+  a percentage and nothing more is written «10%» outside a table too. Left as read: × ÷ and a star by a number (either side is
+  the writer's).
 - **Contents with dotted rules** (`_pbLeaderRules`, 3.11.0): an entry, a rule on its baseline and a page number, three rows or
   more, are lines, not a table's two columns.
 - **Contact lines with no colon** (`rtlLabelAddress`, 3.11.0): a right-to-left label and one phone number, e-mail or site beside
