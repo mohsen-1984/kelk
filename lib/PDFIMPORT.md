@@ -565,6 +565,10 @@ What stays unknown after the repairs is **dropped**: a stray Latin Extended lett
   it was joined to its cell's text with a space, inside the word («وضعی ت»). A row of nothing drawn (spaces and
   zero-width ZWNJ, ZWJ) is no line.
 A space the file draws with room of its own stays, as drawn (a word the page itself shows apart).
+**Tracked spaces** (3.12.0, the `chained` test of the space under ink): InDesign's tracked Persian kerns each word space
+back over the letter before it. A space wider than a hair whose next letter starts at or past the end of the letter
+before the space, or past the space's own end on a justified line, is a word gap: it stays (its words had run together,
+lab `indesign-tracked--tracked-spaces-fa` 36.9 → 100).
 
 `bidiLevels` follows the Unicode algorithm's weak rules for numbers, on visual input. **W2**: a number whose
 strong letter before it in the text (on a right-to-left line, the nearest one to its right; the search stops at

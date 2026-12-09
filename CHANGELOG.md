@@ -28,6 +28,8 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   stayed inside the word. The stream is read now.
 - **PDF import: a ZWNJ drawn one letter off.** Word 2016 draws a ZWNJ before the letter it follows («خانواد‌ه‌ها»,
   «پ‌لاک»). The misplaced ZWNJ is dropped now, and the one the letters call for is kept.
+- **PDF import: InDesign's tracked spaces.** InDesign's tracked Persian draws each word space a little back over the letter
+  before it. Kelk dropped those spaces as hidden under ink, and the words ran together. They are kept now.
 
 ## [3.11.0] — 2026-12-09
 
