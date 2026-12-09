@@ -478,6 +478,12 @@ What stays unknown after the repairs is **dropped**: a stray Latin Extended lett
      and a line with none (a span broken across lines) follows what the same fonts' earlier lines showed, else the
      shapes, as before. ( ) [ ] { } only. Lab: `lohtml-rtl--*`, `kelkdocx-lo--*` (brackets 0 → 100),
      `*--fa-brackets` (pairs, nesting, square brackets, braces, a span over two lines, lists, a table);
+     **a bracket its font named by its shape is no evidence there** (3.12.0, `g.brShape`): one the font's own cmap or
+     outline names, or the font arbiter's face, is mirrored as a shape whatever the line's pairs say. Word names a sound bold
+     B Nazanin's brackets logically, the repairs above name them by shape; its regular face names the «(» glyph a space,
+     and the one bracket left of that pair read as a logical pair with the bold label's «)» — the line was not mirrored, and
+     the per-font memory turned later lines round too («الف(», «)سهامی …»: since 2.9, when the arbiter gave the «م» back
+     as «)»). Lab: `word-bfonts--lead-brackets-fa`;
    - **a bracket the ToUnicode names by the other of its pair**: InDesign's Dana-Bold names the "(" glyph ")",
      Dana-Regular in the same file names it "(" — «)نمونه(». The **outline** decides (glyf, simple glyphs):
      a bracket whose ink at mid-height lies left of its middle looks like ( [ { < «, the other way like its
@@ -641,8 +647,11 @@ advance (`arTrust` in `_gsubRepair`).
 
 **An ASCII sign for a letter** (3.3): Word's «Save as PDF» names every form of ت «"» in its ToUnicode («م"ن» for
 «متن») while its cmap names them right. The rule above now also takes a glyph the file names by an ASCII sign — a real
-«"» keeps its name, its cmap naming it «"» too. A font with too few letters for the rule (a bold title alone) keeps
-the ToUnicode's names. Lab: `word-save--teh-fa` (60.5 → 74.1; its body's words 71.1 → 98.2).
+«"» keeps its name, its cmap naming it «"» too. A font with too few letters for the rule (a bold title alone) took
+the ToUnicode's names until 3.12.0. Lab: `word-save--teh-fa` (60.5 → 74.1; its body's words 71.1 → 98.2).
+**A short font** (3.12.0, `extArTrustShortAgree`): where it agrees with its cmap on three Arabic letters or more and every
+letter it disagrees on is named by an ASCII sign, only those signs take the cmap's letter — the title's «"اریخچه» is
+«تاریخچه» (`word-save--teh-fa` 74.1 → 100).
 
 **Wrong throughout** (Kelk 2.2, `_gsubFormPairs`): a Word subset of a Persian font through another PDF program names
 almost every Arabic glyph by a wrong letter or a mark («ثٝ» for «به») — the cmap disagrees on most letters, so the
@@ -1015,6 +1024,16 @@ subset per run of pages — the one whose advances are the font's widths):
 | a face names under 0.8 of the glyphs it draws, or under 12 of them | nothing: the file's names stand (and the judge reports the font if its text is no language) |
 | known, and the file agrees with the face on 0.85 of them or more — **the map is sound** | only a glyph named as *another kind* of character takes the face's: a letter where the face has a sign (a bracket read «م», a comma read «ک»), a sign or a blank where the face has a letter («(» for «ل»), one ASCII sign for another (a stop for a comma). An ASCII letter or digit where the face has an Arabic letter is of another kind too (wkhtmltopdf's ToUnicode names some of Vazirmatn's forms «H», «c», «4», 3.1). A letter for a letter stays the file's (a form's outline is often several letters': ه ە ھ), as do a digit the file names, a ZWNJ, a blank where the face has a mark, and the signs beyond ASCII |
 | known, and they agree on less — **the map is not this font's** (codes renumbered by a print driver, a ToUnicode of another subset) | every glyph the face knows takes the face's character; a glyph with no outline is a space (with no advance, a ZWNJ) |
+
+**Names of the text a glyph was first drawn in** (OpenOffice 3.3's ToUnicode, 3.12.0): a sound map in a face Kelk knows,
+yet some glyphs named by a cluster — the ZWNJ glyph (no outline) «‌ب», a beh form «با», a kashida «ش», the lam-alef «ل»:
+«پروژه‌بی», «باه», «پورتشال», «اصطلحات», and nothing reported. In a sound map a letter for a letter stays the file's, so
+these are taken as of another kind: two letters or more where the face has one form of the first of them, a letter where
+the face has the kashida, one letter of the lam-alef the face has; a glyph with no outline named by a ZWNJ and a letter is
+the ZWNJ. Lab: `oo-names--oo-clusters-fa`.
+
+Since 3.12.0 a blank where the face has a sign takes the face's too (Word's regular B Nazanin names the «(» glyph a space:
+the bracket was lost; lab `word-bfonts--lead-brackets-fa`, `word-bfonts--parens-fa`).
 
 The file and the face agree on a glyph when they give the same character after folding, when the file's is one of
 the letters and digits that share the outline (ي and ی, ك and ک, 4 ٤ ۴: no outline tells them apart, the file's word

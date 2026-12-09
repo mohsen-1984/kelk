@@ -12,6 +12,13 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   in wrong. It is read by those names now, and the import report says so.
 - **PDF import: a Symbol bullet read «∑».** A second-level list's bullets, drawn with a Symbol subset, came in as «∑» and
   their items ran onto one line. They are bullets again, each item on a line of its own.
+- **PDF import: brackets in Word's B Nazanin.** Word's regular B Nazanin names one bracket a space: it was lost, and the
+  brackets of a bold label beside it («الف)») came in turned round. Both are right now.
+- **PDF import: OpenOffice's names of a glyph's first text.** OpenOffice 3.3 names some glyphs by the text they were first drawn
+  in (a ZWNJ with the next letter, a kashida by a letter, a lam-alef by its lam): letters came in added or lost («باه»,
+  «اصطلحات») and nothing was reported. Where Kelk knows the font, the glyphs are read right now.
+- **PDF import: Word's ت in a title.** Word's «Save as PDF» names every form of ت «"»; a font with only a title in it was too
+  short for the fix of 3.3 and kept «"اریخچه». It reads «تاریخچه» now.
 
 ## [3.11.0] — 2026-12-09
 
