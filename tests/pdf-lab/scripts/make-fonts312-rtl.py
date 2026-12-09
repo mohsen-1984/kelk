@@ -254,7 +254,8 @@ class Named(Renum):
         t = TT(io.BytesIO(super().program())); order = t.getGlyphOrder()
         by = {g: c for c, g in self.f.cmap.items()}            # glyph name → a code drawn with it (base letters last)
         for c, g in sorted(self.f.cmap.items(), key=lambda kv: kv[0] < 0x700): by[g] = c
-        new = ['.notdef'] + [descriptive(by[g]) if g in by else 'glyph%d' % i for i, g in enumerate(order) if i]
+        src = self.f.font.getGlyphOrder()                       # (the same glyphs in the same order, by their source names)
+        new = ['.notdef'] + [descriptive(by[src[i]]) if src[i] in by else 'glyph%d' % i for i, g in enumerate(order) if i]
         seen = {}
         for i, n in enumerate(new):
             if n in seen: new[i] = n + '.alt%d' % i

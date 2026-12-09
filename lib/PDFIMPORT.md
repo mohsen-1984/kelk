@@ -1024,6 +1024,18 @@ The lab (2026-11): a known face names every drawn glyph; a sound map agrees on 0
 less. What it does not do: a font Kelk has no fontprints of stays as the file names it (reported by the judge when it
 has text enough — `driver-print--renumbered-en`); a CFF or Type 3 font has no fontprint.
 
+**A font read by its glyph names** (3.12.0, `_arbiterNames`): a simple TrueType font with no ToUnicode, codes of its own
+and a program whose glyphs are named — a print driver keeps an old font's names («wawfinal», «lamwithaleffinal»,
+«extendedarabicindicdigitone», Wingdings' «checkbld») — is read by those names before any face: they are the font's own
+words. `PdfImporter._internal.glyphNameText` reads a name: a standard Macintosh name by its number in the post table,
+uniXXXX / uXXXX, Adobe's afii names for Arabic, an Arabic letter and its form (the presentation form), the Arabic signs and
+digits, a few Wingdings names in a Wingdings font. Taken when the names name nine in ten of the glyphs the font draws
+(`trustNamesShare`), however few — a Symbol subset's one «bullet» at code 0xB7, which pdf.js reads as Mac Roman «∑» (a
+second-level list's bullets missed, its items run onto the parent's line); then as a face: `all` where the file disagrees,
+`few` where it agrees. The note `fontprintRead` says which fonts were read so. Before, the shapes read such a font
+approximately (و read ر, ق read ئ). A font with a ToUnicode is not read so (its dictionary found by name: none found, none
+read). Lab: `jaws-names--glyph-names-fa`, `pdffactory--symbol-bullets-fa`.
+
 **A blank glyph named by a control character** (`_arbiterBlank`), in any font whose program is found, known to a
 face or not: a space when it has an advance. A producer that names each glyph by its glyph index names the space
 U+0003 (the space is glyph 3 of a TrueType font); it came out «�», a line of them for each blank line of a cover

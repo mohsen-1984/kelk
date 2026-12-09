@@ -5,6 +5,14 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ## [Unreleased]
 
+### Fixed
+
+- **PDF import: fonts read by their glyph names.** A font with no ToUnicode whose glyphs are named («wawfinal»,
+  «lamwithaleffinal», «extendedarabicindicdigitone») was read approximately by its shapes, and some letters and digits came
+  in wrong. It is read by those names now, and the import report says so.
+- **PDF import: a Symbol bullet read «∑».** A second-level list's bullets, drawn with a Symbol subset, came in as «∑» and
+  their items ran onto one line. They are bullets again, each item on a line of its own.
+
 ## [3.11.0] — 2026-12-09
 
 PDF import: tables in digitally born PDFs — tables with few or no rules, striped, side by side, forms and cards — and numbers
