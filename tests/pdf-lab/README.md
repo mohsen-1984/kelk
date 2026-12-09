@@ -9,13 +9,13 @@ seconds, so it can be run after every change. The why of the importer is in
 ```text
 corpus/    the sources: Markdown documents and the office files (.docx, .xlsx, .csv, .pptx) — each with
            the Markdown it should come back as
-pdf/       the PDFs made from them: <producer>--<doc>.pdf (302 files), in six folders by what they test:
+pdf/       the PDFs made from them: <producer>--<doc>.pdf (310 files), in six folders by what they test:
              en/         the English corpus through every producer we run (61)
              rtl/        the right-to-left corpus through the same producers, and our scans (58)
              office/     the office files — sheets, a deck, Word documents — through LibreOffice (13)
-             pages/      one document a layout problem: web layouts, layers, forms, templates, pictures, a letterhead, a booklet, a printed mail (42)
+             pages/      one document a layout problem: web layouts, layers, forms, templates, pictures, a letterhead, a booklet, a printed mail (49)
              producers/  producers we cannot run here, imitated glyph by glyph: Word, PowerPoint, Prince,
-                         iText, Acrobat, Adobe PDF Library, a print driver, Distiller (84)
+                         iText, Acrobat, Adobe PDF Library, a print driver, Distiller (85)
              real-producers/  the real programs on Windows (make-real.ps1, make-real.js): Word, Excel, PowerPoint
                          2024 "Save as PDF", Microsoft Print to PDF, Edge, Chromium (chrome--: Playwright's, not a desktop Chrome), Firefox — our own CC0 documents
                          (corpus/real-*, sources in corpus/real-src/) and the lab's Word and Excel files (44)
@@ -88,6 +88,8 @@ after a script that writes a key (below).
 | `rowbox-order-fa.md`, `frame-invoice-fa.md` | the same as report tools draw them: a box a row, rules stroked cell by cell in a frame, a totals box ruled in groups (`make-grids311-rtl.py`) |
 | `zebra-*.md`, `callouts-fa.md`, `sections-fa.md`, `float-text-fa.md` | striped tables as Word tints them (3.11.0): one column with and without rules, wrapped columns, a number column outside the tints, left to right; and what is no stripe: tinted quotes between prose, bold section bands, a paragraph beside a picture (`make-stripes311.py`) |
 | `digits-swapped-fa.md`, `digits-form-fa.md`, `digits-nocmap-fa.md` | numbers the ToUnicode names by other digits (3.11.0): in prose, in a form (dates, codes, amounts), and with no cmap to set them right — that one must be reported `garbledText`; its key holds the numbers as drawn (`make-digits311-rtl.py`) |
+| `font-sound-map-fa.md` | one font name written twice, embedded for the letters and not for the digits (3.11.0): the digits' codes are other glyphs' in the embedded program; the numbers must stay numbers (`make-forms311-rtl.py`) |
+| `numbers-signs-fa.md`, `titles-groups-fa.md`, `decree-form-fa.md`, `lab-result-*.md` | signs before numbers in right-to-left cells (3.11.0); an item list with two title rows over its header and groups merged down; a form of numbered fields in ruled rows over a table of amounts; lab results with a rule under the header only, section bands, marked rows, ranges over several lines, two tables side by side, no rule at all (`make-borderless311.js`) |
 | `circular-fa.md` | a three-page Persian circular: a deep letterhead on every page (its number, date and time fields come back once, from page 1), justified paragraphs, articles with «مرحله N:» clauses, a diagram and its caption — the Markdown `make-itext-rtl.py` writes with its PDF |
 | `cells-fa.md` | a Persian call for proposals: a ruled table whose middle column's cells hold lists (an item a line, one wrapped), bold numbered titles in the first column, a running head and foot with their border rules — the Markdown `make-cells-rtl.py` writes with its PDF |
 | `booklet-fa.md` | two pages of a Persian booklet: a quote, a heading, clauses (one wrapped with a hanging indent), a line with «نیروی», a framed table — the Markdown `make-acrobat-rtl.py` writes with its PDF |
@@ -369,6 +371,8 @@ CI draws both sets and reads them with both importers; a drop of more than 1 poi
 
 Where Kelk 3.10.0 stood: dev 71.3 (weakest: policy cards 33.3, payslips 49.5, reports 58.3), held-out 72.0 (receipts 26.7,
 reports 41.3, policy cards 46.7). The aim of 3.11.0: held-out 95, no family under 90.
+After the borderless tables (December 2026, `_pbSecondReading`): dev 99.4, held-out 98.8; the weakest family lab results
+(held-out 93.6), then reports (95.0).
 
 ## Metamorphic testing: `make-meta.js`, `run-meta.js`
 

@@ -449,9 +449,10 @@ arithmetic coder, template 0) in the lab's tools, writing a long book of our tex
 
 **A session of its own: real Arabic PDFs and Arabic fonts** (the owner's request, 2026-11-18) — «Left from 3.1» below.
 
-**3.11.0, under way** (the owner's decisions, 2026-12-08). Five pull requests, in this order: `pdf/3.11-lab-digits` (the table
-sets, wrong digits; done), `pdf/3.11-stripes` (done), `pdf/3.11-grids` (done), `pdf/3.11-pairs` (done), `release/3.11.0` (borderless tables, tables side by
-side, the doubtful-table warning, then the release). Decided:
+**3.11.0, under way** (the owner's decisions, 2026-12-08). Six pull requests, in this order: `pdf/3.11-lab-digits` (the table
+sets, wrong digits; done), `pdf/3.11-stripes` (done), `pdf/3.11-grids` (done), `pdf/3.11-pairs` (done), `pdf/3.11-borderless` (a font
+not embedded, signs and ranges in cells, title rows, tables with a header and no grid read a second way; done), `release/3.11.0`
+(numbers as numbers in Excel, the doubtful-table and doubtful-number warnings, then the release). Decided:
 
 - The table sets measure the release (`tests/pdf-lab/README.md`). The aim: held-out 95, no family under 90; a family that
   does not get there is named.
@@ -460,14 +461,20 @@ side, the doubtful-table warning, then the release). Decided:
 - A doubtful table (many amounts in one cell) is reported, the Markdown unchanged. Its words, and words of their own for
   doubtful numbers (now `garbledText`'s), need room in the startup budget (385 bytes left): asked for in the release PR.
 
-Found, with a lab file to come in each pull request:
+Left after `pdf/3.11-borderless` (each a lab file first; a rule that lowers another file is dropped):
 
-- left from grids: a payslip whose label wraps (`chrome-form--payslip-wrap-fa`, 90.6: the halves' rows no longer stand side by
-  side; pair them by their order); a table's last row alone at the top of the next page, right to left;
-- left from pairs: how a negative number in a right-to-left table is shown — it is written «-14.5» (the owner, 2026-12-08: a
-  number keeps its nature, the look comes second), and the preview draws its minus at the right; look at the preview and each
-  export. A percent in a pair outside a table still comes «%10» (`chrome-form--cards-colon-fa`, 96.0);
-- borderless: a lab result's two tables side by side, section bands, ranges over several lines, highlighted rows.
+- a payslip whose label wraps (`chrome-form--payslip-wrap-fa`, 90.6: the halves' rows no longer stand side by side; pair them by
+  their order); a table's last row alone at the top of the next page, right to left;
+- a form whose field numbers are drawn apart from their labels («4-» an item of its own), its fields read after the table under
+  it; a long text over a table read as its header (a real decree; `chrome-form--decree-form-fa` holds the form, not yet this);
+- two-column text over a table; an insurance card's address over several lines and its postal code;
+- LibreOffice's HTML tables and Chrome's browser-default style, right to left;
+- a number and its unit typed in a right-to-left cell («<15 mg/l» came «<mg/l 15»: the space between them, `numbers-signs-fa`
+  98.1); lines of one cell kept apart (`<br>`, `lab-result-en` 97.6); × ÷ and a star by a number are left as read;
+- the second reading: a column with a name and no values is no fault yet — a header whose names stand off their columns put
+  values under the wrong name in one file of a 1,500-file dev draw (70.0 → 68.0; the CI sets lost none);
+- how a negative number in a right-to-left table is shown — written «-14.5» (the owner, 2026-12-08: a number keeps its nature,
+  the look comes second); the preview draws its minus at the right; look at the preview and each export (release PR).
 
 **3.11.0: tables in digitally born PDFs** (a session of its own, with the owner's samples; proposed 2026-11-24, renumbered from 3.8 on 2026-11-30 and from 3.9.0 on 2026-12-01, one more step on 2026-12-08). The items
 that belong to it:

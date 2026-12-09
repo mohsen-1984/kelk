@@ -12,6 +12,17 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ### Fixed
 
+- **PDF import: tables with a header and no grid.** Tables ruled only under their header, or with no rule at all under a bold
+  header, came in with columns run together, rows cut, two tables side by side read as one, or as plain text. Kelk now reads
+  such a table a second way and keeps that reading only where it has fewer faults than the first: lab results, item lists,
+  marks, statements and invoices come in as tables.
+- **PDF import: tables with two title rows.** An item list with two merged rows over its header took the second as its header.
+  Both are now titles before the table.
+- **PDF import: signs and ranges in right-to-left tables.** «<15», «≥10», «±3» and the like came out with the sign after the
+  number, «≤5» sometimes as «≥5», and a range «60 - 120» as «120 - 60». The sign now stands before its number with its sense
+  kept, and a range rises. A label's percentage, «10%», is written as a number outside tables too.
+- **PDF import: numbers turned into letters.** In files that write one font twice, embedded for the letters and not for the
+  digits, every number came in as letters though the file names it right. The numbers stay now.
 - **PDF import: cards and receipts.** Boxes of labels and values (a policy, a booking, a receipt) came in as quotes, or mixed
   line by line when they stood side by side. Each is now its title and a two-column table.
 - **PDF import: contact lines.** «تلفن», «رایانامه» and the like stay before their number or address with no colon between them.
