@@ -1022,6 +1022,13 @@ subset per run of pages — the one whose advances are the font's widths):
 | known, and the file agrees with the face on 0.85 of them or more — **the map is sound** | only a glyph named as *another kind* of character takes the face's: a letter where the face has a sign (a bracket read «م», a comma read «ک»), a sign or a blank where the face has a letter («(» for «ل»), one ASCII sign for another (a stop for a comma). An ASCII letter or digit where the face has an Arabic letter is of another kind too (wkhtmltopdf's ToUnicode names some of Vazirmatn's forms «H», «c», «4», 3.1). A letter for a letter stays the file's (a form's outline is often several letters': ه ە ھ), as do a digit the file names, a ZWNJ, a blank where the face has a mark, and the signs beyond ASCII |
 | known, and they agree on less — **the map is not this font's** (codes renumbered by a print driver, a ToUnicode of another subset) | every glyph the face knows takes the face's character; a glyph with no outline is a space (with no advance, a ZWNJ) |
 
+**Names of the text a glyph was first drawn in** (OpenOffice 3.3's ToUnicode, 3.12.0): a sound map in a face Kelk knows,
+yet some glyphs named by a cluster — the ZWNJ glyph (no outline) «‌ب», a beh form «با», a kashida «ش», the lam-alef «ل»:
+«پروژه‌بی», «باه», «پورتشال», «اصطلحات», and nothing reported. In a sound map a letter for a letter stays the file's, so
+these are taken as of another kind: two letters or more where the face has one form of the first of them, a letter where
+the face has the kashida, one letter of the lam-alef the face has; a glyph with no outline named by a ZWNJ and a letter is
+the ZWNJ. Lab: `oo-names--oo-clusters-fa`.
+
 Since 3.12.0 a blank where the face has a sign takes the face's too (Word's regular B Nazanin names the «(» glyph a space:
 the bracket was lost; lab `word-bfonts--lead-brackets-fa`, `word-bfonts--parens-fa`).
 
