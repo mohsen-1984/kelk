@@ -53,6 +53,7 @@ module.exports = {
         { code: 'kelkMath' },
         { code: 'monoBody' },
         { code: 'fontprintRead' },
+        { code: 'cidLayout' },
         { code: 'fontApprox', pages: [8] },
         { code: 'fontOcr', pages: [5] },
         { code: 'toUnicodeDoubt', pages: [8] },

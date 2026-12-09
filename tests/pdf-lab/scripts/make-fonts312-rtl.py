@@ -18,7 +18,7 @@
 #     names («wawfinal», «lamwithaleffinal», «arabicindicdigitone», Wingdings' «checkbld»): a face Kelk does not know
 #     (FreeSerif) for the body, B Titr Bold for the title;
 #   · distiller-cidcff--cid-layout-fa: CID-keyed CFF fonts with no ToUnicode (FontFile3 /CIDFontType0C, CIDs the source's
-#     glyph ids) that share one glyph layout — B Mitra (its digits and final waw redrawn, so no print knows them), and a
+#     glyph ids) that share one glyph layout — B Mitra (three of its digits and its final waw redrawn, so no print knows them), and a
 #     face of the same layout no print knows (B Nazanin's outlines widened) for the titles.
 # IMITATED: we cannot run Word, InDesign, OpenOffice, pdfFactory, Jaws or Distiller here. The wrong ToUnicode tables,
 # the codes and the names are written by this script after the kinds of error such files show, not by those programs.
@@ -321,7 +321,7 @@ P8 = ['در سال 1403 مصرف آب خانگی شهر به 48 میلیون م�
       'برای کاهش مصرف، طرح نصب کاهنده روی شیرها در 3,700 خانه اجرا شد و آموزش صرفه‌جویی در 26 مدرسه برگزار گردید.']
 H7 = 'جدول مصرف در ماه‌های گرم'
 P9 = 'مصرف خرداد 4.1 میلیون متر مکعب، تیر 5.3 میلیون و مرداد 5.6 میلیون متر مکعب بود.'
-redraw = [ord(c) for c in '۰۱۲۳۴۵۶۷۸۹'] + [0xFEEE]
+redraw = [ord(c) for c in '۳۷۸'] + [0xFEEE]             # (the digits 3, 7 and 8 and the final waw: no print knows them)
 F = {'T': Drawn(NAZB, 'GMKFEN+NazaninBoldPS', kind='cid', wide=1.25), 'H': Drawn(NAZB, 'GMKFEO+NazaninBoldPS', kind='cid', wide=1.25),
      'F': Drawn(MIT, 'GMKHBK+MitraNormalPS', kind='cid', redraw=redraw), 'A': CffFace(REG, 'GMKHCK+MitraNormalPS', coding='ascii', names='std')}
 D = FaCid(F)
