@@ -515,9 +515,9 @@ every font problem in them fixed, or reported honestly). Eight pull requests at 
    Word 2016 draws one letter early dropped; InDesign's tracked spaces kept. Lab: `word-cidmap--cidmap-zwnj-fa`,
    `indesign-tracked--tracked-spaces-fa`. Left for later (below): wkhtmltopdf's ZWNJs and a blank glyph of no advance;
    a lam-alef drawn as two glyphs; a ZWNJ before ی after a non-joining letter.
-6. `pdf/3.12-report` — one verdict per font in the import report (a font was named read, approximate and unreadable at once),
-   glyphs left out because no reading names them counted with that reason, not as lost text; the Persian letters folding
-   checked on the real files; the real files checked again.
+6. `pdf/3.12-report` — done: one verdict per font in the import report; glyphs no reading names counted and reported
+   (`unreadGlyphs`); the judge's Persian pairs from the language model too (a font read right had been judged garbled for
+   «انرژی»); the real files checked again: their lost text is real (tables, item 7). Lab: `distiller-cidcff--unread-glyphs-fa`.
 7. `pdf/3.12-tables` — «Left from 3.11.0» below, its three new lab files first; a table that loses its last column and row.
 8. `release/3.12.0`.
 
@@ -531,6 +531,10 @@ FreeSerif's alef, wkhtmltopdf's interleaved lines.
   file yet). (2) wkhtmltopdf's ZWNJs and a blank glyph of no advance read as a ZWNJ («Left from 3.1»; `wk-rtl--*`). (3) A
   drawn ZWNJ before ی after a letter that never joins forward, with no ZWNJ of the shapes after it («پا‌یه»), stays: the
   rule that drops it would also drop Foxit's own «نوآور‌ی». The source's habit has to be told apart first.
+  (4) Glyphs no reading names are reported (`unreadGlyphs`) but not read: a long report's tanwin, «ؤ» and a final kaf,
+  drawn in fonts read by the shared layout, could be read by their shapes. (5) A chart's labels drawn one letter at a time
+  make a font be judged garbled («letters»), though its letters are right. (6) A wide table's row labels lost (the report
+  says so: `lostText`); with item 7's table that loses its last column and row.
 - «Left from 3.2»: short fonts alone (`word-cover--glyph-index-fa` stays reported garbled unless the owner decides
   otherwise); FreeSerif's alef read «أ».
 - «Left from 3.3»: the serif shapes and the sans Latin readings; IranNastaliq still reported garbled; the Persian

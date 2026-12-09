@@ -30,6 +30,15 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   «پ‌لاک»). The misplaced ZWNJ is dropped now, and the one the letters call for is kept.
 - **PDF import: InDesign's tracked spaces.** InDesign's tracked Persian draws each word space a little back over the letter
   before it. Kelk dropped those spaces as hidden under ink, and the words ran together. They are kept now.
+- **PDF import: a font read right judged garbled for «انرژی».** The judge measured a font's Persian against the letter pairs
+  of Kelk's own text, which had never written «انرژی»: a report's titles were said to be unreadable. It now knows the frequent
+  pairs of Persian too, and the approximate reading of an unknown font reads «انرژی», no longer «انرزی».
+- **PDF import: characters no reading names.** A glyph that neither the file nor any reading of Kelk's names was dropped with
+  no word: a long report lost tanwins, «ؤ» and a final kaf, and a mark whose CID is past 0xFF came in as «İ». Such glyphs are
+  now counted and reported (how many, in which fonts, on which pages) for you to compare with the PDF.
+- **PDF import: one verdict per font in the report.** A font name can stand for several subsets, and the import report had named
+  one font read, approximate and not readable at once. Each font is now named once, under its most cautious verdict, with
+  the pages of the fonts each note keeps; a list of more than six fonts says how many more.
 
 ## [3.11.0] — 2026-12-09
 

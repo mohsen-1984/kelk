@@ -44,6 +44,8 @@ function libNoteCodes() {
   files.forEach(function (f) {
     const src = fs.readFileSync(f, 'utf8'),
       rel = path.relative(LIB, f).replace(/\\/g, '/');
+    // (trust.js's _fontNote('code', …) raises its code through _note: one verdict per font, 3.12.0)
+    for (const m of src.matchAll(/\b_fontNote\(\s*'(\w+)'/g)) codes.add(m[1]);
     for (const m of src.matchAll(/\b_note\(\s*([^,)]*)/g)) {
       const arg = m[1].trim();
       const lit = /^'(\w+)'$/.exec(arg);
@@ -52,7 +54,7 @@ function libNoteCodes() {
         computed.push(rel + ': _note(' + arg);
     }
   });
-  const known = { 'PdfImporter.js: _note(code': 'quality', 'pdfimport/ladder.js: _note(NOTE[0]': 'ladder' };
+  const known = { 'PdfImporter.js: _note(code': 'quality', 'pdfimport/ladder.js: _note(NOTE[0]': 'ladder', 'pdfimport/trust.js: _note(code': 'fontNote' };
   computed.forEach(function (c) {
     assert.ok(Object.prototype.hasOwnProperty.call(known, c), 'a computed note code the test does not know: ' + c);
   });

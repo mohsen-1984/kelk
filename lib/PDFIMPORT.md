@@ -353,7 +353,9 @@ pdf.js does not expose the ToUnicode map, so "no Unicode" is inferred per glyph:
 - `unicode === ''`;
 - a **composite font** (Identity-H CID) whose glyph came back as `String.fromCharCode(cid)` with the code
   in 0x100–0x2FF: pdf.js fell back to the CID as a code point. That is how an InDesign book's ligatures
-  and small capitals read "Ŏśśŗśţ.ŏśř" — Latin Extended letters that were never in the text;
+  and small capitals read "Ŏśśŗśţ.ŏśř" — Latin Extended letters that were never in the text. Whatever its
+  width (3.12.0): the other tests ask for an advance, but a mark has none, and a tanwin of a large font's subset
+  (CID 0x130) had come in as «İ»;
 - a **Private Use Area** code in a **text** font: Adobe fonts give OpenType ligatures their own PUA code
   (AGaramond Pro: "Th" → U+E053). Symbol, icon and emoji fonts use the PUA on purpose, so they are
   excluded by name (emoji, symbol, wingding, webding, dingbat, awesome, icon, material, zapf, marlett);
@@ -1100,7 +1102,7 @@ pure) and asks whether they are language:
 
 | Measure | What it is | Clean, at most (the lab, 2026-11) | Garbled |
 |---|---|---|---|
-| `ar.unseen` | letter pairs inside Arabic-script words that neither our Persian nor our Arabic text writes (`letterstats.js`, from our own corpus; the language that fits best) | 0.04 | 0.14 and more |
+| `ar.unseen` | letter pairs inside Arabic-script words that neither our Persian nor our Arabic text writes (`letterstats.js`, from our own corpus, and for Persian the frequent pairs of the language model too — 3.12.0; the language that fits best) | 0.04 | 0.14 and more |
 | `ar.single` | one-letter words but «و» (forms named by spaces split words) | 0.03 | 0.13 and more |
 | `ar.punct` | words with an ASCII or Latin-1 sign between two Arabic letters | 0.06 | 0.09 and more |
 | `la.unseen` | the same share of pairs for Latin words, against our English | 0.01 | 0.18 |
@@ -1171,6 +1173,24 @@ sound: blocks do not all carry their page, and one glyph can hold several letter
 golden file is reported; a random-style file and `chrome-cutrow--cut-row` are: a ruled table's row cut by Chrome's
 page break, its first lines at a page's foot under no closing rule, is dropped — a fault the finding brought out, to
 fix in a later release (**lab:** `chrome-cutrow--cut-row`).
+
+**Glyphs no reading names** (3.12.0, `unreadGlyphs`). A glyph still unmapped after every reading — the arbiter, the
+shared layout, the approximate reading, `_repairUnmapped`'s widths and pairs — is dropped before the layout counts its
+letters, so it was never lost text and never said. It is counted now, by font and page, and the note `unreadGlyphs`
+says how many and where («Compare them with the PDF»). A long report's fonts left a tanwin, «ؤ», a final kaf and two
+small letters unread (208 glyphs): no font of the file names them, and no print knows them. **Lab:**
+`distiller-cidcff--unread-glyphs-fa` (its tanwin and «ؤ» redrawn, CIDs past 0xFF).
+
+**One verdict per font** (3.12.0, `_fontNote`, `_fontVerdicts` after `_trustReport`). A font's name can stand for
+several subsets in several states, and the report had named one font read, approximate and not readable at once. Each
+font now stays in its most cautious note only: `garbledText`, then `fontOcr`, then `fontApprox`, then read
+(`cidLayout` and `fontprintRead`, one level: they say how it was read, not how well). A note left with no font goes;
+one that keeps some is written again for them, with their pages. A list of more than six fonts says how many more.
+
+**The judge's Persian pairs** (3.12.0). Our own text is small: it had never written «انرژی», and a report set in a
+font read right was judged garbled for its «رژ» and «ژی». The Persian pairs now take the language model's frequent
+pairs too (`tools/build-letterstats.js`: a share of 1/10,000 of its pairs or more; the model's frozen text holds none
+of the lab's answers). The approximate reading uses the same pairs: a deciphered font now reads «انرژی», not «انرزی».
 
 ## 6. Lines and segments
 

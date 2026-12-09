@@ -82,6 +82,7 @@
         toUnicodeDoubt: { key: 'pdf_toUnicodeDoubt' },
         hiddenText: { key: 'pdf_hiddenText', warn: true },
         lostText: { key: 'pdf_lostText', warn: true },
+        unreadGlyphs: { key: 'pdf_unreadGlyphs', warn: true },
         kelkSource: { key: 'pdf_kelkSource', quiet: true },
         kelkMath: { key: 'pdf_kelkMath', quiet: true },
         monoBody: { key: 'pdf_monoBody', quiet: true },
