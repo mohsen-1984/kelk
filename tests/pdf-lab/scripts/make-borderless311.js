@@ -8,6 +8,7 @@
 //   lab-result-none-fa no rule at all
 //   policy-cards-fa    two cards side by side: a title of two lines between two pictures, pairs, an address centred beside a value of three lines
 //                      (its postal code on the last), a long label close to its value
+//   amounts-cell-fa    a ruled table one of whose cells holds four amounts on one line: the report must call it doubtful
 //   tail-row-fa        a striped table, right to left, its last row (untinted) alone at the top of the next page
 //   request-form-fa    a test request: a box of field rows, a title in its first (a value of two lines centred on its row), a box of three
 //                      fields on one line (a quote, right to left), a
@@ -72,6 +73,10 @@ const DOCS = {
     const md = '## برگه بیمه قایق و سرنشینان آن\n\n' + tb(A.concat([['نشانی', 'بندر انزلی، خیابان ساحلی، کوچه مرجان اسکله شمالی، پلاک 12، کد پستی: 4314718230']])) + '\n\n### پوشش‌ها\n\n' + tb(B) +
       '\n\n## نگهداری\n\n' + tb([['جای نگهداری', 'اسکله شمالی'], ['شمار بازدید', '4 بار در سال'], ['بازدید پسین', '1405/06/01']]);
     return [h1('بیمه‌نامه'), { html, md }];
+  })(),
+  'amounts-cell-fa': (() => {
+    const R = [['شرح', 'مبلغ'], ['کرایه قایق', '9,600,000'], ['سوخت، جلیقه، طناب و لنگر', '1,150,000 240,000 85,000 410,000'], ['جمع', '11,485,000']];
+    return [h1('هزینه سفر'), { html: `<table class="full">${R.map((r, i) => '<tr>' + r.map((c) => i ? `<td>${c}</td>` : `<th>${c}</th>`).join('') + '</tr>').join('')}</table>`, md: grid(R) }];
   })(),
   'tail-row-fa': (() => {
     const R = [['ردیف', 'نیاز', 'راه'], ['1', 'نگهداری بذرها در جای خشک', 'قفسه‌های چوبی با کیسه‌های پارچه‌ای و برچسب سال برداشت برای هر کیسه، دور از نور و رطوبت انبار'],

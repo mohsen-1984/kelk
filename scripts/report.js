@@ -76,6 +76,7 @@
         fontprintRead: { key: 'pdf_fontprintRead' },
         fontApprox: { key: 'pdf_fontApprox', warn: true },
         garbledText: { key: 'pdf_garbledText', warn: true },
+        doubtfulTable: { key: 'pdf_doubtfulTable', warn: true },
         fontOcr: { key: 'pdf_fontOcr', warn: true },
         toUnicodeDoubt: { key: 'pdf_toUnicodeDoubt' },
         hiddenText: { key: 'pdf_hiddenText', warn: true },
@@ -225,6 +226,8 @@
     function finding(f, isFlag) {
         const ps = f.pages ? list(f.pages) : '';
         if (isFlag && own(FLAGS, f.code)) return { text: t(FLAGS[f.code], ps), warn: true };
+        // (a font whose numbers alone are in doubt: words of their own)
+        if (!isFlag && f.code === 'garbledText' && f.digits) return { text: t('pdf_garbledDigits', ps), warn: true };
         if (!isFlag && own(NOTES, f.code)) return { text: t(NOTES[f.code].key, ps), warn: !!NOTES[f.code].warn };
         return { text: t('rep_unknown', f.code + (ps ? ' (' + ps + ')' : '')), warn: false };
     }

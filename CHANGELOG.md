@@ -7,6 +7,9 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ### Changed
 
+- **PDF import report: two warnings of their own.** A table one of whose cells holds several amounts, as if its rows had run into
+  one, is named in the report; the Markdown is unchanged. Numbers a file names wrong have words of their own instead of the
+  garbled-text warning.
 - **Excel: amounts and percents are numbers.** «31,000,000», «-1,234.50», «48%» and «+14.5» were written as text, so they could not
   be summed. They are numbers now, each shown as it was written. Codes with leading zeros, phone numbers, dates and «+98» stay text.
 - **PDF import: numbers in right-to-left tables are written as numbers**: «-14.5» and «48%», where they came in as «14.5-» and
