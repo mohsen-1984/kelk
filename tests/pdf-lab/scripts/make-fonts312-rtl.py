@@ -19,10 +19,13 @@
 #     (FreeSerif) for the body, B Titr Bold for the title;
 #   · distiller-cidcff--cid-layout-fa: CID-keyed CFF fonts with no ToUnicode (FontFile3 /CIDFontType0C, CIDs the source's
 #     glyph ids) that share one glyph layout — B Mitra (three of its digits and its final waw redrawn, so no print knows them), and a
-#     face of the same layout no print knows (B Nazanin's outlines widened) for the titles.
+#     face of the same layout no print knows (B Nazanin's outlines widened) for the titles;
+#   · distiller-cidcff--unread-glyphs-fa: the same fonts, with a tanwin and «ؤ» redrawn too and named by no other font: no
+#     reading names them (their CIDs past 0xFF, as a large font's subset numbers them), and they were dropped with no
+#     word in the report (3.12.0: counted and reported, unreadGlyphs).
 # IMITATED: we cannot run Word, InDesign, OpenOffice, pdfFactory, Jaws or Distiller here. The wrong ToUnicode tables,
 # the codes and the names are written by this script after the kinds of error such files show, not by those programs.
-#   python3 scripts/make-fonts312-rtl.py   → pdf/producers/<the seven files>.pdf and their corpus files
+#   python3 scripts/make-fonts312-rtl.py   → pdf/producers/<the eight files>.pdf and their corpus files
 # The text of these files stays out of letterstats.js (MEASURED in tools/build-letterstats.js). Lab files carry no
 # personal metadata: Producer, Creator and Title only.
 import io, os, sys
@@ -297,9 +300,14 @@ from rtl_cff import CffFace, Doc3, cff_program
 class Drawn(CffFace):
     """a CID-keyed CFF face whose glyphs can be drawn otherwise: wide (every glyph and advance widened, a face no print
     knows) or redrawn (the glyphs of some characters taller and wider, as another version of the font draws them)"""
-    def __init__(self, *a, wide=1.0, redraw=(), **k):
+    def __init__(self, *a, wide=1.0, redraw=(), high=(), **k):
         super().__init__(*a, **k); self.wide = wide
         self.redraw = {self.cmap[c] for c in redraw if c in self.cmap}
+        self.high = [self.cmap[c] for c in high if c in self.cmap]
+    def _use(self, g):
+        # (a glyph of `high` takes a CID past 0xFF, as a large font's subset numbers its marks and rarer forms)
+        super()._use(g)
+        if g in self.high: self.code[g] = 0x130 + self.high.index(g)
     def adv(self, c, size): return super().adv(c, size) * self.wide
     def w1000(self, g): return round(super().w1000(g) * self.wide)
     def program(self):
@@ -333,3 +341,18 @@ D.line(1, H7, y - 6, 15, R, lambda c: 'A' if asc(c) else 'H'); y -= 40
 D.para(1, P9, y, 13, R, M, lambda c: 'A' if asc(c) else 'F')
 D.write(out('distiller-cidcff--cid-layout-fa.pdf'), b'Acrobat Distiller 6.0 (Windows)', 'cid-layout-fa')
 corpus('cid-layout-fa.md', '# %s\n\n%s\n\n## %s\n\n%s\n' % (T7, '\n\n'.join(P8), H7, P9))
+
+# ---- 8. distiller-cidcff--unread-glyphs-fa ----------------------------------------------------------------------------
+T8 = 'گزارش آب شهر'
+P10 = ['مؤسسه آب شهر در این سال حتماً باید طرح تازه‌ای برای کاهش مصرف بنویسد. این طرح فعلاً در دست بررسی است و '
+       'مؤسسه آن را تا پایان سال به شورای شهر می‌دهد.',
+       'گزارش کامل مصرف در ماه‌های گرم، که معمولاً بیشتر از ماه‌های سرد است، در پیوست آمده است.']
+redraw8 = redraw + [0x064B, 0x0624, 0xFE86]     # (and the tanwin and «ؤ»: no print knows them, no other font names them)
+F8 = {'T': Drawn(NAZB, 'GMKFEN+NazaninBoldPS', kind='cid', wide=1.25),
+      'F': Drawn(MIT, 'GMKHBK+MitraNormalPS', kind='cid', redraw=redraw8, high=[0x064B, 0x0624, 0xFE86]), 'A': CffFace(REG, 'GMKHCK+MitraNormalPS', coding='ascii', names='std')}
+D8 = FaCid(F8)
+D8.line(1, T8, 770, 18, 0, lambda c: 'A' if asc(c) else 'T', center=D8.w / 2)
+y = 730
+for p in P10: y = D8.para(1, p, y, 13, R, M, lambda c: 'A' if asc(c) else 'F') - 10
+D8.write(out('distiller-cidcff--unread-glyphs-fa.pdf'), b'Acrobat Distiller 6.0 (Windows)', 'unread-glyphs-fa')
+corpus('unread-glyphs-fa.md', '# %s\n\n%s\n' % (T8, '\n\n'.join(P10)))

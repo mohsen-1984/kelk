@@ -29,7 +29,7 @@ const MEASURED = ['glyph-index-fa.md', 'renumbered-en.md', 'unknown-serif-fa.md'
   'decipher-titr-small-fa.md', 'decipher-titr-large-fa.md',
   'decipher-titr-alone-fa.md',
   'lead-brackets-fa.md', 'cidmap-zwnj-fa.md', 'tracked-spaces-fa.md', 'oo-clusters-fa.md', 'symbol-bullets-fa.md', 'glyph-names-fa.md',
-  'cid-layout-fa.md'];
+  'cid-layout-fa.md', 'unread-glyphs-fa.md'];
 const files = [];
 const take = (dir, re, lang) => fs.readdirSync(path.join(root, dir)).filter((f) => re.test(f) && !(dir === 'tests/pdf-lab/corpus' && MEASURED.indexOf(f) >= 0)).sort().forEach((f) => files.push([path.join(root, dir, f), lang(f)]));
 const byName = (f) => /[-.]fa\.md$/.test(f) ? 'fa' : /[-.]ar\.md$/.test(f) ? 'ar' : 'en';
