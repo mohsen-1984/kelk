@@ -7,6 +7,8 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ### Changed
 
+- **Excel: amounts and percents are numbers.** «31,000,000», «-1,234.50», «48%» and «+14.5» were written as text, so they could not
+  be summed. They are numbers now, each shown as it was written. Codes with leading zeros, phone numbers, dates and «+98» stay text.
 - **PDF import: numbers in right-to-left tables are written as numbers**: «-14.5» and «48%», where they came in as «14.5-» and
   «%48». Excel reads them as numbers. In the preview the minus of such a cell may stand at the number's right.
 
