@@ -1060,6 +1060,12 @@ face or not: a space when it has an advance. A producer that names each glyph by
 U+0003 (the space is glyph 3 of a TrueType font); it came out «�», a line of them for each blank line of a cover
 page set in a bold font Word draws twice (**lab:** `word-cover--glyph-index-fa`).
 
+**Many subsets of one name** (3.12.0): a font embedded as dozens of subsets (Distiller: a page or a section each) fits the
+page's widths in several programs at once; where they are alike on every code the page draws (the same outlines), the
+first is taken — the font was asked again on every page and never decided. And the decided fonts are applied to every
+page after the last one: a font decided on a later page (enough of its glyphs there) had its glyphs on the pages before
+left as the file names them (a long report's first tables in «ÎÐÒ»).
+
 `_rawStream(ref)` reads a stream's length only as a whole number. Before 3.1, «/Length 15 0 R» — a reference to an
 object numbered 10 or more, as LibreOffice writes every stream — was taken for a length of 1 and the stream was lost:
 a page's content went unread for its `/ActualText` (a ligature's letters lost), and such a file's font programs were
