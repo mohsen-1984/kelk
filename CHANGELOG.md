@@ -12,6 +12,8 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ### Fixed
 
+- **PDF import: cards with long values.** In a card of labels and values, an address over several lines beside its label, a value
+  with a colon inside it, and a long label close to its value broke the card into loose text. They are rows of its table now.
 - **PDF import: a table's last row on the next page.** A row with no rules of its own alone at the top of the next page came in
   as paragraphs, right to left too. It joins its table now.
 - **PDF import: a note beside a table.** A cell beside every row of a table («شرح حکم») is a paragraph before it now, and long
