@@ -120,7 +120,7 @@ A code block whose fence says `text` (or `txt`, `plaintext`) is labelled so (`Bi
 fallback label.
 
 File properties: `configure({ meta: { title, author, subject, keywords, creator } })` (or `setMeta`) — PDF Info,
-the .docx core properties, HTML `<meta name="author">`; the creator is "Kelk " + `BuilderBase.version` (3.10.0 now) unless set, the title the
+the .docx core properties, HTML `<meta name="author">`; the creator is "Kelk " + `BuilderBase.version` (3.11.0 now) unless set, the title the
 header's or the first H1 when left out.
 
 ## The builders
@@ -370,7 +370,10 @@ r.markdown; r.notes;            // notes: 'noText' (a scan?), 'pageLimit', 'figu
                                 //   'lostGlyphs', 'suspectSpaces', 'textInPictures' (pages in r.quality.flags),
                                 //   'garbledText' (a font whose text is no language: its fonts and pages), 'hiddenText'
                                 //   (text no reader sees), 'fontprintRead' (a font's characters read from its outlines),
-                                //   'fontApprox' (a font Kelk does not know, read from its glyphs' shapes: approximate)
+                                //   'fontApprox' (a font Kelk does not know, read from its glyphs' shapes: approximate),
+                                //   'doubtfulTable' (a table cell holding several amounts: its pages; the Markdown unchanged)
+// (PdfImporter 1.8, 3.11.0: the note 'doubtfulTable'; r.report.notes' garbledText entry carries digits: true when only the
+//  fonts' digits are in doubt — the report has words of their own for it)
 r.failedPages;                  // pages that could not be read or laid out (the others were)
 // options.signal: an AbortSignal — the import stops at the next page (or the next line OCR reads) with err.code 'aborted'
 // options.asciiNumbers (true): ۰–۹ / ٠–٩ → 0–9, and inside a number ٬ ، → ',' · ٫ → '.' · ٪ → '%' (code untouched)

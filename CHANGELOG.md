@@ -5,63 +5,53 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ## [Unreleased]
 
+## [3.11.0] — 2026-12-09
+
+PDF import: tables in digitally born PDFs — tables with few or no rules, striped, side by side, forms and cards — and numbers
+that stay numbers.
+
+### Added
+
+- **The table sets**: 300 PDFs of ten kinds of table (payslips, invoices, receipts, lab orders and results, policies, bank
+  statements, marks, reports, pages with no table), drawn in many styles; CI reads them with the importer before and after each
+  change. Where 3.10.0 read 72.0 of their cells right on the unseen half, 3.11.0 reads 98.8; every kind is above 93.
+- **Two warnings in the import report**: a table one of whose cells holds several amounts, as if its rows had run into one (the
+  Markdown unchanged); and numbers a file names wrong, in words of their own.
+
 ### Changed
 
-- **PDF import report: two warnings of their own.** A table one of whose cells holds several amounts, as if its rows had run into
-  one, is named in the report; the Markdown is unchanged. Numbers a file names wrong have words of their own instead of the
-  garbled-text warning.
+- **Numbers keep their nature.** In right-to-left tables «-14.5» and «48%» are written as numbers, where they came in as «14.5-»
+  and «%48»; a sign stays before its number with its sense («<15», «≤5», «±3»), a range rises («60 - 120»), and a label's «10%»
+  is a number outside tables too. In the preview the minus of such a cell may still stand at the number's right.
 - **Excel: amounts and percents are numbers.** «31,000,000», «-1,234.50», «48%» and «+14.5» were written as text, so they could not
-  be summed. They are numbers now, each shown as it was written. Codes with leading zeros, phone numbers, dates and «+98» stay text.
-- **PDF import: numbers in right-to-left tables are written as numbers**: «-14.5» and «48%», where they came in as «14.5-» and
-  «%48». Excel reads them as numbers. In the preview the minus of such a cell may stand at the number's right.
+  be summed; they are numbers now, each shown as it was written. Codes with leading zeros, phone numbers, dates and «+98» stay text.
 
 ### Fixed
 
-- **PDF import: a card's title of two lines** between two logos came in as two headings. It is one heading again.
-- **PDF import: cards with long values.** In a card of labels and values, an address over several lines beside its label, a value
-  with a colon inside it, and a long label close to its value broke the card into loose text. They are rows of its table now.
-- **PDF import: a table's last row on the next page.** A row with no rules of its own alone at the top of the next page came in
-  as paragraphs, right to left too. It joins its table now.
-- **PDF import: a note beside a table.** A cell beside every row of a table («شرح حکم») is a paragraph before it now, and long
-  clauses across a table are no longer set in bold as section titles.
-- **PDF import: a decree's fields over its table.** Numbered fields in a frame over a table of amounts came after the table, some
-  numbers apart from their labels, and the table took the last field row as its header. The fields now come first, each with
-  its number, and the table keeps its header.
-- **PDF import: forms in a box.** A value of two lines centred on its row lost its second line, and the box's first row, a title
-  and a date, came in as a quote. Both are part of the form now.
-- **PDF import: fields far apart on one line.** In a right-to-left page, «شماره صفحه :» and its number, or two fields at the two
-  ends of a line, came in reversed or as a table of one row. They read in order now, as text.
-- **PDF import: no false warning for a letter with its mark.** A word written apart from its mark, «کم يّ» for «کمّی», made the
-  import report call a sound font unreadable.
-- **PDF import: tables with a header and no grid.** Tables ruled only under their header, or with no rule at all under a bold
-  header, came in with columns run together, rows cut, two tables side by side read as one, or as plain text. Kelk now reads
-  such a table a second way and keeps that reading only where it has fewer faults than the first: lab results, item lists,
-  marks, statements and invoices come in as tables.
-- **PDF import: tables with two title rows.** An item list with two merged rows over its header took the second as its header.
-  Both are now titles before the table.
-- **PDF import: signs and ranges in right-to-left tables.** «<15», «≥10», «±3» and the like came out with the sign after the
-  number, «≤5» sometimes as «≥5», and a range «60 - 120» as «120 - 60». The sign now stands before its number with its sense
-  kept, and a range rises. A label's percentage, «10%», is written as a number outside tables too.
-- **PDF import: numbers turned into letters.** In files that write one font twice, embedded for the letters and not for the
-  digits, every number came in as letters though the file names it right. The numbers stay now.
-- **PDF import: cards and receipts.** Boxes of labels and values (a policy, a booking, a receipt) came in as quotes, or mixed
-  line by line when they stood side by side. Each is now its title and a two-column table.
-- **PDF import: contact lines.** «تلفن», «رایانامه» and the like stay before their number or address with no colon between them.
-- **PDF import: contents pages** whose leaders are dotted rules are no longer tables.
-- **PDF import: payslips.** When one side had far fewer items than the other, all the items came in as one row. Each item is
-  now a row, whatever the counts.
-- **PDF import: tables ruled in part.** Tables with rules between their rows only, between their columns only, or with a box
-  around each row are tables now; they came in as text, quotes or code. Empty columns under a header stay, and a total's label
-  over several columns stands in the first one.
-- **PDF import: rows at a page break.** A row the page break cuts is read whole. A table's first row on a page is no longer lost
-  as a running head when its numbers look like the other pages'.
-- **PDF import: striped tables.** Every other row came in as a quote when the rows had different heights, or when a page had
-  two such tables. A one-column striped table is now a heading and a list. One with columns is a table again, with wrapped rows,
-  its header, and a number column outside the stripes.
+- **PDF import: tables with few or no rules.** Tables ruled between their rows only, their columns only, under their header only,
+  or not at all under a bold header, and tables with a box around each row, came in as text, quotes or code, or with their
+  columns run together. They are tables now. A table with no grid is read a second way and kept only where that reading has
+  fewer faults than the first.
+- **PDF import: striped tables.** Every other row came in as a quote; a one-column striped table is now a heading and a list, one
+  with columns a table with its wrapped rows and its header.
+- **PDF import: tables over pages.** A row the page break cuts is read whole; a table's last row alone at the top of the next
+  page joins it; a table's first row is no longer dropped as a running head.
+- **PDF import: tables' parts.** Two title rows are both titles; a cell beside all of a table's rows is a note before it; empty
+  columns under a header stay; a total's label over several columns stands in the first.
+- **PDF import: forms and cards.** Boxes of labels and values (a policy, a booking, a receipt, a test request, a decree) came in
+  as quotes, mixed line by line, or after the table under them. Each is its title and a table, or a list of its fields in order,
+  each field with its number and the whole of its value — centred beside it, wrapped, or with a colon inside it.
+- **PDF import: payslips** with far fewer items on one side, and **contents pages** with dotted leaders (no longer tables).
+- **PDF import: fields far apart on one line** («شماره صفحه :» and its number, two fields at a line's ends) came in reversed or as
+  a table of one row; and **contact lines** with no colon keep their label first.
+- **PDF import: numbers turned into letters.** A file that writes one font twice, embedded for the letters and not for the
+  digits, had every number read as letters; and a ToUnicode that gives one digit to several digits turned years and amounts into
+  other numbers with no warning. Both are read right now, or reported.
+- **PDF import: no false warning** for a word written apart from its mark («کم يّ» for «کمّی»).
 - **PDF import: text beside a picture** no longer comes in as a quote when the picture stands at the far end of its lines.
-- **PDF import: numbers a file names wrong.** Some PDFs give one digit to several different digits, so a year, a date or an
-  amount came in as another number with no warning. Kelk now reads such numbers from the font itself. Where the font does
-  not say, the import report warns that its text cannot be relied on.
+
+The lab: no file worse; 316 PDFs in the corpus (44 new), table sets dev 71.3 → 99.4 and held-out 72.0 → 98.8 from 3.10.0; fuzz
+dev 90.3, held-out 89.2; golden 93.4, golden held-out 93.0; real held-out 92.8.
 
 ## [3.10.0] — 2026-12-08
 
