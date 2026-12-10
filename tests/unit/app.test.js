@@ -180,7 +180,7 @@ test('a settings file from before schemaVersion, through the Settings pane, is m
 test('the PDF importer is not loaded at startup; its loader lists the core and PdfImporter.PARTS in order', async function () {
   const { window: w, errors } = await appWindow(OPENED);
   assert.equal(w.PdfImporter, undefined, 'no PdfImporter before the first PDF import');
-  assert.equal(w.document.querySelector('script[src*="PdfImporter"], script[src*="pdf-import/"]'), null);
+  assert.equal(w.document.querySelector('script[src*="pdf-import/"]'), null);
   const PARTS = require('../../lib/pdf-import/pdf-importer.js').PARTS;
   assert.deepEqual(
     Array.from(w.Kelk.config.libs.pdfimport.src),
@@ -245,7 +245,7 @@ test('Kelk.libs.need("pdfimport") loads each file once, in order; a load that fa
         return s.getAttribute('src');
       })
       .filter(function (s) {
-        return /PdfImporter|pdfimport\//.test(s);
+        return /pdf-import\//.test(s);
       });
   };
   assert.deepEqual(appended(), Array.from(K.config.libs.pdfimport.src), 'each file appended once, in order');

@@ -48,7 +48,7 @@ exclude = [
   # with a host is never one of our relative links (those resolve to file:///…)
   '^file://[^/]',
   # the slides samples show the image frame PowerPoint gets for a picture not there yet: ![…](placeholder)
-  '/docs/placeholder$',
+  '/docs/samples/placeholder$',
   # online run: a known 404 (Known Issues: the 2.0 zip is not under releases/latest); drop this line once the release link resolves
   # and removes this line
   '^https://github\.com/mohsen-1984/kelk/releases/latest/download/kelk_2\.0\.zip$',

@@ -50,11 +50,11 @@ function libNoteCodes() {
       const arg = m[1].trim();
       const lit = /^'(\w+)'$/.exec(arg);
       if (lit) codes.add(lit[1]);
-      else if (!(rel === 'pdf-importer.js' && /^code$/.test(arg) && /_note\(code, text, pages\)\s*\{/.test(src.slice(m.index, m.index + 40))))
+      else if (!(rel === 'pdf-import/pdf-importer.js' && /^code$/.test(arg) && /_note\(code, text, pages\)\s*\{/.test(src.slice(m.index, m.index + 40))))
         computed.push(rel + ': _note(' + arg);
     }
   });
-  const known = { 'pdf-importer.js: _note(code': 'quality', 'pdf-import/ladder.js: _note(NOTE[0]': 'ladder', 'pdf-import/trust.js: _note(code': 'fontNote' };
+  const known = { 'pdf-import/pdf-importer.js: _note(code': 'quality', 'pdf-import/ladder.js: _note(NOTE[0]': 'ladder', 'pdf-import/trust.js: _note(code': 'fontNote' };
   computed.forEach(function (c) {
     assert.ok(Object.prototype.hasOwnProperty.call(known, c), 'a computed note code the test does not know: ' + c);
   });
