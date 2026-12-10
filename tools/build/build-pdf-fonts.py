@@ -774,7 +774,7 @@ if __name__ == '__main__':
     # Work in lib/pdf/fonts: the source paths in FAMILIES, the license
     # files and the pdf-font-*.js outputs are all relative to that folder.
     import os, sys
-    os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'lib', 'pdf', 'fonts'))
+    os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'lib', 'pdf', 'fonts'))
     wanted = set(sys.argv[1:])                   # optional: build only these keys (e.g. vazircodehack)
     for fam in FAMILIES:
         if not wanted or fam['key'] in wanted:

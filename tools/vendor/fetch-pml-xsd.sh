@@ -6,7 +6,7 @@
 # shared-commonSimpleTypes.xsd, kept in tests/ooxml-xsd/transitional/ already.
 #   sh tools/vendor/fetch-pml-xsd.sh        writes tests/ooxml-xsd/transitional/pml.xsd (git-ignored)
 set -eu
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../.."
 # pml.xsd's own SHA-256 (from the archives below, 2026-12-02): a copy CI's cache restored is used when it matches,
 # so CI does not need ECMA's site; a fetched one must match it too
 PML='39c6396b7b1f096885c3ceba5dab30e3ee14291c45a1d6fa6038ec4db69d88d0'
