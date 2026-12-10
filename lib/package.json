@@ -1,0 +1,8 @@
+{
+  "name": "kelk-lib",
+  "version": "3.12.0",
+  "private": true,
+  "description": "Kelk's library: Markdown to DOCX, DOC, PDF, HTML, PPTX and XLSX, and DOCX, HTML, PDF, CSV and XLSX back to Markdown — client-side, right-to-left first. Plain scripts, no build step.",
+  "license": "MIT",
+  "repository": "github:mohsen-1984/kelk"
+}

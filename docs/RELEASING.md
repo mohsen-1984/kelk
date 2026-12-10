@@ -3,28 +3,53 @@
 Go through it top to bottom for every release (x.y.z). A step that does not apply is ticked with a word why.
 Sections 1–5 go into the release's pull request; section 6 is the owner's, click by click.
 
-**Version numbers** (the owner's rule, 2026-11-30): three-part semver from 3.8.0 — `major.minor.patch`, the same
-`x.y.z` in the tag (`vx.y.z`), the zips' names, `scripts/config.js`, `package.json` and every `lib/` header. A fix
-after a release is a **patch** (3.8.1), released like any other version; a published release is never re-uploaded
-under the same number. A new feature raises the minor (3.9.0), a breaking change the major. The tags before 3.8.0
-(`v1.0` … `v3.7`) are two-part and stay as they are; read them as x.y.0.
+## Versions
+
+Kelk follows [Semantic Versioning 2.0.0](https://semver.org): `major.minor.patch`. It has **two versions**, each with
+one source:
+
+| Version | Source | Where else it appears |
+|---|---|---|
+| **The app** (Kelk) | `scripts/config.js` → `version` | `package.json`, the tag `vx.y.z`, the zips' names, the README's download links, CHANGELOG's headings, the creator written into exported files |
+| **The library** (`lib/`) | `lib/package.json` → `version` | `BuilderBase.version`, each global's `VERSION`/`version`, `lib/README.md`, the BiDi lab |
+
+`node tools/check/check-version.js` lists every place and fails until they agree. The library is used on its own
+too, so its version follows its own changes: a release may raise one, the other or both.
+
+**The public API** — what a major version protects:
+
+- the app: the Markdown convention (how a document, a deck, a designed table or a cover is written), the files it
+  writes for a given text and its settings, and the settings and documents stored in the browser;
+- the library: its globals, their documented methods and options (`lib/README.md`, `lib/docs/`), the files and
+  the load order `lib/README.md` lists.
+
+**Which part to raise:**
+
+- **major** — a change that breaks existing use of the public API: an existing document reads differently, stored
+  settings are lost, a documented method, option or file is removed, renamed or moved;
+- **minor** — new functionality, backward compatible: a format, a setting, a layout, an import case;
+- **patch** — backward-compatible fixes only.
+
+Refactors, documents, tests and tooling raise nothing by themselves; they ship with the next release. A published
+release is never re-uploaded under the same number: a fix after it is a patch. The tags before 3.8.0 (`v1.0` …
+`v3.7`) are two-part and stay as they are; read them as x.y.0. The library's own version starts at 4.0.0 (Kelk
+3.13.0); before it, its files carried the app's version.
 
 ## 1. Version
 
-- [ ] `scripts/config.js` → `version: 'x.y.z'` (the one source: the app, the version beside the name, the files' creator).
-- [ ] `node tools/check/check-version.js` — it lists every other place that must say the same and fails until they do:
-      `package.json` (`x.y.z` too), `lib/*.js` headers, `BuilderBase.version`, `MathCore`, `BidiView`, `lib/README.md`,
-      `tools/labs/bidi-lab.html`, the README download links (`kelk_x.y.z.zip`), the newest CHANGELOG heading.
-      (`PdfImporter` and `PptxBuilder` keep their own versions.)
-- [ ] `node tests/golden/run.js --update`: the builders' snapshots carry the version (generator, creator); check
-      `git diff tests/golden` shows nothing but the version and the shared sections' new names (2.3: CI's *builders*
-      failed on the old version until then).
+- [ ] The app: `scripts/config.js` → `version: 'x.y.z'`; `package.json` the same.
+- [ ] The library, when `lib/` changed since the last release (`git diff vLAST -- lib`): `lib/package.json` →
+      `version`, the part by the rules above; `lib/CHANGELOG.md` gets its section.
+- [ ] `node tools/check/check-version.js` — it lists every other place that must say the same and fails until they do.
+- [ ] `node tests/golden/run.js --update`: the builders' snapshots carry the creator; check `git diff tests/golden`
+      shows nothing but the version.
 
 ## 2. What the exported files say about themselves
 
 - [ ] Export one short document to each format and read its properties: PDF *Creator*, DOCX *creator* and
-      *lastModifiedBy*, PPTX *creator* and *lastModifiedBy* (and *Company*), HTML `<meta name="generator">` —
-      all `Kelk x.y.z`; title and author from Settings → Document.
+      *lastModifiedBy*, PPTX *creator* and *lastModifiedBy* (and *Company*) — all `Kelk x.y.z`, the app's version;
+      HTML `<meta name="generator">` — `Kelk HtmlBuilder` and the library's version; title and author from
+      Settings → Document.
 
 ## 3. Words
 
@@ -86,9 +111,9 @@ On GitHub's web pages, click by click:
 To look at the zips **before** publishing: **Actions** → *release* → **Run workflow** (branch `main`) → when it
 finishes, its page → *Artifacts* → `release-zips`.
 
-**Release notes format** (as 2.1–2.3): one sentence on what the release is about; five or so bullets, each a
-change a user notices («Fixed: …» for fixes); one bullet for the PDF lab with its numbers when the importer
-changed; then:
+**Release notes format.** The notes are the release's section of `CHANGELOG.md`, copied as it is (its
+`### Added`, `### Changed`, `### Fixed` …), with one sentence on top saying what the release is about, a line
+naming the library's version when it changed, and the downloads below:
 
 ```text
 Downloads:
@@ -98,3 +123,10 @@ Downloads:
 
 Full notes: CHANGELOG.md
 ```
+
+**CHANGELOG format** ([Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/)): `## [x.y.z] — YYYY-MM-DD`,
+then only these sections, in this order, each only when it has entries: `### Added`, `### Changed`,
+`### Deprecated`, `### Removed`, `### Fixed`, `### Security`. Each entry is a change a user or a library user
+notices, in one or two sentences; the PDF lab's numbers go in one entry when the importer changed. Limits that
+remain are not a section: they go into the backlog, and the release notes may name the main one in a sentence.
+Work goes under `## [Unreleased]` as it is merged; the release PR gives it the version and the date.

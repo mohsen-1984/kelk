@@ -16,6 +16,9 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 - The PDF fonts are in one folder per publisher: `lib/pdf/fonts/rastikerdar/` (Vazirmatn, Sahel, Vazir Code),
   `dejavu/`, `noto-emoji/` and `borna-rayaneh/`, each licence beside its font.
 - The samples are in one folder per view: `docs/samples/document/`, `slides/` and `excel/`.
+- The library has a version of its own (`lib/package.json`, its changes in `lib/CHANGELOG.md`), apart from the
+  app's; exported files still name the app («Kelk x.y.z») as their creator. `docs/RELEASING.md` says when each part
+  of either version changes. The OCR pages kept per file are read again once (their key holds the importer's version).
 
 ## [3.12.0] — 2026-12-09
 
