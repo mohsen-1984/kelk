@@ -7,7 +7,7 @@ const { KELK, fileUrl } = require('./env.js');
   require('./env.js').openHeld([file], 'dump.js');      // a held-out file opened: logged (tests/pdf-lab/HELDOUT.md)
   const browser = await chromium.launch();
   const page = await browser.newPage();
-  await page.goto(fileUrl(KELK + '/tools/pdf-lab.html'));
+  await page.goto(fileUrl(require('./env.js').labPage(KELK)));
   const b64 = fs.readFileSync(file).toString('base64');
   const out = await page.evaluate(async ([b64, pg, from, n]) => {
     const bin = atob(b64), u = new Uint8Array(bin.length);

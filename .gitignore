@@ -10,5 +10,5 @@ private/
 # Dev tooling installs (package.json)
 node_modules/
 
-# PresentationML schema: fetched in CI by tools/fetch-pml-xsd.sh (SHA-256 checked), never committed
+# PresentationML schema: fetched in CI by tools/vendor/fetch-pml-xsd.sh (SHA-256 checked), never committed
 tests/ooxml-xsd/transitional/pml.xsd

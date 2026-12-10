@@ -54,7 +54,7 @@ function signals(md, ref) {
   fs.mkdirSync(snap, { recursive: true });
   const browser = await chromium.launch();
   const page = await browser.newPage();
-  await page.goto(fileUrl(KELK + '/tools/pdf-lab.html'));
+  await page.goto(fileUrl(require('./env.js').labPage(KELK)));
   const res = {};
   for (const f of files) {
     const b64 = fs.readFileSync(path.join(dir, f)).toString('base64');

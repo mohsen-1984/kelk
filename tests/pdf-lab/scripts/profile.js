@@ -9,7 +9,7 @@
 // Exit code 1 when an expectation fails.
 const fs = require('fs'), path = require('path');
 const { KELK, LAB, FUZZ, lab, req } = require('./env.js');
-const PdfImporter = require(path.join(KELK, 'lib', 'PdfImporter.js'));
+const PdfImporter = require(path.join(KELK, 'lib', 'pdf-import', 'pdf-importer.js'));
 const P = PdfImporter.provenance;
 const { structure } = require('./score.js');
 let failed = 0;

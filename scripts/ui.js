@@ -22,7 +22,7 @@
      *   await K.libs.need('jspdf')    .pdf export
      *   await K.libs.need('mammoth')  .docx import
      *   await K.libs.need('pdfjs')    .pdf import (library + its worker, in order)
-     *   await K.libs.need('pdfimport') .pdf import (PdfImporter + lib/pdfimport/*.js, in order, after pdfjs)
+     *   await K.libs.need('pdfimport') .pdf import (PdfImporter + lib/pdf-import/*.js, in order, after pdfjs)
      * A library of several files counts as loaded once ALL its files ran: its global exists after the first
      * one, so a load that failed half way is finished on the next call (the files that ran are not run twice).
      * A global already on the page (a test page with its own script tags) is taken as it is.

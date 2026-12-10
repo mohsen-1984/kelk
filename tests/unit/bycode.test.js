@@ -1,15 +1,15 @@
 /**
- * The repair of fonts with no ToUnicode (lib/pdfimport/extract.js, _gsubRepair steps 0, 1 and 6a): which fonts read
+ * The repair of fonts with no ToUnicode (lib/pdf-import/extract.js, _gsubRepair steps 0, 1 and 6a): which fonts read
  * as their own codes, which program a name finds, which of several programs fits the widths, and one glyph named.
  */
 'use strict';
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const PdfImporter = require('../../lib/PdfImporter.js');
-require('../../lib/pdfimport/thresholds.js');
-require('../../lib/pdfimport/calibration.js');
-require('../../lib/pdfimport/extract.js');
+const PdfImporter = require('../../lib/pdf-import/pdf-importer.js');
+require('../../lib/pdf-import/thresholds.js');
+require('../../lib/pdf-import/calibration.js');
+require('../../lib/pdf-import/extract.js');
 
 const imp = PdfImporter.create();
 imp._fire = function () {};

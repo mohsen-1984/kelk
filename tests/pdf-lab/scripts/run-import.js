@@ -1,11 +1,11 @@
-// Import every pdf/*.pdf with Kelk's PdfImporter (tools/pdf-lab.html in Chromium, from file://),
+// Import every pdf/*.pdf with Kelk's PdfImporter (tools/labs/pdf-lab.html in Chromium, from file://),
 // write out/<name>.md, and score it against corpus/<doc>.md when the file name says which (…--<doc>.pdf).
 //   node scripts/run-import.js [filter] [--mode auto|safe|full]
 //   node scripts/run-import.js --real-heldout   the held-out real-producer documents (heldout.js, tests/pdf-lab/HELDOUT.md):
 //                                               their mean only, to out/real-heldout/_scores.json — no file name, no
 //                                               per-file score and no Markdown is printed or written
 // The held-out real-producer PDFs are left out of the normal run (and so of the corpus gate, file by file).
-// --mode: the importer's options.mode (lib/pdfimport/ladder.js; default auto). Run safe mode into a LAB_OUT of its own —
+// --mode: the importer's options.mode (lib/pdf-import/ladder.js; default auto). Run safe mode into a LAB_OUT of its own —
 // its scores are not the gate's (safe mode on the corpus keeps words and order ≥ 70); the means are printed.
 const { pdfPath, fileUrl } = require('./env.js');
 const fs = require('fs'), path = require('path');
@@ -27,7 +27,7 @@ const KELK = require('./env.js').KELK, OUT = require('./env.js').OUT;
   const page = await browser.newPage();
   const errors = [];
   page.on('pageerror', (e) => errors.push(String(e)));
-  await page.goto(fileUrl(KELK + '/tools/pdf-lab.html'));
+  await page.goto(fileUrl(require('./env.js').labPage(KELK)));
   // (each file read where it is: a name the groups would place elsewhere is still found)
   // the PDFs of the held-out documents, wherever they lie (heldout.js, env.js heldSplit): only with --real-heldout,
   // and then only they
@@ -36,7 +36,7 @@ const KELK = require('./env.js').KELK, OUT = require('./env.js').OUT;
   const held = new Set(split.heldout.map((x) => x.name));
   const where = {}; pdfs.forEach((x) => { if (held.has(x.name) === realHeldout) where[x.name] = x.file; });
   const files = Object.keys(where).sort().filter((f) => !filter || filter.test(f));
-  const rows = [], rules = {};      // r.rules per file (lib/pdfimport/thresholds.js) → _rules.json, read by rules.js and gate.js
+  const rows = [], rules = {};      // r.rules per file (lib/pdf-import/thresholds.js) → _rules.json, read by rules.js and gate.js
   for (const f of files) {
     const b64 = fs.readFileSync(where[f]).toString('base64');
     const t0 = Date.now();
@@ -72,7 +72,7 @@ const KELK = require('./env.js').KELK, OUT = require('./env.js').OUT;
     const m = name.match(/--([\w-]+)$/);
     const src = m && path.join(LAB, 'corpus', m[1] + '.md');
     const row = { name, ms };
-    // pages not given in full by the ladder (lib/pdfimport/ladder.js): none on the corpus in auto mode
+    // pages not given in full by the ladder (lib/pdf-import/ladder.js): none on the corpus in auto mode
     if (r.ladder && r.ladder.full < r.ladder.pages) row.demoted = r.ladder.pages - r.ladder.full;
     if (src && fs.existsSync(src)) {
       const want = fs.readFileSync(src, 'utf8');

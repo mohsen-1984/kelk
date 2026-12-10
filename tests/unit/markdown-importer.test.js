@@ -1,7 +1,7 @@
 /**
  * MarkdownImporter: .docx → Markdown through its own zip reader, the equation / horizontal-rule tokens
  * and mammoth's style map, and the HTML path for rules inside tables. Node's test runner + jsdom: the vendor
- * libraries (DOMPurify, turndown + GFM, mammoth) and lib/MathCore.js + lib/MarkdownImporter.js run in a jsdom
+ * libraries (DOMPurify, turndown + GFM, mammoth) and lib/core/math-core.js + lib/core/markdown-importer.js run in a jsdom
  * window, as in the page; the .docx fixtures are written here with JSZip (the smallest package mammoth opens).
  */
 'use strict';
@@ -37,8 +37,8 @@ function importerWindow() {
     'vendor/turndown/turndown_7.2.4.js',
     'vendor/turndown/turndown-plugin-gfm_1.0.2.js',
     'vendor/mammoth.browser.min_1.12.3.js',
-    'lib/MathCore.js',
-    'lib/MarkdownImporter.js'
+    'lib/core/math-core.js',
+    'lib/core/markdown-importer.js'
   ].forEach(function (f) {
     const src = fs.readFileSync(path.join(ROOT, f), 'utf8');
     // a script's top-level `var X = …` is a page global (turndown, the GFM plugin): put it on the window

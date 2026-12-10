@@ -7,12 +7,12 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const PdfImporter = require('../../lib/PdfImporter.js');
-require('../../lib/pdfimport/thresholds.js');
-require('../../lib/pdfimport/calibration.js');
-require('../../lib/pdfimport/extract.js');
-require('../../lib/pdfimport/lines.js');
-require('../../lib/pdfimport/regions.js');
+const PdfImporter = require('../../lib/pdf-import/pdf-importer.js');
+require('../../lib/pdf-import/thresholds.js');
+require('../../lib/pdf-import/calibration.js');
+require('../../lib/pdf-import/extract.js');
+require('../../lib/pdf-import/lines.js');
+require('../../lib/pdf-import/regions.js');
 
 // a line of n letters of one size from x0 (5 pt a letter); rtl: its letters strong right to left
 function line(x0, n, size, rtl) {

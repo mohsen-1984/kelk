@@ -1,4 +1,4 @@
-// How well the glyph shapes (lib/pdfimport/shape.js, data lib/pdfimport/shapes.js) name the glyphs of the lab's fonts
+// How well the glyph shapes (lib/pdf-import/shape.js, data lib/pdf-import/shapes.js) name the glyphs of the lab's fonts
 // Kelk does not know: each embedded font of a lab file of ours, each glyph ranked against the shapes of the fonts Kelk
 // ships, the right character found from the font the file was made with (its fontprints: the subset keeps each
 // outline). The script is taken first, by the vote of every glyph's nearest character; then each glyph is ranked
@@ -8,11 +8,11 @@
 'use strict';
 const fs = require('fs'), path = require('path'), zlib = require('zlib');
 const root = path.join(__dirname, '..', '..', '..');
-const PdfImporter = require(path.join(root, 'lib', 'PdfImporter.js'));
-require(path.join(root, 'lib', 'pdfimport', 'fontprint.js'));
-require(path.join(root, 'lib', 'pdfimport', 'shape.js'));
+const PdfImporter = require(path.join(root, 'lib', 'pdf-import', 'pdf-importer.js'));
+require(path.join(root, 'lib', 'pdf-import', 'fontprint.js'));
+require(path.join(root, 'lib', 'pdf-import', 'shape.js'));
 const S = PdfImporter._shape, F = PdfImporter._fontprint;
-const faces = S.expand(require(path.join(root, 'lib', 'pdfimport', 'shapes.js')));
+const faces = S.expand(require(path.join(root, 'lib', 'pdf-import', 'shapes.js')));
 const misses = process.argv.includes('--misses');
 
 const find = (env, dirs, name) => [process.env[env]].concat(dirs).map((d) => d && path.join(d, name)).find((f) => f && fs.existsSync(f));

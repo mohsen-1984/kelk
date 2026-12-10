@@ -1,5 +1,5 @@
 /**
- * GitHub's alerts in the exports (lib/BuilderBase.js alertLabels): the marker line of `> [!WARNING] …` becomes a bold
+ * GitHub's alerts in the exports (lib/core/builder-base.js alertLabels): the marker line of `> [!WARNING] …` becomes a bold
  * label in the quote's language — never raw «[!WARNING]» text; HTML without an alert is not touched.
  */
 'use strict';
@@ -7,8 +7,8 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('path');
-const BuilderBase = require(path.join(__dirname, '..', '..', 'lib', 'BuilderBase.js'));
-const PptxBuilder = require(path.join(__dirname, '..', '..', 'lib', 'PptxBuilder.js'));
+const BuilderBase = require(path.join(__dirname, '..', '..', 'lib', 'core', 'builder-base.js'));
+const PptxBuilder = require(path.join(__dirname, '..', '..', 'lib', 'pptx', 'pptx-builder.js'));
 const A = BuilderBase.alertLabels;
 
 const T = (label) => '<strong class="alert-title">' + label + '</strong>';

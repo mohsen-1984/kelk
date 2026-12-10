@@ -13,7 +13,7 @@ const path = require('node:path');
 const { appWindow, ROOT } = require('./helpers');
 
 const FI = require('../../scripts/fileinfo.js');
-const { provenance } = require('../../lib/PdfImporter.js');
+const { provenance } = require('../../lib/pdf-import/pdf-importer.js');
 
 // the module's words, English, as Kelk.i18n.t would give them
 globalThis.Kelk = {

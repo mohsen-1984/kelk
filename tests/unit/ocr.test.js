@@ -1,5 +1,5 @@
 /**
- * OCR, line by line (lib/pdfimport/ocr.js, 3.4): the line finder on drawn pages (lines with their dots, a frame and a
+ * OCR, line by line (lib/pdf-import/ocr.js, 3.4): the line finder on drawn pages (lines with their dots, a frame and a
  * table rule taken out), the post-correction, the gray conversion and the model's decoding; then Tesseract's core and
  * Persian model under Node — they load, and a line is read through the calls the importer makes (an empty line reads
  * as nothing). Reading real text is checked on the lab's scans (tests/pdf-lab/scripts/ocr-check.js, in Chromium).
@@ -10,8 +10,8 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 
-require('../../lib/PdfImporter.js');
-const O = require('../../lib/pdfimport/ocr.js');
+require('../../lib/pdf-import/pdf-importer.js');
+const O = require('../../lib/pdf-import/ocr.js');
 const VENDOR = path.resolve(__dirname, '..', '..', 'vendor', 'tesseract');
 
 /** a white page w × h with black boxes [x0, y0, x1, y1] */

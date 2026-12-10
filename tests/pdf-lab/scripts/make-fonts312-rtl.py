@@ -1,5 +1,5 @@
 # Kelk 3.12.0's font cases in the B fonts (B Nazanin, B Nazanin Bold, B Mitra, B Titr Bold; (c) Borna Rayaneh, see
-# lib/pdf-base64-ttf-fonts/borna-rayaneh/NOTICE.txt) and DejaVu Sans, each page built glyph by glyph. Text of our own.
+# lib/pdf/fonts/borna-rayaneh/NOTICE.txt) and DejaVu Sans, each page built glyph by glyph. Text of our own.
 #   · word-bfonts--lead-brackets-fa: Word's regular B Nazanin map names the «(» glyph a space and the «)» glyph «م» (and a few
 #     more glyphs wrong), its bold face names brackets by the logical character (a sound map); a bold lead label «الف)»
 #     before regular text with brackets, a bold heading «ب) …» alone — one bracket of a pair
@@ -29,7 +29,7 @@
 # IMITATED: we cannot run Word, InDesign, OpenOffice, pdfFactory, Jaws or Distiller here. The wrong ToUnicode tables,
 # the codes and the names are written by this script after the kinds of error such files show, not by those programs.
 #   python3 scripts/make-fonts312-rtl.py   → pdf/producers/<the nine files>.pdf and their corpus files
-# The text of these files stays out of letterstats.js (MEASURED in tools/build-letterstats.js). Lab files carry no
+# The text of these files stays out of letterstats.js (MEASURED in tools/build/build-letterstats.js). Lab files carry no
 # personal metadata: Producer, Creator and Title only.
 import io, os, sys
 sys.dont_write_bytecode = True
@@ -40,7 +40,7 @@ from rtl_pdf import Font, LAB, REG, FORMS, visual
 from rtl_pdf2 import Doc2, Renum, brackets
 
 KELK = os.path.join(LAB, '..', '..')
-B = os.path.join(KELK, 'lib', 'pdf-base64-ttf-fonts', 'borna-rayaneh')
+B = os.path.join(KELK, 'lib', 'pdf', 'fonts', 'borna-rayaneh')
 NAZ, NAZB, MIT, TITR = (os.path.join(B, n) for n in ('BNAZANIN.TTF', 'BNAZNNBD.TTF', 'BMITRA.TTF', 'BTITRBD.TTF'))
 WORD = b'Microsoft\xae Word 2016'
 def out(name): return os.path.join(LAB, 'pdf', 'producers', name)

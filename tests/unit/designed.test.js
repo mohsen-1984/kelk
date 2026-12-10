@@ -11,11 +11,11 @@ const path = require('node:path');
 const { JSDOM } = require('jsdom');
 const { ROOT } = require('./helpers');
 
-const BidiCore = require(path.join(ROOT, 'lib', 'BidiCore.js'));
+const BidiCore = require(path.join(ROOT, 'lib', 'core', 'bidi-core.js'));
 
 function dom(html) {
   const d = new JSDOM('<div id="r">' + html + '</div>', { runScripts: 'outside-only' });
-  d.window.eval(fs.readFileSync(path.join(ROOT, 'lib', 'BidiCore.js'), 'utf8'));
+  d.window.eval(fs.readFileSync(path.join(ROOT, 'lib', 'core', 'bidi-core.js'), 'utf8'));
   return { w: d.window, root: d.window.document.getElementById('r') };
 }
 function design(html, o) {
@@ -89,13 +89,13 @@ test('planner: an English line in a Persian cell is LTR, a Persian line in an En
   assert.equal(plan.dir.get(ps[3]), 'rtl');
 });
 
-test('the cover prompt and lib/DESIGNED.md say the same: the prompt word for word in its section «The prompt»', function () {
+test('the cover prompt and lib/docs/DESIGNED.md say the same: the prompt word for word in its section «The prompt»', function () {
   const sandbox = {};
   new Function('window', fs.readFileSync(path.join(ROOT, 'scripts', 'coverprompt.js'), 'utf8'))(sandbox);
   const text = sandbox.KelkCoverPrompt.text;
-  const doc = fs.readFileSync(path.join(ROOT, 'lib', 'DESIGNED.md'), 'utf8');
+  const doc = fs.readFileSync(path.join(ROOT, 'lib', 'docs', 'DESIGNED.md'), 'utf8');
   const m = /## The prompt[\s\S]*?```text\n([\s\S]*?)\n```/.exec(doc);
-  assert.ok(m, 'lib/DESIGNED.md has a «The prompt» section with a text block');
+  assert.ok(m, 'lib/docs/DESIGNED.md has a «The prompt» section with a text block');
   assert.equal(m[1], text);
 });
 

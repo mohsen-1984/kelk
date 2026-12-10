@@ -18,7 +18,7 @@ import rtl_pdf
 rtl_pdf.CODES |= set(range(0x20, 0x7F)) | set(range(0x6F0, 0x6FA))
 from rtl_pdf import Font, LAB
 from rtl_pdf2 import Doc2
-B = os.path.join(LAB, '..', '..', 'lib', 'pdf-base64-ttf-fonts', 'borna-rayaneh')
+B = os.path.join(LAB, '..', '..', 'lib', 'pdf', 'fonts', 'borna-rayaneh')
 NAZ, NAZB = (os.path.join(B, n) for n in ('BNAZANIN.TTF', 'BNAZNNBD.TTF'))
 H = 841.89
 def out(n): return os.path.join(LAB, 'pdf', 'producers', n)

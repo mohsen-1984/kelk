@@ -35,7 +35,7 @@
 // CCITT, which we cannot write here; pdf.js decodes every one of them, so the page's pixels are what OCR reads.
 // The text is ours, written for these files (2026-11-21 and 2026-11-22), so it is in no corpus the language model counted
 // (tools/lm/lm.json: Kelk's text up to 2026-11-21 and the Leipzig corpora); it also stays out of letterstats.js
-// (MEASURED in tools/build-letterstats.js). Lab files carry no personal metadata: Producer, Creator and Title only.
+// (MEASURED in tools/build/build-letterstats.js). Lab files carry no personal metadata: Producer, Creator and Title only.
 //   node scripts/make-scans.js   → pdf/rtl/scan-*.pdf and corpus/scan-*-fa.md
 'use strict';
 const fs = require('fs'), path = require('path'), zlib = require('zlib'), os = require('os');

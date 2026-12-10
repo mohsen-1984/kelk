@@ -1,4 +1,0 @@
-{
-  "_about": "Serious/critical axe findings tools/check-a11y.js accepts for now (format: see the header of that file). Every entry says why it is accepted; remove it once fixed. Empty: wide display formulas, allow-listed before (scrollable-region-focusable), get a tab stop while they overflow (scripts/preview.js scrollers). Not here because axe cannot detect them, but known (TODO.md): the Tab trap in the editor (WCAG 2.1.2, scripts/editor.js) and the stats aria-live chatter (index.html).",
-  "allow": []
-}

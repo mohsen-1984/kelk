@@ -1,6 +1,6 @@
 'use strict';
 /**
- * lib/FontEmbed.js: the fonts embedded in a .docx (obfuscated, ECMA-376 §17.8.1) and a .pptx (Embedded OpenType
+ * lib/core/font-embed.js: the fonts embedded in a .docx (obfuscated, ECMA-376 §17.8.1) and a .pptx (Embedded OpenType
  * in application/x-fontdata parts, [MS-OI29500] §2.1.1134). tests/docx-validate.js also checks an embedded .docx
  * against the schemas and opens it in LibreOffice.
  */
@@ -8,12 +8,12 @@ const test = require('node:test');
 const assert = require('node:assert/strict');
 const path = require('node:path');
 const JSZip = require('jszip');
-const FE = require('../../lib/FontEmbed.js');
+const FE = require('../../lib/core/font-embed.js');
 
 // a real TrueType file: Vazirmatn's regular and bold, from its PDF font file
 global.window = global;
 global.PdfFonts = global.PdfFonts || {};
-require(path.join(__dirname, '../../lib/pdf-base64-ttf-fonts/pdf-font-vazirmatn.js'));
+require(path.join(__dirname, '../../lib/pdf/fonts/pdf-font-vazirmatn.js'));
 const fam = Object.values(global.PdfFonts).find((x) => x.family === 'Vazirmatn');
 const REG = new Uint8Array(Buffer.from(fam.styles.normal.data, 'base64'));
 const BOLD = new Uint8Array(Buffer.from(fam.styles.bold.data, 'base64'));

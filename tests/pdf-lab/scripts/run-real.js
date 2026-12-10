@@ -18,7 +18,7 @@ const { lcs, norm } = require('./realwords.js');   // pdftotext's words, Arabic 
   const res = {};
   for (const [v, root] of Object.entries(VERSIONS)) {
     const page = await browser.newPage();
-    await page.goto(fileUrl(root + '/tools/pdf-lab.html'));
+    await page.goto(fileUrl(require('./env.js').labPage(root)));
     fs.mkdirSync(path.join(LAB, 'out', 'real', v), { recursive: true });
     for (const f of files) {
       const b64 = fs.readFileSync(path.join(dir, f)).toString('base64');

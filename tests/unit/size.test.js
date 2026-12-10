@@ -1,5 +1,5 @@
 /**
- * tools/check-size.js: which files count as startup bytes, and the exit code against the budget.
+ * tools/check/check-size.js: which files count as startup bytes, and the exit code against the budget.
  */
 'use strict';
 
@@ -10,9 +10,9 @@ const os = require('node:os');
 const path = require('node:path');
 const { spawnSync } = require('node:child_process');
 const { ROOT } = require('./helpers');
-const { startupFiles, cssImports, measure } = require('../../tools/check-size.js');
+const { startupFiles, cssImports, measure } = require('../../tools/check/check-size.js');
 
-const TOOL = path.join(ROOT, 'tools', 'check-size.js');
+const TOOL = path.join(ROOT, 'tools', 'check', 'check-size.js');
 
 test('startupFiles: script src and stylesheet links, in order; comments, inline scripts and other links skipped', function () {
   const html = [

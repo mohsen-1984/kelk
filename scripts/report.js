@@ -43,7 +43,7 @@
  *     Copy report puts on the clipboard (no copy: no Copy report) } — the functions run again on a language change.
  *     It follows the document, collapses after config.reportOpenMs and closes like an import's report; safe mode is
  *     not shown. report.isCustom(): it is open.
- * Every code has its key here, written in full (tools/check-i18n.js: DYNAMIC prefixes pdf_ and rep_).
+ * Every code has its key here, written in full (tools/check/check-i18n.js: DYNAMIC prefixes pdf_ and rep_).
  */
 (function (K) {
     'use strict';

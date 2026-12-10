@@ -21,7 +21,7 @@
 </head>
 <body>
 <h1>Kelk — slides tests</h1>
-<p class="sub">Every case of <code>tests/slides-corpus.js</code> and the three slides samples (<code>docs/slides-sample.*.md</code>) through
+<p class="sub">Every case of <code>tests/slides-corpus.js</code> and the three slides samples (<code>docs/samples/slides-sample.*.md</code>) through
   <code>PptxBuilder</code>: the layout each slide takes, speaker notes, warnings, direction; the preview drawn and checked for text
   that overflows its box; the .pptx written and read back with JSZip — slides, title placeholders, native charts, notes slides,
   hidden slides, right-to-left paragraphs and the text the case names. Each row: the checks that failed, or ✓, and the .pptx.</p>
@@ -38,16 +38,16 @@
 <script src="../vendor/jszip.min_3.10.2.js"></script>
 <script src="../vendor/pptxgen.min_4.0.1.js"></script>
 <script src="../vendor/lucide.min_1.48.0.js"></script>
-<script src="../lib/ImageCore.js"></script>
-<script src="../lib/MathCore.js"></script>
-<script src="../lib/BidiCore.js"></script>
-<script src="../lib/BuilderBase.js"></script>
-<script src="../lib/SmartArtParts.js"></script>
-<script src="../lib/SmartArtLayouts.js"></script>
-<script src="../lib/SmartArt.js"></script>
-<script src="../lib/PptxBuilder.js"></script>
+<script src="../lib/core/image-core.js"></script>
+<script src="../lib/core/math-core.js"></script>
+<script src="../lib/core/bidi-core.js"></script>
+<script src="../lib/core/builder-base.js"></script>
+<script src="../lib/pptx/smart-art-parts.js"></script>
+<script src="../lib/pptx/smart-art-layouts.js"></script>
+<script src="../lib/pptx/smart-art.js"></script>
+<script src="../lib/pptx/pptx-builder.js"></script>
 <script src="slides-corpus.js"></script>
-<script src="../docs/slides-samples.js"></script>
+<script src="../docs/samples/slides-samples.js"></script>
 <script>
 'use strict';
 MathCore.configure({ mathjax: '../vendor/mathjax_4.1.3/' });
@@ -89,7 +89,7 @@ async function packageProblems(zip, files) {
         if (/<p:cSld name="DEFAULT"/.test(await zip.file(f).async('string'))) out.push('the DEFAULT layout is still there');
     }
     // PptxGenJS's order, sldIdLst before notesMasterIdLst: the schema's order made PowerPoint Professional Plus 2024
-    // offer a repair or refuse the deck (3.9.0 → 3.9.1, lib/SLIDES.md §9)
+    // offer a repair or refuse the deck (3.9.0 → 3.9.1, lib/docs/SLIDES.md §9)
     const pres = await zip.file('ppt/presentation.xml').async('string');
     const si = pres.indexOf('<p:sldIdLst'), ni = pres.indexOf('<p:notesMasterIdLst');
     if (si >= 0 && ni >= 0 && ni < si) out.push('presentation.xml: notesMasterIdLst before sldIdLst (PowerPoint 2024 cannot read it)');

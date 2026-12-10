@@ -2,7 +2,7 @@
  * Kelk.slides — the preview's views (Document | Slides | Excel) and the way to the deck.
  * At startup: the view toggle (ui.view), the switch with its checks (the slide check, the Excel tables check), the
  * export buttons of the view, and the prompt (Settings → Slides). The deck itself — the slides preview, the .pptx,
- * the full-screen show, the settings a deck sets itself — is scripts/deck.js with lib/PptxBuilder.js, loaded on its
+ * the full-screen show, the settings a deck sets itself — is scripts/deck.js with lib/pptx/pptx-builder.js, loaded on its
  * first use (Kelk.config.libs.slides: the switch to Slides, a PowerPoint export, Settings → Slides opened; 2.8).
  */
 (function (K) {

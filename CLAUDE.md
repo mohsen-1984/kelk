@@ -14,10 +14,10 @@ Read only what the task needs, in this order:
    and the decisions already taken. Its decisions are final: start without asking again.
 3. **[`CHANGELOG.md`](CHANGELOG.md)**: `[Unreleased]` and the newest release — what changed last.
 4. For the task at hand only:
-   - PDF import: the matching section of [`lib/PDFIMPORT.md`](lib/PDFIMPORT.md) (about 2,000 lines — find the
+   - PDF import: the matching section of [`lib/docs/PDFIMPORT.md`](lib/docs/PDFIMPORT.md) (about 2,000 lines — find the
      section by searching for the rule's or the function's name; never read it whole) and
      [`tests/pdf-lab/README.md`](tests/pdf-lab/README.md) (how a lab file and its expected Markdown are made);
-   - the library: [`lib/README.md`](lib/README.md); slides: [`lib/SLIDES.md`](lib/SLIDES.md);
+   - the library: [`lib/README.md`](lib/README.md); slides: [`lib/docs/SLIDES.md`](lib/docs/SLIDES.md);
    - a release: [`docs/RELEASING.md`](docs/RELEASING.md).
 
 ## The agreements
@@ -60,7 +60,7 @@ Read only what the task needs, in this order:
      theirs, the references listed in that commit's message).
 9. **No AI-specific documents in the README or `TODO.md`**: this file is the place for working instructions;
    the README and `TODO.md` do not mention it.
-10. **The startup size budget** (`tools/size-budget.json`, CI's *size* check): never move or squeeze code just to fit
+10. **The startup size budget** (`tools/check/size-budget.json`, CI's *size* check): never move or squeeze code just to fit
     it. Code goes where it belongs (loaded on demand when that is its right place); when a change needs room, ask
     the owner for an increase and note the reason in the file's `_about` (the owner's rule, 2026-11-09).
 11. **One release per session** (the owner's rule, 2026-11-17). A session works on one release. Its first round

@@ -26,7 +26,7 @@
 # package-lock.json pins (playwright, pdf-lib, …); the lab scripts find them by Node's own lookup (env.js req():
 # tests/pdf-lab/scripts → up to the root node_modules). The base steps run head's lab scripts with KELK
 # pointing at the base checkout — only the base importer's files come from there, loaded into the browser by its
-# tools/pdf-lab.html — so they use head's node_modules too, and an old base commit needs no package.json.
+# tools/labs/pdf-lab.html — so they use head's node_modules too, and an old base commit needs no package.json.
 # Actions are pinned to commit SHAs (the tag in the comment); npm's download cache is keyed on
 # package-lock.json, Playwright's Chromium on the playwright version in the lockfile; the apt packages are
 # installed each run. Lint and the version check are another workflow (tooling.yml): they run on every change,
@@ -35,9 +35,9 @@ name: pdf-lab
 
 on:
   push:
-    paths: ['lib/PdfImporter.js', 'lib/pdfimport/**', 'lib/MarkdownImporter.js', 'vendor/pdfjs/**', 'tests/pdf-lab/**', 'tools/pdf-lab.html', 'package.json', 'package-lock.json', '.github/workflows/pdf-lab.yml']
+    paths: ['lib/pdf-import/**', 'lib/core/markdown-importer.js', 'vendor/pdfjs/**', 'tests/pdf-lab/**', 'tools/labs/pdf-lab.html', 'package.json', 'package-lock.json', '.github/workflows/pdf-lab.yml']
   pull_request:
-    paths: ['lib/PdfImporter.js', 'lib/pdfimport/**', 'lib/MarkdownImporter.js', 'vendor/pdfjs/**', 'tests/pdf-lab/**', 'tools/pdf-lab.html', 'package.json', 'package-lock.json', '.github/workflows/pdf-lab.yml']
+    paths: ['lib/pdf-import/**', 'lib/core/markdown-importer.js', 'vendor/pdfjs/**', 'tests/pdf-lab/**', 'tools/labs/pdf-lab.html', 'package.json', 'package-lock.json', '.github/workflows/pdf-lab.yml']
   workflow_dispatch:
     inputs:
       baseline:

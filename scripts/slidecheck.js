@@ -6,7 +6,7 @@
  *       (SLIDE_KEYS) or a layout, chart, diagram or slide comment, at least LIMIT.deckSlides short ## slides, check() ok
  *
  * Does the text broadly follow the slide convention of the PowerPoint prompt (scripts/slides.js prompt,
- * lib/SLIDES.md §1): a ## heading starts each slide, the content under it is short? Lenient on purpose — only a
+ * lib/docs/SLIDES.md §1): a ## heading starts each slide, the content under it is short? Lenient on purpose — only a
  * text that is plainly a document fails: no ## heading at all, one slide holding a long text, most slides far
  * longer than a slide holds, or a long text before the first slide. A failing finding has `fail: true`; the others
  * are notes. Words are counted outside fenced code, front matter, HTML comments, link targets and table rules.
@@ -24,7 +24,7 @@
  *   KelkSlideCheck.beforeExport(anyway)  (in the page) before a PPTX export: true when the text fits; else the same
  *       report, with «Export anyway» (anyway), and false.
  *   KelkSlideCheck.STRINGS               its words (sc_*), fa / en / ar: added to Kelk.i18n's tables when it loads,
- *       so the page's startup carries none of them (tools/check-i18n.js reads them from here).
+ *       so the page's startup carries none of them (tools/check/check-i18n.js reads them from here).
  */
 (function (root) {
     'use strict';
@@ -36,7 +36,7 @@
         introWords: 300,     // words before the first ## (after the first #'s subtitle lines): a document's opening
         deckSlides: 3        // a deck coming in switches to Slides with at least this many short ## slides (3.9.0)
     };
-    /** The front matter's keys that only slides read (lib/SLIDES.md §5): title, author, date, dir and footer are not. */
+    /** The front matter's keys that only slides read (lib/docs/SLIDES.md §5): title, author, date, dir and footer are not. */
     const SLIDE_KEYS = ['theme', 'tagline', 'presenter', 'classification', 'aspect', 'decoration', 'bullet', 'contact'];
 
     function words(s) {

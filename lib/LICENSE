@@ -21,5 +21,5 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
 This license covers the Kelk library (lib/). The fonts in
-lib/pdf-base64-ttf-fonts/ keep their own licenses — the license file of each
+lib/pdf/fonts/ keep their own licenses — the license file of each
 font is next to it; the whole list is in THIRD-PARTY-NOTICES.md of the project.

@@ -12,8 +12,8 @@ const { JSDOM } = require('jsdom');
 
 const ROOT = path.resolve(__dirname, '..', '..');
 const LIB = path.join(ROOT, 'lib');
-const BuilderBase = require('../../lib/BuilderBase.js');
-const BidiCore = require('../../lib/BidiCore.js');
+const BuilderBase = require('../../lib/core/builder-base.js');
+const BidiCore = require('../../lib/core/bidi-core.js');
 
 // ── B6: one NAMED_COLORS ────────────────────────────────────────────────────
 
@@ -77,13 +77,13 @@ test('B6: BidiCore.cssColorHex reads the same table (no copy of its own)', funct
   });
 });
 
-test('B6: no file in lib/ but BuilderBase.js carries a named-color table', function () {
+test('B6: no file in lib/ but builder-base.js carries a named-color table', function () {
   // a color table is recognised by its entries: a name of the table followed by a hex value
   const entry = /\b(darkgreen|cornflowerblue|silver|maroon)\s*:\s*'#?[0-9a-f]{6}'/i;
   const withTable = fs.readdirSync(LIB).filter(function (f) {
     return /\.js$/.test(f) && entry.test(fs.readFileSync(path.join(LIB, f), 'utf8'));
   });
-  assert.deepEqual(withTable, ['BuilderBase.js']);
+  assert.deepEqual(withTable, ['builder-base.js']);
 });
 
 // ── B7: delayed revoke ──────────────────────────────────────────────────────
@@ -160,7 +160,7 @@ test('B8: MarkdownImporter keeps data: images, drops data: links and javascript:
   const dom = new JSDOM('<!doctype html><html><body></body></html>', { runScripts: 'outside-only' });
   const w = dom.window;
   w.eval(fs.readFileSync(path.join(ROOT, 'vendor/purify.min_3.4.16.js'), 'utf8'));
-  w.eval(fs.readFileSync(path.join(LIB, 'MarkdownImporter.js'), 'utf8'));
+  w.eval(fs.readFileSync(path.join(LIB, 'markdown-importer.js'), 'utf8'));
   const png = 'data:image/png;base64,iVBORw0KGgo=';
   const doc = new w.DOMParser().parseFromString('<p><img src="' + png + '" alt="i"><a href="' + png + '">d</a>'
     + '<a href="javascript:alert(1)">j</a><a href="https://example.org/">h</a><a href="#n">n</a></p>', 'text/html');
@@ -168,5 +168,5 @@ test('B8: MarkdownImporter keeps data: images, drops data: links and javascript:
   assert.equal(doc.querySelector('img').getAttribute('src'), png);
   const hrefs = Array.from(doc.querySelectorAll('a')).map(function (a) { return a.getAttribute('href'); });
   assert.deepEqual(hrefs, [null, null, 'https://example.org/', '#n']);
-  assert.doesNotMatch(fs.readFileSync(path.join(LIB, 'MarkdownImporter.js'), 'utf8'), /ALLOWED_URI_REGEXP:[^\n]*data:/);
+  assert.doesNotMatch(fs.readFileSync(path.join(LIB, 'markdown-importer.js'), 'utf8'), /ALLOWED_URI_REGEXP:[^\n]*data:/);
 });

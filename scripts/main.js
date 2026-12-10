@@ -31,7 +31,7 @@
         }
     }
 
-    /** The sample sets: a view's own sample — [its script, its global] (tools/build-samples.js). */
+    /** The sample sets: a view's own sample — [its script, its global] (tools/build/build-samples.js). */
     const SAMPLES = {
         about: [K.config.sample, 'KelkSamples'],             // the document view: about + guide + samples
         slides: [K.config.slidesSample, 'KelkSlideSamples'],
@@ -256,7 +256,7 @@
             navigator.clipboard.writeText(text).then(function () { K.ui.toast(K.i18n.t('copied')); },
                 function (e) { K.ui.toast(K.i18n.t('failed', e && e.message || ''), 'error'); });
         });
-        // the two prompts (Settings → App → Markdown: lib/DESIGNED.md, 3.8.0; Settings → Slides: lib/SLIDES.md), each
+        // the two prompts (Settings → App → Markdown: lib/docs/DESIGNED.md, 3.8.0; Settings → Slides: lib/docs/SLIDES.md), each
         // loaded on first use: copied, or saved as a .md file (3.9.0; a Blob link, so from file:// too)
         [['cover', 'coverprompt', 'kelk-cover-prompt.md'], ['slides', 'slidesprompt', 'kelk-powerpoint-prompt.md']].forEach(function (p) {
             on('#btn-' + p[0] + '-prompt', 'click', function () {

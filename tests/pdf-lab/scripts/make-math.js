@@ -1,7 +1,7 @@
 // Kelk's own PDFs of documents with formulas (round 27): corpus/math.md (English) and corpus/fa-math.md (Persian),
 // each through PdfBuilder as the app does it (marked with MathCore's extension, formulas drawn as vectors). The
 // importer must give the formulas back as `$…$` / `$$…$$`, exactly — PdfBuilder writes each formula's TeX into the
-// file (lib/PDFIMPORT.md §3). The corpus files are their own expected Markdown.
+// file (lib/docs/PDFIMPORT.md §3). The corpus files are their own expected Markdown.
 //   node scripts/make-math.js      → pdf/en/kelk--math.pdf, pdf/rtl/kelk--fa-math.pdf
 const { pdfPath, KELK, fileUrl } = require('./env.js');
 const fs = require('fs'), path = require('path');

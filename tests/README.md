@@ -12,7 +12,7 @@ Kelk test suites and corpora.  Open the `.html` pages from `file://` (or a local
 | **math-cases.js** | LaTeX formula test vectors — `window.MATH_CASES = [...]`: each entry is `[group, name, tex, display]`. Used by `math-file.html` and `math-modes.html`. |
 | **math-file.html** | Renders every `math-cases.js` formula through MathCore → marked → PdfBuilder/HtmlBuilder and shows the result. |
 | **pdf-lab/** | The PDF import lab: a corpus, the PDFs 49 producer variants made of it, the scorer and inspection tools (Node + Playwright). See [`pdf-lab/README.md`](pdf-lab/README.md). |
-| **slides-suite.html** | Test runner for **PptxBuilder** (.pptx slides): every case of `slides-corpus.js` and the three slides samples (`docs/slides-samples.js`) — the layout each slide takes, notes, warnings, direction; the preview drawn and checked for overflowing text; the .pptx read back with JSZip (slides, title placeholders, native charts, notes slides, hidden slides, right-to-left paragraphs, the named text). `?run` runs it on load. |
+| **slides-suite.html** | Test runner for **PptxBuilder** (.pptx slides): every case of `slides-corpus.js` and the three slides samples (`docs/samples/slides-samples.js`) — the layout each slide takes, notes, warnings, direction; the preview drawn and checked for overflowing text; the .pptx read back with JSZip (slides, title placeholders, native charts, notes slides, hidden slides, right-to-left paragraphs, the named text). `?run` runs it on load. |
 | **slides-corpus.js** | Slides test corpus — `var SLIDES_CORPUS = [...]`: Markdown decks with their expectations (layouts, notes, warnings, charts, hidden slides, text). |
 | **run-slides-suite.js** | Runs `slides-suite.html` headless (Node + Playwright): `node tests/run-slides-suite.js` prints every case and exits 1 on a failure. |
 | **math-modes.html** | Side-by-side comparison of MathCore rendering in inline vs display mode for every formula case. |
@@ -37,4 +37,4 @@ math-modes.html    ─── loads ──→ math-cases.js
 ## Automation
 
 - `pdf-lab/scripts/roundtrip.js` — runs `builder-suite.html` headlessly in Playwright and reports the round-trip scores.
-- `pdf-lab/scripts/run-import.js` — runs PdfImporter on every `pdf-lab/pdf/*.pdf` via Playwright and scores against `pdf-lab/corpus/*.md`. The PDF lab — corpus, producers, scores, inspection tools — is described in [`pdf-lab/README.md`](pdf-lab/README.md); the importer itself in [`../lib/PDFIMPORT.md`](../lib/PDFIMPORT.md).
+- `pdf-lab/scripts/run-import.js` — runs PdfImporter on every `pdf-lab/pdf/*.pdf` via Playwright and scores against `pdf-lab/corpus/*.md`. The PDF lab — corpus, producers, scores, inspection tools — is described in [`pdf-lab/README.md`](pdf-lab/README.md); the importer itself in [`../lib/docs/PDFIMPORT.md`](../lib/docs/PDFIMPORT.md).

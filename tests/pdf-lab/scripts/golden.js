@@ -1,5 +1,5 @@
 // The golden files (README, «Golden files»): golden/<name>.md is what a person typed from the pages of the lab PDF
-// <name>.pdf — never the importer's output. Each PDF is imported as run-import.js does (tools/pdf-lab.html in
+// <name>.pdf — never the importer's output. Each PDF is imported as run-import.js does (tools/labs/pdf-lab.html in
 // Chromium), scored with score.js against its golden, and its structure compared (structdiff.js: heading tree,
 // table shapes, list nesting).
 //   node scripts/golden.js [filter] [--dir DIR]     DIR: another folder of goldens (default golden/); filter: a regexp on the name
@@ -86,7 +86,7 @@ async function main() {
     const page = await browser.newPage();
     const errors = [];
     page.on('pageerror', (e) => errors.push(String(e)));
-    await page.goto(fileUrl(path.join(KELK, 'tools', 'pdf-lab.html')));
+    await page.goto(fileUrl(require('./env.js').labPage(KELK)));
     for (const name of names) {
       const into = held.has(name) ? heldRows : rows;
       if (!where[name]) { into.push({ name, error: 'no PDF ' + name + '.pdf in the lab (pdf/)' }); continue; }

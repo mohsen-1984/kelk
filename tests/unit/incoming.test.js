@@ -63,7 +63,7 @@ test('texts that only look a little escaped or fenced stay exactly as they are',
   ['deck-fa', 'deck-en', 'doc-en'].forEach((n) => assert.deepEqual(repair(source(n)).fixes, [], n));
   ['fa', 'en', 'ar'].forEach(function (l) {
     ['slides-sample', 'about-kelk-and-samples', 'excel-sample'].forEach(function (s) {
-      const t = fs.readFileSync(path.join(__dirname, '..', '..', 'docs', s + '.' + l + '.md'), 'utf8');
+      const t = fs.readFileSync(path.join(__dirname, '..', '..', 'docs', 'samples', s + '.' + l + '.md'), 'utf8');
       assert.deepEqual(repair(t).fixes, [], s + '.' + l);
     });
   });
@@ -91,7 +91,7 @@ test('a deck with strong signs switches to Slides; a document or a weak deck doe
   ['deck-fa', 'deck-en'].forEach((n) => assert.equal(deckLike(source(n)), true, n));
   assert.equal(deckLike(source('doc-en')), false);
   ['fa', 'en', 'ar'].forEach(function (l) {
-    const t = (s) => fs.readFileSync(path.join(__dirname, '..', '..', 'docs', s + '.' + l + '.md'), 'utf8');
+    const t = (s) => fs.readFileSync(path.join(__dirname, '..', '..', 'docs', 'samples', s + '.' + l + '.md'), 'utf8');
     assert.equal(deckLike(t('slides-sample')), true, 'slides sample ' + l);
     assert.equal(deckLike(t('about-kelk-and-samples')), false, 'about ' + l);
   });

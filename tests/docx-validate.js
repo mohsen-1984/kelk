@@ -380,13 +380,13 @@ async function main() {
     u.stripped.forEach((n, k) => stripped.set(k, (stripped.get(k) || 0) + n));
     cases.push({ name, file, parts: u.parts });
   }
-  // the fonts embedded after the builder (Settings → Fonts → Embed fonts: lib/FontEmbed.js), in the first case:
+  // the fonts embedded after the builder (Settings → Fonts → Embed fonts: lib/core/font-embed.js), in the first case:
   // Vazirmatn regular and bold, and a font only described (its charset); LibreOffice (step 3) opens it too
   if (cases.length) {
-    const FE = require('../lib/FontEmbed.js');
+    const FE = require('../lib/core/font-embed.js');
     global.window = global;
     global.PdfFonts = global.PdfFonts || {};
-    require('../lib/pdf-base64-ttf-fonts/pdf-font-vazirmatn.js');
+    require('../lib/pdf/fonts/pdf-font-vazirmatn.js');
     const v = Object.values(global.PdfFonts).find((x) => x.family === 'Vazirmatn');
     const ttf = (st) => new Uint8Array(Buffer.from(v.styles[st].data, 'base64'));
     const buf = Buffer.from(await FE.docx(fs.readFileSync(cases[0].file),

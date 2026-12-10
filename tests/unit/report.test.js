@@ -16,7 +16,7 @@ async function appWindow(state) {
   ocrUi(r.window);
   return r;
 }
-const SAMPLE = require('../../tools/report-sample.js');
+const SAMPLE = require('../../tools/check/report-sample.js');
 
 const LIB = path.resolve(__dirname, '..', '..', 'lib');
 /** the sample's pages as the panel takes them: a page that failed has the mode 'failed' */
@@ -50,15 +50,15 @@ function libNoteCodes() {
       const arg = m[1].trim();
       const lit = /^'(\w+)'$/.exec(arg);
       if (lit) codes.add(lit[1]);
-      else if (!(rel === 'PdfImporter.js' && /^code$/.test(arg) && /_note\(code, text, pages\)\s*\{/.test(src.slice(m.index, m.index + 40))))
+      else if (!(rel === 'pdf-importer.js' && /^code$/.test(arg) && /_note\(code, text, pages\)\s*\{/.test(src.slice(m.index, m.index + 40))))
         computed.push(rel + ': _note(' + arg);
     }
   });
-  const known = { 'PdfImporter.js: _note(code': 'quality', 'pdfimport/ladder.js: _note(NOTE[0]': 'ladder', 'pdfimport/trust.js: _note(code': 'fontNote' };
+  const known = { 'pdf-importer.js: _note(code': 'quality', 'pdf-import/ladder.js: _note(NOTE[0]': 'ladder', 'pdf-import/trust.js: _note(code': 'fontNote' };
   computed.forEach(function (c) {
     assert.ok(Object.prototype.hasOwnProperty.call(known, c), 'a computed note code the test does not know: ' + c);
   });
-  const imp = fs.readFileSync(path.join(LIB, 'PdfImporter.js'), 'utf8');
+  const imp = fs.readFileSync(path.join(LIB, 'pdf-importer.js'), 'utf8');
   const q = /_qualityNotes\(\)\s*\{[\s\S]*?const TEXT = \{([\s\S]*?)\};/.exec(imp);
   assert.ok(q, 'PdfImporter#_qualityNotes: its TEXT table');
   for (const m of q[1].matchAll(/^\s*(\w+):/gm)) codes.add(m[1]);

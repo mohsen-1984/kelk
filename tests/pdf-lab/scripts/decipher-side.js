@@ -2,7 +2,7 @@
 // The side-by-side check of Kelk 3.5's decipherment against fontprints (a lab check, not a gate): every lab file whose
 // fonts of Arabic script fontprints read is imported with options.decipherKnown — those fonts deciphered too, as if no
 // face knew them, nothing taken — and the reading is compared with the fontprints' glyph by glyph: letters, digits and
-// marks apart, per font face. The faces the feature model was counted on (tools/build-featmodel.js) are reported apart
+// marks apart, per font face. The faces the feature model was counted on (tools/build/build-featmodel.js) are reported apart
 // («calibration face»: in-sample), and so is B Mitra Bold («same family as a calibration font»), never among the unknown.
 //   node scripts/decipher-side.js [filter]      (KELK=<a checkout> to run another importer)
 'use strict';
@@ -22,7 +22,7 @@ function kind(family, face) {
 (async () => {
   const filter = new RegExp(process.argv[2] || '.');
   const browser = await chromium.launch(), page = await browser.newPage();
-  await page.goto(env.fileUrl(env.KELK + '/tools/pdf-lab.html'));
+  await page.goto(env.fileUrl(require('./env.js').labPage(env.KELK)));
   const rows = {};
   let files = 0;
   for (const x of env.labPdfs().filter((y) => filter.test(y.name))) {

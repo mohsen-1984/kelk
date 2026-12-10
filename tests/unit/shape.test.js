@@ -1,6 +1,6 @@
 /**
- * Glyph shapes (lib/pdfimport/shape.js): a glyph known by how it looks, against the shapes of the fonts Kelk ships
- * (lib/pdfimport/shapes.js). Pure: the fonts are read from the repository's font zip.
+ * Glyph shapes (lib/pdf-import/shape.js): a glyph known by how it looks, against the shapes of the fonts Kelk ships
+ * (lib/pdf-import/shapes.js). Pure: the fonts are read from the repository's font zip.
  */
 'use strict';
 
@@ -10,11 +10,11 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.join(__dirname, '..', '..');
-const PdfImporter = require(path.join(root, 'lib', 'PdfImporter.js'));
-require(path.join(root, 'lib', 'pdfimport', 'fontprint.js'));
-require(path.join(root, 'lib', 'pdfimport', 'shape.js'));
+const PdfImporter = require(path.join(root, 'lib', 'pdf-import', 'pdf-importer.js'));
+require(path.join(root, 'lib', 'pdf-import', 'fontprint.js'));
+require(path.join(root, 'lib', 'pdf-import', 'shape.js'));
 const S = PdfImporter._shape;
-const faces = S.expand(require(path.join(root, 'lib', 'pdfimport', 'shapes.js')));
+const faces = S.expand(require(path.join(root, 'lib', 'pdf-import', 'shapes.js')));
 const JSZip = require(path.join(root, 'vendor', fs.readdirSync(path.join(root, 'vendor')).find((f) => /^jszip\.min_.*\.js$/.test(f))));
 
 async function font(name) {

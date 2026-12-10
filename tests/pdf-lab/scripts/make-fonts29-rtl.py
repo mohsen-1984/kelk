@@ -1,5 +1,5 @@
 # Kelk 2.9's font cases in the B fonts (B Nazanin, B Nazanin Bold, B Nazanin Outline, B Mitra, B Mitra Bold, B Titr Bold;
-# (c) Borna Rayaneh, see lib/pdf-base64-ttf-fonts/borna-rayaneh/NOTICE.txt), as Word and a print driver write them. Each
+# (c) Borna Rayaneh, see lib/pdf/fonts/borna-rayaneh/NOTICE.txt), as Word and a print driver write them. Each
 # file embeds subsets of the fonts, as any PDF made with them does. Text of our own.
 #   · word-bfonts--faces-fa: the six faces with a right ToUnicode — the control: nothing here may be reported garbled;
 #   · word-bfonts--tounicode-fa: B Mitra Bold with a ToUnicode wrong for about half its joining forms (a form named by a
@@ -23,7 +23,7 @@ from rtl_pdf import Font, LAB, FORMS, visual
 from rtl_pdf2 import Doc2, Renum, brackets, hidden_md
 
 KELK = os.path.join(LAB, '..', '..')
-B = os.path.join(KELK, 'lib', 'pdf-base64-ttf-fonts', 'borna-rayaneh')
+B = os.path.join(KELK, 'lib', 'pdf', 'fonts', 'borna-rayaneh')
 tmp = tempfile.mkdtemp()
 with zipfile.ZipFile(os.path.join(KELK, 'assets', 'fonts', 'download', 'persian-fonts-ttf.zip')) as z:
     OUTLINE = z.extract('borna-rayaneh/BNAZANNO.TTF', tmp)

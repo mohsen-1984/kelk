@@ -1,5 +1,5 @@
 /**
- * XlsxBuilder (lib/XlsxBuilder.js): Markdown tables → sheets (names, cells, numbers), the .xlsx after the polish step
+ * XlsxBuilder (lib/xlsx/xlsx-builder.js): Markdown tables → sheets (names, cells, numbers), the .xlsx after the polish step
  * (styles, right-to-left view, frozen header, filter, print setup, links), the CSV files and the preview.
  * The vendored marked, SheetJS and JSZip are used as they are.
  */
@@ -13,7 +13,7 @@ const V = (f) => path.join(__dirname, '..', '..', 'vendor', f);
 const marked = require(V('marked.umd.min_18.0.14.js'));
 const JSZip = require(V('jszip.min_3.10.2.js'));
 const XLSX = require(V('xlsx.full.min_0.20.3.js'));
-const XlsxBuilder = require('../../lib/XlsxBuilder.js');
+const XlsxBuilder = require('../../lib/xlsx/xlsx-builder.js');
 
 const MD = [
   '# Report', '',

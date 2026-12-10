@@ -1,8 +1,8 @@
 # Kelk 3.5's lab files: Persian in fonts Kelk does not know, for the decipherment of such fonts (TODO.md, 3.5) — text of
 # our own, written for these files (so in no text tools/lm/lm.json counted), each page built glyph by glyph. Every font
-# is a typeface Kelk neither ships, fingerprints (lib/pdfimport/fontprints.js) nor has shapes of (lib/pdfimport/
+# is a typeface Kelk neither ships, fingerprints (lib/pdf-import/fontprints.js) nor has shapes of (lib/pdf-import/
 # shapes.js holds DejaVu Sans's Latin glyphs only, none of its Arabic ones), nor calibrates the feature model on
-# (tools/build-featmodel.js): DejaVu Sans Book and FreeSerif (GNU FreeFont). No file names its letters: a print
+# (tools/build/build-featmodel.js): DejaVu Sans Book and FreeSerif (GNU FreeFont). No file names its letters: a print
 # driver's renumbered TrueType font (rtl_pdf2.py's Renum: one-byte codes from 33 in order of first use, no glyph names,
 # no /ToUnicode) or Distiller's CID-keyed CFF program (rtl_cff.py), unless the file says otherwise below:
 #   · driver-print--decipher-body-fa: two pages of body text, a title (DejaVu Sans);
@@ -30,7 +30,7 @@
 #   python3 scripts/make-decipher35.py   → pdf/producers/<the eleven files>.pdf and their corpus files
 #   TITRBOLD=<TitrBold.ttf> python3 scripts/make-decipher35.py   → the three TitrBold files too
 # Fonts: DejaVu Sans (DEJAVU=<folder>, else the Linux folders) and FreeSerif (FREEFONT=…). Their text stays out of
-# letterstats.js (MEASURED in tools/build-letterstats.js) and of calibrate-shapes.js, for good. Lab files carry no
+# letterstats.js (MEASURED in tools/build/build-letterstats.js) and of calibrate-shapes.js, for good. Lab files carry no
 # personal metadata: Producer, Creator and Title only.
 import io, os, sys
 sys.dont_write_bytecode = True
