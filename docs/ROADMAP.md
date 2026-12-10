@@ -5,17 +5,7 @@ when its session starts (`docs/RELEASING.md`, *Versions*). What is not placed ye
 the decisions taken are in [`decisions/`](decisions/). References such as «Left from 3.11.0» or «High» name sections
 of the backlog.
 
-## 3.13.0 — the structure release (in progress)
-
-Folders, the library's own version and the working process; no behaviour change. Milestone *3.13.0*.
-
-- `lib/` by format with kebab-case names, `tools/` by purpose, the samples by view, a README in every folder (#150).
-- The PDF fonts by publisher, the library's own version (`lib/package.json`), the release process and
-  `CONTRIBUTING.md` (#151).
-- This roadmap, the backlog and the decisions, out of the old `TODO.md`.
-- The release: Kelk 3.13.0, the library 4.0.0 (its paths changed: a breaking change for a library user only).
-
-## Next — PowerPoint
+## 3.14.0 — PowerPoint (next)
 
 Decks a person can edit by hand: PowerPoint's own SmartArt wherever the content allows, chosen from the content.
 
