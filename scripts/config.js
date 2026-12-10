@@ -153,16 +153,16 @@
 
         /** PDF fonts: loaded on the first PDF export only (large files). */
         pdfFonts: {
-            Vazirmatn: 'lib/pdf/fonts/pdf-font-vazirmatn.js',
-            Sahel: 'lib/pdf/fonts/pdf-font-sahel.js',
+            Vazirmatn: 'lib/pdf/fonts/rastikerdar/pdf-font-vazirmatn.js',
+            Sahel: 'lib/pdf/fonts/rastikerdar/pdf-font-sahel.js',
             // © Borna Rayaneh, no published license: kept apart with their NOTICE.txt (THIRD-PARTY-NOTICES.md)
             'B Nazanin': 'lib/pdf/fonts/borna-rayaneh/pdf-font-b-nazanin.js',
             'B Mitra': 'lib/pdf/fonts/borna-rayaneh/pdf-font-b-mitra.js',
             'B Titr': 'lib/pdf/fonts/borna-rayaneh/pdf-font-b-titr.js',
-            'DejaVu Sans': 'lib/pdf/fonts/pdf-font-dejavu-sans.js',
-            'DejaVu Sans Mono': 'lib/pdf/fonts/pdf-font-dejavu-sans-mono.js',
-            'Vazir Code Hack': 'lib/pdf/fonts/pdf-font-vazir-code-hack.js',
-            'Noto Emoji': 'lib/pdf/fonts/pdf-font-noto-emoji.js'
+            'DejaVu Sans': 'lib/pdf/fonts/dejavu/pdf-font-dejavu-sans.js',
+            'DejaVu Sans Mono': 'lib/pdf/fonts/dejavu/pdf-font-dejavu-sans-mono.js',
+            'Vazir Code Hack': 'lib/pdf/fonts/rastikerdar/pdf-font-vazir-code-hack.js',
+            'Noto Emoji': 'lib/pdf/fonts/noto-emoji/pdf-font-noto-emoji.js'
         },
 
         /** Web fonts as base64, embedded in the standalone HTML export (loaded on demand). */
@@ -174,9 +174,9 @@
             'Vazir Code Hack': 'assets/fonts/embed/vazir-code-hack.js'
         },
 
-        sample: 'docs/samples/about-kelk-and-samples.js',   // KelkSamples[lang] (tools/build/build-samples.js)
-        slidesSample: 'docs/samples/slides-samples.js',     // KelkSlideSamples[lang]: the slides sample (AI literacy)
-        excelSample: 'docs/samples/excel-samples.js',       // KelkExcelSamples[lang]: the Excel sample (sheets, numbers, links, a wide table)
+        sample: 'docs/samples/document/about-kelk-and-samples.js',   // KelkSamples[lang] (tools/build/build-samples.js)
+        slidesSample: 'docs/samples/slides/slides-samples.js',     // KelkSlideSamples[lang]: the slides sample (AI literacy)
+        excelSample: 'docs/samples/excel/excel-samples.js',       // KelkExcelSamples[lang]: the Excel sample (sheets, numbers, links, a wide table)
 
         /** Slides: the full Lucide icon set for :name: icons (loaded on the first icon). */
         slides: { icons: 'vendor/lucide.min_1.48.0.js' },
@@ -266,5 +266,5 @@
     };
 
     // the creator written into exported files comes from the one version above (lib/core/builder-base.js loads first)
-    if (typeof BuilderBase !== 'undefined') BuilderBase.version = K.config.version;
+    if (typeof BuilderBase !== 'undefined') BuilderBase.creator = 'Kelk ' + K.config.version;
 })(window.Kelk = window.Kelk || {});

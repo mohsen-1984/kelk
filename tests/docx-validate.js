@@ -386,7 +386,7 @@ async function main() {
     const FE = require('../lib/core/font-embed.js');
     global.window = global;
     global.PdfFonts = global.PdfFonts || {};
-    require('../lib/pdf/fonts/pdf-font-vazirmatn.js');
+    require('../lib/pdf/fonts/rastikerdar/pdf-font-vazirmatn.js');
     const v = Object.values(global.PdfFonts).find((x) => x.family === 'Vazirmatn');
     const ttf = (st) => new Uint8Array(Buffer.from(v.styles[st].data, 'base64'));
     const buf = Buffer.from(await FE.docx(fs.readFileSync(cases[0].file),

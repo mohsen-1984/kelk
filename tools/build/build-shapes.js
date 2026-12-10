@@ -4,7 +4,7 @@
  *   node tools/build/build-shapes.js        (`npm run check:fresh` runs it: the file must equal what its sources give)
  * Sources: the regular and bold faces of Vazirmatn and Sahel, the B fonts (B Nazanin, B Mitra, B Titr; their notice:
  * lib/pdf/fonts/borna-rayaneh/NOTICE.txt) — assets/fonts/download/persian-fonts-ttf.zip — and DejaVu Sans
- * for Latin (lib/pdf/fonts/pdf-font-dejavu-sans.js). Only shapes and characters are written, never a font.
+ * for Latin (lib/pdf/fonts/dejavu/pdf-font-dejavu-sans.js). Only shapes and characters are written, never a font.
  * The fonts the owner supplied that are not in the repository (the "2" series) are not among them: they enter as
  * fontprints only.
  */
@@ -39,7 +39,7 @@ function pdfFont(file, styles) {
     if (!zip.files[name]) { console.error('not in the font zip: ' + name); process.exit(1); }
     faces.push(S.face(await zip.files[name].async('uint8array')));
   }
-  pdfFont(path.join(root, 'lib', 'pdf', 'fonts', 'pdf-font-dejavu-sans.js'), ['normal', 'bold']).forEach((b) => faces.push(S.face(b)));
+  pdfFont(path.join(root, 'lib', 'pdf', 'fonts', 'dejavu', 'pdf-font-dejavu-sans.js'), ['normal', 'bold']).forEach((b) => faces.push(S.face(b)));
   // DejaVu Serif (3.3): the one serif Latin face, its Latin shapes only — its TTFs are a build input beside the DejaVu
   // licence (assets/fonts/dejavu/), not loaded by the app and left out of the app zip (tools/release/build-release.sh)
   // (the glyphs the cmap gives an ASCII character itself: NFKC would fold its math, fullwidth and small letters in too)

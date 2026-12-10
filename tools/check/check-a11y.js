@@ -48,7 +48,7 @@ const LANGS = ['fa', 'en', 'ar'];
 const THEMES = ['light', 'dark'];
 const TAGS = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'];
 const DIRS = { fa: 'rtl', en: 'ltr', ar: 'rtl' };
-// the first visit shows the sample document (docs/samples/about-kelk-and-samples.js): far more than this in each language
+// the first visit shows the sample document (docs/samples/document/about-kelk-and-samples.js): far more than this in each language
 const MIN_PREVIEW = { headings: 10, chars: 10000, formulas: 10 };
 const FAILING = { serious: true, critical: true };
 

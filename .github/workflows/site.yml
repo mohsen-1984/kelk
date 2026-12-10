@@ -5,7 +5,7 @@
 #              red check nobody can fix in the change is soon ignored. External URLs are checked by the weekly
 #              scheduled run, and by a manual run with "online" ticked.
 #   freshness  the generated files rebuilt from their sources (npm run check:fresh: assets/icons.js,
-#              docs/samples/about-kelk-and-samples.js, tests/pdf-lab/corpus.js), then git diff --exit-code on them.
+#              docs/samples/document/about-kelk-and-samples.js, tests/pdf-lab/corpus.js), then git diff --exit-code on them.
 #   a11y       axe-core on index.html in fa / en / ar, Playwright's Chromium (node tools/check/check-a11y.js).
 #   size       the startup budget (node tools/check/check-size.js against tools/check/size-budget.json).
 # ESLint is not repeated here: tooling.yml runs `npm run lint` on the same triggers (push, pull request, manual),

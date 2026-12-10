@@ -13,7 +13,7 @@ const FE = require('../../lib/core/font-embed.js');
 // a real TrueType file: Vazirmatn's regular and bold, from its PDF font file
 global.window = global;
 global.PdfFonts = global.PdfFonts || {};
-require(path.join(__dirname, '../../lib/pdf/fonts/pdf-font-vazirmatn.js'));
+require(path.join(__dirname, '../../lib/pdf/fonts/rastikerdar/pdf-font-vazirmatn.js'));
 const fam = Object.values(global.PdfFonts).find((x) => x.family === 'Vazirmatn');
 const REG = new Uint8Array(Buffer.from(fam.styles.normal.data, 'base64'));
 const BOLD = new Uint8Array(Buffer.from(fam.styles.bold.data, 'base64'));

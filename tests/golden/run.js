@@ -133,7 +133,7 @@ const readText = (f) => fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n');
 (async () => {
   const o = args();
   const suite = await openSuite();
-  // the about/guide documents (docs/samples/about-kelk-and-samples.*.md) are the app's content, edited for their own sake:
+  // the about/guide documents (docs/samples/document/about-kelk-and-samples.*.md) are the app's content, edited for their own sake:
   // a snapshot of them would fail on every wording change. They stay in the builder suite and docx-validate.js.
   const cases = suite.names.filter((n) => !/^about-kelk-and-samples\./.test(n));
   const names = o.cases || cases;

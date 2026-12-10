@@ -78,7 +78,7 @@ function cmap(d) {
 /** our text by script: docs/*.<lang>.md, Markdown marks and code dropped, paragraphs of words */
 function texts() {
   const out = { arabic: [], latin: [] };
-  fs.readdirSync(path.join(root, 'docs', 'samples')).filter((f) => /\.(fa|ar|en)\.md$/.test(f)).sort().forEach((f) => {
+  ['document', 'excel', 'slides'].flatMap((d) => fs.readdirSync(path.join(root, 'docs', 'samples', d)).map((f) => d + '/' + f)).filter((f) => /\.(fa|ar|en)\.md$/.test(f)).sort((a, b) => path.basename(a) < path.basename(b) ? -1 : 1).forEach((f) => {
     const sc = /\.en\.md$/.test(f) ? 'latin' : 'arabic';
     const t = fs.readFileSync(path.join(root, 'docs', 'samples', f), 'utf8').replace(/```[\s\S]*?```/g, ' ').replace(/`[^`]*`/g, ' ')
       .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/https?:\/\/\S+/g, ' ').replace(/<[^>]+>/g, ' ').replace(/[#*_>|$\\[\]]/g, ' ');
@@ -112,7 +112,7 @@ const measures = (r, truth, words) => {
 (async () => {
   const zip = await JSZip.loadAsync(fs.readFileSync(path.join(root, 'assets', 'fonts', 'download', 'persian-fonts-ttf.zip')));
   const PdfFonts = {};
-  new Function('PdfFonts', 'window', 'globalThis', fs.readFileSync(path.join(root, 'lib', 'pdf', 'fonts', 'pdf-font-dejavu-sans.js'), 'utf8'))(PdfFonts, { PdfFonts }, { PdfFonts });
+  new Function('PdfFonts', 'window', 'globalThis', fs.readFileSync(path.join(root, 'lib', 'pdf', 'fonts', 'dejavu', 'pdf-font-dejavu-sans.js'), 'utf8'))(PdfFonts, { PdfFonts }, { PdfFonts });
   const P = pairs(), T = texts(), rows = [];
   for (const [family, file] of FAMILIES) {
     const bytes = file === 'dejavu' ? new Uint8Array(Buffer.from(Object.values(PdfFonts)[0].styles.normal.data, 'base64'))

@@ -4,8 +4,8 @@
 
 <h1>Kelk · کِلک</h1>
 
-<p><strong>Markdown ⇆ Word, PowerPoint, Excel, PDF and HTML — entirely in your browser</strong><br>
-Right-to-left first. No server, no upload, no account, no installation.</p>
+<p><strong>Markdown ⇆ Word · PDF · HTML · Excel/CSV, and Markdown → PowerPoint</strong><br>
+Right-to-left first, entirely in your browser: no server, no upload, no account, no installation.</p>
 
 <p>
 <a href="https://github.com/mohsen-1984/kelk/releases/latest"><img src="https://img.shields.io/github/v/release/mohsen-1984/kelk?color=1F6F5C&amp;label=release" alt="Latest release"></a>
@@ -50,7 +50,7 @@ English come out in the right order, and left-to-right languages work just as we
 - **Slides from text.** Every `##` is a slide, and the layout follows the content. **New in 3.10.0:** timelines, steps,
   processes, cycles, pyramids and organization charts are PowerPoint's own SmartArt. A
   [prompt for AI models](lib/docs/SLIDES.md) is one click away in Settings.
-- **PDF import built for Persian and Arabic.** Headings, lists, tables, code and links come back; wrong letters and
+- **PDF to Markdown, built for Persian and Arabic.** Rich text extraction: headings, lists, tables, code and links come back; wrong letters and
   digits are repaired. A report says what was recovered only approximately, and what could not be read. **New in 3.12.0:**
   fonts read by their glyph names and by the glyph layout a file's fonts share; brackets, ZWNJs and spaces right in Word,
   InDesign and OpenOffice files; one verdict per font in the report, and characters no reading names counted there.
@@ -90,8 +90,8 @@ English come out in the right order, and left-to-right languages work just as we
 - **Offline:** download [kelk_3.12.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.12.0.zip) (about 22 MB), unpack it and open `index.html`.
 - **On your own host:** upload the folder to any static web host.
 
-The guide opens on the first visit: [English](docs/samples/about-kelk-and-samples.en.md) ·
-[فارسی](docs/samples/about-kelk-and-samples.fa.md) · [العربية](docs/samples/about-kelk-and-samples.ar.md).
+The guide opens on the first visit: [English](docs/samples/document/about-kelk-and-samples.en.md) ·
+[فارسی](docs/samples/document/about-kelk-and-samples.fa.md) · [العربية](docs/samples/document/about-kelk-and-samples.ar.md).
 
 **Good to know.** A PDF is made for print, so review what an import brings back ([how it works, and its
 limits](lib/docs/PDFIMPORT.md)). SmartArt is drawn by PowerPoint; for LibreOffice or Google Slides, turn it off in
@@ -178,7 +178,7 @@ published license, see borna-rayaneh/NOTICE.txt ([`lib/pdf/fonts/borna-rayaneh/N
 - **بدون اینترنت:** [kelk_3.12.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.12.0.zip) (حدود 22 مگابایت) را دریافت و باز کنید و `index.html` را اجرا کنید.
 - **روی میزبان خودتان:** پوشه را روی هر میزبان وب ایستا بارگذاری کنید.
 
-راهنما در نخستین بازدید باز می‌شود: [فارسی](docs/samples/about-kelk-and-samples.fa.md) · [English](docs/samples/about-kelk-and-samples.en.md) · [العربية](docs/samples/about-kelk-and-samples.ar.md). مستندات کتابخانه به انگلیسی است: [`lib/README.md`](lib/README.md).
+راهنما در نخستین بازدید باز می‌شود: [فارسی](docs/samples/document/about-kelk-and-samples.fa.md) · [English](docs/samples/document/about-kelk-and-samples.en.md) · [العربية](docs/samples/document/about-kelk-and-samples.ar.md). مستندات کتابخانه به انگلیسی است: [`lib/README.md`](lib/README.md).
 
 **خوب است بدانید.** PDF برای چاپ ساخته شده است؛ پس نتیجهٔ ورود را بازبینی کنید ([روش کار و محدودیت‌ها](lib/docs/PDFIMPORT.md)). SmartArt را خود PowerPoint می‌کشد؛ برای LibreOffice یا Google Slides آن را در تنظیمات اسلاید خاموش کنید. اکسل نمی‌تواند فونت را درون فایل بگذارد.
 
@@ -244,7 +244,7 @@ published license, see borna-rayaneh/NOTICE.txt ([`lib/pdf/fonts/borna-rayaneh/N
 - **دون إنترنت:** نزّل [kelk_3.12.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.12.0.zip) (نحو 22 ميغابايت) وفكّ ضغطه ثم افتح `index.html`.
 - **على استضافتك:** ارفع المجلد إلى أي استضافة ويب ثابتة.
 
-يُفتح الدليل في الزيارة الأولى: [العربية](docs/samples/about-kelk-and-samples.ar.md) · [English](docs/samples/about-kelk-and-samples.en.md) · [فارسی](docs/samples/about-kelk-and-samples.fa.md). وتوثيق المكتبة بالإنجليزية: [`lib/README.md`](lib/README.md).
+يُفتح الدليل في الزيارة الأولى: [العربية](docs/samples/document/about-kelk-and-samples.ar.md) · [English](docs/samples/document/about-kelk-and-samples.en.md) · [فارسی](docs/samples/document/about-kelk-and-samples.fa.md). وتوثيق المكتبة بالإنجليزية: [`lib/README.md`](lib/README.md).
 
 **من المفيد أن تعرف.** ملف PDF مصنوع للطباعة، فراجع ما يعود به الاستيراد ([طريقة العمل وحدودها](lib/docs/PDFIMPORT.md)). يرسم PowerPoint مخططات SmartArt بنفسه؛ أوقفها في إعدادات الشرائح عند استخدام LibreOffice أو Google Slides. ولا يستطيع Excel تضمين الخطوط.
 

@@ -20,8 +20,8 @@ vendor/build-pdfjs.js ──→ vendor/pdfjs/pdf_*.js, vendor/pdfjs/pdf.worker_*
 
 build/build-icons.js ──→ assets/icons.js
 
-build/build-samples.js ──→ docs/samples/about-kelk-and-samples.js, docs/samples/slides-samples.js
-    reads docs/samples/about-kelk-and-samples.*.md, docs/samples/slides-sample.*.md
+build/build-samples.js ──→ docs/samples/document/about-kelk-and-samples.js, docs/samples/slides/slides-samples.js
+    reads docs/samples/document/about-kelk-and-samples.*.md, docs/samples/slides/slides-sample.*.md
 
 build/build-pdf-fonts.py ──→ lib/pdf/fonts/pdf-font-*.js
 

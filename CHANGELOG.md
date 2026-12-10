@@ -7,12 +7,21 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ### Changed
 
+- The footer's GitHub link is a pill like the version beside the name: soft by default, the accent color on hover.
+- The README's first lines and the page's title name each direction honestly: Markdown ⇆ Word, PDF, HTML, Excel
+  and CSV; Markdown → PowerPoint.
 - The library's files are in folders by format, with lower-case hyphenated names: `lib/core/`, `lib/html/`,
   `lib/word/`, `lib/pdf/` (with its fonts in `lib/pdf/fonts/`), `lib/pdf-import/` (`pdf-importer.js` with its parts),
   `lib/pptx/`, `lib/xlsx/`, and the library's documents in `lib/docs/`. Code that loads the files by path needs the
   new paths (`lib/README.md`, *Files and load order*); the globals and their API are unchanged.
 - `tools/` is in folders by purpose (`build/`, `check/`, `release/`, `vendor/`, `labs/`), and the samples are in
   `docs/samples/`. Every source folder has a README.
+- The PDF fonts are in one folder per publisher: `lib/pdf/fonts/rastikerdar/` (Vazirmatn, Sahel, Vazir Code),
+  `dejavu/`, `noto-emoji/` and `borna-rayaneh/`, each licence beside its font.
+- The samples are in one folder per view: `docs/samples/document/`, `slides/` and `excel/`.
+- The library has a version of its own (`lib/package.json`, its changes in `lib/CHANGELOG.md`), apart from the
+  app's; exported files still name the app («Kelk x.y.z») as their creator. `docs/RELEASING.md` says when each part
+  of either version changes. The OCR pages kept per file are read again once (their key holds the importer's version).
 
 ## [3.12.0] — 2026-12-09
 
