@@ -7,6 +7,10 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ### Changed
 
+- The footer's GitHub link is a pill like the version beside the name: soft by default, the accent color on hover.
+- The README's first lines and the page's title name each direction honestly: Markdown ⇆ Word, PDF, HTML, Excel
+  and CSV; Markdown → PowerPoint.
+
 - The library's files are in folders by format, with lower-case hyphenated names: `lib/core/`, `lib/html/`,
   `lib/word/`, `lib/pdf/` (with its fonts in `lib/pdf/fonts/`), `lib/pdf-import/` (`pdf-importer.js` with its parts),
   `lib/pptx/`, `lib/xlsx/`, and the library's documents in `lib/docs/`. Code that loads the files by path needs the

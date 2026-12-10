@@ -79,13 +79,13 @@ a { color: var(--accent); }
 .glyph:focus + .brand-tip { transition-delay: 0s; }
 .brand .glyph svg { width: 28px; height: 28px; }
 .brand h1 { margin: 0; font-size: 18px; font-weight: 700; line-height: 1.2; }
-/* the version beside the name: a quiet pill, Latin digits, the release notes behind it */
+/* the version beside the name and the footer's GitHub link: a quiet pill, Latin digits, the release notes behind it */
 .title-row { display: flex; align-items: center; gap: 8px; }
-.app-version {
+.app-version, #repo-link {
   font: 600 11px/1 var(--font-latin); letter-spacing: .02em; padding: 3px 7px; border-radius: 999px;
   color: var(--accent-ink); background: var(--accent-soft); text-decoration: none; white-space: nowrap;
 }
-.app-version:hover, .app-version:focus-visible { background: var(--accent); color: var(--on-accent); }
+.app-version:hover, .app-version:focus-visible, #repo-link:hover, #repo-link:focus-visible { background: var(--accent); color: var(--on-accent); }
 .app-version:not([href]) { pointer-events: none; }
 .brand .sub { color: var(--muted); font-size: 12.5px; }
 .brand .sub .tag-arrows { width: 1.15em; height: 1.15em; vertical-align: -0.2em; }

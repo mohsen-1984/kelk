@@ -4,8 +4,8 @@
 
 <h1>Kelk · کِلک</h1>
 
-<p><strong>Markdown ⇆ Word, PowerPoint, Excel, PDF and HTML — entirely in your browser</strong><br>
-Right-to-left first. No server, no upload, no account, no installation.</p>
+<p><strong>Markdown ⇆ Word · PDF · HTML · Excel/CSV, and Markdown → PowerPoint</strong><br>
+Right-to-left first, entirely in your browser: no server, no upload, no account, no installation.</p>
 
 <p>
 <a href="https://github.com/mohsen-1984/kelk/releases/latest"><img src="https://img.shields.io/github/v/release/mohsen-1984/kelk?color=1F6F5C&amp;label=release" alt="Latest release"></a>
@@ -50,7 +50,7 @@ English come out in the right order, and left-to-right languages work just as we
 - **Slides from text.** Every `##` is a slide, and the layout follows the content. **New in 3.10.0:** timelines, steps,
   processes, cycles, pyramids and organization charts are PowerPoint's own SmartArt. A
   [prompt for AI models](lib/docs/SLIDES.md) is one click away in Settings.
-- **PDF import built for Persian and Arabic.** Headings, lists, tables, code and links come back; wrong letters and
+- **PDF to Markdown, built for Persian and Arabic.** Rich text extraction: headings, lists, tables, code and links come back; wrong letters and
   digits are repaired. A report says what was recovered only approximately, and what could not be read. **New in 3.12.0:**
   fonts read by their glyph names and by the glyph layout a file's fonts share; brackets, ZWNJs and spaces right in Word,
   InDesign and OpenOffice files; one verdict per font in the report, and characters no reading names counted there.
