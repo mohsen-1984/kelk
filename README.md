@@ -16,7 +16,7 @@ Right-to-left first, entirely in your browser: no server, no upload, no account,
 
 <p>
 <a href="https://mohsen-1984.github.io/kelk/"><strong>▶ Open Kelk</strong></a> &nbsp;·&nbsp;
-<a href="https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.12.0.zip"><strong>⬇ Download kelk_3.12.0.zip</strong></a> &nbsp;·&nbsp;
+<a href="https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.13.0.zip"><strong>⬇ Download kelk_3.13.0.zip</strong></a> &nbsp;·&nbsp;
 <a href="lib/README.md">Library docs</a> &nbsp;·&nbsp;
 <a href="CHANGELOG.md">Changelog</a>
 </p>
@@ -87,7 +87,7 @@ English come out in the right order, and left-to-right languages work just as we
 ## Get started
 
 - **Online:** open [mohsen-1984.github.io/kelk](https://mohsen-1984.github.io/kelk/).
-- **Offline:** download [kelk_3.12.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.12.0.zip) (about 22 MB), unpack it and open `index.html`.
+- **Offline:** download [kelk_3.13.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.13.0.zip) (about 22 MB), unpack it and open `index.html`.
 - **On your own host:** upload the folder to any static web host.
 
 The guide opens on the first visit: [English](docs/samples/document/about-kelk-and-samples.en.md) ·
@@ -133,7 +133,7 @@ published license, see borna-rayaneh/NOTICE.txt ([`lib/pdf/fonts/borna-rayaneh/N
 
 کِلک مارک‌داون (Markdown) را، که زبان پاسخ مدل‌های هوش مصنوعی است، به فایل آماده تبدیل می‌کند و فایل‌ها را هم به مارک‌داون تمیز برمی‌گرداند. همه‌چیز روی رایانهٔ خودتان انجام می‌شود، حتی بدون اینترنت و از `file://`. متن فارسی، عربی، عبری، اردو و کردی در کنار انگلیسی با ترتیب درست درمی‌آید و زبان‌های چپ‌به‌راست هم به همان خوبی کار می‌کنند.
 
-**▶ [کِلک برخط](https://mohsen-1984.github.io/kelk/)** · **⬇ [دریافت kelk_3.12.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.12.0.zip)**
+**▶ [کِلک برخط](https://mohsen-1984.github.io/kelk/)** · **⬇ [دریافت kelk_3.13.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.13.0.zip)**
 
 <img src="docs/screenshots/kelk-fa.png" alt="کِلک با رابط فارسی: ویرایشگر مارک‌داون، پیش‌نمایش با جلد طراحی‌شده و تنظیمات">
 
@@ -175,7 +175,7 @@ published license, see borna-rayaneh/NOTICE.txt ([`lib/pdf/fonts/borna-rayaneh/N
 ### شروع کنید
 
 - **برخط:** [mohsen-1984.github.io/kelk](https://mohsen-1984.github.io/kelk/)
-- **بدون اینترنت:** [kelk_3.12.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.12.0.zip) (حدود 22 مگابایت) را دریافت و باز کنید و `index.html` را اجرا کنید.
+- **بدون اینترنت:** [kelk_3.13.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.13.0.zip) (حدود 22 مگابایت) را دریافت و باز کنید و `index.html` را اجرا کنید.
 - **روی میزبان خودتان:** پوشه را روی هر میزبان وب ایستا بارگذاری کنید.
 
 راهنما در نخستین بازدید باز می‌شود: [فارسی](docs/samples/document/about-kelk-and-samples.fa.md) · [English](docs/samples/document/about-kelk-and-samples.en.md) · [العربية](docs/samples/document/about-kelk-and-samples.ar.md). مستندات کتابخانه به انگلیسی است: [`lib/README.md`](lib/README.md).
@@ -199,7 +199,7 @@ published license, see borna-rayaneh/NOTICE.txt ([`lib/pdf/fonts/borna-rayaneh/N
 
 يحوّل كِلك نص ماركداون (Markdown)، وهو لغة إجابات نماذج الذكاء الاصطناعي، إلى ملفات جاهزة، ويعيد الملفات إلى ماركداون نظيف. يجري كل شيء على حاسوبك، حتى دون إنترنت ومن `file://`. تخرج العربية والفارسية والعبرية والأردية والكردية مع الإنجليزية بالترتيب الصحيح، وتعمل اللغات المكتوبة من اليسار إلى اليمين بالجودة نفسها.
 
-**▶ [كِلك على الإنترنت](https://mohsen-1984.github.io/kelk/)** · **⬇ [تنزيل kelk_3.12.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.12.0.zip)**
+**▶ [كِلك على الإنترنت](https://mohsen-1984.github.io/kelk/)** · **⬇ [تنزيل kelk_3.13.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.13.0.zip)**
 
 <img src="docs/screenshots/kelk-ar.png" alt="كِلك بالواجهة العربية: محرّر ماركداون، والمعاينة بغلاف مصمَّم، والإعدادات">
 
@@ -241,7 +241,7 @@ published license, see borna-rayaneh/NOTICE.txt ([`lib/pdf/fonts/borna-rayaneh/N
 ### ابدأ
 
 - **على الإنترنت:** [mohsen-1984.github.io/kelk](https://mohsen-1984.github.io/kelk/)
-- **دون إنترنت:** نزّل [kelk_3.12.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.12.0.zip) (نحو 22 ميغابايت) وفكّ ضغطه ثم افتح `index.html`.
+- **دون إنترنت:** نزّل [kelk_3.13.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.13.0.zip) (نحو 22 ميغابايت) وفكّ ضغطه ثم افتح `index.html`.
 - **على استضافتك:** ارفع المجلد إلى أي استضافة ويب ثابتة.
 
 يُفتح الدليل في الزيارة الأولى: [العربية](docs/samples/document/about-kelk-and-samples.ar.md) · [English](docs/samples/document/about-kelk-and-samples.en.md) · [فارسی](docs/samples/document/about-kelk-and-samples.fa.md). وتوثيق المكتبة بالإنجليزية: [`lib/README.md`](lib/README.md).

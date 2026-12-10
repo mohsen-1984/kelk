@@ -6,6 +6,8 @@ Until 4.0.0 the library's files carried the app's version: see the app's [`CHANG
 
 ## [Unreleased]
 
+## [4.0.0] — 2026-12-10 (Kelk 3.13.0)
+
 ### Added
 
 - `BuilderBase.creator`: the creator written into exported files; when left `null`, «Kelk» and the library's version.
