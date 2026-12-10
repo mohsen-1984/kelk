@@ -12,9 +12,9 @@ under the same number. A new feature raises the minor (3.9.0), a breaking change
 ## 1. Version
 
 - [ ] `scripts/config.js` → `version: 'x.y.z'` (the one source: the app, the version beside the name, the files' creator).
-- [ ] `node tools/check-version.js` — it lists every other place that must say the same and fails until they do:
+- [ ] `node tools/check/check-version.js` — it lists every other place that must say the same and fails until they do:
       `package.json` (`x.y.z` too), `lib/*.js` headers, `BuilderBase.version`, `MathCore`, `BidiView`, `lib/README.md`,
-      `tools/bidi-lab.html`, the README download links (`kelk_x.y.z.zip`), the newest CHANGELOG heading.
+      `tools/labs/bidi-lab.html`, the README download links (`kelk_x.y.z.zip`), the newest CHANGELOG heading.
       (`PdfImporter` and `PptxBuilder` keep their own versions.)
 - [ ] `node tests/golden/run.js --update`: the builders' snapshots carry the version (generator, creator); check
       `git diff tests/golden` shows nothing but the version and the shared sections' new names (2.3: CI's *builders*
@@ -32,26 +32,26 @@ under the same number. A new feature raises the minor (3.9.0), a breaking change
       (Added / Changed / Fixed), not a work log.
 - [ ] `README.md`, all three languages in step: features, figures (lab size, scores), download names, screenshots'
       alt text.
-- [ ] `docs/about-kelk-and-samples.{en,fa,ar}.md` and `docs/slides-sample.{en,fa,ar}.md` when a feature changed, then
-      `node tools/build-samples.js`.
-- [ ] `lib/README.md`, `lib/SLIDES.md`, `lib/PDFIMPORT.md`, `lib/LATEX.md`: the API and the numbers they quote.
+- [ ] `docs/samples/about-kelk-and-samples.{en,fa,ar}.md` and `docs/samples/slides-sample.{en,fa,ar}.md` when a feature changed, then
+      `node tools/build/build-samples.js`.
+- [ ] `lib/README.md`, `lib/docs/SLIDES.md`, `lib/docs/PDFIMPORT.md`, `lib/docs/LATEX.md`: the API and the numbers they quote.
 - [ ] `TODO.md`: done items out, new findings in, priorities (High / Medium / Optional) still true.
-- [ ] Settings → Slides prompt (`scripts/slidesprompt.js`, at most 6,000 characters) and `lib/SLIDES.md` say the same
+- [ ] Settings → Slides prompt (`scripts/slidesprompt.js`, at most 6,000 characters) and `lib/docs/SLIDES.md` say the same
       convention (`tests/unit/slidesprompt.test.js` checks the limit and the lists: themes, layouts, charts, logo forms).
-- [ ] Settings → App → Markdown cover prompt (`scripts/coverprompt.js`) and `lib/DESIGNED.md` say the same convention
+- [ ] Settings → App → Markdown cover prompt (`scripts/coverprompt.js`) and `lib/docs/DESIGNED.md` say the same convention
       (its section «The prompt» holds the prompt word for word: `tests/unit/designed.test.js` checks it).
 
 ## 4. Pictures
 
-- [ ] `node tools/screenshots.js` → `docs/screenshots/*.png`, after the version is set: every picture of the page shows
+- [ ] `node tools/release/screenshots.js` → `docs/screenshots/*.png`, after the version is set: every picture of the page shows
       it (1280 × 800, light theme; en / fa / ar).
-- [ ] `tools/og-image.html` → `assets/og-image.png` (1200 × 630) when the features it names changed.
+- [ ] `tools/release/og-image.html` → `assets/og-image.png` (1200 × 630) when the features it names changed.
 
 ## 5. Generated files and checks
 
-- [ ] `node tools/build-icons.js`, `node tools/build-samples.js`, `node tests/pdf-lab/scripts/build-corpus-js.js`
+- [ ] `node tools/build/build-icons.js`, `node tools/build/build-samples.js`, `node tests/pdf-lab/scripts/build-corpus-js.js`
       (CI's *freshness* job fails on a stale one).
-- [ ] `tools/size-budget.json`: the startup size, and why it changed.
+- [ ] `tools/check/size-budget.json`: the startup size, and why it changed.
 - [ ] A pull request to `main` with every CI check green: tooling (lint, version, strings, unit tests), builders
       (goldens, OOXML), lab (the gate: corpus, fuzz, metamorphic, golden, held-out), size, links, accessibility,
       freshness. `node tests/run-slides-suite.js` for the slides.
@@ -75,7 +75,7 @@ On GitHub's web pages, click by click:
    `releases/latest`) → **Publish release**.
 3. **Wait a minute or two**: the *release* workflow builds `kelk_x.y.z.zip` (the app) and
    `kelk-with-pdf-lab_x.y.z.zip` (the whole tree, `tests/pdf-lab` and `CLAUDE.md` with it) from the tag and attaches them to the release
-   (`tools/build-release.sh`; it fails if the tag is not `scripts/config.js`'s version). Refresh the release's
+   (`tools/release/build-release.sh`; it fails if the tag is not `scripts/config.js`'s version). Refresh the release's
    page: they appear under *Assets*. If they don't: **Actions** → *release* → the failed run → read its summary.
 4. **Delete the merged branch**: on the merged PR's page → **Delete branch** (or **Code** → **Branches** → the
    bin icon beside it).

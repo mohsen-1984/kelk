@@ -4,7 +4,7 @@
 //   node scripts/rules.js --against DIR     … and the rules that fired on a file in DIR (another run's LAB_OUT) but not now
 //   node scripts/rules.js --quiet           only the summary: dead rules, and the lost ones with --against
 // out/_rules.json is written by run-import.js: { "<file>": r.rules } with r.rules = { rule: { count, pages } }
-// (lib/pdfimport/thresholds.js _fire / _rulesFinish). "Dead": named by a this._fire('…') call in lib/ but fired on
+// (lib/pdf-import/thresholds.js _fire / _rulesFinish). "Dead": named by a this._fire('…') call in lib/ but fired on
 // no file of the run. gate.js uses lost() for its note (never a failure).
 const fs = require('fs'), path = require('path');
 const { OUT, KELK } = require('./env.js');
@@ -22,8 +22,10 @@ function lost(base, cur) {
 }
 // every rule name a _fire('…') call in the importer's source names
 function sourceRules(kelk) {
-  const lib = path.join(kelk || KELK, 'lib'), dir = path.join(lib, 'pdfimport'), names = new Set();
-  const files = [path.join(lib, 'PdfImporter.js')].concat(fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /\.js$/.test(f)).map((f) => path.join(dir, f)) : []);
+  // both layouts: lib/pdf-import/ (3.13.0 on, the core among its parts) and the older lib/PdfImporter.js + lib/pdfimport/
+  const lib = path.join(kelk || KELK, 'lib'), now = path.join(lib, 'pdf-import'), names = new Set();
+  const dir = fs.existsSync(now) ? now : path.join(lib, 'pdfimport');
+  const files = (fs.existsSync(now) ? [] : [path.join(lib, 'PdfImporter.js')]).concat(fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => /\.js$/.test(f)).map((f) => path.join(dir, f)) : []);
   // every quoted '<stage>.<rule>' literal: a name chosen by a ternary (_fire(a ? 'x.y' : 'x.z', …)) counts too
   files.forEach((f) => { for (const m of fs.readFileSync(f, 'utf8').matchAll(/'((?:extract|lines|regions|order|blocks)\.[A-Za-z0-9]+)'/g)) names.add(m[1]); });
   return Array.from(names).sort();

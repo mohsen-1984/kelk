@@ -5,6 +5,15 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ## [Unreleased]
 
+### Changed
+
+- The library's files are in folders by format, with lower-case hyphenated names: `lib/core/`, `lib/html/`,
+  `lib/word/`, `lib/pdf/` (with its fonts in `lib/pdf/fonts/`), `lib/pdf-import/` (`pdf-importer.js` with its parts),
+  `lib/pptx/`, `lib/xlsx/`, and the library's documents in `lib/docs/`. Code that loads the files by path needs the
+  new paths (`lib/README.md`, *Files and load order*); the globals and their API are unchanged.
+- `tools/` is in folders by purpose (`build/`, `check/`, `release/`, `vendor/`, `labs/`), and the samples are in
+  `docs/samples/`. Every source folder has a README.
+
 ## [3.12.0] — 2026-12-09
 
 PDF import: fonts in digitally born PDFs — read right where Kelk can, reported honestly where it cannot.

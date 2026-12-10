@@ -1,13 +1,13 @@
 /**
- * The importer's watermark rule (lib/pdfimport/extract.js _watermark) on synthetic glyphs in the walk's shape.
+ * The importer's watermark rule (lib/pdf-import/extract.js _watermark) on synthetic glyphs in the walk's shape.
  */
 'use strict';
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const PdfImporter = require('../../lib/PdfImporter.js');
-require('../../lib/pdfimport/thresholds.js');
-require('../../lib/pdfimport/extract.js');
+const PdfImporter = require('../../lib/pdf-import/pdf-importer.js');
+require('../../lib/pdf-import/thresholds.js');
+require('../../lib/pdf-import/extract.js');
 
 const VIEW = [0, 0, 595, 842];
 

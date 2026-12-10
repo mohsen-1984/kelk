@@ -98,12 +98,12 @@
                     bg: '#FCFCFC', headerBg: '#E7F1EE', border: '#D4D0C8' },   // colors: box, language bar (its text follows), frame (0.75pt)
             quote: { border: '#1F6F5C', width: '3.5pt', bg: '#F6F9F8', text: '#4A4A4A' },   // the bar beside a quote, the box's fill, its text
             math: { html: 'svg', word: 'native' },  // formulas: HTML svg | mathml; .docx native (Word equations) | image
-            // PowerPoint (lib/PptxBuilder): theme, colors ('' → the theme's), title slides, size, body text, timelines;
+            // PowerPoint (lib/pptx/): theme, colors ('' → the theme's), title slides, size, body text, timelines;
             // footer null → the document's title; the rest: slide numbers, speaker notes, automatic layouts, long slides split
             slides: { theme: 'modern-emerald', primary: '', accent: '', titleStyle: 'dark', aspect: '16:9', size: 'medium', timeline: 'auto',
                       footer: null, numbers: true, notes: true, autoLayout: true, split: true, sectionNumbers: true, sections: true, smartArt: true,
                       decoration: 'auto', bullet: '•', logo: 'all', logoFrom: 'auto' },
-            // Excel (lib/XlsxBuilder: its DEFAULTS, the same values) and the Excel view's preview (previewRows)
+            // Excel (lib/xlsx/: its DEFAULTS, the same values) and the Excel view's preview (previewRows)
             excel: { sheets: 'each', gap: 2, titleRow: true, direction: 'auto', zeros: true, links: true, breaks: true,
                      wrapHead: 'all', wrap: 'none', thousands: false, headerColor: '#E4E9EF', stripes: true, stripeColor: '#F5F7FA',
                      headerBorder: 'all', headerBorderWidth: 'thin', headerBorderColor: '#A9B5C4',
@@ -153,16 +153,16 @@
 
         /** PDF fonts: loaded on the first PDF export only (large files). */
         pdfFonts: {
-            Vazirmatn: 'lib/pdf-base64-ttf-fonts/pdf-font-vazirmatn.js',
-            Sahel: 'lib/pdf-base64-ttf-fonts/pdf-font-sahel.js',
+            Vazirmatn: 'lib/pdf/fonts/pdf-font-vazirmatn.js',
+            Sahel: 'lib/pdf/fonts/pdf-font-sahel.js',
             // © Borna Rayaneh, no published license: kept apart with their NOTICE.txt (THIRD-PARTY-NOTICES.md)
-            'B Nazanin': 'lib/pdf-base64-ttf-fonts/borna-rayaneh/pdf-font-b-nazanin.js',
-            'B Mitra': 'lib/pdf-base64-ttf-fonts/borna-rayaneh/pdf-font-b-mitra.js',
-            'B Titr': 'lib/pdf-base64-ttf-fonts/borna-rayaneh/pdf-font-b-titr.js',
-            'DejaVu Sans': 'lib/pdf-base64-ttf-fonts/pdf-font-dejavu-sans.js',
-            'DejaVu Sans Mono': 'lib/pdf-base64-ttf-fonts/pdf-font-dejavu-sans-mono.js',
-            'Vazir Code Hack': 'lib/pdf-base64-ttf-fonts/pdf-font-vazir-code-hack.js',
-            'Noto Emoji': 'lib/pdf-base64-ttf-fonts/pdf-font-noto-emoji.js'
+            'B Nazanin': 'lib/pdf/fonts/borna-rayaneh/pdf-font-b-nazanin.js',
+            'B Mitra': 'lib/pdf/fonts/borna-rayaneh/pdf-font-b-mitra.js',
+            'B Titr': 'lib/pdf/fonts/borna-rayaneh/pdf-font-b-titr.js',
+            'DejaVu Sans': 'lib/pdf/fonts/pdf-font-dejavu-sans.js',
+            'DejaVu Sans Mono': 'lib/pdf/fonts/pdf-font-dejavu-sans-mono.js',
+            'Vazir Code Hack': 'lib/pdf/fonts/pdf-font-vazir-code-hack.js',
+            'Noto Emoji': 'lib/pdf/fonts/pdf-font-noto-emoji.js'
         },
 
         /** Web fonts as base64, embedded in the standalone HTML export (loaded on demand). */
@@ -174,14 +174,14 @@
             'Vazir Code Hack': 'assets/fonts/embed/vazir-code-hack.js'
         },
 
-        sample: 'docs/about-kelk-and-samples.js',   // KelkSamples[lang] (tools/build-samples.js)
-        slidesSample: 'docs/slides-samples.js',     // KelkSlideSamples[lang]: the slides sample (AI literacy)
-        excelSample: 'docs/excel-samples.js',       // KelkExcelSamples[lang]: the Excel sample (sheets, numbers, links, a wide table)
+        sample: 'docs/samples/about-kelk-and-samples.js',   // KelkSamples[lang] (tools/build/build-samples.js)
+        slidesSample: 'docs/samples/slides-samples.js',     // KelkSlideSamples[lang]: the slides sample (AI literacy)
+        excelSample: 'docs/samples/excel-samples.js',       // KelkExcelSamples[lang]: the Excel sample (sheets, numbers, links, a wide table)
 
         /** Slides: the full Lucide icon set for :name: icons (loaded on the first icon). */
         slides: { icons: 'vendor/lucide.min_1.48.0.js' },
 
-        /** LaTeX formulas: the local MathJax 4 (lib/MathCore loads it with the first formula). */
+        /** LaTeX formulas: the local MathJax 4 (lib/core/math-core.js loads it with the first formula). */
         math: { mathjax: 'vendor/mathjax_4.1.3/' },
 
         /** Large libraries, loaded on first use (Kelk.libs.need). */
@@ -192,31 +192,31 @@
             pdfjs: { src: ['vendor/pdfjs/pdf_6.4.299.js', 'vendor/pdfjs/pdf.worker_6.4.299.js'], global: 'pdfjsLib' },
             // the PDF importer: its core, then its parts in PdfImporter.PARTS order (tests/unit/app.test.js checks it)
             pdfimport: {
-                src: ['lib/PdfImporter.js', 'lib/pdfimport/thresholds.js', 'lib/pdfimport/calibration.js',
-                    'lib/pdfimport/extract.js', 'lib/pdfimport/lines.js', 'lib/pdfimport/regions.js',
-                    'lib/pdfimport/ladder.js', 'lib/pdfimport/letterstats.js', 'lib/pdfimport/cff.js', 'lib/pdfimport/fontprint.js', 'lib/pdfimport/fontprints.js', 'lib/pdfimport/trust.js', 'lib/pdfimport/order.js',
-                    'lib/pdfimport/blocks.js'],
+                src: ['lib/pdf-import/pdf-importer.js', 'lib/pdf-import/thresholds.js', 'lib/pdf-import/calibration.js',
+                    'lib/pdf-import/extract.js', 'lib/pdf-import/lines.js', 'lib/pdf-import/regions.js',
+                    'lib/pdf-import/ladder.js', 'lib/pdf-import/letterstats.js', 'lib/pdf-import/cff.js', 'lib/pdf-import/fontprint.js', 'lib/pdf-import/fontprints.js', 'lib/pdf-import/trust.js', 'lib/pdf-import/order.js',
+                    'lib/pdf-import/blocks.js'],
                 global: 'PdfImporter'
             },
             // the glyph shapes of the fonts Kelk ships (300 KB): only when a PDF has a font Kelk does not know (trust.js)
-            pdfshapes: { src: ['lib/pdfimport/shape.js', 'lib/pdfimport/shapes.js'], global: 'KelkPdfShapes' },
+            pdfshapes: { src: ['lib/pdf-import/shape.js', 'lib/pdf-import/shapes.js'], global: 'KelkPdfShapes' },
             // the decipherment of a font Kelk does not know (3.5): its outline features, their model and the language model
-            pdfdecipher: { src: ['lib/pdfimport/glyphfeat.js', 'lib/pdfimport/featmodel.js', 'lib/pdfimport/decipher.js', 'lib/pdfimport/lm-fa.js'], global: 'KelkPdfFeatModel' },
+            pdfdecipher: { src: ['lib/pdf-import/glyphfeat.js', 'lib/pdf-import/featmodel.js', 'lib/pdf-import/decipher.js', 'lib/pdf-import/lm-fa.js'], global: 'KelkPdfFeatModel' },
             // OCR of a page that is one picture (3.4, 8 MB): Tesseract's core and Persian model, our line reader and the words
             // of its post-correction — only when a PDF's pages are read with OCR (ladder.js _ladOcrLoad)
-            pdfocr: { src: ['lib/pdfimport/ocr.js', 'lib/pdfimport/lm-fa.js', 'vendor/tesseract/tesseract-core-simd-lstm_7.0.0.wasm.js', 'vendor/tesseract/fas-best.js'], global: 'TesseractCore' },
+            pdfocr: { src: ['lib/pdf-import/ocr.js', 'lib/pdf-import/lm-fa.js', 'vendor/tesseract/tesseract-core-simd-lstm_7.0.0.wasm.js', 'vendor/tesseract/fas-best.js'], global: 'TesseractCore' },
             jszip: { src: 'vendor/jszip.min_3.10.2.js', global: 'JSZip' },
-            fontembed: { src: 'lib/FontEmbed.js', global: 'FontEmbed' },           // Settings → Fonts → Embed fonts
+            fontembed: { src: 'lib/core/font-embed.js', global: 'FontEmbed' },           // Settings → Fonts → Embed fonts
             slidecheck: { src: 'scripts/slidecheck.js', global: 'KelkSlideCheck' },      // the first switch to slides, a deck coming in
             incoming: { src: 'scripts/incoming.js', global: 'KelkIncoming' },          // text coming in that may need repair (3.9.0)
             // the Slides view's deck and the PowerPoint builder (2.8: not with the page): the first switch to Slides, PowerPoint
             // export or Settings → Slides opened (scripts/slides.js)
-            slides: { src: ['lib/PptxBuilder.js', 'scripts/deck.js'], global: 'KelkDeck' },
+            slides: { src: ['lib/pptx/pptx-builder.js', 'scripts/deck.js'], global: 'KelkDeck' },
             // the export builders (2.8: not with the page; HtmlBuilder stays, the preview is built on it): the first export
             // of each, after its library (docx, jspdf), its step named (scripts/exporter.js)
-            docxBuilder: { src: 'lib/DocxBuilder.js', global: 'DocxBuilder' },
-            pdfBuilder: { src: 'lib/PdfBuilder.js', global: 'PdfBuilder' },
-            docBuilder: { src: 'lib/WordHtmlBuilder.js', global: 'WordHtmlBuilder' },
+            docxBuilder: { src: 'lib/word/docx-builder.js', global: 'DocxBuilder' },
+            pdfBuilder: { src: 'lib/pdf/pdf-builder.js', global: 'PdfBuilder' },
+            docBuilder: { src: 'lib/word/word-html-builder.js', global: 'WordHtmlBuilder' },
             fileinfo: { src: 'scripts/fileinfo.js', global: 'KelkFileInfo' },          // the import report's file information
             coverprompt: { src: 'scripts/coverprompt.js', global: 'KelkCoverPrompt' }, // Settings → App → Markdown's cover prompt (3.8.0)
             slidesprompt: { src: 'scripts/slidesprompt.js', global: 'KelkSlidesPrompt' }, // Settings → Slides' PowerPoint prompt (3.9.0)
@@ -226,10 +226,10 @@
             // before, OCR
             idbstore: { src: 'scripts/idbstore.js', global: 'KelkIdb' },
             // the Excel view (its preview, the no-tables report, the exports): on the first switch to Excel
-            sheets: { src: ['lib/XlsxBuilder.js', 'scripts/sheets.js'], global: 'KelkSheets' },
+            sheets: { src: ['lib/xlsx/xlsx-builder.js', 'scripts/sheets.js'], global: 'KelkSheets' },
             xlsx: { src: ['vendor/jszip.min_3.10.2.js', 'vendor/xlsx.full.min_0.20.3.js'], global: 'XLSX' },     // an XLSX export or import
-            sheetimport: { src: ['vendor/papaparse.min_5.7.0.js', 'lib/SheetImporter.js'], global: 'SheetImporter' },   // a CSV / XLSX import
-            pptx: { src: ['vendor/jszip.min_3.10.2.js', 'vendor/pptxgen.min_4.0.1.js', 'lib/SmartArtParts.js', 'lib/SmartArtLayouts.js', 'lib/SmartArt.js'], global: 'SmartArt' }
+            sheetimport: { src: ['vendor/papaparse.min_5.7.0.js', 'lib/xlsx/sheet-importer.js'], global: 'SheetImporter' },   // a CSV / XLSX import
+            pptx: { src: ['vendor/jszip.min_3.10.2.js', 'vendor/pptxgen.min_4.0.1.js', 'lib/pptx/smart-art-parts.js', 'lib/pptx/smart-art-layouts.js', 'lib/pptx/smart-art.js'], global: 'SmartArt' }
         },
 
         /** Custom header/footer until the user writes their own (↺ brings them back), by interface language. */
@@ -265,6 +265,6 @@
         }
     };
 
-    // the creator written into exported files comes from the one version above (lib/BuilderBase.js loads first)
+    // the creator written into exported files comes from the one version above (lib/core/builder-base.js loads first)
     if (typeof BuilderBase !== 'undefined') BuilderBase.version = K.config.version;
 })(window.Kelk = window.Kelk || {});

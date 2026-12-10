@@ -24,7 +24,7 @@
 #   python3 scripts/make-cff33.py   → pdf/producers/<the six files>.pdf and their corpus files
 # Fonts: FreeSerif from GNU FreeFont (FREEFONT=<folder>, else the Linux folders), DejaVu Sans (DEJAVU=…) and Vazirmatn
 # from assets/fonts/download/persian-fonts-ttf.zip. The text of these files stays out of letterstats.js (MEASURED in
-# tools/build-letterstats.js). Lab files carry no personal metadata: Producer, Creator and Title only.
+# tools/build/build-letterstats.js). Lab files carry no personal metadata: Producer, Creator and Title only.
 import io, os, sys, zipfile
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

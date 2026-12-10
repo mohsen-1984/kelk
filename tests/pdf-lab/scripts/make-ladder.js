@@ -1,4 +1,4 @@
-// PDFs the fallback ladder must demote (lib/pdfimport/ladder.js) — not corpus files: they live in
+// PDFs the fallback ladder must demote (lib/pdf-import/ladder.js) — not corpus files: they live in
 // tests/pdf-lab/ladder/ (no corpus/<doc>.md scores them; run-stress.js checks the mode each page is given in).
 //   node scripts/make-ladder.js
 //   ladder/scan--article.pdf     the page images make-ocr.js reads (chrome-plain-hf--article.pdf rendered, here by
@@ -71,7 +71,7 @@ function t3Glued(every) {
 (async () => {
   fs.writeFileSync(path.join(OUT, 't3-glued--lost.pdf'), t3Glued(12));
   fs.writeFileSync(path.join(OUT, 't3-glued--lost25.pdf'), t3Glued(4));
-  // the scan: each page of the Chromium article rendered by pdf.js (tools/pdf-lab.html) and set as a picture alone
+  // the scan: each page of the Chromium article rendered by pdf.js (tools/labs/pdf-lab.html) and set as a picture alone
   const { chromium } = req('playwright');
   const b = await chromium.launch(), page = await b.newPage();
   await page.goto(lab);

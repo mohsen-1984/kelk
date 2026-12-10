@@ -8,7 +8,7 @@
 // Without --write it lists the keys that would change; a key script (make-*.js / .py) that writes a key passes it
 // through writeOut() below, or this, so a key made again stays written out.
 const fs = require('fs'), path = require('path');
-global.PdfImporter = require('../../../lib/PdfImporter.js');
+global.PdfImporter = require('../../../lib/pdf-import/pdf-importer.js');
 
 const UR_KU = /[ٹڈڑںےڕڵۆێ]/g;
 

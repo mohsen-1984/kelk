@@ -1,6 +1,6 @@
 /**
- * Fontprints (lib/pdfimport/fontprint.js): a glyph known by the hash of its outline, and the table of them per face
- * (lib/pdfimport/fontprints.js). Pure: the fonts are read from the repository's font zip.
+ * Fontprints (lib/pdf-import/fontprint.js): a glyph known by the hash of its outline, and the table of them per face
+ * (lib/pdf-import/fontprints.js). Pure: the fonts are read from the repository's font zip.
  */
 'use strict';
 
@@ -10,10 +10,10 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.join(__dirname, '..', '..');
-const PdfImporter = require(path.join(root, 'lib', 'PdfImporter.js'));
-require(path.join(root, 'lib', 'pdfimport', 'fontprint.js'));
+const PdfImporter = require(path.join(root, 'lib', 'pdf-import', 'pdf-importer.js'));
+require(path.join(root, 'lib', 'pdf-import', 'fontprint.js'));
 const F = PdfImporter._fontprint;
-const data = require(path.join(root, 'lib', 'pdfimport', 'fontprints.js'));
+const data = require(path.join(root, 'lib', 'pdf-import', 'fontprints.js'));
 const JSZip = require(path.join(root, 'vendor', fs.readdirSync(path.join(root, 'vendor')).find((f) => /^jszip\.min_.*\.js$/.test(f))));
 
 let zip = null;
@@ -95,7 +95,7 @@ test('fontprint: a font whose outlines wkhtmltopdf rebuilt (Qt) is found by its 
 });
 
 test('fontprints.js: the file is what its writer writes, and no fontprint names two characters', function () {
-  const file = fs.readFileSync(path.join(root, 'lib', 'pdfimport', 'fontprints.js'), 'utf8');
+  const file = fs.readFileSync(path.join(root, 'lib', 'pdf-import', 'fontprints.js'), 'utf8');
   assert.equal(F.source(F.expand(data)), file);
   assert.equal(data.v, F.V);
   const where = {}, digit = (c) => c.replace(/[\u0660-\u0669]/g, (d) => String(d.charCodeAt(0) - 0x660)).replace(/[\u06F0-\u06F9]/g, (d) => String(d.charCodeAt(0) - 0x6F0));

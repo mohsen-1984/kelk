@@ -1,5 +1,5 @@
 /**
- * SheetImporter (lib/SheetImporter.js): CSV (encoding, separator), XLSX (shown values, Kelk's spacer column) and
+ * SheetImporter (lib/xlsx/sheet-importer.js): CSV (encoding, separator), XLSX (shown values, Kelk's spacer column) and
  * Markdown tables that read back as the same cells (XlsxBuilder.findTables). The vendored PapaParse, SheetJS,
  * marked and JSZip are used as they are.
  */
@@ -14,8 +14,8 @@ const Papa = require(V('papaparse.min_5.7.0.js'));
 const XLSX = require(V('xlsx.full.min_0.20.3.js'));
 const marked = require(V('marked.umd.min_18.0.14.js'));
 const JSZip = require(V('jszip.min_3.10.2.js'));
-const SheetImporter = require('../../lib/SheetImporter.js');
-const XlsxBuilder = require('../../lib/XlsxBuilder.js');
+const SheetImporter = require('../../lib/xlsx/sheet-importer.js');
+const XlsxBuilder = require('../../lib/xlsx/xlsx-builder.js');
 
 const bytes = (s) => new TextEncoder().encode(s);
 

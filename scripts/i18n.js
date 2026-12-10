@@ -465,7 +465,7 @@
             fontsXlsxOwn: 'فونت دیگری برای XLSX',
             fontsXlsxHint: 'اکسل فونت را درون فایل نمی‌گذارد؛ رایانهٔ خواننده باید آن را داشته باشد. خاموش: XLSX همان فونت‌های بالا را می‌گیرد.',
             notInstalledXlsx: 'روی این سیستم نصب نیست؛ اکسل گیرنده هم باید آن را داشته باشد.',
-            slidesHint: 'هر # اسلاید عنوان یا بخش است و هر ## یک اسلاید. هر کامنت یادداشت سخنران آن اسلاید است، و کامنتی که با layout شروع شود چیدمانش را تعیین می‌کند. قاعدهٔ کامل: نمونهٔ اسلاید (دکمهٔ نمونه در نمای اسلاید) و lib/SLIDES.md.',
+            slidesHint: 'هر # اسلاید عنوان یا بخش است و هر ## یک اسلاید. هر کامنت یادداشت سخنران آن اسلاید است، و کامنتی که با layout شروع شود چیدمانش را تعیین می‌کند. قاعدهٔ کامل: نمونهٔ اسلاید (دکمهٔ نمونه در نمای اسلاید) و lib/docs/SLIDES.md.',
             slidesTheme: 'پوسته (Theme)',
             slidesColors: 'رنگ‌ها',
             slidesPrimary: 'رنگ اصلی',
@@ -986,7 +986,7 @@
             fontsXlsxOwn: 'Other fonts for XLSX',
             fontsXlsxHint: 'Excel cannot embed fonts: the reader’s computer needs them. Off: XLSX takes the fonts above.',
             notInstalledXlsx: 'Not installed on this system; the recipient’s Excel needs it too.',
-            slidesHint: 'Each # is a title or section slide and each ## a slide; a <!-- … --> comment holds the speaker notes and <!-- layout: … --> chooses the layout. The whole convention: the slides sample (the sample button in the Slides view) and lib/SLIDES.md.',
+            slidesHint: 'Each # is a title or section slide and each ## a slide; a <!-- … --> comment holds the speaker notes and <!-- layout: … --> chooses the layout. The whole convention: the slides sample (the sample button in the Slides view) and lib/docs/SLIDES.md.',
             slidesTheme: 'Theme',
             slidesColors: 'Colors',
             slidesPrimary: 'Primary',
@@ -1497,7 +1497,7 @@
             fontsXlsxOwn: 'خطوط أخرى لـ XLSX',
             fontsXlsxHint: 'لا يستطيع Excel تضمين الخطوط؛ يحتاجها حاسوب القارئ. عند الإيقاف: تأخذ XLSX الخطوط أعلاه.',
             notInstalledXlsx: 'غير مثبَّت على هذا النظام؛ ويحتاجه Excel لدى المستلم أيضًا.',
-            slidesHint: 'كل # شريحة عنوان أو قسم، وكل ## شريحة. كل تعليق هو ملاحظات المتحدث لتلك الشريحة، والتعليق الذي يبدأ بـ layout يختار تخطيطها. القاعدة كاملة: نموذج الشرائح (زر النموذج في عرض الشرائح) وlib/SLIDES.md.',
+            slidesHint: 'كل # شريحة عنوان أو قسم، وكل ## شريحة. كل تعليق هو ملاحظات المتحدث لتلك الشريحة، والتعليق الذي يبدأ بـ layout يختار تخطيطها. القاعدة كاملة: نموذج الشرائح (زر النموذج في عرض الشرائح) وlib/docs/SLIDES.md.',
             slidesTheme: 'السمة (Theme)',
             slidesColors: 'الألوان',
             slidesPrimary: 'اللون الأساسي',
@@ -1604,7 +1604,7 @@
             return this.lang === 'ar' ? 'ar-u-nu-latn' : 'fa-IR-u-nu-latn';
         },
 
-        /** The string tables, read by tools/check-i18n.js and the unit tests (not by the page). */
+        /** The string tables, read by tools/check/check-i18n.js and the unit tests (not by the page). */
         _strings: STRINGS,
 
         /** The interface languages, each named in its own language (the switch shows the other ones). */

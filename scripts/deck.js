@@ -1,5 +1,5 @@
 /**
- * The Slides view's deck (Kelk.config.libs.slides: loaded with lib/PptxBuilder.js on its first use — the switch to
+ * The Slides view's deck (Kelk.config.libs.slides: loaded with lib/pptx/pptx-builder.js on its first use — the switch to
  * Slides, a PowerPoint export, Settings → Slides opened; 2.8: no longer with the page). Kelk.slides (scripts/slides.js)
  * keeps the view switch and hands these over once they are here:
  *   render   the slides preview: PptxBuilder's model drawn in #slides, warnings per slide

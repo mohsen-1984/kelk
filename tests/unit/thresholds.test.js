@@ -1,12 +1,12 @@
 /**
- * The importer's threshold registry and rule telemetry (lib/pdfimport/thresholds.js).
+ * The importer's threshold registry and rule telemetry (lib/pdf-import/thresholds.js).
  */
 'use strict';
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const PdfImporter = require('../../lib/PdfImporter.js');
-require('../../lib/pdfimport/thresholds.js');
+const PdfImporter = require('../../lib/pdf-import/pdf-importer.js');
+require('../../lib/pdf-import/thresholds.js');
 
 const T = PdfImporter._thresholds;
 

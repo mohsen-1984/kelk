@@ -11,27 +11,29 @@ nothing here depends on it.
 ## Files and load order
 
 ```text
-vendor      docx (for .docx) · jsPDF (for .pdf) · JSZip + PptxGenJS (for .pptx) · JSZip + SheetJS (for .xlsx) · PapaParse (for .csv import)
-            · mammoth + turndown (+ gfm) (for import) · pdf.js (for .pdf import)
-fonts       pdf-base64-ttf-fonts/pdf-font-*.js        PDF fonts (window.PdfFonts)
-lib         ImageCore.js        images: registered names, data URIs, URLs, SVG → PNG
-            MathCore.js         LaTeX formulas: marked extension, MathJax 4 (local) → SVG / MathML, OMML ↔ TeX (see LATEX.md)
-            BidiCore.js         every direction decision (document, blocks, runs), ToC, table widths
-            BidiView.js         BidiCore's decisions applied to HTML in a browser (classes)
-            msOfficeWordHtmlTemplate.js   styling defaults (createMsoTemplate.DEFAULTS)
-            BuilderBase.js      the configuration surface shared by the builders
-            WordHtmlBuilder.js  .doc  (MHTML, Microsoft Word only)
-            DocxBuilder.js      .docx (Office Open XML, docx.js)
-            PdfBuilder.js       .pdf  (own layout engine on jsPDF)
-            HtmlBuilder.js      .html (standalone page, fonts and images embedded)
-            PreviewBuilder.js   a live preview on HtmlBuilder's logic and stylesheet (after HtmlBuilder)
-            PptxBuilder.js      .pptx slides (PptxGenJS): a slide convention on GFM, its own layout model and preview (see SLIDES.md)
-            SmartArt.js         diagrams as PowerPoint's SmartArt; SmartArtParts.js: Office's definitions, SmartArtLayouts.js: Kelk's (optional)
-            XlsxBuilder.js      .xlsx and CSV: each GFM table a sheet (SheetJS + its own styling step), and a preview
-            SheetImporter.js    .csv / .xlsx → Markdown: a heading and a table per sheet (PapaParse, SheetJS)
-            MarkdownImporter.js .docx / HTML / pasted rich text → Markdown
-            PdfImporter.js      .pdf → Markdown (needs vendor/pdfjs/, after MarkdownImporter; see PDFIMPORT.md)
-            pdfimport/*.js      its parts, after it: thresholds, calibration, extract, lines, regions, ladder, letterstats, fontprint, fontprints, trust, order, blocks (PdfImporter.PARTS); pdfimport/README.md maps their functions
+vendor           docx (for .docx) · jsPDF (for .pdf) · JSZip + PptxGenJS (for .pptx) · JSZip + SheetJS (for .xlsx) · PapaParse (for .csv import)
+                 · mammoth + turndown (+ gfm) (for import) · pdf.js (for .pdf import)
+pdf/fonts/       pdf-font-*.js            PDF fonts (window.PdfFonts)
+core/            image-core.js            images: registered names, data URIs, URLs, SVG → PNG
+                 math-core.js             LaTeX formulas: marked extension, MathJax 4 (local) → SVG / MathML, OMML ↔ TeX (see docs/LATEX.md)
+                 bidi-core.js             every direction decision (document, blocks, runs), ToC, table widths
+                 bidi-view.js             BidiCore's decisions applied to HTML in a browser (classes)
+word/            word-html-template.js    styling defaults (createMsoTemplate.DEFAULTS)
+core/            builder-base.js          the configuration surface shared by the builders
+word/            word-html-builder.js     .doc  (MHTML, Microsoft Word only)
+                 docx-builder.js          .docx (Office Open XML, docx.js)
+pdf/             pdf-builder.js           .pdf  (own layout engine on jsPDF)
+html/            html-builder.js          .html (standalone page, fonts and images embedded)
+                 preview-builder.js       a live preview on HtmlBuilder's logic and stylesheet (after HtmlBuilder)
+pptx/            pptx-builder.js          .pptx slides (PptxGenJS): a slide convention on GFM, its own layout model and preview (see docs/SLIDES.md)
+                 smart-art.js             diagrams as PowerPoint's SmartArt; smart-art-parts.js: Office's definitions, smart-art-layouts.js: Kelk's (optional)
+xlsx/            xlsx-builder.js          .xlsx and CSV: each GFM table a sheet (SheetJS + its own styling step), and a preview
+                 sheet-importer.js        .csv / .xlsx → Markdown: a heading and a table per sheet (PapaParse, SheetJS)
+core/            markdown-importer.js     .docx / HTML / pasted rich text → Markdown
+pdf-import/      pdf-importer.js          .pdf → Markdown (needs vendor/pdfjs/, after MarkdownImporter; see docs/PDFIMPORT.md)
+                 *.js                     its parts, after it: thresholds, calibration, extract, lines, regions, ladder, letterstats, fontprint, fontprints, trust, order, blocks (PdfImporter.PARTS); pdf-import/README.md maps their functions
+core/            font-embed.js            fonts embedded into a .docx or .pptx (on demand)
+docs/            the conventions and how each part works: SLIDES.md, PDFIMPORT.md, DESIGNED.md, LATEX.md
 ```
 
 Load them in that order with plain `<script>` tags. In Node the files `require` each other
@@ -97,7 +99,7 @@ in every output. `configure(options)` takes them all at once; an unknown key thr
 | `images` | `registerImage` | `{ name: File \| Blob \| ArrayBuffer \| dataURI \| URL }` |
 | `imageOptions` | `setImageOptions` | `{ baseUrl, svgScale, timeout }` |
 | `template` | `setTemplateOptions` | any `createMsoTemplate.DEFAULTS` key (colors, spacing, list indents …) — e.g. code `codeBlockBg`, `codeHeaderBg`, `codeHeaderColor`, `codeBlockBorder`; quotes `quoteBorderColor`, `quoteBorderWidth`, `quoteBg` (`''`: no fill), `quoteTextColor`; Word `boxGap` (`'6pt'`: the least air between a table, code or quote box and the list item or paragraph beside it) |
-| `designedTables` | `setDesignedTables` | `true` (default): designed tables and page breaks ([`DESIGNED.md`](DESIGNED.md)) · `false`: tables drawn like GFM tables, page breaks ignored |
+| `designedTables` | `setDesignedTables` | `true` (default): designed tables and page breaks ([`DESIGNED.md`](docs/DESIGNED.md)) · `false`: tables drawn like GFM tables, page breaks ignored |
 | `coverSection` | `setCoverSection` | `true` (default): a cover has a section of its own, no header/footer, the body's pages numbered from 1 · `false`: a plain page break |
 | `styles` | `setStyles` | builder-level overrides |
 | `content` | `addFromHtml` | HTML string or element (copied, never modified) |
@@ -139,17 +141,17 @@ header's or the first H1 when left out.
   Each `#` / `##` is a slide; layouts (cards, steps, stats, timelines horizontal and vertical, agenda,
   columns), native diagrams (process, cycle, pyramid, funnel, hierarchy, matrix, venn) and native charts
   from tables; speaker notes from comments; icons; callouts. `configure({ slides: {…} })` adds the slide
-  options to the shared ones. The convention and the API: **[`SLIDES.md`](SLIDES.md)**.
+  options to the shared ones. The convention and the API: **[`SLIDES.md`](docs/SLIDES.md)**.
 - **`XlsxBuilder`** (1.0) — tables, not documents: it stands apart from `BuilderBase` (see [Excel](#excel-xlsxbuilder-and-sheetimporter)).
 
 ## Fonts
 
 - **Word** and **PowerPoint** files only *name* their fonts: they must be installed on the reader's computer.
-- **PDF** fonts are embedded. Each `pdf-base64-ttf-fonts/pdf-font-*.js` adds one family to
+- **PDF** fonts are embedded. Each `pdf/fonts/pdf-font-*.js` adds one family to
   `window.PdfFonts` (Vazirmatn, Sahel, DejaVu Sans, DejaVu Sans Mono, Vazir Code Hack, Noto Emoji);
   `registerFonts(PdfFonts)` registers the loaded ones, and only the styles actually drawn are
   written into the PDF. You are not limited to these: any font — for text, emoji, code or any
-  other role — can be prepared with `../tools/build_pdf_fonts.py` (subsetting,
+  other role — can be prepared with `../tools/build/build-pdf-fonts.py` (subsetting,
   dehinting, oblique styles, mark anchors), **within the font owner's license**.
 - **HTML** fonts are embedded as base64 `@font-face` rules from `registerWebFonts({ family: [...] })`;
   Kelk's page keeps them in `../assets/fonts/embed/*.js`. Any web font can be added the same way.
@@ -157,7 +159,7 @@ header's or the first H1 when left out.
 ## Formulas: `MathCore`
 
 > The whole story — every output, the importer, Word's undocumented HTML form of equations and
-> the findings behind each decision — is in **[`LATEX.md`](LATEX.md)**.
+> the findings behind each decision — is in **[`LATEX.md`](docs/LATEX.md)**.
 
 LaTeX math as AI models and scientists write it — `$…$`, `\(…\)` inline; `$$…$$`, and
 `\[…\]` on its own lines, for display. `marked.use(MathCore.markedExtension())` turns each
@@ -241,7 +243,7 @@ HTML in the content: a table with a `style` on itself or its cells keeps its own
 cover, with a section of its own in DOCX and DOC and no header/footer on its pages in the PDF. Every `style` keeps only
 Kelk's CSS subset (`BidiCore.cssSubset`). Each builder runs `BidiCore.designHtml(root, { designedTables, coverSection })`
 on its own input — HTML handed to a builder directly gets what the app gets. The convention, the subset, each output's
-behavior and the cover prompt: **[`DESIGNED.md`](DESIGNED.md)**.
+behavior and the cover prompt: **[`DESIGNED.md`](docs/DESIGNED.md)**.
 
 A custom header/footer's lines (3.8.0, every output): each line's direction is the planner's, a line with no strong
 letter keeps its cell's or the header/footer's; its side is its own alignment, else its cell's, else the
@@ -260,7 +262,7 @@ text block), the direction of each block (paragraph, heading, list item, quote, 
 the counter-direction runs inside a block (greedy run, bracket and quote guard, glued digits
 "4k", formulas "∑ (i=1 → n)", a number joining the Persian phrase after it in LTR text, end
 punctuation). `BidiView` applies the same decisions to HTML in a browser as `bd-*` classes
-(`apply`, `clear`, `css`, `toAttributes`). `../tools/bidi-lab.html` shows every rule with test cases.
+(`apply`, `clear`, `css`, `toAttributes`). `../tools/labs/bidi-lab.html` shows every rule with test cases.
 
 Tables: a table with any right-to-left letter keeps the document's direction (columns from the
 right in a right-to-left document); a table without one is left-to-right as a whole. A cell
@@ -341,27 +343,27 @@ the same setting (`PdfImporter.create({ mergedRows })`).
 
 Any PDF with a text layer (Word, LibreOffice, browsers, LaTeX, Kelk …) → semantic HTML →
 `MarkdownImporter`. Fully client-side and from `file://`: PDF.js comes as classic scripts
-(`vendor/pdfjs/`, made by `tools/build-pdfjs.js`) and runs on the main thread, giving the thread back every 30 ms (the interface stays responsive); its image decoders
+(`vendor/pdfjs/`, made by `tools/vendor/build-pdfjs.js`) and runs on the main thread, giving the thread back every 30 ms (the interface stays responsive); its image decoders
 (JPEG 2000, JBIG2) are local scripts too, loaded when an image needs one.
 
 The importer is a core and its parts, each a plain script that adds its stage's methods (or its data) to the class —
 load them in this order (no build step; `PdfImporter.missingParts()` names any that did not load):
 
 ```html
-<script src="lib/PdfImporter.js"></script>
-<script src="lib/pdfimport/thresholds.js"></script> <!-- threshold registry, rule telemetry -->
-<script src="lib/pdfimport/calibration.js"></script> <!-- the document's own measures -->
-<script src="lib/pdfimport/extract.js"></script>   <!-- 1. glyphs, repairs, 2. fonts -->
-<script src="lib/pdfimport/lines.js"></script>     <!-- 3. lines, 3.5 page furniture -->
-<script src="lib/pdfimport/regions.js"></script>   <!-- 4. regions: tables, code boxes, figures -->
-<script src="lib/pdfimport/ladder.js"></script>    <!-- 4.9 confidence, the fallback ladder -->
-<script src="lib/pdfimport/letterstats.js"></script> <!-- data: letter pairs of our own text, by language -->
-<script src="lib/pdfimport/cff.js"></script> <!-- the outlines of a CFF font program -->
-<script src="lib/pdfimport/fontprint.js"></script> <!-- a glyph known by its outline's hash -->
-<script src="lib/pdfimport/fontprints.js"></script> <!-- data: the fontprints of the fonts Kelk knows (478 KB) -->
-<script src="lib/pdfimport/trust.js"></script>     <!-- the font arbiter, the judge, hidden text -->
-<script src="lib/pdfimport/order.js"></script>     <!-- 4. reading order (XY-cut) -->
-<script src="lib/pdfimport/blocks.js"></script>    <!-- 5. blocks, 6. HTML -->
+<script src="lib/pdf-import/pdf-importer.js"></script>
+<script src="lib/pdf-import/thresholds.js"></script> <!-- threshold registry, rule telemetry -->
+<script src="lib/pdf-import/calibration.js"></script> <!-- the document's own measures -->
+<script src="lib/pdf-import/extract.js"></script>   <!-- 1. glyphs, repairs, 2. fonts -->
+<script src="lib/pdf-import/lines.js"></script>     <!-- 3. lines, 3.5 page furniture -->
+<script src="lib/pdf-import/regions.js"></script>   <!-- 4. regions: tables, code boxes, figures -->
+<script src="lib/pdf-import/ladder.js"></script>    <!-- 4.9 confidence, the fallback ladder -->
+<script src="lib/pdf-import/letterstats.js"></script> <!-- data: letter pairs of our own text, by language -->
+<script src="lib/pdf-import/cff.js"></script> <!-- the outlines of a CFF font program -->
+<script src="lib/pdf-import/fontprint.js"></script> <!-- a glyph known by its outline's hash -->
+<script src="lib/pdf-import/fontprints.js"></script> <!-- data: the fontprints of the fonts Kelk knows (478 KB) -->
+<script src="lib/pdf-import/trust.js"></script>     <!-- the font arbiter, the judge, hidden text -->
+<script src="lib/pdf-import/order.js"></script>     <!-- 4. reading order (XY-cut) -->
+<script src="lib/pdf-import/blocks.js"></script>    <!-- 5. blocks, 6. HTML -->
 ```
 
 ```js
@@ -385,16 +387,16 @@ r.failedPages;                  // pages that could not be read or laid out (the
 //   glyphs; 'report' leaves it as the file names it ('garbledText'). With options.ocr 'read', OCR's votes help a short
 //   font, one read with doubt, or digits nothing counts; else the note 'fontOcr' names such fonts. 'toUnicodeDoubt': a
 //   file names a glyph as two letters where its shape reads one of them (reported, never rewritten)
-// options.loadShapes (null): async () that loads lib/pdfimport/shape.js and shapes.js (300 KB); by default script tags
+// options.loadShapes (null): async () that loads lib/pdf-import/shape.js and shapes.js (300 KB); by default script tags
 //   beside trust.js (file:// too) or require under Node — only when a PDF has such a font
-// options.loadDecipher (null): async () that loads lib/pdfimport/glyphfeat.js, featmodel.js, decipher.js and lm-fa.js
+// options.loadDecipher (null): async () that loads lib/pdf-import/glyphfeat.js, featmodel.js, decipher.js and lm-fa.js
 //   (about 640 KB, 560 KB of it lm-fa.js, shared with OCR); by default as loadShapes — only when a PDF has such a font
 // options.ocr ('picture'): a page that is only a picture (a scan) — 'picture' keeps it, noted 'ocrNeeded'; 'read' reads
 //   its Persian text with OCR (Tesseract, line by line: PDFIMPORT.md, OCR); options.ocrPages (null): the pages to read;
 //   options.ocrCache (null): a Map kept for one file, page number → its OCR result — taken, not read again (3.6);
 //   options.pageCache (null): a Map kept for one file, page number → a scanned page as read (its record and picture) —
 //   not read again unless OCR reads it for the first time (3.7)
-// options.loadOcr (null): async () that loads lib/pdfimport/ocr.js, lm-fa.js and vendor/tesseract/ (9 MB); by default
+// options.loadOcr (null): async () that loads lib/pdf-import/ocr.js, lm-fa.js and vendor/tesseract/ (9 MB); by default
 //   script tags beside ladder.js or require under Node — only when a page is read with OCR
 // hooks.onStage(stage, done, total, args): also 'ocrLoad' and 'ocr' (args [page, line, lines]) when pages are read
 r.report.ocr;                   // the pages read with OCR: [{ page, conf (the share of known words), lines, notes }] —
@@ -452,7 +454,7 @@ drawn after the next letter. A table cut by a page break comes back whole even w
 to show its columns (it is cut at the other part's gutters).
 
 > The whole story — every stage, what each producer does, what a PDF itself has lost, and how to test a
-> change — is in **[`PDFIMPORT.md`](PDFIMPORT.md)**. Tests: `tests/pdf-lab/` (227 PDFs from our own
+> change — is in **[`PDFIMPORT.md`](docs/PDFIMPORT.md)**. Tests: `tests/pdf-lab/` (227 PDFs from our own
 > generators and real producers, scored against their source, headless in seconds; style fuzzing, a
 > metamorphic net and a gate — [`tests/pdf-lab/README.md`](../tests/pdf-lab/README.md)), `tests/builder-suite.html`
 > (every Kelk test case: PDF from `PdfBuilder`, read back) and `tests/pdf-import-suite.html` (PDFs you pick,

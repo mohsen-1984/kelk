@@ -31,7 +31,7 @@
 
         /**
          * Settings → Fonts → Embed fonts: the fonts a .docx or .pptx uses, those Kelk ships (config.pdfFonts: their
-         * TrueType files, as they are), embedded in it (lib/FontEmbed.js, on demand): the text, Latin and code
+         * TrueType files, as they are), embedded in it (lib/core/font-embed.js, on demand): the text, Latin and code
          * fonts (the code font only for a text with code), regular and bold — never the generated italics. A font
          * that declares a character set of its own (config.fontCharset) is described with it even when not
          * embedded. → { blob, added } (added: the bytes the fonts added; 0 when nothing was embedded). onStep(names):

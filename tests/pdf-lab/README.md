@@ -1,10 +1,10 @@
 # tests/pdf-lab/ — the PDF import test harness
 
 A corpus of documents, the PDFs other programs make of them, and the scripts that import those PDFs
-with `lib/PdfImporter.js` and score the result against the source. It runs headless (Node +
-Playwright's Chromium, from `file://`, through `tools/pdf-lab.html`): the whole corpus in a few
+with `lib/pdf-import/pdf-importer.js` and score the result against the source. It runs headless (Node +
+Playwright's Chromium, from `file://`, through `tools/labs/pdf-lab.html`): the whole corpus in a few
 seconds, so it can be run after every change. The why of the importer is in
-[`lib/PDFIMPORT.md`](../../lib/PDFIMPORT.md); this file is how to use the lab.
+[`lib/docs/PDFIMPORT.md`](../../lib/docs/PDFIMPORT.md); this file is how to use the lab.
 
 ```text
 corpus/    the sources: Markdown documents and the office files (.docx, .xlsx, .csv, .pptx) — each with
@@ -220,7 +220,7 @@ node scripts/make-longscan.js [pages]         # out/longscan.pdf: the lab's 300 
 node scripts/run-longscan.js [file.pdf]        # that book in the app (index.html, «Ask»): import time, pages drawn, memory, the report; «Read with OCR» on two ranges; a reload — numbers for a PR's text, not a gate
 node scripts/make-ladder.js                    # ladder/: PDFs the fallback ladder must demote (a scan, glued Type 3 words) — not corpus files
 node scripts/run-import.js --mode safe         # the corpus in safe mode (its own LAB_OUT): means of words and order ≥ 70
-node scripts/cmp.js A B dir…             # two versions of the importer (a Kelk folder or its lib/PdfImporter.js): what changed
+node scripts/cmp.js A B dir…             # two versions of the importer (a Kelk folder or its lib/pdf-import/pdf-importer.js): what changed
 node scripts/snapshot.js pdfs/ snap/ [--against older/]   # a regression set of real (private) PDFs: Markdown + signals, compared
 node scripts/writeout.js                 # the import settings that write the text out (digits, ٬ ٫ ٪ ،, ي/ك): checks of _writeOut
 node scripts/make-meta.js && node scripts/run-meta.js     # the metamorphic net
@@ -248,7 +248,7 @@ Where the scores stood at the end of the English round (October 2026): Chrome / 
 LibreOffice from .docx 99–100; wkhtmltopdf 99.2 (its colour emoji are lost in the PDF itself);
 LibreOffice from HTML 97.7 (it drops checkboxes and turns a nested numbered list into bullets);
 pandoc 96.8 (it flattens nested quotes into the .docx); Impress 97.6. What is left below 100 is, case
-by case, written down in `lib/PDFIMPORT.md` §9.
+by case, written down in `lib/docs/PDFIMPORT.md` §9.
 
 The right-to-left corpus at its first run (October 2026): Kelk 85–100 (rtl 99–100), Chrome 67–100 (rtl
 98–100; styled pages 83–100, the browser-default style loses tables and quotes), LibreOffice from
@@ -667,13 +667,13 @@ When a score drops, look at what the importer saw, layer by layer:
 | `lines.js file.pdf yMin yMax` | the lines (segments) handed to the layout: page, y, x-range, size, bold share, `cell` flag, marker, monospace share |
 | `kelk-app.js import|pdf|trip …` | Kelk itself, headless (index.html): a PDF imported as the app imports it, Markdown exported to PDF as the app exports it (its settings, fonts loaded on demand), or both — the owner's round trip end to end |
 | `run-longscan.js [file.pdf] [range] [range] [out.json]` | Kelk on a long scan as a user meets it (3.7): the import's time, how often pdf.js drew and read each page, the renderer's memory at its height, the report's head and actions; «Read with OCR» on two ranges through the report's own field; a reload (the text, its pictures kept). Its 1-bit pages are Flate: a real scan's JBIG2 pages cost far more memory to decode, which this book does not show |
-| `md.js <kelk folder or lib/PdfImporter.js> file.pdf` | the Markdown of one file with a given version of the importer (its core and `lib/pdfimport/` parts); `IMAGES=1` keeps the pictures (shortened) to show where they land |
+| `md.js <kelk folder or lib/pdf-import/pdf-importer.js> file.pdf` | the Markdown of one file with a given version of the importer (its core and `lib/pdf-import/` parts); `IMAGES=1` keeps the pictures (shortened) to show where they land |
 | `dbg.js file.pdf "<js>"` | runs JavaScript in the page after the import (`r` is the result) |
 
-To see inside a step, copy the importer (`lib/PdfImporter.js` and `lib/pdfimport/`, the folder layout kept),
+To see inside a step, copy the importer (`lib/pdf-import/pdf-importer.js` and `lib/pdf-import/`, the folder layout kept),
 put a `console.log` in the part of the layer you are looking at, and load the copy — `md.js` and `cmp.js` take
-the copied `PdfImporter.js` (or the folder above its `lib/`) and add the core and its parts after
-`tools/pdf-lab.html` (`env.js`'s `importerFiles`). Rendering a strip
+the copied `pdf-importer.js` (or the folder above its `lib/`) and add the core and its parts after
+`tools/labs/pdf-lab.html` (`env.js`'s `importerFiles`). Rendering a strip
 of a page (`pdftoppm -f N -l N -r 200 -x … -y … -W … -H … -png`) settles what the PDF really shows.
 
 ## Regenerating the PDFs

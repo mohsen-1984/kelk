@@ -1,5 +1,5 @@
 /**
- * Merged cells in Markdown (lib/pdfimport/regions.js _tableMerges; Settings → Import → Cells merged over rows):
+ * Merged cells in Markdown (lib/pdf-import/regions.js _tableMerges; Settings → Import → Cells merged over rows):
  * a cell merged over rows is repeated in each of its rows ('repeat', the default) or left to its first row
  * ('empty'); a cell merged over columns is written once either way. The HTML / Word path is tested in
  * markdown-importer.test.js.
@@ -8,9 +8,9 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const PdfImporter = require('../../lib/PdfImporter.js');
-require('../../lib/pdfimport/thresholds.js');
-require('../../lib/pdfimport/regions.js');
+const PdfImporter = require('../../lib/pdf-import/pdf-importer.js');
+require('../../lib/pdf-import/thresholds.js');
+require('../../lib/pdf-import/regions.js');
 
 const line = (t) => ({ page: 1, text: t, glyphs: [] });
 const texts = (grid) => grid.map((row) => row.map((c) => c.map((L) => L.text).join(' ')));

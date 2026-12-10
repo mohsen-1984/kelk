@@ -1,13 +1,13 @@
 /**
- * The page confidence and the fallback ladder's decision (lib/pdfimport/ladder.js): both pure.
+ * The page confidence and the fallback ladder's decision (lib/pdf-import/ladder.js): both pure.
  */
 'use strict';
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const PdfImporter = require('../../lib/PdfImporter.js');
-require('../../lib/pdfimport/thresholds.js');
-require('../../lib/pdfimport/ladder.js');
+const PdfImporter = require('../../lib/pdf-import/pdf-importer.js');
+require('../../lib/pdf-import/thresholds.js');
+require('../../lib/pdf-import/ladder.js');
 
 const L = PdfImporter._ladder;
 const K = {};
@@ -67,7 +67,7 @@ test('ladderDecide — full, simplified, textContent, ocr, and the failures', fu
 });
 
 // ── the textContent rung, the report ──────────────────────────────────────────────
-['calibration', 'extract', 'lines', 'regions', 'order', 'blocks'].forEach(function (p) { require('../../lib/pdfimport/' + p + '.js'); });
+['calibration', 'extract', 'lines', 'regions', 'order', 'blocks'].forEach(function (p) { require('../../lib/pdf-import/' + p + '.js'); });
 const ITEMS = require('./ladder-tc-items.js');
 
 // a pdf.js page of these items ([str, dir, x, y, size, width], y up as in the PDF; the viewport turns it down)

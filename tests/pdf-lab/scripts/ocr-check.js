@@ -1,5 +1,5 @@
 // The OCR engine on the lab's scanned pages (Kelk 3.4): each pdf/rtl/scan-* PDF imported with options.ocr 'read'
-// (tools/pdf-lab.html in Chromium, from file://; the engine loaded beside lib/ as the importer's default does), its
+// (tools/labs/pdf-lab.html in Chromium, from file://; the engine loaded beside lib/ as the importer's default does), its
 // Markdown's letters and words against corpus/<doc>.md — CER and WER after one normalisation of both (NFKC, ی and ک,
 // digits, no marks or tatweel, ZWNJ a space) —, the time a page, the report's OCR list, and that the progress names
 // every line. Then the Cancel: an import aborted at its first OCR line must stop within one line.
@@ -33,7 +33,7 @@ const plain = (md) => md.replace(/^#+\s*/gm, '').replace(/^\s*[-*+]\s+/gm, '').r
   const files = fs.readdirSync(dir).filter((f) => /^scan-.*\.pdf$/.test(f) && (!filter || filter.test(f))).sort();
   const browser = await chromium.launch();
   const page = await browser.newPage();
-  await page.goto(fileUrl(KELK + '/tools/pdf-lab.html'));
+  await page.goto(fileUrl(require('./env.js').labPage(KELK)));
   let tc = 0, te = 0, wc = 0, we = 0, pages = 0, ms = 0;
   for (const f of files) {
     const b64 = fs.readFileSync(path.join(dir, f)).toString('base64');

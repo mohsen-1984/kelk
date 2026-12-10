@@ -1,7 +1,7 @@
 # TODO
 
-Open work and backlog only — what is done lives in the code, `lib/README.md`, `lib/LATEX.md`,
-`lib/PDFIMPORT.md` and the release notes (`CHANGELOG.md`: 2.0, the first with the PDF import).
+Open work and backlog only — what is done lives in the code, `lib/README.md`, `lib/docs/LATEX.md`,
+`lib/docs/PDFIMPORT.md` and the release notes (`CHANGELOG.md`: 2.0, the first with the PDF import).
 
 ## Next — priorities after 2.0
 
@@ -36,11 +36,11 @@ window across the app (the preview's after 300 ms, not modal, taking no focus fr
   Roman, or '' (the text font's own letters); a text font without Latin letters (`config.fontsNoLatin`) takes
   Times New Roman, DejaVu Sans in the PDF.
 - `fonts.embed` (on by default): a DOCX or PPTX carries the fonts it uses that Kelk ships, regular and bold
-  (`Kelk.fonts.embed`, `lib/FontEmbed.js`): DOCX obfuscated (§17.8.1), PPTX Embedded OpenType 0x00020001,
+  (`Kelk.fonts.embed`, `lib/core/font-embed.js`): DOCX obfuscated (§17.8.1), PPTX Embedded OpenType 0x00020001,
   uncompressed ([MS-OI29500] §2.1.1134). The B fonts are named with charset 178 (`config.fontCharset`).
 - The B fonts are in two commits, «The B fonts: B Nazanin, B Mitra, B Titr» and «The B fonts: their sources, the
   publisher's website, their character set», each listing its files and references; removing them means reverting
-  both, the later first. Their files: `lib/pdf-base64-ttf-fonts/borna-rayaneh/` (TTFs, `NOTICE.txt`,
+  both, the later first. Their files: `lib/pdf/fonts/borna-rayaneh/` (TTFs, `NOTICE.txt`,
   `pdf-font-b-*.js`) and `borna-rayaneh/` in `assets/fonts/download/persian-fonts-ttf.zip`.
 - Every pull request targets `main`; the request to publish comes only after the release PR is merged.
 
@@ -51,7 +51,7 @@ window across the app (the preview's after 300 ms, not modal, taking no focus fr
   (`<br>` a line break in a cell, `\|` a bar) — so the three flows share one pipeline. Cells pasted as an HTML table
   in the Excel view get a «Table N» heading too.
 - XLSX has fonts of its own, on by default (B Nazanin, Calibri): Excel cannot embed fonts, and the view says so. SheetJS
-  writes the workbook, loaded on demand; `lib/XlsxBuilder.js` styles it (the standalone page's polish step).
+  writes the workbook, loaded on demand; `lib/xlsx/xlsx-builder.js` styles it (the standalone page's polish step).
 - An XLSX comes in on its own only (never from a zip); a zip with CSVs and documents: the user picks one kind. Merged
   cells follow Settings → Import. More than 100,000 cells is refused (measured: 50 ms a key at 100,000 cells, 90 ms
   and 4.5 s to load at 200,000; the textarea's own cost).
@@ -85,7 +85,7 @@ window across the app (the preview's after 300 ms, not modal, taking no focus fr
 
 - Real samples the owner shows stay private: never a file, its name, its text or its content in the repository,
   a commit, a pull request or this file. Each problem gets a lab file of our own, made by a script.
-- Fontprints, not a rule per font: a glyph is known by its outline's hash (`lib/pdfimport/fontprints.js`). Fonts the
+- Fontprints, not a rule per font: a glyph is known by its outline's hash (`lib/pdf-import/fontprints.js`). Fonts the
   owner supplies enter as hashes only. The B fonts' fontprints are in commits of their own, and no face is written
   over a B face (a family taken out takes no other face's records).
 - The font arbiter: where a file's map is sound, only a glyph named as another kind of character takes the face's
@@ -129,13 +129,13 @@ file does not name, is read by the shapes of its glyphs against the fonts Kelk s
 language, and reported «recovered, approximate» (`fontApprox`) — never marked in the Markdown; Settings → Import →
 *Fonts Kelk does not know*, «Read approximately» by default. The shape data (300 KB) loads only when a PDF has such a
 font, never at startup, from file:// too. The reading's limits and the shapes' weights are set on the fonts Kelk ships
-only (`tools/calibrate-shapes.js`), never on the lab files; the lab files whose text a reading must find stay out of
-`letterstats.js` (`MEASURED` in `tools/build-letterstats.js`). `driver-print--unreadable-fa` must always report garbled
+only (`tools/build/calibrate-shapes.js`), never on the lab files; the lab files whose text a reading must find stay out of
+`letterstats.js` (`MEASURED` in `tools/build/build-letterstats.js`). `driver-print--unreadable-fa` must always report garbled
 text. A lab font's shapes never enter `shapes.js` (FreeSerif, Liberation Serif: the answers). The B fonts' shapes stay
 removable in one commit, as their fontprints.
 
 **Standing rules from 3.3** (the owner's decisions; done — `CHANGELOG.md` 3.3): bare CFF programs (FontFile3
-`/Type1C`, `/CIDFontType0C`) are read by `lib/pdfimport/cff.js` — a CID-keyed font by CID, its charset mapping CIDs
+`/Type1C`, `/CIDFontType0C`) are read by `lib/pdf-import/cff.js` — a CID-keyed font by CID, its charset mapping CIDs
 to glyphs; a CFF font no reading recovers is always reported garbled (`distiller-cff--cff-unreadable-fa`), never
 passed off as text. DejaVu Serif's TTFs are a build input of `shapes.js` only (its ASCII letters), out of the app
 zip; the Latin limits stayed (0.04, 0.10). Word's ت named «"»: the font's own cmap wins over an ASCII sign as over a
@@ -166,13 +166,13 @@ Open from 3.4:
 - **OCR votes for decipherment** (unknown fonts read with OCR's help): done in 3.5.
 
 **Standing rules from 3.5** (the owner's decisions; done — `CHANGELOG.md` 3.5): an Arabic-script font that no fontprint
-knows and whose file names no letter (or names them wrong) is read as a cipher (`lib/pdfimport/decipher.js`,
-`lib/PDFIMPORT.md` «Reading a font Kelk does not know as a cipher»). The order: fontprints (rough prints with them),
+knows and whose file names no letter (or names them wrong) is read as a cipher (`lib/pdf-import/decipher.js`,
+`lib/docs/PDFIMPORT.md` «Reading a font Kelk does not know as a cipher»). The order: fontprints (rough prints with them),
 then the decipherment for Arabic-script fonts (a forward-joining share of 0.3 or more), then 3.2's shapes; where the
 decipherment and the shapes both read a font, the reading whose words fit Persian better per letter is taken. The
 verdict: `read` is taken, `low` and `garbled` are not; a hollow face is capped at `low`. The reading is shown as
 approximate in the import report only (`fontApprox`), under Settings → Import → *Fonts Kelk does not know*. The
-feature model is counted on the fonts Kelk ships only (`tools/build-featmodel.js`), never on a lab file; the B fonts
+feature model is counted on the fonts Kelk ships only (`tools/build/build-featmodel.js`), never on a lab file; the B fonts
 are a group of their own in `featmodel.js`, removed with them; B Mitra Bold is reported apart wherever accuracy is,
 never among the unknown fonts. Subsets sharing enough outlines are one font. Digits come from the document's own
 counting (page numbers, numbered lists, years); the rest are listed as uncertain. OCR's votes (3.4's engine, its
@@ -212,7 +212,7 @@ Open from 3.5:
 **Standing rules from 3.6** (the owner's decisions; done — `CHANGELOG.md` 3.6): an OCR page is read before the
 layout; Tesseract's word boxes and baselines become glyphs in a font of their own (`kelk-ocr`, no glyph id) that the
 font steps pass by, and the page then goes through the layout and the ladder as any page with text
-(`lib/PDFIMPORT.md`, OCR). Only a table's grid (three rules or more each way, meeting) reaches the layout; a lone rule
+(`lib/docs/PDFIMPORT.md`, OCR). Only a table's grid (three rules or more each way, meeting) reaches the layout; a lone rule
 or a frame does not. A place that holds a line of known words is no picture: the text wins; a drawing with only short
 labels keeps its picture, the labels its description. A part printed sideways (half its words one letter long) stays
 a picture, noted `turned`. Dust is told by its size against the line's own ink height. The year-digit rule reads
@@ -282,11 +282,11 @@ Found with the scan report PR (a real scan in the app, 2026-11-24), left for lat
 **Left from 3.9.1** (released 2026-12-02):
 
 - **A change to a deck's package is opened in PowerPoint before a release**, on more than one version where possible
-  (`lib/SLIDES.md` §9): 3.9.0's schema order passed every check and still broke Office Professional Plus 2024.
+  (`lib/docs/SLIDES.md` §9): 3.9.0's schema order passed every check and still broke Office Professional Plus 2024.
 - **Word pictures a browser cannot show** (EMF, WMF, TIFF): stored as they are, as before, and the preview shows an
   empty picture — convert them to PNG on import, or say so in the import report (medium).
 
-**Left from 3.9.0** (released 2026-12-02; its decisions are in `CHANGELOG.md`, `lib/SLIDES.md` and `lib/DESIGNED.md`):
+**Left from 3.9.0** (released 2026-12-02; its decisions are in `CHANGELOG.md`, `lib/docs/SLIDES.md` and `lib/docs/DESIGNED.md`):
 
 - **Checks in PowerPoint and other programs**, listed under Backlog → Slides: the logo's backdrop and the scrim, the
   logo on the slide master itself, Google Slides / Keynote / PowerPoint 2013, an Arabic deck end to end, an Accessibility Checker pass.
@@ -305,7 +305,7 @@ Found with the scan report PR (a real scan in the app, 2026-11-24), left for lat
   (`endPunctuation`); the import's reading of it, and of a designed cover under a running header, are the PDF import's
   items `kelk--fa-end-punct` and `designed-cover-plain` below.
 - **A cover filling its page completely** may still push the section break's paragraph to a new page in Word
-  (`lib/DESIGNED.md`); the prompt asks for room to spare.
+  (`lib/docs/DESIGNED.md`); the prompt asks for room to spare.
 
 **3.8.0: designed tables and page breaks** (released 2026-12-01; the owner's scope and decisions, 2026-11-30; six pull requests: the
 golden cases and the version tooling (#119) → page breaks, the shared style subset and the setting (#120) → designed
@@ -369,9 +369,9 @@ versions (`docs/RELEASING.md`). The release notes list the three startup budget 
   - Goldens: the cover cases with the setting on and off, and a check of the DOCX section properties (2 sections,
     section 2's headers, `pgNumType start=1`, SECTIONPAGES).
 - **«Copy prompt» for a cover** (PR 4), like the Slides prompt, in App → Markdown; the prompt is English only. The
-  convention lives in one new document, `lib/DESIGNED.md` (the subset, designed tables, page breaks, the cover rule);
+  convention lives in one new document, `lib/docs/DESIGNED.md` (the subset, designed tables, page breaks, the cover rule);
   the prompt and that document must say the same — a line in `docs/RELEASING.md`'s checklist, like the Slides prompt and
-  `lib/SLIDES.md`. The prompt: the cover at the very start as one or more HTML tables with inline style, then the
+  `lib/docs/SLIDES.md`. The prompt: the cover at the very start as one or more HTML tables with inline style, then the
   page-break div, then plain GFM; the allowed CSS properties; what is ignored — font-family (fonts come from Kelk's
   settings), direction (Kelk decides it), position, url(), styles on tr, styles of a table nested in another; one
   <p> per line, Persian and English as separate lines, colspan / rowspan allowed, widths in %, colours as hex, pictures
@@ -383,7 +383,7 @@ versions (`docs/RELEASING.md`). The release notes list the three startup budget 
   CI's test browser after a reload: the text and the pictures' flag gone, IndexedDB kept), the pictures stay in
   IndexedDB unread; nothing removes them. A clean-up at startup (pictures no text names, after the text is known) — to
   look into.
-- **The storage check's repeats** (`tools/check-storage.js`, a case run again when the test browser loses its
+- **The storage check's repeats** (`tools/check/check-storage.js`, a case run again when the test browser loses its
   localStorage): count them in CI's summary, to see how often it happens.
 - **Firefox's slower store**: the storage check stored its 80 MB in 4.5 s once (1 s before) — noted, nothing more.
 - **OCR's confidence on a phone against a desktop** for the same file (a real one-page receipt: 81 % on a phone, 78 % on
@@ -411,7 +411,7 @@ check's margin):
    does not work from `file://` (`tests/storage-check.html`, run by the owner in Chrome, Edge and Firefox), 3.6's
    one-line notice stays. The owner's check (2026-11-30): IndexedDB, 80 Blobs of 1 MB stored and read back, kept after a
    reload, SHA-256 and BroadcastChannel all work from `file://` in Chrome 158, Edge 158 and Firefox 161. Done in the
-   third pull request (`scripts/idbstore.js`, loaded on first use; `tools/check-storage.js` in CI's site job): our long
+   third pull request (`scripts/idbstore.js`, loaded on first use; `tools/check/check-storage.js` in CI's site job): our long
    scan's 285 pictures come back after a reload (3.6: none), and a file's OCR pages are kept by its SHA-256 and the
    importer's version (`config.ocrKeepFiles`, 20 files). Kept for later: the text still in `localStorage` (Medium,
    «Text kept safe»). Seen in the check's own runs: now and then Chromium gave a page reloaded by the test an empty
@@ -647,7 +647,7 @@ belong to it:
   and quotes weakest, then `zwnj` — see `CHANGELOG.md` 2.7 for what is done); Chrome's
   browser-default style loses quotes and code in fa / ar while the text is right
 - PDF import: wkhtmltopdf Persian, its ZWNJs and lines — «Left from 3.1» above
-- Release: GitHub Pages served from the app's set (`tools/build-release.sh`) rather than from the whole repository
+- Release: GitHub Pages served from the app's set (`tools/release/build-release.sh`) rather than from the whole repository
   (no `.nojekyll`, no cache-busting today). Seen 2026-11-30: the site serves `main` (no Pages workflow: Pages is set to
   deploy from the branch), so it showed 3.6 with #115's report frames before 3.7 was released
 
@@ -665,7 +665,7 @@ belong to it:
 - Builders: shared helpers in one place (≈ 150 lines copied between builders, ≈ 1,400 lines of parallel per-feature
   code); DocxBuilder relies on docx.js internals
 - Security: an inline `style` (`position: fixed`) can still overlay the preview pane; vendor files with checksums
-- Docs: `lib/PDFIMPORT.md` (155 KB) split with a table of contents; the lab described in one place
+- Docs: `lib/docs/PDFIMPORT.md` (155 KB) split with a table of contents; the lab described in one place
 
 **Optional, later**
 
@@ -693,10 +693,10 @@ belong to it:
 - `#anchor` links inside the document
 - `rowspan` in tables
 
-### PDF import (`lib/PdfImporter.js` and its parts in `lib/pdfimport/`; how it works: `lib/PDFIMPORT.md`; tests: `tests/pdf-lab/`, `tests/builder-suite.html`)
+### PDF import (`lib/pdf-import/pdf-importer.js` and its parts in `lib/pdf-import/`; how it works: `lib/docs/PDFIMPORT.md`; tests: `tests/pdf-lab/`, `tests/builder-suite.html`)
 
 English PDFs from other programs: done for Chromium / Edge, wkhtmltopdf, LibreOffice (Writer, Calc, Impress,
-HTML), pandoc, Kelk (corpus scores 97–100; what is left is lost in the PDFs themselves — `lib/PDFIMPORT.md` §9).
+HTML), pandoc, Kelk (corpus scores 97–100; what is left is lost in the PDFs themselves — `lib/docs/PDFIMPORT.md` §9).
 
 **Producers still to test** (files needed — none of these programs runs in the build environment)
 
@@ -957,10 +957,10 @@ mixed-direction lists and tables)
   (`_rawIdx`) is one pass over the whole file — the last hold of a quarter second on long files
 - The round trip (`scripts/roundtrip.js`) in the workflow and the gate too
 - Minified PDF.js: build `vendor/pdfjs/pdf.min_<v>.js` / `pdf.worker.min_<v>.js` from jsDelivr's
-  `build/pdf.min.mjs` and `build/pdf.worker.min.mjs` with `tools/build-pdfjs.js`, then switch `scripts/config.js`
+  `build/pdf.min.mjs` and `build/pdf.worker.min.mjs` with `tools/vendor/build-pdfjs.js`, then switch `scripts/config.js`
 - Encrypted PDFs with a user password: a message only (`password` option exists, no prompt in the page)
 
-### Slides (`lib/PptxBuilder.js`; convention: `lib/SLIDES.md`; tests: `tests/slides-suite.html`)
+### Slides (`lib/pptx/pptx-builder.js`; convention: `lib/docs/SLIDES.md`; tests: `tests/slides-suite.html`)
 
 - Equations (`a14:m`) checked in more PowerPoint versions (Mac, the web) and with \text{…} in Persian
 - **The logo's backdrop, tuned on many more logos** (the owner, 2026-12-02): colors, thin lines, detailed and
@@ -989,7 +989,7 @@ mixed-direction lists and tables)
 - Import: .pptx → Markdown in the same convention (titles, lists, tables, notes)
 - The slide preview drawn with the Word fonts when installed (now: the page's fonts)
 
-### Excel (`lib/XlsxBuilder.js`)
+### Excel (`lib/xlsx/xlsx-builder.js`)
 
 - Low: write XLSX without SheetJS (its ~950 KB load on the first XLSX export): the polish step already rewrites the
   sheets' views, columns and styles; the cells, shared strings and links are a small writer of our own on JSZip.

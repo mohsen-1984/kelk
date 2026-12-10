@@ -1,5 +1,5 @@
 // Stability sweep: import every PDF under a folder (subfolders too; default: the lab's pdf/ and ladder/ — the files
-// the fallback ladder must demote, lib/pdfimport/ladder.js); report errors,
+// the fallback ladder must demote, lib/pdf-import/ladder.js); report errors,
 // timeouts and slow files. Exit 1 on any error or timeout (CI); files over 25 MB are skipped, slow ones only listed.
 //   node scripts/run-crash.js [dir] [kelk root] [timeout ms] [--show-held]
 // Held-out files (fuzz/heldout, the PDFs of a held-out real document: env.js, tests/pdf-lab/HELDOUT.md) are imported like the
@@ -20,7 +20,7 @@ const { chromium } = env.req('playwright');
   const hidden = { n: 0, errors: 0, timeouts: 0, slow: 0, big: 0, ms: 0 };
   const browser = await chromium.launch();
   let page = null;
-  const fresh = async () => { if (page) await page.close().catch(() => {}); page = await browser.newPage(); await page.goto(env.fileUrl(root + '/tools/pdf-lab.html')); };
+  const fresh = async () => { if (page) await page.close().catch(() => {}); page = await browser.newPage(); await page.goto(env.fileUrl(require('./env.js').labPage(root))); };
   await fresh();
   const out = [];
   for (const x of files) {

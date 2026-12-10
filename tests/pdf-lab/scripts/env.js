@@ -20,14 +20,24 @@ const OUT = path.resolve(process.env.LAB_OUT || path.join(LAB, 'out'));
 const FUZZ = path.resolve(process.env.LAB_FUZZ || path.join(LAB, 'fuzz'));
 require('fs').mkdirSync(OUT, { recursive: true });
 // The script files of one version of the importer, in load order: a Kelk folder, its lib/ folder, or its
-// lib/PdfImporter.js — the core, then the parts in lib/pdfimport/ (an older single-file version has none).
+// pdf-importer.js — the core, then the parts beside it. Both layouts are read: lib/pdf-import/pdf-importer.js with its
+// parts (3.13.0 on) and the older lib/PdfImporter.js with lib/pdfimport/ (the gate imports with main's tree too).
 function importerFiles(where) {
   const fs = require('fs');
   let core = path.resolve(where);
-  if (fs.statSync(core).isDirectory()) core = fs.existsSync(path.join(core, 'lib', 'PdfImporter.js')) ? path.join(core, 'lib', 'PdfImporter.js') : path.join(core, 'PdfImporter.js');
-  const dir = path.join(path.dirname(core), 'pdfimport');
+  if (fs.statSync(core).isDirectory()) {
+    core = [path.join(core, 'lib', 'pdf-import', 'pdf-importer.js'), path.join(core, 'pdf-import', 'pdf-importer.js'),
+      path.join(core, 'lib', 'PdfImporter.js'), path.join(core, 'PdfImporter.js')].find((f) => fs.existsSync(f)) || path.join(core, 'pdf-importer.js');
+  }
+  const dir = path.basename(core) === 'PdfImporter.js' ? path.join(path.dirname(core), 'pdfimport') : path.dirname(core);
   const parts = ['thresholds', 'calibration', 'extract', 'lines', 'regions', 'ladder', 'letterstats', 'cff', 'fontprint', 'fontprints', 'trust', 'order', 'blocks'].map((p) => path.join(dir, p + '.js')).filter((f) => fs.existsSync(f));
   return [core].concat(parts);
+}
+
+// The lab page of a Kelk tree: tools/labs/pdf-lab.html (3.13.0 on) or tools/pdf-lab.html (an older tree, e.g. the gate's base)
+function labPage(root) {
+  const fs = require('fs'), now = path.join(root, 'tools', 'labs', 'pdf-lab.html');
+  return fs.existsSync(now) ? now : path.join(root, 'tools', 'pdf-lab.html');
 }
 
 // pdf/ is grouped by what a file tests (README, «The producers»); a file's group follows from its name, so a
@@ -102,4 +112,4 @@ function openHeld(files, script) {
   });
   return out;
 }
-module.exports = { pdfPath, pdfGroup, labPdfs, heldSplit, isFuzzHeld, openHeld, importerFiles, fileUrl, KELK, LAB, OUT, FUZZ, ORIG: process.env.KELK_ORIG || null, req, lab: fileUrl(path.join(KELK, 'tools', 'pdf-lab.html')) };
+module.exports = { pdfPath, pdfGroup, labPdfs, heldSplit, isFuzzHeld, openHeld, importerFiles, labPage, fileUrl, KELK, LAB, OUT, FUZZ, ORIG: process.env.KELK_ORIG || null, req, lab: fileUrl(labPage(KELK)) };

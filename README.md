@@ -49,14 +49,14 @@ English come out in the right order, and left-to-right languages work just as we
 
 - **Slides from text.** Every `##` is a slide, and the layout follows the content. **New in 3.10.0:** timelines, steps,
   processes, cycles, pyramids and organization charts are PowerPoint's own SmartArt. A
-  [prompt for AI models](lib/SLIDES.md) is one click away in Settings.
+  [prompt for AI models](lib/docs/SLIDES.md) is one click away in Settings.
 - **PDF import built for Persian and Arabic.** Headings, lists, tables, code and links come back; wrong letters and
   digits are repaired. A report says what was recovered only approximately, and what could not be read. **New in 3.12.0:**
   fonts read by their glyph names and by the glyph layout a file's fonts share; brackets, ZWNJs and spaces right in Word,
   InDesign and OpenOffice files; one verdict per font in the report, and characters no reading names counted there.
 - **OCR for scanned Persian pages**, in the browser, only when you ask for it.
 - **Formulas.** LaTeX becomes editable equations in Word and PowerPoint, vectors in PDF, SVG or MathML in HTML.
-- **Full GitHub Flavored Markdown**, with alerts, highlighted code, [designed tables and covers](lib/DESIGNED.md).
+- **Full GitHub Flavored Markdown**, with alerts, highlighted code, [designed tables and covers](lib/docs/DESIGNED.md).
 - **Clean up a Word file:** import a messy .docx, export it again with one set of styles and the right directions.
 - **Your look:** fonts, table styles, colors, logo, header and footer, page size, light and dark theme.
 
@@ -90,11 +90,11 @@ English come out in the right order, and left-to-right languages work just as we
 - **Offline:** download [kelk_3.12.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.12.0.zip) (about 22 MB), unpack it and open `index.html`.
 - **On your own host:** upload the folder to any static web host.
 
-The guide opens on the first visit: [English](docs/about-kelk-and-samples.en.md) ·
-[فارسی](docs/about-kelk-and-samples.fa.md) · [العربية](docs/about-kelk-and-samples.ar.md).
+The guide opens on the first visit: [English](docs/samples/about-kelk-and-samples.en.md) ·
+[فارسی](docs/samples/about-kelk-and-samples.fa.md) · [العربية](docs/samples/about-kelk-and-samples.ar.md).
 
 **Good to know.** A PDF is made for print, so review what an import brings back ([how it works, and its
-limits](lib/PDFIMPORT.md)). SmartArt is drawn by PowerPoint; for LibreOffice or Google Slides, turn it off in
+limits](lib/docs/PDFIMPORT.md)). SmartArt is drawn by PowerPoint; for LibreOffice or Google Slides, turn it off in
 Settings → Slides. Excel cannot embed fonts.
 
 ## For developers
@@ -111,8 +111,8 @@ const pdf = await PdfBuilder.create()
     .toBlob();
 ```
 
-Documentation: [the library](lib/README.md) · [slides](lib/SLIDES.md) · [designed tables](lib/DESIGNED.md) ·
-[formulas](lib/LATEX.md) · [PDF import](lib/PDFIMPORT.md) · [tests](tests/README.md) · [tools](tools/README.md).
+Documentation: [the library](lib/README.md) · [slides](lib/docs/SLIDES.md) · [designed tables](lib/docs/DESIGNED.md) ·
+[formulas](lib/docs/LATEX.md) · [PDF import](lib/docs/PDFIMPORT.md) · [tests](tests/README.md) · [tools](tools/README.md).
 Each release also has `kelk-with-pdf-lab`, the whole repository with the 316 PDFs the importer is tested on.
 
 ## Contact and license
@@ -122,7 +122,7 @@ Questions and suggestions: **[mhn.com@gmail.com](mailto:mhn.com@gmail.com)** (e-
 Kelk's code is under the [MIT License](LICENSE); libraries, data and fonts keep their own
 ([`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md)). Vazirmatn, Vazir Code and Sahel are the work of the late
 [Saber Rastikerdar](https://github.com/rastikerdar) — in his memory. B Nazanin, B Mitra and B Titr: (c) Borna Rayaneh, no
-published license, see borna-rayaneh/NOTICE.txt ([`lib/pdf-base64-ttf-fonts/borna-rayaneh/NOTICE.txt`](lib/pdf-base64-ttf-fonts/borna-rayaneh/NOTICE.txt)).
+published license, see borna-rayaneh/NOTICE.txt ([`lib/pdf/fonts/borna-rayaneh/NOTICE.txt`](lib/pdf/fonts/borna-rayaneh/NOTICE.txt)).
 
 ---
 
@@ -149,11 +149,11 @@ published license, see borna-rayaneh/NOTICE.txt ([`lib/pdf-base64-ttf-fonts/born
 
 ### ویژگی‌های شاخص
 
-- **اسلاید از متن.** هر `##` یک اسلاید است و چیدمان از محتوا پیروی می‌کند. **تازه در 3.10.0:** خط زمان، گام‌ها، فرایند، چرخه، هرم و نمودار سازمانی به‌صورت SmartArt خود PowerPoint ساخته می‌شوند. [پرامپت آماده برای مدل‌های هوش مصنوعی](lib/SLIDES.md) در تنظیمات یک کلیک فاصله دارد.
+- **اسلاید از متن.** هر `##` یک اسلاید است و چیدمان از محتوا پیروی می‌کند. **تازه در 3.10.0:** خط زمان، گام‌ها، فرایند، چرخه، هرم و نمودار سازمانی به‌صورت SmartArt خود PowerPoint ساخته می‌شوند. [پرامپت آماده برای مدل‌های هوش مصنوعی](lib/docs/SLIDES.md) در تنظیمات یک کلیک فاصله دارد.
 - **ورود PDF، ساخته‌شده برای فارسی و عربی.** عنوان‌ها، فهرست‌ها، جدول‌ها، کد و پیوندها برمی‌گردند و حروف و رقم‌های نادرست اصلاح می‌شوند. گزارش می‌گوید چه چیزی تقریبی بازیابی شده و چه چیزی خوانده نشده است. **تازه در 3.12.0:** قلم‌ها از روی نام گلیف‌ها (glyph names) و چینش مشترک گلیف‌های قلم‌های یک فایل خوانده می‌شوند؛ پرانتزها، نیم‌فاصله‌ها و فاصله‌ها در فایل‌های Word، InDesign و OpenOffice درست می‌آیند؛ گزارش برای هر قلم یک حکم می‌دهد و نویسه‌هایی را که هیچ روشی نخواند می‌شمارد.
 - **تشخیص نویسه (OCR) برای صفحه‌های اسکن‌شدهٔ فارسی**، در مرورگر و فقط وقتی بخواهید.
 - **فرمول.** LaTeX در Word و PowerPoint معادلهٔ قابل ویرایش، در PDF برداری (vector) و در HTML به‌صورت SVG یا MathML است.
-- **پشتیبانی کامل از GitHub Flavored Markdown**، با هشدارها (alerts)، کد رنگی و [جدول و جلد طراحی‌شده](lib/DESIGNED.md).
+- **پشتیبانی کامل از GitHub Flavored Markdown**، با هشدارها (alerts)، کد رنگی و [جدول و جلد طراحی‌شده](lib/docs/DESIGNED.md).
 - **مرتب‌کردن فایل Word:** docx به‌هم‌ریخته را وارد کنید و با یک مجموعه سبک و جهت درست دوباره خروجی بگیرید.
 - **ظاهر دلخواه:** فونت، سبک جدول، رنگ، لوگو، سربرگ و پانویس، اندازهٔ صفحه، پوستهٔ روشن و تیره.
 
@@ -178,15 +178,15 @@ published license, see borna-rayaneh/NOTICE.txt ([`lib/pdf-base64-ttf-fonts/born
 - **بدون اینترنت:** [kelk_3.12.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.12.0.zip) (حدود 22 مگابایت) را دریافت و باز کنید و `index.html` را اجرا کنید.
 - **روی میزبان خودتان:** پوشه را روی هر میزبان وب ایستا بارگذاری کنید.
 
-راهنما در نخستین بازدید باز می‌شود: [فارسی](docs/about-kelk-and-samples.fa.md) · [English](docs/about-kelk-and-samples.en.md) · [العربية](docs/about-kelk-and-samples.ar.md). مستندات کتابخانه به انگلیسی است: [`lib/README.md`](lib/README.md).
+راهنما در نخستین بازدید باز می‌شود: [فارسی](docs/samples/about-kelk-and-samples.fa.md) · [English](docs/samples/about-kelk-and-samples.en.md) · [العربية](docs/samples/about-kelk-and-samples.ar.md). مستندات کتابخانه به انگلیسی است: [`lib/README.md`](lib/README.md).
 
-**خوب است بدانید.** PDF برای چاپ ساخته شده است؛ پس نتیجهٔ ورود را بازبینی کنید ([روش کار و محدودیت‌ها](lib/PDFIMPORT.md)). SmartArt را خود PowerPoint می‌کشد؛ برای LibreOffice یا Google Slides آن را در تنظیمات اسلاید خاموش کنید. اکسل نمی‌تواند فونت را درون فایل بگذارد.
+**خوب است بدانید.** PDF برای چاپ ساخته شده است؛ پس نتیجهٔ ورود را بازبینی کنید ([روش کار و محدودیت‌ها](lib/docs/PDFIMPORT.md)). SmartArt را خود PowerPoint می‌کشد؛ برای LibreOffice یا Google Slides آن را در تنظیمات اسلاید خاموش کنید. اکسل نمی‌تواند فونت را درون فایل بگذارد.
 
 ### تماس و مجوز
 
 پرسش و پیشنهاد: **[mhn.com@gmail.com](mailto:mhn.com@gmail.com)** (بهترین راه ارتباط ایمیل است).
 
-کد کِلک با [مجوز MIT](LICENSE) منتشر شده است؛ کتابخانه‌ها، داده‌ها و فونت‌ها مجوز خودشان را دارند ([`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md)). Vazirmatn، Vazir Code و Sahel کار زنده‌یاد [صابر راستی‌کردار](https://github.com/rastikerdar) است؛ یادش گرامی. بی‌نازنین، بی‌میترا و بی‌تیتر: (c) Borna Rayaneh, no published license, see borna-rayaneh/NOTICE.txt ([`lib/pdf-base64-ttf-fonts/borna-rayaneh/NOTICE.txt`](lib/pdf-base64-ttf-fonts/borna-rayaneh/NOTICE.txt)).
+کد کِلک با [مجوز MIT](LICENSE) منتشر شده است؛ کتابخانه‌ها، داده‌ها و فونت‌ها مجوز خودشان را دارند ([`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md)). Vazirmatn، Vazir Code و Sahel کار زنده‌یاد [صابر راستی‌کردار](https://github.com/rastikerdar) است؛ یادش گرامی. بی‌نازنین، بی‌میترا و بی‌تیتر: (c) Borna Rayaneh, no published license, see borna-rayaneh/NOTICE.txt ([`lib/pdf/fonts/borna-rayaneh/NOTICE.txt`](lib/pdf/fonts/borna-rayaneh/NOTICE.txt)).
 
 </div>
 
@@ -215,11 +215,11 @@ published license, see borna-rayaneh/NOTICE.txt ([`lib/pdf-base64-ttf-fonts/born
 
 ### أبرز الميزات
 
-- **شرائح من النص.** كل `##` شريحة، والتخطيط يتبع المحتوى. **جديد في 3.10.0:** الخطوط الزمنية والخطوات والعمليات والدورات والأهرام والمخططات التنظيمية هي SmartArt الخاص بـ PowerPoint نفسه. و[موجّه جاهز لنماذج الذكاء الاصطناعي](lib/SLIDES.md) على بعد نقرة في الإعدادات.
+- **شرائح من النص.** كل `##` شريحة، والتخطيط يتبع المحتوى. **جديد في 3.10.0:** الخطوط الزمنية والخطوات والعمليات والدورات والأهرام والمخططات التنظيمية هي SmartArt الخاص بـ PowerPoint نفسه. و[موجّه جاهز لنماذج الذكاء الاصطناعي](lib/docs/SLIDES.md) على بعد نقرة في الإعدادات.
 - **استيراد PDF مصمَّم للعربية والفارسية.** تعود العناوين والقوائم والجداول والشيفرة والروابط، وتُصلَح الحروف والأرقام الخاطئة. ويبيّن التقرير ما استُعيد تقريبيًا وما تعذّرت قراءته. **جديد في 3.12.0:** تُقرأ الخطوط من أسماء رموزها (glyph names) ومن ترتيب الرموز الذي تشترك فيه خطوط الملف الواحد؛ وتأتي الأقواس وفواصل نصف المسافة والمسافات صحيحة في ملفات Word وInDesign وOpenOffice؛ ويعطي التقرير حكمًا واحدًا لكل خط ويعدّ الحروف التي لم تقرأها أي طريقة.
 - **التعرّف الضوئي على الحروف (OCR) للصفحات الفارسية الممسوحة ضوئيًا**، في المتصفح وعند طلبك فقط.
 - **الصيغ الرياضية.** تصبح LaTeX معادلات قابلة للتحرير في Word وPowerPoint، ومتجهات (vector) في PDF، وSVG أو MathML في HTML.
-- **دعم كامل لـ GitHub Flavored Markdown**، مع التنبيهات (alerts) والشيفرة الملوّنة و[الجداول والأغلفة المصمَّمة](lib/DESIGNED.md).
+- **دعم كامل لـ GitHub Flavored Markdown**، مع التنبيهات (alerts) والشيفرة الملوّنة و[الجداول والأغلفة المصمَّمة](lib/docs/DESIGNED.md).
 - **ترتيب ملف Word:** استورد ملف docx مبعثرًا وصدّره من جديد بمجموعة أنماط واحدة واتجاهات صحيحة.
 - **مظهرك أنت:** الخطوط، وأنماط الجداول، والألوان، والشعار، والرأس والتذييل، ومقاس الصفحة، ومظهر فاتح وداكن.
 
@@ -244,14 +244,14 @@ published license, see borna-rayaneh/NOTICE.txt ([`lib/pdf-base64-ttf-fonts/born
 - **دون إنترنت:** نزّل [kelk_3.12.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.12.0.zip) (نحو 22 ميغابايت) وفكّ ضغطه ثم افتح `index.html`.
 - **على استضافتك:** ارفع المجلد إلى أي استضافة ويب ثابتة.
 
-يُفتح الدليل في الزيارة الأولى: [العربية](docs/about-kelk-and-samples.ar.md) · [English](docs/about-kelk-and-samples.en.md) · [فارسی](docs/about-kelk-and-samples.fa.md). وتوثيق المكتبة بالإنجليزية: [`lib/README.md`](lib/README.md).
+يُفتح الدليل في الزيارة الأولى: [العربية](docs/samples/about-kelk-and-samples.ar.md) · [English](docs/samples/about-kelk-and-samples.en.md) · [فارسی](docs/samples/about-kelk-and-samples.fa.md). وتوثيق المكتبة بالإنجليزية: [`lib/README.md`](lib/README.md).
 
-**من المفيد أن تعرف.** ملف PDF مصنوع للطباعة، فراجع ما يعود به الاستيراد ([طريقة العمل وحدودها](lib/PDFIMPORT.md)). يرسم PowerPoint مخططات SmartArt بنفسه؛ أوقفها في إعدادات الشرائح عند استخدام LibreOffice أو Google Slides. ولا يستطيع Excel تضمين الخطوط.
+**من المفيد أن تعرف.** ملف PDF مصنوع للطباعة، فراجع ما يعود به الاستيراد ([طريقة العمل وحدودها](lib/docs/PDFIMPORT.md)). يرسم PowerPoint مخططات SmartArt بنفسه؛ أوقفها في إعدادات الشرائح عند استخدام LibreOffice أو Google Slides. ولا يستطيع Excel تضمين الخطوط.
 
 ### التواصل والترخيص
 
 للأسئلة والاقتراحات: **[mhn.com@gmail.com](mailto:mhn.com@gmail.com)** (البريد الإلكتروني أفضل وسيلة للتواصل).
 
-شيفرة كِلك بترخيص [MIT](LICENSE)؛ وللمكتبات والبيانات والخطوط تراخيصها الخاصة ([`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md)). Vazirmatn وVazir Code وSahel من عمل الراحل [صابر راستي كردار](https://github.com/rastikerdar)، رحمه الله. B Nazanin وB Mitra وB Titr: (c) Borna Rayaneh, no published license, see borna-rayaneh/NOTICE.txt ([`lib/pdf-base64-ttf-fonts/borna-rayaneh/NOTICE.txt`](lib/pdf-base64-ttf-fonts/borna-rayaneh/NOTICE.txt)).
+شيفرة كِلك بترخيص [MIT](LICENSE)؛ وللمكتبات والبيانات والخطوط تراخيصها الخاصة ([`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md)). Vazirmatn وVazir Code وSahel من عمل الراحل [صابر راستي كردار](https://github.com/rastikerdar)، رحمه الله. B Nazanin وB Mitra وB Titr: (c) Borna Rayaneh, no published license, see borna-rayaneh/NOTICE.txt ([`lib/pdf/fonts/borna-rayaneh/NOTICE.txt`](lib/pdf/fonts/borna-rayaneh/NOTICE.txt)).
 
 </div>

@@ -1,5 +1,5 @@
 /**
- * lib/BidiView.js (found by tools/check-a11y.js): isolating a Latin link at the end of a right-to-left
+ * lib/core/bidi-view.js (found by tools/check/check-a11y.js): isolating a Latin link at the end of a right-to-left
  * sentence left an empty <a href> shell beside the isolate — a link with no name (axe link-name).
  */
 'use strict';
@@ -14,8 +14,8 @@ const { ROOT } = require('./helpers');
 function view(html) {
   const dom = new JSDOM('<div id="r">' + html + '</div>', { runScripts: 'outside-only' });
   const w = dom.window;
-  w.eval(fs.readFileSync(path.join(ROOT, 'lib', 'BidiCore.js'), 'utf8'));
-  w.eval(fs.readFileSync(path.join(ROOT, 'lib', 'BidiView.js'), 'utf8'));
+  w.eval(fs.readFileSync(path.join(ROOT, 'lib', 'core', 'bidi-core.js'), 'utf8'));
+  w.eval(fs.readFileSync(path.join(ROOT, 'lib', 'core', 'bidi-view.js'), 'utf8'));
   const root = w.document.getElementById('r');
   w.BidiView.apply(root, { dir: 'rtl' });
   return root;

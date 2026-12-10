@@ -1,7 +1,7 @@
 /**
  * The cover prompt (3.8.0; Kelk.config.libs.coverprompt: loaded on the first click of Settings → App → Markdown →
- * «Copy the cover prompt»): the convention of lib/DESIGNED.md as a short prompt for an AI model, in English only.
- * It must say what lib/DESIGNED.md says — its section «The prompt» holds this text word for word
+ * «Copy the cover prompt»): the convention of lib/docs/DESIGNED.md as a short prompt for an AI model, in English only.
+ * It must say what lib/docs/DESIGNED.md says — its section «The prompt» holds this text word for word
  * (tests/unit/designed.test.js checks it; docs/RELEASING.md's checklist too).
  */
 (function (global) {

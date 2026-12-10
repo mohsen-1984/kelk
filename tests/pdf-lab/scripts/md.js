@@ -1,4 +1,4 @@
-// node md.js <kelk folder | lib/PdfImporter.js> <file.pdf> → markdown (that version of the importer: the core and its parts)
+// node md.js <kelk folder | lib/pdf-import/pdf-importer.js> <file.pdf> → markdown (that version of the importer: the core and its parts)
 // IMAGES=1 keeps the pictures (each data: URI shortened to «data:…») — to see where they land among the text
 const fs = require('fs');
 const {chromium} = require('./env.js').req('playwright');

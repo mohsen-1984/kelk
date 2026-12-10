@@ -1,6 +1,6 @@
 /**
- * Outline features (lib/pdfimport/glyphfeat.js) and the feature model they are counted into (lib/pdfimport/featmodel.js,
- * tools/build-featmodel.js) — Kelk 3.5's decipherment of fonts Kelk does not know. Pure: the fonts are read from the
+ * Outline features (lib/pdf-import/glyphfeat.js) and the feature model they are counted into (lib/pdf-import/featmodel.js,
+ * tools/build/build-featmodel.js) — Kelk 3.5's decipherment of fonts Kelk does not know. Pure: the fonts are read from the
  * repository's font zip.
  */
 'use strict';
@@ -11,11 +11,11 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.join(__dirname, '..', '..');
-const PdfImporter = require(path.join(root, 'lib', 'PdfImporter.js'));
-require(path.join(root, 'lib', 'pdfimport', 'cff.js'));
-require(path.join(root, 'lib', 'pdfimport', 'fontprint.js'));
-const G = require(path.join(root, 'lib', 'pdfimport', 'glyphfeat.js'));
-const data = require(path.join(root, 'lib', 'pdfimport', 'featmodel.js'));
+const PdfImporter = require(path.join(root, 'lib', 'pdf-import', 'pdf-importer.js'));
+require(path.join(root, 'lib', 'pdf-import', 'cff.js'));
+require(path.join(root, 'lib', 'pdf-import', 'fontprint.js'));
+const G = require(path.join(root, 'lib', 'pdf-import', 'glyphfeat.js'));
+const data = require(path.join(root, 'lib', 'pdf-import', 'featmodel.js'));
 const JSZip = require(path.join(root, 'vendor', fs.readdirSync(path.join(root, 'vendor')).find((f) => /^jszip\.min_.*\.js$/.test(f))));
 
 let zip = null;

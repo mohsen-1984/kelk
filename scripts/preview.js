@@ -1,7 +1,7 @@
 /**
  * Kelk.preview — Markdown → sanitized HTML in the preview pane:
  * marked (GFM + MathCore formulas) → DOMPurify → images → highlight.js →
- * lib/PreviewBuilder (HtmlBuilder's logic and stylesheet: table of contents,
+ * lib/html/preview-builder.js (HtmlBuilder's logic and stylesheet: table of contents,
  * directions, table widths, code frames with copy buttons, formulas).
  * This file keeps only the pane: rendering on input, copying, the stylesheet
  * slot; the dark theme and pane spacing are styles/preview.css.
@@ -50,7 +50,7 @@
     }
 
     /**
-     * The pane only — WCAG fixes found by tools/check-a11y.js. Applied after `clean` is taken for the builders and
+     * The pane only — WCAG fixes found by tools/check/check-a11y.js. Applied after `clean` is taken for the builders and
      * stripped again by copyAll() (unA11y), so neither the exports nor Copy carry them; every attribute set here
      * is marked with A11Y.
      * - a task checkbox (tight list: li > input; loose list: li > p > input) is named by its item's own text, its
@@ -383,7 +383,7 @@
             this.typesetMath(pb);
         },
 
-        /** A PreviewBuilder configured like the HTML export (null without lib/PreviewBuilder.js). */
+        /** A PreviewBuilder configured like the HTML export (null without lib/html/preview-builder.js). */
         builder: function () {
             if (typeof PreviewBuilder === 'undefined' || !K.exporter || !K.exporter._configure) return null;
             try {

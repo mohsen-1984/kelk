@@ -156,7 +156,7 @@
         <section class="panel preview-panel" aria-labelledby="h-preview">
             <div class="panel-head">
                 <h2 id="h-preview"><i data-lucide="eye"></i><span data-i18n="preview"></span></h2>
-                <!-- the same Markdown as a document, as slides (Kelk.slides; lib/SLIDES.md) or as Excel sheets (scripts/sheets.js) -->
+                <!-- the same Markdown as a document, as slides (Kelk.slides; lib/docs/SLIDES.md) or as Excel sheets (scripts/sheets.js) -->
                 <div class="segmented view-toggle" role="group" data-i18n-attr="aria-label:viewToggle;title:viewToggle">
                     <button type="button" data-view="document" aria-pressed="true"><i data-lucide="file-text"></i><span data-i18n="viewDocument"></span></button>
                     <button type="button" data-view="slides" aria-pressed="false"><i data-lucide="presentation"></i><span data-i18n="viewSlides"></span></button>
@@ -476,7 +476,7 @@
                     </div>
                 </details>
 
-                <!-- Settings → Excel: the .xlsx and the CSV files (lib/XlsxBuilder; the fonts are in Settings → Fonts) -->
+                <!-- Settings → Excel: the .xlsx and the CSV files (lib/xlsx/; the fonts are in Settings → Fonts) -->
                 <details class="group" id="excel-group">
                     <summary><i data-lucide="sheet"></i><span data-i18n="gExcel"></span></summary>
                     <div class="fields">
@@ -820,7 +820,7 @@
        https://cdn.jsdelivr.net/npm/highlight.js@11.12.0/styles/default.min.css
        https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.12.0/build/highlight.min.js
        https://cdn.jsdelivr.net/npm/marked@18.0.14/lib/marked.umd.min.js
-       https://cdn.jsdelivr.net/npm/lucide@1.48.0/dist/umd/lucide.min.js   (→ assets/icons.js, tools/build-icons.js)
+       https://cdn.jsdelivr.net/npm/lucide@1.48.0/dist/umd/lucide.min.js   (→ assets/icons.js, tools/build/build-icons.js)
        https://cdn.jsdelivr.net/npm/turndown@7.2.4/dist/turndown.js
        https://cdn.jsdelivr.net/npm/turndown-plugin-gfm@1.0.2/dist/turndown-plugin-gfm.js
        https://cdn.jsdelivr.net/npm/dompurify@3.4.16/dist/purify.min.js
@@ -830,13 +830,13 @@
        https://github.com/mozilla/pdf.js/releases/download/v6.4.299/pdfjs-6.4.299-dist.zip
                                                                             (build/pdf.mjs, build/pdf.worker.mjs, web/wasm/
                                                                              → vendor/pdfjs/ as classic scripts,
-                                                                             tools/build-pdfjs.js; loaded on first PDF import)
+                                                                             tools/vendor/build-pdfjs.js; loaded on first PDF import)
        https://github.com/naptha/tesseract.js-core/blob/v7.0.0/tesseract-core-simd-lstm.wasm.js
                                                                             (tesseract.js-core 7.0.0, its SIMD-LSTM build, unchanged
                                                                              → vendor/tesseract/tesseract-core-simd-lstm_7.0.0.wasm.js)
        https://github.com/tesseract-ocr/tessdata_best/blob/e12c65a915945e4c28e237a9b52bc4a8f39a0cec/fas.traineddata
                                                                             (tessdata_best's Persian model, as a classic script by
-                                                                             tools/vendor-ocr-model.js → vendor/tesseract/fas-best.js;
+                                                                             tools/vendor/vendor-ocr-model.js → vendor/tesseract/fas-best.js;
                                                                              both loaded on the first page read with OCR, never at
                                                                              startup: Kelk.libs.need('pdfocr'), vendor/tesseract/README.md)
        https://cdn.jsdelivr.net/npm/jszip@3.10.2/dist/jszip.min.js          (loaded on the first .zip import or .pptx export)
@@ -854,19 +854,19 @@
 <script src="vendor/turndown/turndown_7.2.4.js"></script>
 <script src="vendor/turndown/turndown-plugin-gfm_1.0.2.js"></script>
 
-<!-- library (standalone; the PDF fonts load on first PDF export; lib/PdfImporter.js and lib/pdfimport/*.js on
+<!-- library (standalone; the PDF fonts load on first PDF export; lib/pdf-import/pdf-importer.js and lib/pdf-import/*.js on
      the first PDF import: Kelk.libs.need('pdfimport'), scripts/config.js). The export builders (DocxBuilder,
      PdfBuilder, WordHtmlBuilder) load on their first export, PptxBuilder with scripts/deck.js on the first use of
      the slides (2.8); HtmlBuilder stays: the preview is built on it -->
-<script src="lib/ImageCore.js"></script>
-<script src="lib/MathCore.js"></script>
-<script src="lib/BidiCore.js"></script>
-<script src="lib/BidiView.js"></script>
-<script src="lib/msOfficeWordHtmlTemplate.js"></script>
-<script src="lib/BuilderBase.js"></script>
-<script src="lib/HtmlBuilder.js"></script>
-<script src="lib/PreviewBuilder.js"></script>
-<script src="lib/MarkdownImporter.js"></script>
+<script src="lib/core/image-core.js"></script>
+<script src="lib/core/math-core.js"></script>
+<script src="lib/core/bidi-core.js"></script>
+<script src="lib/core/bidi-view.js"></script>
+<script src="lib/word/word-html-template.js"></script>
+<script src="lib/core/builder-base.js"></script>
+<script src="lib/html/html-builder.js"></script>
+<script src="lib/html/preview-builder.js"></script>
+<script src="lib/core/markdown-importer.js"></script>
 
 <!-- page -->
 <script src="scripts/config.js"></script>

@@ -1,4 +1,4 @@
-// node cmp.js A B dir…  (A, B: a Kelk folder or its lib/PdfImporter.js — that version's core and parts) → per file: blocks that differ (quotes, tables, code counts) + line diff size
+// node cmp.js A B dir…  (A, B: a Kelk folder or its lib/pdf-import/pdf-importer.js — that version's core and parts) → per file: blocks that differ (quotes, tables, code counts) + line diff size
 const fs = require('fs'), path = require('path');
 const {chromium} = require('./env.js').req('playwright');
 (async () => {

@@ -1,12 +1,12 @@
 /**
- * MarkdownImporter.writeOut (lib/MarkdownImporter.js): numbers and letters written out in every import and rich paste
+ * MarkdownImporter.writeOut (lib/core/markdown-importer.js): numbers and letters written out in every import and rich paste
  * (Word, HTML) as PDF import does — digits of any system as ASCII, ي ك ى as Persian in a Persian text; code untouched.
  */
 'use strict';
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const MarkdownImporter = require('../../lib/MarkdownImporter.js');
+const MarkdownImporter = require('../../lib/core/markdown-importer.js');
 
 test('writeOut: digits, separators in a number, Persian letters in a Persian text', function () {
   assert.equal(MarkdownImporter.writeOut('گزارش ۱۲٬۵۰۰ ريال، ۲۵٪ و ۳٫۵ در كتاب', {}), 'گزارش 12,500 ریال، 25% و 3.5 در کتاب');
@@ -36,7 +36,7 @@ test('writeOut: ە ھ ى become ه ه ی in a Persian text only — Arabic keeps
 });
 
 test('the same rule in PDF import (PdfImporter._writeOut) and in sheets (SheetImporter)', function () {
-  const PdfImporter = require('../../lib/PdfImporter.js'), SheetImporter = require('../../lib/SheetImporter.js');
+  const PdfImporter = require('../../lib/pdf-import/pdf-importer.js'), SheetImporter = require('../../lib/xlsx/sheet-importer.js');
   const run = function (text, persian, urduKurdish) {
     const imp = PdfImporter.create({});
     imp._persianDoc = persian; imp._urduKurdish = urduKurdish;

@@ -1,5 +1,5 @@
 /**
- * Fontprints against the lab's files in the B fonts ((c) Borna Rayaneh, lib/pdf-base64-ttf-fonts/borna-rayaneh/NOTICE.txt):
+ * Fontprints against the lab's files in the B fonts ((c) Borna Rayaneh, lib/pdf/fonts/borna-rayaneh/NOTICE.txt):
  * the subset a file embeds is found again in the table, whatever the file's ToUnicode or codes say, and the character
  * the table gives each glyph is the one the font's own cmap gives it.
  */
@@ -12,10 +12,10 @@ const path = require('path');
 const zlib = require('zlib');
 
 const root = path.join(__dirname, '..', '..');
-const PdfImporter = require(path.join(root, 'lib', 'PdfImporter.js'));
-require(path.join(root, 'lib', 'pdfimport', 'fontprint.js'));
+const PdfImporter = require(path.join(root, 'lib', 'pdf-import', 'pdf-importer.js'));
+require(path.join(root, 'lib', 'pdf-import', 'fontprint.js'));
 const F = PdfImporter._fontprint;
-const data = require(path.join(root, 'lib', 'pdfimport', 'fontprints.js'));
+const data = require(path.join(root, 'lib', 'pdf-import', 'fontprints.js'));
 
 /** the TrueType programs a lab file of ours embeds (rtl_pdf2.py's plain objects): { BaseFont: bytes } */
 function embedded(name) {

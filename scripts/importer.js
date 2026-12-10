@@ -6,7 +6,7 @@
  *   .html / .htm      MarkdownImporter.fromHtml
  *   .docx             MarkdownImporter.fromDocx (mammoth)
  *   .pdf              PdfImporter (it and PDF.js loaded on the first .pdf) → HTML → MarkdownImporter
- *   .csv, .xlsx       sheets: one heading and one table each (scripts/sheets.js, lib/SheetImporter.js — loaded on
+ *   .csv, .xlsx       sheets: one heading and one table each (scripts/sheets.js, lib/xlsx/sheet-importer.js — loaded on
  *                     the first one); an .xlsx on its own only, never from a zip; a .pdf never from a zip
  *   rich paste        MarkdownImporter.fromHtml (Word, web pages)
  * Cleaning, sanitizing and nested-table handling happen once, inside

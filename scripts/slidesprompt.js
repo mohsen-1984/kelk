@@ -1,8 +1,8 @@
 /**
  * The slides prompt (3.9.0; Kelk.config.libs.slidesprompt: loaded on the first click of Settings → Slides → «Copy the
- * PowerPoint prompt»; it was in scripts/slides.js, at startup): the convention of lib/SLIDES.md as a prompt for AI
+ * PowerPoint prompt»; it was in scripts/slides.js, at startup): the convention of lib/docs/SLIDES.md as a prompt for AI
  * models, short, English, plain text. At most 6,000 characters (the owner, 2026-12-08), and it names the same themes,
- * layouts, charts and logo forms as lib/SLIDES.md (tests/unit/slidesprompt.test.js checks both; docs/RELEASING.md's
+ * layouts, charts and logo forms as lib/docs/SLIDES.md (tests/unit/slidesprompt.test.js checks both; docs/RELEASING.md's
  * checklist too).
  */
 (function (global) {

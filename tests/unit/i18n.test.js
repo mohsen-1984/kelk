@@ -1,7 +1,7 @@
 /**
  * The interface languages: the Arabic interface writes Arabic words and dates into what it makes,
  * the strings once hard-coded in scripts/ follow the language, scripts/boot.js sets <html lang dir> and the
- * theme before the first paint, and tools/check-i18n.js reports missing / unused keys by its exit code.
+ * theme before the first paint, and tools/check/check-i18n.js reports missing / unused keys by its exit code.
  */
 'use strict';
 
@@ -173,10 +173,10 @@ test('the app starts in the stored language that boot.js set (Arabic, dark)', as
   assert.deepEqual(errors, []);
 });
 
-// ---- tools/check-i18n.js --------------------------------------------------------------------------------------
+// ---- tools/check/check-i18n.js --------------------------------------------------------------------------------------
 
 function checkI18n(root) {
-  const args = [path.join(ROOT, 'tools/check-i18n.js')];
+  const args = [path.join(ROOT, 'tools/check/check-i18n.js')];
   if (root) args.push('--root', root);
   return spawnSync(process.execPath, args, { encoding: 'utf8' });
 }

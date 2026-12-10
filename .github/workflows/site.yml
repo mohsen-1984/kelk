@@ -5,9 +5,9 @@
 #              red check nobody can fix in the change is soon ignored. External URLs are checked by the weekly
 #              scheduled run, and by a manual run with "online" ticked.
 #   freshness  the generated files rebuilt from their sources (npm run check:fresh: assets/icons.js,
-#              docs/about-kelk-and-samples.js, tests/pdf-lab/corpus.js), then git diff --exit-code on them.
-#   a11y       axe-core on index.html in fa / en / ar, Playwright's Chromium (node tools/check-a11y.js).
-#   size       the startup budget (node tools/check-size.js against tools/size-budget.json).
+#              docs/samples/about-kelk-and-samples.js, tests/pdf-lab/corpus.js), then git diff --exit-code on them.
+#   a11y       axe-core on index.html in fa / en / ar, Playwright's Chromium (node tools/check/check-a11y.js).
+#   size       the startup budget (node tools/check/check-size.js against tools/check/size-budget.json).
 # ESLint is not repeated here: tooling.yml runs `npm run lint` on the same triggers (push, pull request, manual),
 # and a second copy would only turn one lint error into two red checks.
 # The weekly run is about external links only: the other jobs give the same answer for the same commit, so they
@@ -150,11 +150,11 @@ jobs:
 
       - name: Accessibility (axe-core on index.html, fa / en / ar)
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: node tools/check-a11y.js 2>&1 | tee "$RUNNER_TEMP/logs/a11y.log"
+        run: node tools/check/check-a11y.js 2>&1 | tee "$RUNNER_TEMP/logs/a11y.log"
 
       - name: Storage (the pictures and OCR pages in IndexedDB, index.html from file://; 3.7)
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: node tools/check-storage.js 2>&1 | tee "$RUNNER_TEMP/logs/storage.log"
+        run: node tools/check/check-storage.js 2>&1 | tee "$RUNNER_TEMP/logs/storage.log"
 
       - name: Logs
         if: always()
@@ -181,9 +181,9 @@ jobs:
           mkdir -p "$RUNNER_TEMP/logs"
           npm ci 2>&1 | tee "$RUNNER_TEMP/logs/install.log"
 
-      - name: Startup size (tools/check-size.js against tools/size-budget.json)
+      - name: Startup size (tools/check/check-size.js against tools/check/size-budget.json)
         if: ${{ !cancelled() && steps.install.outcome == 'success' }}
-        run: node tools/check-size.js 2>&1 | tee "$RUNNER_TEMP/logs/size.log"
+        run: node tools/check/check-size.js 2>&1 | tee "$RUNNER_TEMP/logs/size.log"
 
       - name: Logs
         if: always()

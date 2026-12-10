@@ -1,5 +1,5 @@
 /**
- * PdfBuilder's Arabic-script shaping (lib/PdfBuilder.js, PdfBuilder._shaping): the presentation-form table
+ * PdfBuilder's Arabic-script shaping (lib/pdf/pdf-builder.js, PdfBuilder._shaping): the presentation-form table
  * against Unicode, U+0649 in its four positions, and the joining letters that have no presentation form
  * (bug B1). Code points are written as numbers: the file stays readable without RTL text.
  */
@@ -7,7 +7,7 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const { PdfBuilder } = require('../../lib/PdfBuilder.js');
+const { PdfBuilder } = require('../../lib/pdf/pdf-builder.js');
 
 const { shapeArabic, joiningType, forms } = PdfBuilder._shaping;
 

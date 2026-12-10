@@ -8,7 +8,7 @@
 #   4. the MarkdownImporter unit tests (tests/unit/markdown-importer.test.js; npm test also runs them in tooling.yml)
 #   5. the slides suite (tests/run-slides-suite.js: tests/slides-suite.html headless, every PptxBuilder case), PPTX
 #      validation (tests/pptx-validate.js: every case's XML parts against the ECMA-376 Transitional schemas, with
-#      PresentationML's fetched by tools/fetch-pml-xsd.sh in CI only, its SHA-256 checked) and the
+#      PresentationML's fetched by tools/vendor/fetch-pml-xsd.sh in CI only, its SHA-256 checked) and the
 #      app's handling of text coming in (tests/run-incoming.js: repairs, views and Undo, with real keys and clicks, in
 #      Chromium, Firefox and Edge, from file:// and from http://localhost)
 # A workflow of its own, not a job in pdf-lab.yml (that one runs only when the lab's paths change) and not in
@@ -122,7 +122,7 @@ jobs:
         run: node tests/run-slides-suite.js 2>&1 | tee "$RUNNER_TEMP/logs/slides-suite.log"
 
       # PresentationML's schema (CI only, never in the app zip): restored from the cache, keyed by its own SHA-256
-      # (tools/fetch-pml-xsd.sh's PML), so a run does not need ECMA's site; fetched and checked only on a miss
+      # (tools/vendor/fetch-pml-xsd.sh's PML), so a run does not need ECMA's site; fetched and checked only on a miss
       - name: PresentationML schema from the cache
         id: pml-cache
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
@@ -134,7 +134,7 @@ jobs:
       - name: PresentationML schema (the cached copy when its SHA-256 matches, else fetched and checked)
         id: pml-fetch
         if: ${{ !cancelled() && steps.tools.outcome == 'success' }}
-        run: sh tools/fetch-pml-xsd.sh 2>&1 | tee "$RUNNER_TEMP/logs/pptx-validate.log"
+        run: sh tools/vendor/fetch-pml-xsd.sh 2>&1 | tee "$RUNNER_TEMP/logs/pptx-validate.log"
 
       - name: PresentationML schema into the cache (a miss only, once checked)
         if: ${{ !cancelled() && steps.pml-fetch.outcome == 'success' && steps.pml-cache.outputs.cache-hit != 'true' }}

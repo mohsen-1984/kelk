@@ -1,6 +1,6 @@
 /**
- * The Excel view (Kelk.config.libs.sheets: loaded with lib/XlsxBuilder.js on the first switch to Excel, or the first
- * XLSX / CSV export). Every Markdown table of the text is a sheet (lib/XlsxBuilder: its name is the heading or bold
+ * The Excel view (Kelk.config.libs.sheets: loaded with lib/xlsx/xlsx-builder.js on the first switch to Excel, or the first
+ * XLSX / CSV export). Every Markdown table of the text is a sheet (lib/xlsx/: its name is the heading or bold
  * line above it); Settings → Excel and the XLSX fonts (Settings → Fonts) configure it.
  *
  *   KelkSheets.render()                the preview (#sheets): a block per sheet — its name, rows and columns, the
@@ -10,7 +10,7 @@
  *       mode '' (the switch to Excel did not happen: its button opens the view anyway) | 'export' (an XLSX or CSV
  *       export: nothing to write)
  *   KelkSheets.blob(kind)              'xlsx' (SheetJS loads first: Kelk.config.libs.xlsx) | 'csv' (a zip of CSV files)
- *   KelkSheets.importSheets(o)         CSV and XLSX files from Kelk.importer (lib/SheetImporter.js): each sheet one
+ *   KelkSheets.importSheets(o)         CSV and XLSX files from Kelk.importer (lib/xlsx/sheet-importer.js): each sheet one
  *       «##» heading and one table in the editor, then the Excel view and the summary. Several CSVs: the order
  *       dialog, each with its rows, columns, encoding and separator; CSVs beside documents: the user picks one kind
  *       (the documents chosen go back to the importer: { docs }). Over Kelk.config.maxSheetCells: refused.
@@ -25,7 +25,7 @@
  *       table) with a «## Table N» heading above each table that has no heading or bold line: a sheet name
  *   KelkSheets.STRINGS                 its words (xs_*, and Settings → Excel's ex*), fa / en / ar: added to
  *       Kelk.i18n's tables when it loads, then Settings → Excel is labelled (it loads when that group opens: settings.js)
- *       (tools/check-i18n.js reads them from here)
+ *       (tools/check/check-i18n.js reads them from here)
  */
 (function (root) {
     'use strict';

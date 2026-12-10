@@ -7,7 +7,7 @@
  * mc:AlternateContent → its mc:Fallback). docProps/core.xml is left out (its schema needs Dublin Core's), as in
  * tests/docx-validate.js; the slides suite checks the package itself (relationships, content types).
  *
- *   sh tools/fetch-pml-xsd.sh && node tests/pptx-validate.js [--cases a,b] [--keep DIR]
+ *   sh tools/vendor/fetch-pml-xsd.sh && node tests/pptx-validate.js [--cases a,b] [--keep DIR]
  *   Env: CHROME (another Chromium), XMLLINT (default `xmllint`).
  * The schema (transitional/pml.xsd) is fetched in CI only, its archives' SHA-256 checked; it never ships.
  */
@@ -33,7 +33,7 @@ const ALLOW = [
       'LibreOffice and python-pptx open the charts (TODO.md: write them in order)' },
   { re: /^ppt\/presentation\.xml: .*\}notesMasterIdLst': This element is not expected/,
     reason: 'presentation.xml keeps PptxGenJS\'s order (sldIdLst before notesMasterIdLst) on purpose: with the schema\'s ' +
-      'order PowerPoint Professional Plus 2024 offered a repair or could not read the deck (3.9.0; lib/SLIDES.md §9)' }
+      'order PowerPoint Professional Plus 2024 offered a repair or could not read the deck (3.9.0; lib/docs/SLIDES.md §9)' }
 ];
 
 function args() {
@@ -114,7 +114,7 @@ function xmllint(files) {
 async function main() {
   const o = args();
   if (!fs.existsSync(path.join(ROOT, 'tests', 'ooxml-xsd', 'transitional', 'pml.xsd'))) {
-    console.log('FAIL  tests/ooxml-xsd/transitional/pml.xsd missing: sh tools/fetch-pml-xsd.sh');
+    console.log('FAIL  tests/ooxml-xsd/transitional/pml.xsd missing: sh tools/vendor/fetch-pml-xsd.sh');
     process.exitCode = 1;
     return;
   }

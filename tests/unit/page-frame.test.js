@@ -1,14 +1,14 @@
 /**
- * A page turned by /Rotate is read in its upright frame (lib/pdfimport/extract.js _pageFrame /
+ * A page turned by /Rotate is read in its upright frame (lib/pdf-import/extract.js _pageFrame /
  * _pageViewport): on a mock page whose getViewport is pdf.js's PageViewport arithmetic.
  */
 'use strict';
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const PdfImporter = require('../../lib/PdfImporter.js');
-require('../../lib/pdfimport/thresholds.js');
-require('../../lib/pdfimport/extract.js');
+const PdfImporter = require('../../lib/pdf-import/pdf-importer.js');
+require('../../lib/pdf-import/thresholds.js');
+require('../../lib/pdf-import/extract.js');
 
 const proto = PdfImporter.prototype;
 const apply = (m, x, y) => [m[0] * x + m[2] * y + m[4], m[1] * x + m[3] * y + m[5]];

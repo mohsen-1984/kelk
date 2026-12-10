@@ -1,5 +1,5 @@
 /**
- * Can the text be trusted (lib/pdfimport/trust.js): the judge — is a font's text language? — and the hidden-text
+ * Can the text be trusted (lib/pdf-import/trust.js): the judge — is a font's text language? — and the hidden-text
  * block. Pure: glyph runs made here, the lab's expected Markdown for the block's words.
  */
 'use strict';
@@ -10,8 +10,8 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.join(__dirname, '..', '..');
-const PdfImporter = require(path.join(root, 'lib', 'PdfImporter.js'));
-['thresholds', 'letterstats', 'trust'].forEach(function (p) { require(path.join(root, 'lib', 'pdfimport', p + '.js')); });
+const PdfImporter = require(path.join(root, 'lib', 'pdf-import', 'pdf-importer.js'));
+['thresholds', 'letterstats', 'trust'].forEach(function (p) { require(path.join(root, 'lib', 'pdf-import', p + '.js')); });
 const T = PdfImporter._trust;
 const corpus = (name) => fs.readFileSync(path.join(root, 'tests', 'pdf-lab', 'corpus', name), 'utf8');
 

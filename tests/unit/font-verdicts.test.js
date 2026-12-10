@@ -1,5 +1,5 @@
 /**
- * One verdict per font in the import report (lib/pdfimport/trust.js, _fontNote and _fontVerdicts, 3.12.0): a font named
+ * One verdict per font in the import report (lib/pdf-import/trust.js, _fontNote and _fontVerdicts, 3.12.0): a font named
  * in several notes stays in its most cautious one; a note left with no font goes; the two notes of a font read right are
  * one level.
  */
@@ -7,10 +7,10 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const PdfImporter = require('../../lib/PdfImporter.js');
-require('../../lib/pdfimport/thresholds.js');
-require('../../lib/pdfimport/calibration.js');
-require('../../lib/pdfimport/trust.js');
+const PdfImporter = require('../../lib/pdf-import/pdf-importer.js');
+require('../../lib/pdf-import/thresholds.js');
+require('../../lib/pdf-import/calibration.js');
+require('../../lib/pdf-import/trust.js');
 
 function fresh() {
     const x = PdfImporter.create();

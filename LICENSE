@@ -22,5 +22,5 @@ SOFTWARE.
 
 This license covers Kelk’s own code and documents (index.html, scripts/,
 styles/, lib/, tools/, tests/, docs/). The libraries in vendor/ and the fonts in
-assets/fonts/ and lib/pdf-base64-ttf-fonts/ keep their own licenses — see
+assets/fonts/ and lib/pdf/fonts/ keep their own licenses — see
 THIRD-PARTY-NOTICES.md.

@@ -1,12 +1,12 @@
 /**
- * A glyph's name → the character it names (lib/PdfImporter.js glyphNameText, 3.12.0): the font arbiter reads a font with no
- * ToUnicode by its glyphs' names (lib/PDFIMPORT.md §5, «The font arbiter»).
+ * A glyph's name → the character it names (lib/pdf-import/pdf-importer.js glyphNameText, 3.12.0): the font arbiter reads a font with no
+ * ToUnicode by its glyphs' names (lib/docs/PDFIMPORT.md §5, «The font arbiter»).
  */
 'use strict';
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const PdfImporter = require('../../lib/PdfImporter.js');
+const PdfImporter = require('../../lib/pdf-import/pdf-importer.js');
 const name = PdfImporter._internal.glyphNameText;
 
 test('glyphNameText: standard Macintosh names by number, uni / u names', function () {

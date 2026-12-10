@@ -175,18 +175,18 @@ test('a settings file from before schemaVersion, through the Settings pane, is m
 });
 
 // The PDF importer is not part of the startup: Kelk.libs.need('pdfimport') loads
-// lib/PdfImporter.js and lib/pdfimport/*.js, in order, on the first PDF import.
+// lib/pdf-import/pdf-importer.js and lib/pdf-import/*.js, in order, on the first PDF import.
 
 test('the PDF importer is not loaded at startup; its loader lists the core and PdfImporter.PARTS in order', async function () {
   const { window: w, errors } = await appWindow(OPENED);
   assert.equal(w.PdfImporter, undefined, 'no PdfImporter before the first PDF import');
-  assert.equal(w.document.querySelector('script[src*="PdfImporter"], script[src*="pdfimport/"]'), null);
-  const PARTS = require('../../lib/PdfImporter.js').PARTS;
+  assert.equal(w.document.querySelector('script[src*="pdf-import/"]'), null);
+  const PARTS = require('../../lib/pdf-import/pdf-importer.js').PARTS;
   assert.deepEqual(
     Array.from(w.Kelk.config.libs.pdfimport.src),
-    ['lib/PdfImporter.js'].concat(
+    ['lib/pdf-import/pdf-importer.js'].concat(
       PARTS.map(function (p) {
-        return 'lib/pdfimport/' + p + '.js';
+        return 'lib/pdf-import/' + p + '.js';
       })
     )
   );
@@ -226,7 +226,7 @@ test('Kelk.libs.need("pdfimport") loads each file once, in order; a load that fa
   const { window: w, errors } = await appWindow(OPENED);
   const K = w.Kelk;
   const real = K.ui.loadScript;
-  let failOnce = 'lib/pdfimport/order.js';
+  let failOnce = 'lib/pdf-import/order.js';
   K.ui.loadScript = function (src) {
     if (src === failOnce) {
       failOnce = null;
@@ -245,7 +245,7 @@ test('Kelk.libs.need("pdfimport") loads each file once, in order; a load that fa
         return s.getAttribute('src');
       })
       .filter(function (s) {
-        return /PdfImporter|pdfimport\//.test(s);
+        return /pdf-import\//.test(s);
       });
   };
   assert.deepEqual(appended(), Array.from(K.config.libs.pdfimport.src), 'each file appended once, in order');

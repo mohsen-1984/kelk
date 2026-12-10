@@ -10,7 +10,7 @@ const fs = require('fs');
 const path = require('path');
 const { check, LIMIT } = require('../../scripts/slidecheck.js');
 
-const doc = (f) => fs.readFileSync(path.join(__dirname, '..', '..', 'docs', f), 'utf8');
+const doc = (f) => fs.readFileSync(path.join(__dirname, '..', '..', 'docs', 'samples', f), 'utf8');
 const words = (n) => Array.from({ length: n }, (_, i) => 'word' + i).join(' ');
 const codes = (r) => r.findings.map((f) => f.code);
 

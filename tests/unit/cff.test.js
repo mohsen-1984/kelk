@@ -1,5 +1,5 @@
 /**
- * CFF programs (lib/pdfimport/cff.js): the outlines of a bare CFF font program, read from the lab's own CFF files
+ * CFF programs (lib/pdf-import/cff.js): the outlines of a bare CFF font program, read from the lab's own CFF files
  * (tests/pdf-lab/scripts/make-cff33.py). Pure: the programs are taken out of the PDFs with zlib.
  */
 'use strict';
@@ -11,9 +11,9 @@ const path = require('path');
 const zlib = require('zlib');
 
 const root = path.join(__dirname, '..', '..');
-const PdfImporter = require(path.join(root, 'lib', 'PdfImporter.js'));
-require(path.join(root, 'lib', 'pdfimport', 'cff.js'));
-require(path.join(root, 'lib', 'pdfimport', 'fontprint.js'));
+const PdfImporter = require(path.join(root, 'lib', 'pdf-import', 'pdf-importer.js'));
+require(path.join(root, 'lib', 'pdf-import', 'cff.js'));
+require(path.join(root, 'lib', 'pdf-import', 'fontprint.js'));
 const C = PdfImporter._cff;
 
 /** a lab PDF's FontFile3 programs, in file order: [{ subtype, bytes }] (its streams are Flate, as the generator writes) */

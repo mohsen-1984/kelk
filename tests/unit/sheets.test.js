@@ -23,7 +23,7 @@ test('not CSV: one line, prose, a Markdown table, uneven records', function () {
 
 test('a rich paste\'s tables without a heading get «## Table N», numbered after the text\'s own tables', function () {
   global.marked = require('../../vendor/marked.umd.min_18.0.14.js');
-  global.XlsxBuilder = require('../../lib/XlsxBuilder.js');
+  global.XlsxBuilder = require('../../lib/xlsx/xlsx-builder.js');
   const kelk = { editor: { value: () => '## Old\n\n| a |\n|-|\n| 1 |\n' }, i18n: { t: (k) => ({ xs_table: 'Table' })[k] || k } };
   global.Kelk = kelk;                      // scripts/sheets.js reads Kelk from the global object (no window in Node)
   const sh = require('../../scripts/sheets.js');

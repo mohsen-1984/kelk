@@ -1,13 +1,13 @@
 /**
- * The importer's calibration (lib/pdfimport/calibration.js) on synthetic pages in _extractPage's shape.
+ * The importer's calibration (lib/pdf-import/calibration.js) on synthetic pages in _extractPage's shape.
  */
 'use strict';
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const PdfImporter = require('../../lib/PdfImporter.js');
-require('../../lib/pdfimport/thresholds.js');
-require('../../lib/pdfimport/calibration.js');
+const PdfImporter = require('../../lib/pdf-import/pdf-importer.js');
+require('../../lib/pdf-import/thresholds.js');
+require('../../lib/pdf-import/calibration.js');
 
 const SIZE = 10, W = 5;          // body glyphs 10 pt, 5 pt wide
 

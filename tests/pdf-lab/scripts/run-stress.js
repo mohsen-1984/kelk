@@ -9,7 +9,7 @@
 //         in one piece and in proportion to its size — a second for the 22 MB the lab's files make together — and
 //         no step of the importer can break it; its limit is its own (3 s), so the lab can grow
 // faults: a page that throws in extraction, another in layout — the import must finish with the other pages, not
-//         reject: in auto mode the fallback ladder (lib/pdfimport/ladder.js) gives the first as pdf.js's text
+//         reject: in auto mode the fallback ladder (lib/pdf-import/ladder.js) gives the first as pdf.js's text
 //         ('textContent') and the second simplified, with no 'pageFailed'; in 'full' mode both are 'pageFailed' as
 //         before the ladder; an AbortSignal must stop it with err.code 'aborted'
 // scan:   a long scan (the third argument: e.g. the lab's scans joined several times by qpdf, our own text), its pages

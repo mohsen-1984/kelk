@@ -1,5 +1,5 @@
 /**
- * The decipherment of a font Kelk does not know (lib/pdfimport/decipher.js, Kelk 3.5): the language model, the pooling
+ * The decipherment of a font Kelk does not know (lib/pdf-import/decipher.js, Kelk 3.5): the language model, the pooling
  * of subsets, and a reading of a whole text from glyph ids alone. Pure: the font is read from the repository's font zip
  * (a face Kelk ships, renumbered here — the mechanics, not the accuracy: the lab measures that on fonts Kelk does not know).
  */
@@ -11,13 +11,13 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.join(__dirname, '..', '..');
-const PdfImporter = require(path.join(root, 'lib', 'PdfImporter.js'));
-require(path.join(root, 'lib', 'pdfimport', 'cff.js'));
-require(path.join(root, 'lib', 'pdfimport', 'fontprint.js'));
-const G = require(path.join(root, 'lib', 'pdfimport', 'glyphfeat.js'));
-const D = require(path.join(root, 'lib', 'pdfimport', 'decipher.js'));
-require(path.join(root, 'lib', 'pdfimport', 'lm-fa.js'));
-const model = G.model(require(path.join(root, 'lib', 'pdfimport', 'featmodel.js')));
+const PdfImporter = require(path.join(root, 'lib', 'pdf-import', 'pdf-importer.js'));
+require(path.join(root, 'lib', 'pdf-import', 'cff.js'));
+require(path.join(root, 'lib', 'pdf-import', 'fontprint.js'));
+const G = require(path.join(root, 'lib', 'pdf-import', 'glyphfeat.js'));
+const D = require(path.join(root, 'lib', 'pdf-import', 'decipher.js'));
+require(path.join(root, 'lib', 'pdf-import', 'lm-fa.js'));
+const model = G.model(require(path.join(root, 'lib', 'pdf-import', 'featmodel.js')));
 const JSZip = require(path.join(root, 'vendor', fs.readdirSync(path.join(root, 'vendor')).find((f) => /^jszip\.min_.*\.js$/.test(f))));
 
 const TEXT = 'در شهر ما یک باغ بزرگ هست که مردم هر روز صبح در آن راه می‌روند و با هم حرف می‌زنند. کنار باغ کتابخانه‌ای ' +
