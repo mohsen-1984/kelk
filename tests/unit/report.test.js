@@ -58,11 +58,11 @@ function libNoteCodes() {
   computed.forEach(function (c) {
     assert.ok(Object.prototype.hasOwnProperty.call(known, c), 'a computed note code the test does not know: ' + c);
   });
-  const imp = fs.readFileSync(path.join(LIB, 'pdf-importer.js'), 'utf8');
+  const imp = fs.readFileSync(path.join(LIB, 'pdf-import', 'pdf-importer.js'), 'utf8');
   const q = /_qualityNotes\(\)\s*\{[\s\S]*?const TEXT = \{([\s\S]*?)\};/.exec(imp);
   assert.ok(q, 'PdfImporter#_qualityNotes: its TEXT table');
   for (const m of q[1].matchAll(/^\s*(\w+):/gm)) codes.add(m[1]);
-  const lad = fs.readFileSync(path.join(LIB, 'pdfimport', 'ladder.js'), 'utf8');
+  const lad = fs.readFileSync(path.join(LIB, 'pdf-import', 'ladder.js'), 'utf8');
   const n = /const NOTE = \{([\s\S]*?)\}\[rec\.mode\]/.exec(lad);
   assert.ok(n, 'ladder.js: its NOTE table');
   for (const m of n[1].matchAll(/\w+:\s*\['(\w+)'/g)) codes.add(m[1]);
