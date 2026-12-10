@@ -90,8 +90,8 @@ English come out in the right order, and left-to-right languages work just as we
 - **Offline:** download [kelk_3.12.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.12.0.zip) (about 22 MB), unpack it and open `index.html`.
 - **On your own host:** upload the folder to any static web host.
 
-The guide opens on the first visit: [English](docs/samples/about-kelk-and-samples.en.md) ·
-[فارسی](docs/samples/about-kelk-and-samples.fa.md) · [العربية](docs/samples/about-kelk-and-samples.ar.md).
+The guide opens on the first visit: [English](docs/samples/document/about-kelk-and-samples.en.md) ·
+[فارسی](docs/samples/document/about-kelk-and-samples.fa.md) · [العربية](docs/samples/document/about-kelk-and-samples.ar.md).
 
 **Good to know.** A PDF is made for print, so review what an import brings back ([how it works, and its
 limits](lib/docs/PDFIMPORT.md)). SmartArt is drawn by PowerPoint; for LibreOffice or Google Slides, turn it off in
@@ -178,7 +178,7 @@ published license, see borna-rayaneh/NOTICE.txt ([`lib/pdf/fonts/borna-rayaneh/N
 - **بدون اینترنت:** [kelk_3.12.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.12.0.zip) (حدود 22 مگابایت) را دریافت و باز کنید و `index.html` را اجرا کنید.
 - **روی میزبان خودتان:** پوشه را روی هر میزبان وب ایستا بارگذاری کنید.
 
-راهنما در نخستین بازدید باز می‌شود: [فارسی](docs/samples/about-kelk-and-samples.fa.md) · [English](docs/samples/about-kelk-and-samples.en.md) · [العربية](docs/samples/about-kelk-and-samples.ar.md). مستندات کتابخانه به انگلیسی است: [`lib/README.md`](lib/README.md).
+راهنما در نخستین بازدید باز می‌شود: [فارسی](docs/samples/document/about-kelk-and-samples.fa.md) · [English](docs/samples/document/about-kelk-and-samples.en.md) · [العربية](docs/samples/document/about-kelk-and-samples.ar.md). مستندات کتابخانه به انگلیسی است: [`lib/README.md`](lib/README.md).
 
 **خوب است بدانید.** PDF برای چاپ ساخته شده است؛ پس نتیجهٔ ورود را بازبینی کنید ([روش کار و محدودیت‌ها](lib/docs/PDFIMPORT.md)). SmartArt را خود PowerPoint می‌کشد؛ برای LibreOffice یا Google Slides آن را در تنظیمات اسلاید خاموش کنید. اکسل نمی‌تواند فونت را درون فایل بگذارد.
 
@@ -244,7 +244,7 @@ published license, see borna-rayaneh/NOTICE.txt ([`lib/pdf/fonts/borna-rayaneh/N
 - **دون إنترنت:** نزّل [kelk_3.12.0.zip](https://github.com/mohsen-1984/kelk/releases/latest/download/kelk_3.12.0.zip) (نحو 22 ميغابايت) وفكّ ضغطه ثم افتح `index.html`.
 - **على استضافتك:** ارفع المجلد إلى أي استضافة ويب ثابتة.
 
-يُفتح الدليل في الزيارة الأولى: [العربية](docs/samples/about-kelk-and-samples.ar.md) · [English](docs/samples/about-kelk-and-samples.en.md) · [فارسی](docs/samples/about-kelk-and-samples.fa.md). وتوثيق المكتبة بالإنجليزية: [`lib/README.md`](lib/README.md).
+يُفتح الدليل في الزيارة الأولى: [العربية](docs/samples/document/about-kelk-and-samples.ar.md) · [English](docs/samples/document/about-kelk-and-samples.en.md) · [فارسی](docs/samples/document/about-kelk-and-samples.fa.md). وتوثيق المكتبة بالإنجليزية: [`lib/README.md`](lib/README.md).
 
 **من المفيد أن تعرف.** ملف PDF مصنوع للطباعة، فراجع ما يعود به الاستيراد ([طريقة العمل وحدودها](lib/docs/PDFIMPORT.md)). يرسم PowerPoint مخططات SmartArt بنفسه؛ أوقفها في إعدادات الشرائح عند استخدام LibreOffice أو Google Slides. ولا يستطيع Excel تضمين الخطوط.
 

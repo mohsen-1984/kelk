@@ -25,8 +25,8 @@ git archive --format=tar --prefix=kelk/ "$rev" | tar -x -C "$tmp"
   # (DejaVu Serif's TTFs are a build input of lib/pdf-import/shapes.js only, 3.3: the app never loads them)
   rm -f assets/fonts/dejavu/DejaVuSerif.ttf assets/fonts/dejavu/DejaVuSerif-Bold.ttf
   find docs -mindepth 1 -maxdepth 1 ! -name samples -exec rm -rf {} +
-  find docs/samples -mindepth 1 ! -name about-kelk-and-samples.js ! -name excel-samples.js ! -name slides-samples.js -exec rm -rf {} +
-  for f in index.html README.md LICENSE docs/samples/about-kelk-and-samples.js docs/samples/excel-samples.js docs/samples/slides-samples.js; do
+  find docs/samples -type f ! -name about-kelk-and-samples.js ! -name excel-samples.js ! -name slides-samples.js -delete
+  for f in index.html README.md LICENSE docs/samples/document/about-kelk-and-samples.js docs/samples/excel/excel-samples.js docs/samples/slides/slides-samples.js; do
     [ -f "$f" ] || { echo "the app's tree is missing $f" >&2; exit 1; }
   done )
 ( cd "$tmp" && zip -qrX "$app" kelk )

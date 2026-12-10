@@ -78,7 +78,7 @@ function cmap(d) {
 /** our text by script: docs/*.<lang>.md, Markdown marks and code dropped, paragraphs of words */
 function texts() {
   const out = { arabic: [], latin: [] };
-  fs.readdirSync(path.join(root, 'docs', 'samples')).filter((f) => /\.(fa|ar|en)\.md$/.test(f)).sort().forEach((f) => {
+  ['document', 'excel', 'slides'].flatMap((d) => fs.readdirSync(path.join(root, 'docs', 'samples', d)).map((f) => d + '/' + f)).filter((f) => /\.(fa|ar|en)\.md$/.test(f)).sort((a, b) => path.basename(a) < path.basename(b) ? -1 : 1).forEach((f) => {
     const sc = /\.en\.md$/.test(f) ? 'latin' : 'arabic';
     const t = fs.readFileSync(path.join(root, 'docs', 'samples', f), 'utf8').replace(/```[\s\S]*?```/g, ' ').replace(/`[^`]*`/g, ' ')
       .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1').replace(/https?:\/\/\S+/g, ' ').replace(/<[^>]+>/g, ' ').replace(/[#*_>|$\\[\]]/g, ' ');

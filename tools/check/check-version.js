@@ -13,7 +13,7 @@
  * The tags before 3.8.0 (v1.0 … v3.7) are two-part and read as x.y.0; such a version ('3.7') is still read
  * here, with its old forms (semver 3.7.0 in package.json, release 3.7), until the release PR sets 3.8.0.
  * Deliberately not checked: PdfImporter's own version (fixed below: its own numbering — 1.0 from Kelk 2.0,
- * 1.1 from Kelk 3.1, 1.2 from Kelk 3.2 …); "new in 2.0" in docs/samples/about-kelk-and-samples.* and TODO.md (history, stays at 2.0);
+ * 1.1 from Kelk 3.1, 1.2 from Kelk 3.2 …); "new in 2.0" in docs/samples/document/about-kelk-and-samples.* and TODO.md (history, stays at 2.0);
  * CHANGELOG's older headings and body; o:Version 16.00 (Word) in word-html-template.js,
  * MIME-Version 1.0 in word-html-builder.js; sample data ("Version 1.2" in config.js, sample tables);
  * third-party versions (vendor/, fonts, THIRD-PARTY-NOTICES.md).

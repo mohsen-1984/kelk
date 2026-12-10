@@ -174,9 +174,9 @@
             'Vazir Code Hack': 'assets/fonts/embed/vazir-code-hack.js'
         },
 
-        sample: 'docs/samples/about-kelk-and-samples.js',   // KelkSamples[lang] (tools/build/build-samples.js)
-        slidesSample: 'docs/samples/slides-samples.js',     // KelkSlideSamples[lang]: the slides sample (AI literacy)
-        excelSample: 'docs/samples/excel-samples.js',       // KelkExcelSamples[lang]: the Excel sample (sheets, numbers, links, a wide table)
+        sample: 'docs/samples/document/about-kelk-and-samples.js',   // KelkSamples[lang] (tools/build/build-samples.js)
+        slidesSample: 'docs/samples/slides/slides-samples.js',     // KelkSlideSamples[lang]: the slides sample (AI literacy)
+        excelSample: 'docs/samples/excel/excel-samples.js',       // KelkExcelSamples[lang]: the Excel sample (sheets, numbers, links, a wide table)
 
         /** Slides: the full Lucide icon set for :name: icons (loaded on the first icon). */
         slides: { icons: 'vendor/lucide.min_1.48.0.js' },

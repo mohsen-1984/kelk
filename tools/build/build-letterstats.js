@@ -39,7 +39,7 @@ const byName = (f) => /[-.]fa\.md$/.test(f) ? 'fa' : /[-.]ar\.md$/.test(f) ? 'ar
 take('tests/pdf-lab/corpus', /\.md$/, byName);
 // docs/: the release checklist and the samples only (not every document added to docs/ later)
 take('docs', /^RELEASING\.md$/, byName);
-take('docs/samples', /\.(fa|ar|en)\.md$/, byName);
+['document', 'excel', 'slides'].forEach((d) => take('docs/samples/' + d, /\.(fa|ar|en)\.md$/, byName));
 take('.', /^README(\.[a-z]+)?\.md$/, byName);
 
 const count = { fa: {}, ar: {}, en: {} };

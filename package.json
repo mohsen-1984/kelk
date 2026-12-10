@@ -18,7 +18,7 @@
     "test:docx": "node tests/docx-validate.js",
     "test:builders": "node tests/pdf-lab/scripts/roundtrip.js",
     "check:links": "lychee --config .github/lychee.toml \"**/*.md\" index.html",
-    "check:fresh": "node tools/build/build-icons.js && node tools/build/build-samples.js && node tests/pdf-lab/scripts/build-corpus-js.js && node tools/build/build-letterstats.js && node tools/build/build-fontprints.js && node tools/build/build-shapes.js && node tools/build/build-featmodel.js && node tools/build/build-lm.js --js && git diff --exit-code -- assets/icons.js docs/samples/about-kelk-and-samples.js docs/samples/slides-samples.js docs/samples/excel-samples.js tests/pdf-lab/corpus.js lib/pdf-import/fontprints.js lib/pdf-import/letterstats.js lib/pdf-import/shapes.js lib/pdf-import/featmodel.js lib/pdf-import/lm-fa.js",
+    "check:fresh": "node tools/build/build-icons.js && node tools/build/build-samples.js && node tests/pdf-lab/scripts/build-corpus-js.js && node tools/build/build-letterstats.js && node tools/build/build-fontprints.js && node tools/build/build-shapes.js && node tools/build/build-featmodel.js && node tools/build/build-lm.js --js && git diff --exit-code -- assets/icons.js docs/samples/document/about-kelk-and-samples.js docs/samples/slides/slides-samples.js docs/samples/excel/excel-samples.js tests/pdf-lab/corpus.js lib/pdf-import/fontprints.js lib/pdf-import/letterstats.js lib/pdf-import/shapes.js lib/pdf-import/featmodel.js lib/pdf-import/lm-fa.js",
     "check:a11y": "node tools/check/check-a11y.js",
     "check:size": "node tools/check/check-size.js"
   },

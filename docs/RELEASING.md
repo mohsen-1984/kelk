@@ -32,7 +32,7 @@ under the same number. A new feature raises the minor (3.9.0), a breaking change
       (Added / Changed / Fixed), not a work log.
 - [ ] `README.md`, all three languages in step: features, figures (lab size, scores), download names, screenshots'
       alt text.
-- [ ] `docs/samples/about-kelk-and-samples.{en,fa,ar}.md` and `docs/samples/slides-sample.{en,fa,ar}.md` when a feature changed, then
+- [ ] `docs/samples/document/about-kelk-and-samples.{en,fa,ar}.md` and `docs/samples/slides/slides-sample.{en,fa,ar}.md` when a feature changed, then
       `node tools/build/build-samples.js`.
 - [ ] `lib/README.md`, `lib/docs/SLIDES.md`, `lib/docs/PDFIMPORT.md`, `lib/docs/LATEX.md`: the API and the numbers they quote.
 - [ ] `TODO.md`: done items out, new findings in, priorities (High / Medium / Optional) still true.
