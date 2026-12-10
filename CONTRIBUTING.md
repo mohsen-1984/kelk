@@ -11,10 +11,11 @@ releases. The release checklist is [`docs/RELEASING.md`](docs/RELEASING.md).
 | `index.html`, `scripts/`, `styles/`, `assets/` | The app page (GitHub Pages serves the repository's root) |
 | `lib/` | The library, usable on its own: builders, importers, their documents in `lib/docs/` ([`lib/README.md`](lib/README.md)) |
 | `vendor/` | Third-party libraries, never loaded from a CDN |
-| `docs/` | The release checklist, the app's samples, the README's screenshots |
+| `docs/` | The release checklist, the plans and decisions below, the app's samples, the README's screenshots |
 | `tests/` | Unit tests, golden snapshots, the test pages, the PDF import lab ([`tests/README.md`](tests/README.md)) |
 | `tools/` | Build scripts, checks, release tools, development pages ([`tools/README.md`](tools/README.md)) |
-| `TODO.md` | The release being worked on, its decisions, and the backlog |
+| `docs/ROADMAP.md`, `docs/BACKLOG.md` | The releases planned, in order; the open work not placed yet |
+| `docs/decisions/` | The decisions taken: architecture and process records, and the product rules by release |
 
 Every folder has a README saying what is in it.
 
@@ -70,13 +71,13 @@ lab changed), *site* (links, accessibility, size, freshness) and *release* (the 
 
 - **Private files stay private.** Files shared to show a problem never go into the repository — not the file, its
   name, its text or a quote from it — nor into commit messages, pull requests or issues. A problem is described in
-  general words in `TODO.md` and reproduced by a lab file of our own, made by a script in `tests/pdf-lab/scripts/`
+  general words in `docs/BACKLOG.md` and reproduced by a lab file of our own, made by a script in `tests/pdf-lab/scripts/`
   with our own text. New lab files carry no personal metadata.
 - **No regressions in the PDF import.** An importer change passes the lab's gate: no lab file scores worse. A fix
   comes with its own lab file.
 - **A change that makes another lab file worse is dropped, not tuned around.** When a rule helps its own lab file but
   lowers any other (a corpus, golden, fuzz or held-out file), the rule goes; it is not narrowed or re-tuned until the
-  gate passes. The pull request says what was dropped and which file it hurt; the idea goes to `TODO.md`.
+  gate passes. The pull request says what was dropped and which file it hurt; the idea goes to the backlog.
 - **Every importer pull request reports the lab**: a table of the files whose score changed, before and after; the
   means of the fuzz, golden and held-out sets, before and after; one line counting the files that got worse (0).
 - **A lab expectation that looks wrong is flagged, not changed.** The expected Markdown, a golden file or
@@ -102,6 +103,13 @@ owner chose to publish them with attribution, accepting that a takedown may be n
 - embedding into a .docx or .pptx follows the rule for any font: only the fonts the document uses;
 - the B-font files and every reference to them stay removable in one commit (nothing else mixed into theirs, the
   references listed in its message).
+
+## Plans and decisions
+
+A release's scope is agreed before its work starts and written in `docs/ROADMAP.md`; an item found on the way goes to
+`docs/BACKLOG.md` (with its priority) unless it belongs to the release. A decision that shapes the architecture or the
+process gets a record in `docs/decisions/` (the next number; a later record supersedes it); a decision on how a feature
+behaves goes into `docs/decisions/product-rules.md` and into the feature's document in `lib/docs/`.
 
 ## Releases
 

@@ -7,7 +7,7 @@
 #   · driver-print--unreadable-fa: a Persian page whose glyphs are drawn as abstract boxes (FreeSerif's advances, each
 #     glyph's outline replaced by bars made from its glyph id): no reading can recover it. It must always be reported
 #     garbled (the owner's rule, 2026-11-18), whatever Kelk learns to read.
-# Until Kelk reads fonts it does not know (TODO.md, 3.2) all three are reported garbled and their text is unread.
+# Until Kelk reads fonts it does not know (docs/BACKLOG.md, 3.2) all three are reported garbled and their text is unread.
 # IMITATED: we cannot run a print driver here; the files follow what such files hold.
 #   python3 scripts/make-unknown32.py   → pdf/producers/driver-print--unknown-serif-fa.pdf, --unknown-serif-en.pdf,
 #                                         --unreadable-fa.pdf and their corpus files

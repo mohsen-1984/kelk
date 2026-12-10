@@ -16,12 +16,12 @@ full="$out/kelk-with-pdf-lab_$v.zip" app="$out/kelk_$v.zip"
 rm -f "$full" "$app"
 git archive --format=zip --prefix=kelk/ -o "$full" "$rev"
 # the app: the same tree without what only development needs (the owner's decisions, 2026-11-18): the working
-# instructions and plans (CLAUDE.md, CONTRIBUTING.md, TODO.md), the tools and all the tests (the lab, its corpus.js and the test
+# instructions (CLAUDE.md, CONTRIBUTING.md; the plans are in docs/), the tools and all the tests (the lab, its corpus.js and the test
 # pages too), docs/ but for the three sample documents the app opens (about-and-samples, Excel, slides), CI, lint
 # and npm's files, the dotfiles. README.md, LICENSE, the notices and every font's NOTICE stay.
 git archive --format=tar --prefix=kelk/ "$rev" | tar -x -C "$tmp"
 ( cd "$tmp/kelk"
-  rm -rf .github .gitattributes .gitignore eslint.config.js package.json package-lock.json CLAUDE.md CONTRIBUTING.md TODO.md tools tests
+  rm -rf .github .gitattributes .gitignore eslint.config.js package.json package-lock.json CLAUDE.md CONTRIBUTING.md tools tests
   # (DejaVu Serif's TTFs are a build input of lib/pdf-import/shapes.js only, 3.3: the app never loads them)
   rm -f assets/fonts/dejavu/DejaVuSerif.ttf assets/fonts/dejavu/DejaVuSerif-Bold.ttf
   find docs -mindepth 1 -maxdepth 1 ! -name samples -exec rm -rf {} +

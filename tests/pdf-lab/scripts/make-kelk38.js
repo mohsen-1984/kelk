@@ -3,7 +3,7 @@
 // line's left end, as the HTML, DOCX and DOC outputs draw it too; so does a Persian sentence followed by a whole
 // English sentence. The importer must read each line back in its order — Persian first — with the period at the end.
 // Lines 1 and 2 read right; lines 3 and 4 (the second a designed cover's line) come back English first, the period in
-// front, until fixed (TODO.md). The corpus file is its own expected Markdown.
+// front, until fixed (docs/BACKLOG.md). The corpus file is its own expected Markdown.
 //   node scripts/make-kelk38.js      → pdf/rtl/kelk--fa-end-punct.pdf
 const { pdfPath, KELK, fileUrl } = require('./env.js');
 const fs = require('fs'), path = require('path');

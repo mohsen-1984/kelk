@@ -43,7 +43,7 @@ test('the charts the prompt offers are the builder\'s, and lib/docs/SLIDES.md na
     assert.ok(PptxBuilder.CHARTS.indexOf(c) >= 0, 'a chart of the builder: ' + c);
     assert.ok(doc.indexOf(c) >= 0, 'lib/docs/SLIDES.md names ' + c);
   });
-  // scatter draws as a line chart until numeric X (TODO.md): left out of the prompt
+  // scatter draws as a line chart until numeric X (docs/BACKLOG.md): left out of the prompt
   assert.deepEqual(PptxBuilder.CHARTS.filter(function (c) { return named.indexOf(c) < 0; }), ['scatter']);
 });
 

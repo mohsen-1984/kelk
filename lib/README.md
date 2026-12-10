@@ -473,7 +473,7 @@ to show its columns (it is cut at the other part's gutters).
   and `rowspan` are not drawn yet; images inside a line of text are left out.
 - **PDF import:** a scan needs an OCR layer; turned text, borderless two-column tables and formulas from other
   programs are not read well yet; Persian PDFs whose fonts carry broken ToUnicode maps (wkhtmltopdf) lose letters
-  (`PDFIMPORT.md` §9, `TODO.md`).
+  (`PDFIMPORT.md` §9, `docs/BACKLOG.md`).
 - **Excel:** fonts are named, not embedded (Excel cannot embed fonts); formulas, merged cells and styles are not
   written; an XLSX import brings values, not formulas, styles or link targets.
 - **Slides:** no animations or transitions; equations are drawn by PowerPoint (their width may differ a little from the preview); fonts are named, not

@@ -10,7 +10,7 @@
  *   full     3.13.0-rc1   the app, CHANGELOG's newest heading, package.json
  *   release  3.13.0       the README's download zip — it names the release it belongs to, so an rc does not change it
  * The library has no pre-release form: its version changes in a release PR only.
- * Deliberately not checked: CHANGELOG's older headings and body; "new in 2.0" in the samples and TODO.md (history);
+ * Deliberately not checked: CHANGELOG's older headings and body; "new in 2.0" in the samples and docs/BACKLOG.md (history);
  * o:Version 16.00 (Word) in word-html-template.js, MIME-Version 1.0 in word-html-builder.js; sample data;
  * third-party versions (vendor/, fonts, THIRD-PARTY-NOTICES.md).
  */
