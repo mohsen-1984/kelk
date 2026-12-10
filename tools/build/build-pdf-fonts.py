@@ -109,7 +109,7 @@ DEJAVU_MONO_RANGES = _DEJAVU_COMMON + [
 FAMILIES = [
     dict(key='vazirmatn', family='Vazirmatn', version='33.003',
          source='https://github.com/rastikerdar/vazirmatn',
-         license_file='VAZIRMATN-LICENSE-OFL.txt',
+         license_file='VAZIRMATN-LICENSE-OFL.txt', dir='rastikerdar',
          copyright='Copyright 2015 The Vazirmatn Project Authors (https://github.com/rastikerdar/vazirmatn)',
          regular='vazirmatn/fonts/ttf/Vazirmatn-Regular.ttf',
          bold='vazirmatn/fonts/ttf/Vazirmatn-Bold.ttf',
@@ -125,7 +125,7 @@ FAMILIES = [
              '    has no italic. These are Modified Versions under the OFL.')),
     dict(key='sahel', family='Sahel', version='3.4.0',
          source='https://github.com/rastikerdar/sahel-font',
-         license_file='SAHEL-LICENSE-OFL.txt',
+         license_file='SAHEL-LICENSE-OFL.txt', dir='rastikerdar',
          copyright='Copyright (c) 2016, Saber Rastikerdar (saber.rastikerdar@gmail.com)',
          regular='sahel/Sahel.ttf', bold='sahel/Sahel-Bold.ttf',
          italic=None, bolditalic=None,
@@ -214,7 +214,7 @@ FAMILIES = [
     dict(key='dejavusans', family='DejaVu Sans', version='2.37', file='dejavu-sans',
          usage="setFonts({ fallback: ['Noto Emoji', 'DejaVu Sans'] })",
          source='https://dejavu-fonts.github.io (dejavu-fonts-ttf-2.37.zip)',
-         license_file='DEJAVU-LICENSE.txt',
+         license_file='DEJAVU-LICENSE.txt', dir='dejavu',
          copyright=('Fonts are (c) Bitstream (see below). DejaVu changes are in public domain.\n'
                     'Glyphs imported from Arev fonts are (c) Tavmjong Bah (see below).\n'
                     'Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved.\n'
@@ -253,7 +253,7 @@ FAMILIES = [
     dict(key='dejavusansmono', family='DejaVu Sans Mono', version='2.37', file='dejavu-sans-mono',
          usage="setFonts({ code: 'DejaVu Sans Mono' })",
          source='https://dejavu-fonts.github.io (dejavu-fonts-ttf-2.37.zip)',
-         license_file='DEJAVU-LICENSE.txt',
+         license_file='DEJAVU-LICENSE.txt', dir='dejavu',
          copyright=('Fonts are (c) Bitstream (see below). DejaVu changes are in public domain.\n'
                     'Glyphs imported from Arev fonts are (c) Tavmjong Bah (see below).\n'
                     'Copyright (c) 2003 by Bitstream, Inc. All Rights Reserved.\n'
@@ -291,7 +291,7 @@ FAMILIES = [
     dict(key='vazircodehack', family='Vazir Code Hack', version='1.1.2', file='vazir-code-hack',
          usage="setFonts({ code: 'Vazir Code Hack' })",
          source='https://github.com/rastikerdar/vazir-code-font (vazir-code-font-v1.1.2.zip, Vazir-Code-Hack.ttf)',
-         license_file='VAZIR-CODE-LICENSE.txt',
+         license_file='VAZIR-CODE-LICENSE.txt', dir='rastikerdar',
          copyright=('Changes by Saber Rastikerdar are in public domain.\n'
                     'Glyphs and data from Hack font are licensed under the MIT License\n'
                     '(Copyright 2018 Source Foundry Authors).\n'
@@ -331,7 +331,7 @@ FAMILIES = [
     dict(key='notoemoji', family='Noto Emoji', version='3.006', file='noto-emoji',
          usage="setFonts({ fallback: ['Noto Emoji', 'DejaVu Sans'] })",
          source='https://github.com/googlefonts/noto-emoji (Google Fonts download, static)',
-         license_file='NOTO-EMOJI-LICENSE-OFL.txt',
+         license_file='NOTO-EMOJI-LICENSE-OFL.txt', dir='noto-emoji',
          copyright='Copyright 2013 Google LLC',
          regular='noto-emoji/static/NotoEmoji-Regular.ttf',
          bold='noto-emoji/static/NotoEmoji-Bold.ttf',

@@ -13,6 +13,8 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   new paths (`lib/README.md`, *Files and load order*); the globals and their API are unchanged.
 - `tools/` is in folders by purpose (`build/`, `check/`, `release/`, `vendor/`, `labs/`), and the samples are in
   `docs/samples/`. Every source folder has a README.
+- The PDF fonts are in one folder per publisher: `lib/pdf/fonts/rastikerdar/` (Vazirmatn, Sahel, Vazir Code),
+  `dejavu/`, `noto-emoji/` and `borna-rayaneh/`, each licence beside its font.
 
 ## [3.12.0] — 2026-12-09
 
