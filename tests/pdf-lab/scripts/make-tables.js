@@ -5,7 +5,7 @@
 // itself varies: how many rows and columns, which rules are drawn, the fills, the cells, what stands beside it.
 // Same seed, same PDF (with the same Chromium and fonts). 150 files a split, every family equally often.
 // dev is for work; heldout is for judgement: only its means are read (run-tables.js; HELDOUT.md holds here too).
-// All text and numbers are ours, made here. The keys follow Kelk's standing rules (TODO.md): a value merged across columns
+// All text and numbers are ours, made here. The keys follow Kelk's standing rules (docs/BACKLOG.md): a value merged across columns
 // written once, the two halves of one ruled frame one table, a one-column striped table a heading and a list (3.11.0),
 // «label: value» pairs list items, label and value with no colon a table of two columns.
 // What Word, iText or a report tool draw otherwise is in hand-made lab files (pdf/producers), not here.

@@ -7,7 +7,7 @@
 #     by printing a font twice). The other lines are in fonts named right.
 #   Kelk 2.9 reads the blank lines as blank (the space named U+0003 came out «�», a line of them per blank line) and
 #   reports the small font unreadable (garbledText: too little text for the judge alone, its letters accented Latin
-#   in a Persian document); its two lines stay unread until Kelk reads fonts it does not know (TODO.md, 3.0).
+#   in a Persian document); its two lines stay unread until Kelk reads fonts it does not know (docs/BACKLOG.md, 3.0).
 # IMITATED: we cannot run Word here; the file follows what such files hold.
 #   python3 scripts/make-cover29-rtl.py   → pdf/producers/word-cover--glyph-index-fa.pdf and corpus/glyph-index-fa.md
 import os, sys

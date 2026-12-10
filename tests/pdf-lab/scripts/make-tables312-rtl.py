@@ -1,4 +1,4 @@
-# Kelk 3.12.0's two table cases left for the next release (TODO.md «Left from 3.12.0»), failing on purpose until fixed.
+# Kelk 3.12.0's two table cases left for the next release (docs/BACKLOG.md «Left from 3.12.0»), failing on purpose until fixed.
 # Text and numbers of our own; the geometry measured on the files that showed the faults (their sizes, rules and fills).
 #   · word-table--grouped-head-fa: a Word 2016 table whose last header cell is a group of two columns (its title over a
 #     second header row of two cells), the cells filled blue, the outer frame drawn as 2.2-pt pieces at each corner and

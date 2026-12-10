@@ -1,4 +1,4 @@
-// A right-to-left borderless table at the text's own pitch (2.8; TODO.md, «Right-to-left borderless tables»):
+// A right-to-left borderless table at the text's own pitch (2.8; docs/BACKLOG.md, «Right-to-left borderless tables»):
 //   chrome-rtl-rows--fa-rows   a Persian page in Chromium, 11 pt type at line height 1.15, a table with no borders, its cells
 //                              1 px by 6 px of padding, no gap above or below it wider than a line's; its first column
 //                              «left»-aligned (GFM :---) and its numbers right-aligned (---:), so in a right-to-left

@@ -903,7 +903,7 @@ check:fresh` runs it). Shapes and characters only: no font.
   (unseen 0.04, distance 0.10) — a serif reading lies at 0.15–0.17, where glyphs no font draws (the bars) lie too, and
   a limit of 0.14 already took a tenth of those. The wrong readings (shuffled, bars) are still accepted 0 % of the time
   in Latin; but a Vazirmatn page playing an unknown Latin font is taken less often — 9 → 5 of 12 at 30 letters, 12 → 3
-  at 150 and at 600 —: such a page is reported garbled, never read wrong. `TODO.md` holds an idea to win it back.
+  at 150 and at 600 —: such a page is reported garbled, never read wrong. `docs/BACKLOG.md` holds an idea to win it back.
 
 ### Reading a font Kelk does not know: the approximate reading (`trust.js` `_fontApprox`, 3.2)
 
@@ -1123,7 +1123,7 @@ text is Arabic script (150 letters and more, four times its Latin letters), a fo
 accented Latin (U+00C0–U+024F: six in ten, four at least — `trustForeignMin`) is garbled (`foreign`, severity 1): a
 title or a year in a font named by glyph indices (the lab's «ŒœŔ ŕŖŗ», «ÝÙÝÚ»). A French name in a Persian text has a few
 accented letters among plain ones. Its text stays as the file names it until Kelk reads fonts it does not know
-(TODO.md, 3.0).
+(docs/BACKLOG.md, 3.0).
 
 **Hidden text.** Text the file holds and no reader sees is not dropped unsaid, and not left in the text: it comes
 back in a marked block, and the report says so (**`hiddenText`**). `_hiddenText` (after the walk) marks a glyph:
@@ -1864,7 +1864,7 @@ with boxes, badges and pieces of drawing. Lab: `chrome-booklet--booklet-cards-fa
   text, is a label of its own (`blocks.breakLabelAtMarker`): a report's bold sub-labels between its dash items had
   been glued to the item before. `word-labels--labels-fa` 82.5 → 88.0. (Those sub-labels still come out as minor
   headings; the rule that read a bold line at the list's own pitch as a label was dropped — it took a real
-  `#### Small print` for one in seven *features* files: `TODO.md`.)
+  `#### Small print` for one in seven *features* files: `docs/BACKLOG.md`.)
 
 - **A bold line in a box** (`_lineBreaks`, `blocks.breakBoldInBox`, 3.0 lines): in a quote or a card, a line wholly
   bold after one wholly plain starts a paragraph, at the body's size too. A side box's names over their lines: the
@@ -2593,7 +2593,7 @@ and an agenda's last item, ending without a full stop, had run on into the next 
 | a fallback font with a wrong advance (₹, ₿ in LibreOffice) | the space after it (the glyph's box runs into the next) |
 | Word | an endnote mark is "i" (lowercase roman by default) — correct, whatever the source said |
 
-Open limits (rotated text, RTL details, OCR …) are listed in `TODO.md`.
+Open limits (rotated text, RTL details, OCR …) are listed in `docs/BACKLOG.md`.
 
 ---
 
@@ -2717,7 +2717,7 @@ Open limits (rotated text, RTL details, OCR …) are listed in `TODO.md`.
 
 ## 12. Ideas not done
 
-The list lives in `TODO.md` (PDF import). The larger ones: use the structure tree of tagged PDFs and
+The list lives in `docs/BACKLOG.md` (PDF import). The larger ones: use the structure tree of tagged PDFs and
 the outline to confirm headings; rebuild rotated text; OCR for scans (a separate
 phase); PdfBuilder writing its own source and its formulas' LaTeX into the PDF, so that Kelk → Kelk is
 lossless; then right-to-left, Persian and Arabic PDFs from other producers.

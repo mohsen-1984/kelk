@@ -4,7 +4,7 @@ Kelk 3.8.0. HTML written inside the Markdown — a table with a `style` on itsel
 comes out the same in the preview and in every export. This file is the convention; the cover prompt
 (Settings → App → Markdown → «Copy the cover prompt», or «Download the cover prompt» as a .md file, `scripts/coverprompt.js`) says the same in a few lines, and its
 text is the last section here, word for word. The API (`designedTables`, `coverSection`, `BidiCore.designHtml`) is in
-[`README.md`](../README.md); what is left to do is in [`TODO.md`](../../TODO.md).
+[`README.md`](../README.md); what is left to do is in [`docs/BACKLOG.md`](../../docs/BACKLOG.md).
 
 ## The CSS subset
 

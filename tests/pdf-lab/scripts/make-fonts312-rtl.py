@@ -25,7 +25,7 @@
 #     word in the report (3.12.0: counted and reported, unreadGlyphs);
 #   · word-lamalef--lam-alef-split-fa: Word 2016's B Nazanin, the lam-alef drawn as two glyphs — a lam form, then a final
 #     alef right beside it, left to right as Word writes the line — so in the page's order the alef comes before the lam
-#     («پالک» for «پلاک»); failing on purpose until fixed (TODO.md «Left from 3.12.0»).
+#     («پالک» for «پلاک»); failing on purpose until fixed (docs/BACKLOG.md «Left from 3.12.0»).
 # IMITATED: we cannot run Word, InDesign, OpenOffice, pdfFactory, Jaws or Distiller here. The wrong ToUnicode tables,
 # the codes and the names are written by this script after the kinds of error such files show, not by those programs.
 #   python3 scripts/make-fonts312-rtl.py   → pdf/producers/<the nine files>.pdf and their corpus files

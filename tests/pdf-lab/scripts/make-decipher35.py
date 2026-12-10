@@ -1,4 +1,4 @@
-# Kelk 3.5's lab files: Persian in fonts Kelk does not know, for the decipherment of such fonts (TODO.md, 3.5) — text of
+# Kelk 3.5's lab files: Persian in fonts Kelk does not know, for the decipherment of such fonts (docs/BACKLOG.md, 3.5) — text of
 # our own, written for these files (so in no text tools/lm/lm.json counted), each page built glyph by glyph. Every font
 # is a typeface Kelk neither ships, fingerprints (lib/pdf-import/fontprints.js) nor has shapes of (lib/pdf-import/
 # shapes.js holds DejaVu Sans's Latin glyphs only, none of its Arabic ones), nor calibrates the feature model on

@@ -9,8 +9,10 @@ The rules for everyone are in `CONTRIBUTING.md`; this file adds what an assistan
 Read only what the task needs, in this order:
 
 1. This file and `CONTRIBUTING.md`, all of them.
-2. [`TODO.md`](TODO.md), its top section: the release being worked on, its items in order, their lab files and the
-   decisions already taken. Its decisions are final: start without asking again.
+2. [`docs/ROADMAP.md`](docs/ROADMAP.md): the release being worked on, its items in order, their lab files and the
+   decisions already taken for it. Its decisions are final: start without asking again. The open work is in
+   [`docs/BACKLOG.md`](docs/BACKLOG.md); the standing decisions in [`docs/decisions/`](docs/decisions/) (search them, never
+   read them whole).
 3. [`CHANGELOG.md`](CHANGELOG.md): `[Unreleased]` and the newest release.
 4. For the task at hand only:
    - PDF import: the matching section of [`lib/docs/PDFIMPORT.md`](lib/docs/PDFIMPORT.md) (about 2,700 lines: search
@@ -42,4 +44,4 @@ Read only what the task needs, in this order:
 - **Explain git and CI in plain words**: what to click, and what a check's result means. The owner uses GitHub's
   web pages, not the command line.
 - **Read a failed check's summary first** (the check's page → *Summary*), its full log only if needed.
-- **No AI-specific documents** in the README or `TODO.md`: this file is the place for an assistant's instructions.
+- **No AI-specific documents** in the README, the roadmap or the backlog: this file is the place for an assistant's instructions.

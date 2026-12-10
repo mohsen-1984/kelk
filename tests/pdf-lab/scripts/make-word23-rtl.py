@@ -8,7 +8,7 @@
 #     band over the last three columns above the header row, and a band across the last three columns between two
 #     groups of rows. The merged cell's value stands in its first row only (the rows under it look empty), the
 #     header band becomes a paragraph over the table, the inner band one bold cell in the middle of a row
-#     (the corpus file follows the decision in TODO.md: a merged value repeated in each of its rows, a band a row of
+#     (the corpus file follows the decision in docs/BACKLOG.md: a merged value repeated in each of its rows, a band a row of
 #     its own with its text bold in the first cell, a band over the header a paragraph over the table)
 #   · word-titlerow--title-row-fa: a table whose first row is one merged cell across it, «جدول 4- …» set plain
 #     (Excel's merged title row; the owner's decision: a «جدول N» title is bold, whatever it looks like)

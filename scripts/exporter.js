@@ -184,7 +184,7 @@
                 const blob = await K.ui.task(K.i18n.t('taskExport', kind.toUpperCase()), async function (t) {
                     // every step named (config.exportProgress; Kelk.ui.steps): a library on its first use (named only
                     // then), fonts, the formulas' font, the build — the page repaints before each builder, which holds
-                    // it until the file is made (the bar stands still meanwhile: TODO.md) —, the fonts embedded
+                    // it until the file is made (the bar stands still meanwhile: docs/BACKLOG.md) —, the fonts embedded
                     const step = K.ui.steps(t, K.config.exportProgress, {
                         libs: EXPORT_LIBS[kind] || 'exp_libsDocx', fonts: kind === 'html' ? 'exp_fontsHtml' : 'exp_fontsPdf', math: 'exp_math',
                         build: EXPORT_BUILD[kind] || 'exp_docx', embed: 'exp_embed'

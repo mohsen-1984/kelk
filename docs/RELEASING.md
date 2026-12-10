@@ -60,7 +60,9 @@ release is never re-uploaded under the same number: a fix after it is a patch. T
 - [ ] `docs/samples/document/about-kelk-and-samples.{en,fa,ar}.md` and `docs/samples/slides/slides-sample.{en,fa,ar}.md` when a feature changed, then
       `node tools/build/build-samples.js`.
 - [ ] `lib/README.md`, `lib/docs/SLIDES.md`, `lib/docs/PDFIMPORT.md`, `lib/docs/LATEX.md`: the API and the numbers they quote.
-- [ ] `TODO.md`: done items out, new findings in, priorities (High / Medium / Optional) still true.
+- [ ] `docs/ROADMAP.md`: the release's section out (it is in the CHANGELOG now), the next one up to date;
+      `docs/BACKLOG.md`: done items out, new findings in, priorities (High / Medium / Optional) still true;
+      `docs/decisions/`: a record for each architecture or process decision the release took.
 - [ ] Settings → Slides prompt (`scripts/slidesprompt.js`, at most 6,000 characters) and `lib/docs/SLIDES.md` say the same
       convention (`tests/unit/slidesprompt.test.js` checks the limit and the lists: themes, layouts, charts, logo forms).
 - [ ] Settings → App → Markdown cover prompt (`scripts/coverprompt.js`) and `lib/docs/DESIGNED.md` say the same convention
