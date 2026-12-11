@@ -10,6 +10,9 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 - **PowerPoint: line spacing is never below single.** Titles and table cells were written at 0.91 and code at 0.81 of
   the font's own line; the spacing is now taken against the line of the paragraph's tallest font, never below 1.0, and
   every box is measured with the line actually drawn, so nothing overflows (the preview follows).
+- **PowerPoint: the default bullet is the hollow square** ❑, with the small filled square ▪ on the second level,
+  written as Wingdings «q» and «§», Office's own pair (Windows and macOS; LibreOffice 24.2 shows them too). The page's
+  default and the library's change together; a bullet chosen in Settings or in a deck's front matter stays.
 
 ### Added
 

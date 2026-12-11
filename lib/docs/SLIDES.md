@@ -163,7 +163,7 @@ that document only.
 | `minScale` | `0.7` | text shrinks to this before a warning |
 | `numbers`, `sectionNumbers`, `notes` | `true` | slide numbers, 01/02 on sections, notes in the file |
 | `decoration` | `'auto'` | `steps`, `bar`, `none` — `auto`: the theme's (Scholarly Blue and Forest Green: steps; Minimal Mono: none; the others: bar) |
-| `bullet` | `'•'` | the list bullet (a second level takes `–` or `•`); a symbol other than • – is drawn in Segoe UI Symbol |
+| `bullet` | `'❑'` | the list bullet (a second level takes `–` or `•`; under ❑ the small square ▪). ❑ and ▪ are written as Wingdings «q» and «§», Office's own pair (3.14.0); another symbol than • – is drawn in Segoe UI Symbol |
 | `logo`, `logoSrc`, `logoFrom` | `'all'`, `null`, `'auto'` | where the logo goes (`all`, `cover`; `none` as `logoFrom: 'none'`); `logoSrc`: the page's logo; which logo: `auto` (the deck's `logo:`, else `logoSrc`), `page` (`logoSrc` only), `deck` (the deck's only), `none` |
 | `sections` | `true` | PowerPoint sections: the slides before the first section under the deck's title, then one for each `#` |
 | `smartArt` | `true` | diagrams as PowerPoint's SmartArt (below); `false`: shapes. Needs `smart-art-parts.js`, `smart-art-layouts.js` and `smart-art.js` loaded; without them, shapes |

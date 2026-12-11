@@ -64,7 +64,7 @@
             theme: pick('theme'), primary: s.primary || null, accent: s.accent || null, titleStyle: pick('titleStyle'),
             aspect: pick('aspect'), size: pick('size'), numbers: !!pick('numbers'), notes: !!pick('notes'),
             autoLayout: !!pick('autoLayout'), timeline: pick('timeline'), split: !!pick('split'), sectionNumbers: !!pick('sectionNumbers'), sections: !!pick('sections'), smartArt: !!pick('smartArt'),
-            decoration: pick('decoration') || 'auto', bullet: pick('bullet') || '•', logo: pick('logo') || 'all',
+            decoration: pick('decoration') || 'auto', bullet: pick('bullet') || '❑', logo: pick('logo') || 'all',
             logoFrom: pick('logoFrom') || 'auto', logoSrc: (K.store.logo && K.store.logo()) || null,
             footer: s.footer == null ? null : s.footer,
             labels: labels(), icons: icons || undefined

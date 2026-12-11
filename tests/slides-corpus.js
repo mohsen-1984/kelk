@@ -420,6 +420,17 @@ var SLIDES_CORPUS = [
         md: '# T\n\n## S\n\n- a\n',
         config: { slides: { theme: 'graphite', size: 'large', titleStyle: 'light', numbers: false, primary: '#aa3300' } },
         expect: { slides: 2, noWarn: true }
+    },
+    {
+        // 3.14.0: the default bullets are Office's Wingdings pair; another bullet keeps Segoe UI Symbol
+        name: 'bullets-wingdings',
+        md: '## Points\n\n- one\n  - under it\n- two\n\n## Arrows\n<!-- layout: bullets -->\n\n- left\n',
+        expect: { slides: 2, xml: ['<a:buFont typeface="Wingdings" panose="05000000000000000000" pitchFamily="2" charset="2"/><a:buChar char="q"/>', '<a:buChar char="§"/>'], noXml: ['&#x2751;', '&#x25AA;'] }
+    },
+    {
+        name: 'bullets-chosen',
+        md: '---\nbullet: arrow\n---\n\n## Points\n\n- one\n',
+        expect: { slides: 1, xml: ['typeface="Segoe UI Symbol"'], noXml: ['typeface="Wingdings"'] }
     }
 ];
 if (typeof module !== 'undefined') module.exports = SLIDES_CORPUS;
