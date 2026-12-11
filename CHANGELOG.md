@@ -5,6 +5,12 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ## [Unreleased]
 
+### Added
+
+- `tools/smartart/`: one reference deck made in PowerPoint for each category of its SmartArt gallery, with
+  `CATALOG.md` listing every layout (description, id, definition size, the categories it shares, what Kelk writes).
+  The source of the Office SmartArt definitions Kelk copies; not in the app's zip.
+
 ## [3.13.0] — 2026-12-10
 
 The structure release: the repository in folders, the library with a version of its own (4.0.0), the working
