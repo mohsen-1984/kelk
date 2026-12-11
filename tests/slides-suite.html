@@ -227,6 +227,7 @@ async function runCase(c) {
     });
     (E.xml || []).forEach(function (re) { if (!new RegExp(re).test(all)) pp.push('no XML /' + re + '/'); });
     (E.footers || []).forEach(function (want, i) { if (/type="ftr"/.test(xml[i] || '') !== want) pp.push('slide ' + (i + 1) + (want ? ': no footer' : ': a footer')); });
+    (E.bodies || []).forEach(function (want, i) { if (/<p:ph type="body" idx="1"\/>/.test(xml[i] || '') !== want) pp.push('slide ' + (i + 1) + (want ? ': no body placeholder' : ': a body placeholder')); });
     (E.numbers || []).forEach(function (want, i) { if (/type="sldNum"/.test(xml[i] || '') !== want) pp.push('slide ' + (i + 1) + (want ? ': no number' : ': a number')); });
     (E.noXml || []).forEach(function (re) { if (new RegExp(re).test(all)) pp.push('XML /' + re + '/'); });
     if (E.layoutXml || E.masterXml) {

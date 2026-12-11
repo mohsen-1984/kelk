@@ -63,6 +63,12 @@ Without a directive the layout follows the content (`autoLayout`, on by default)
 | lead items with icons | rows of icon, label and detail |
 | anything else | `bullets` — the text flows; a long list or table continues on the next slide (`split`) |
 
+A `bullets` slide writes its first text — a plain list and the paragraphs around it — in its layout's **body
+placeholder** (3.14.0), not in a text box: PowerPoint's outline view shows it, and Reset Slide and a change of layout
+keep it. The layout's placeholder takes the deck's list style (both bullets, the size, the color, no space before) at
+the place of the first such slide; each slide keeps its own place and size. Autofit stays off. Other layouts keep
+their text boxes.
+
 A **directive** — a comment whose first word is `layout`, `slide`, `chart` or `diagram`, followed by a
 colon — chooses explicitly. Flags are bare words, options `key=value`:
 

@@ -13,6 +13,8 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 - **PowerPoint: the default bullet is the hollow square** ❑, with the small filled square ▪ on the second level,
   written as Wingdings «q» and «§», Office's own pair (Windows and macOS; LibreOffice 24.2 shows them too). The page's
   default and the library's change together; a bullet chosen in Settings or in a deck's front matter stays.
+- **PowerPoint: a plain list is in its layout's body placeholder**, not in a text box, so the outline view, Reset Slide
+  and a change of layout work with it. The layout's placeholder carries the deck's list style; autofit stays off.
 
 ### Added
 

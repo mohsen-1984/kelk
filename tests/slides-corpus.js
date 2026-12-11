@@ -19,6 +19,7 @@
  *   masterXml    regexes that must match the slide master's XML
  *   footers      per slide: whether it has the footer placeholder
  *   numbers      per slide: whether it has the slide number placeholder
+ *   bodies       per slide: whether its text is in the body placeholder (3.14.0)
  *   preview      strings that must be in the preview's text
  *   mediaOnce    true: no two pictures in the file hold the same bytes
  *   mediaMax     at most this many pictures in ppt/media/
@@ -425,7 +426,14 @@ var SLIDES_CORPUS = [
         // 3.14.0: the default bullets are Office's Wingdings pair; another bullet keeps Segoe UI Symbol
         name: 'bullets-wingdings',
         md: '## Points\n\n- one\n  - under it\n- two\n\n## Arrows\n<!-- layout: bullets -->\n\n- left\n',
-        expect: { slides: 2, xml: ['<a:buFont typeface="Wingdings" panose="05000000000000000000" pitchFamily="2" charset="2"/><a:buChar char="q"/>', '<a:buChar char="§"/>'], noXml: ['&#x2751;', '&#x25AA;'] }
+        expect: { slides: 2, xml: ['<a:buFont typeface="Wingdings" panose="05000000000000000000" pitchFamily="2" charset="2"/><a:buChar char="q"/>', '<a:buChar char="§"/>'], noXml: ['&#x2751;', '&#x25AA;'],
+            layoutXml: ['<p:ph type="body" idx="1"/>', '<a:noAutofit/>', '<a:spcBef><a:spcPts val="0"/></a:spcBef>'] }
+    },
+    {
+        // 3.14.0: a plain list goes into its layout's body placeholder; cards stay shapes
+        name: 'body-placeholder',
+        md: '## Plain\n\nA line before.\n\n- one\n- two\n\n## Cards\n<!-- layout: cards -->\n\n- **A** — first\n- **B** — second\n',
+        expect: { slides: 2, bodies: [true, false] }
     },
     {
         name: 'bullets-chosen',
