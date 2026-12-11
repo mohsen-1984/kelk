@@ -11,6 +11,7 @@ files that do. Run them from the repository's root (`node tools/<folder>/<file>`
 | [`vendor/`](vendor/) | Third-party builds made loadable from `file://` (PDF.js, the OCR model), and the schema CI fetches |
 | [`labs/`](labs/) | Development pages: the PDF lab page the tests drive, the BiDi lab, fontprints without a shell |
 | [`lm/`](lm/) | The Persian language model's sources and counts (`build/build-lm.js`) |
+| [`smartart/`](smartart/) | PowerPoint's SmartArt layouts, one reference deck per gallery category: where `lib/pptx/smart-art-parts.js` takes its definitions from |
 
 ## Relationships
 
@@ -32,4 +33,6 @@ build/build-shapes.js ──→ lib/pdf-import/shapes.js
     uses lib/pdf-import/pdf-importer.js, lib/pdf-import/fontprint.js and lib/pdf-import/shape.js
 
 labs/pdf-lab.html ← used by tests/pdf-lab/scripts/*.js
+
+smartart/*.pptx ──→ lib/pptx/smart-art-parts.js (a layout's definition, copied unchanged)
 ```
