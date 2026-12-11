@@ -1,0 +1,9 @@
+# tests/slides-decks/ — Test decks to open in PowerPoint
+
+Markdown decks of our own text that `tests/slides-files.js` turns into .pptx files, left to right and right to left, for
+a check by eye in PowerPoint (`lib/docs/SLIDES.md` §9). CI's *builders* job uploads them, with the three slides
+samples, as the artifact `slides-files`: on a pull request, open *Checks* → *builders* → *Summary* → *Artifacts*.
+
+| File | What it shows |
+|---|---|
+| **text-ltr.md**, **text-rtl.md** | Line spacing (titles, lists, table cells, code, the quote mark), the Wingdings bullets of both levels, plain lists in the layout's body placeholder (3.14.0). |
