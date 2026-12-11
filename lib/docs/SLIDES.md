@@ -39,6 +39,15 @@ gradients) has no faithful PowerPoint equivalent; a fixed vocabulary does.
 | `$$ … $$`, `$…$` | **PowerPoint's own equation** (OMML, editable in PowerPoint's equation editor), as in the Word output; programs that do not know them (LibreOffice, PowerPoint 2007) show the formula's picture — or, inline, its TeX. mhchem (`\ce{}`) stays a picture, or TeX inline (a warning says so) |
 | `<!-- … -->` | **speaker notes** (any comment that is not a directive; several are joined) |
 
+**Line spacing** (3.14.0) is never below 1.0 in the .pptx. A paragraph's spacing is taken against the single line of its
+tallest font — right-to-left text in the text font, code in the code font, Latin letters in the Latin font — as
+PowerPoint spaces it: the typo line when the font sets `USE_TYPO_METRICS`, else the Windows line (Vazirmatn 1.563 em,
+Vazir Code Hack 1.201, DejaVu Sans Mono 1.165; `FONT_LINES` in `pptx-builder.js`, written by
+`tools/build/build-font-lines.js` from the fonts Kelk ships). A font Kelk does not ship counts as 1.6 em for complex
+scripts and 1.35 em for Latin text and code. The layout measures every box with the line actually drawn, and the
+preview draws it too, so a title or a table cell set tighter than its font's own line gets the font's line, and a long
+code block shrinks or continues on the next slide.
+
 ## 3. Layouts
 
 Without a directive the layout follows the content (`autoLayout`, on by default):

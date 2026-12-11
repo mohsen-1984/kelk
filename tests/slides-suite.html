@@ -218,6 +218,13 @@ async function runCase(c) {
     // one pPr per paragraph (PptxGenJS writes one per run; PptxBuilder keeps the first)
     const twoPpr = (all.match(/<a:p>[\s\S]*?<\/a:p>/g) || []).filter(function (p) { return (p.match(/<a:pPr\b/g) || []).length > 1; }).length;
     if (twoPpr) pp.push(twoPpr + ' paragraphs with two pPr');
+    // line spacing never below 1.0 (3.14.0): in the slides, their layouts and the master
+    const parts = await Promise.all(files.filter(function (f) { return /^ppt\/(slides|slideLayouts|slideMasters|diagrams)\/[^/]+\.xml$/.test(f); })
+        .map(async function (f) { return [f, await zip.file(f).async('string')]; }));
+    parts.forEach(function (fx) {
+        const low = (fx[1].match(/<a:lnSpc>\s*<a:spcPct val="(\d+)"/g) || []).map(function (m) { return +/(\d+)"$/.exec(m)[1]; }).filter(function (v) { return v < 100000; });
+        if (low.length) pp.push(fx[0].replace(/^ppt\//, '') + ': line spacing ' + (Math.min.apply(null, low) / 1000) + '%');
+    });
     (E.xml || []).forEach(function (re) { if (!new RegExp(re).test(all)) pp.push('no XML /' + re + '/'); });
     (E.footers || []).forEach(function (want, i) { if (/type="ftr"/.test(xml[i] || '') !== want) pp.push('slide ' + (i + 1) + (want ? ': no footer' : ': a footer')); });
     (E.numbers || []).forEach(function (want, i) { if (/type="sldNum"/.test(xml[i] || '') !== want) pp.push('slide ' + (i + 1) + (want ? ': no number' : ': a number')); });

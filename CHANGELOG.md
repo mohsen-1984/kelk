@@ -5,6 +5,12 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ## [Unreleased]
 
+### Changed
+
+- **PowerPoint: line spacing is never below single.** Titles and table cells were written at 0.91 and code at 0.81 of
+  the font's own line; the spacing is now taken against the line of the paragraph's tallest font, never below 1.0, and
+  every box is measured with the line actually drawn, so nothing overflows (the preview follows).
+
 ### Added
 
 - `tools/smartart/`: one reference deck made in PowerPoint for each category of its SmartArt gallery, with
