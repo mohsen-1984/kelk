@@ -20,5 +20,6 @@ Kelk behaves, release by release, are in [`product-rules.md`](product-rules.md).
 | 0012 | [PowerPoint diagrams as SmartArt](0012-smartart-built-in.md) | 2026-12-08 |
 | 0013 | [Designed tables and covers: a CSS subset](0013-designed-html-subset.md) | 2026-11-30 |
 | 0014 | [Repository layout and process documents](0014-repository-layout.md) | 2026-12-10 |
+| 0015 | [SmartArt from Office's own definitions, by content pattern](0015-smartart-definitions.md) (supersedes part of 0012) | 2026-12-11 |
 
 A new record: the next number, a short slug, the same four parts; add it to this table.

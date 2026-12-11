@@ -44,7 +44,8 @@ References such as «Left from 3.1», «High» or «Infrastructure» name sectio
 
 **Left from 3.10.0** (released 2026-12-08):
 
-- **SmartArt for funnel, matrix and Venn** (the owner asked for more SmartArt, 2026-12-08): they stay grouped shapes.
+- **SmartArt for the funnel** (the owner asked for more SmartArt, 2026-12-08): it stays grouped shapes; matrix and Venn
+  are SmartArt in 3.14.0 (`ROADMAP.md`).
 - **SmartArt outside PowerPoint**: Google Slides and Keynote unchecked; LibreOffice draws it only roughly. A drawing part
   made of Kelk's shapes would help them; the one tried asked for a repair, but with ids that counted up, so try it again.
 
@@ -57,8 +58,8 @@ References such as «Left from 3.1», «High» or «Infrastructure» name sectio
 
 **Left from 3.9.0** (released 2026-12-02; its decisions are in `CHANGELOG.md`, `lib/docs/SLIDES.md` and `lib/docs/DESIGNED.md`):
 
-- **Checks in PowerPoint and other programs**, listed under Backlog → Slides: the logo's backdrop and the scrim, the
-  logo on the slide master itself, Google Slides / Keynote / PowerPoint 2013, an Arabic deck end to end, an Accessibility Checker pass.
+- **Checks in PowerPoint and other programs**, listed under Backlog → Slides: Google Slides / Keynote / PowerPoint 2013,
+  an Arabic deck end to end (the logo's backdrop, the logo's place and the Accessibility Checker pass are in 3.14.0).
 - **Escaped or fenced copies from other AI apps** (Gemini, Copilot …) to check the repair's detection (Backlog → Slides).
 - **A deck's size after a save in PowerPoint**, beside the size as Kelk writes it (335 KB for a 25-slide deck with a
   large SVG logo, fonts embedded): measured only with a PowerPoint-like estimate so far.
@@ -583,25 +584,11 @@ mixed-direction lists and tables)
 ### Slides (`lib/pptx/pptx-builder.js`; convention: `lib/docs/SLIDES.md`; tests: `tests/slides-suite.html`)
 
 - Equations (`a14:m`) checked in more PowerPoint versions (Mac, the web) and with \text{…} in Persian
-- **The logo's backdrop, tuned on many more logos** (the owner, 2026-12-02): colors, thin lines, detailed and
-  two-tone marks, light and dark logos, on light and dark slides, checked in PowerPoint (not only LibreOffice); the
-  polarity plate's thresholds (4.5:1, 3:1 apart, 85% kept, luminance 0.18) and the edge measure revisited. And a
-  **subtle scrim**, distinct from the 88% plate: for a logo that passes the plate rule yet still blends in (the green
-  #2F8F34 on white, 4.2:1, no plate), e.g. a 20% gray, semi-transparent backdrop — when it applies, its look, and that
-  it never reads as a second plate.
-- **The logo in one place**: changing it takes each of the four KELK_ layouts; consider putting the content slides'
-  logo on the slide master itself (the title, section and closing layouts place it elsewhere).
 - **Compatibility of 3.9.0's output** in Google Slides, Keynote and PowerPoint 2013 or older: SVG with its PNG fallback,
   the footer and number placeholders, the semi-transparent plate.
 - **An Arabic deck end to end**: the sample and a deck of our own, through the preview, the .pptx and PowerPoint.
 - **Escaped or fenced copies from other AI apps** (Gemini, Copilot and others): collect them to check the repair's
   detection (text coming in, 3.9.0).
-- **Real body placeholders** on plain bullet slides, so PowerPoint's outline view, Reset Slide and a change of layout
-  work with the text (large).
-- **A PowerPoint Accessibility Checker pass** on the samples: reading order with the title first, alternative texts,
-  table headers (medium; needs PowerPoint).
-- **PptxGenJS's chart XML in the schema's order** (c:axId, c:varyColors, c:invertIfNegative; and a:buSzPct's
-  thousandths, as PowerPoint writes): allowed in `tests/pptx-validate.js` until written in order.
 - Transitions and simple builds (one bullet at a time): written into the slide XML after PptxGenJS
 - Speaker notes with formatting (bold, lists), and notes per callout
 - Pictures as backgrounds (`slide: image=…`, a dark veil under the title)

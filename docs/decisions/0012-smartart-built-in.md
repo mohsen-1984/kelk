@@ -1,6 +1,6 @@
 # 0012. PowerPoint diagrams as SmartArt
 
-- Status: accepted
+- Status: accepted; its part on Kelk's own definitions superseded by [0015](0015-smartart-definitions.md)
 - Date: 2026-12-08
 
 ## Context

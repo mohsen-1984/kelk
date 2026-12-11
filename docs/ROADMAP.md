@@ -7,18 +7,88 @@ of the backlog.
 
 ## 3.14.0 — PowerPoint (next)
 
-Decks a person can edit by hand: PowerPoint's own SmartArt wherever the content allows, chosen from the content.
+Decks a person can edit by hand: PowerPoint's own SmartArt wherever the content allows, chosen from the content. The
+owner's decisions (2026-12-11) follow; the SmartArt architecture is record [0015](decisions/0015-smartart-definitions.md),
+and each pull request adds its rules to [`product-rules.md`](decisions/product-rules.md) (3.14.0) and to
+`lib/docs/SLIDES.md`.
 
-- Line spacing never below 1.0 in a .pptx (titles and table cells are written at 0.91, code at 0.81 now: the multiple
-  is taken against a fixed 1.6 line instead of the run font's own line); box heights measured again.
-- The default bullet becomes ❑ (the library's and the page's defaults together).
-- More SmartArt: cards with icons (picture lists), columns, agenda and numbered lists, lists with a lead and a detail,
-  a vertical process, Venn, matrix; stats stay shapes. The definitions come from a sample deck the owner makes in
-  PowerPoint (Microsoft's definitions credited in `THIRD-PARTY-NOTICES.md`).
-- The logo's backdrop: the polarity plate below 3:1, a subtle scrim between 3 and 4.5:1, never both; a test deck of
-  logos on light and dark themes, checked in PowerPoint; the content slides' logo on the slide master.
-- The PowerPoint prompt rebuilt as a whole (at most 6,000 characters) for weak and strong models alike.
-- From the backlog, to place or leave: real body placeholders, an Accessibility Checker pass, the chart XML's order.
+**Text**
+
+- **Line spacing never below 1.0** in a .pptx. The multiple is taken against the single line of the paragraph's tallest
+  font (a generated table of the fonts Kelk ships: `USE_TYPO_METRICS` → the typo line, else the Windows line; Vazirmatn
+  1.563 em, Vazir Code Hack 1.2, DejaVu Sans Mono 1.164; a font not in the table: 1.6 for complex scripts, 1.35 for
+  Latin and code), never below 1.0, and the boxes are measured with the line actually drawn, so nothing overflows
+  (long code slides shrink or split). Test: no `a:lnSpc` below 100%.
+- **The default bullet** is the hollow square, Wingdings «q» (Office's own, on Windows and macOS), and the second level
+  the small filled square, Wingdings «§», in the library's and the page's defaults together. Whether LibreOffice shows
+  «q» is checked; a viewer that shows a plain letter is named as a known limit in the release notes.
+- **Plain bullets stay text, in real body placeholders** (outline view, Reset Slide, a change of layout); autofit off.
+
+**SmartArt**
+
+- **At most 30 layouts** in all, today's included, chosen from `tools/smartart/CATALOG.md`; a layout in several
+  categories counts once; no definition over 50 KB. A build script copies each definition unchanged from those decks
+  into `lib/pptx/smart-art-parts.js`; Kelk's look-alikes and `smart-art-layouts.js` go. Text that would grow past the
+  title's size is capped in the data (`custT`), not in the definition; a capped graphic keeps its size when items are
+  added in PowerPoint (said in `lib/docs/SLIDES.md`).
+- **The 30** (approved; the list stays open in PR 3 if a layout fails in PowerPoint or right to left): Basic Block List,
+  Basic Chevron Process, Basic Cycle, Basic Pyramid, Pyramid List, Organization Chart, Name and Title Organization
+  Chart, Small Dots Horizontal, Small Dots Vertical, Numbered Dots Horizontal, Numbered Dots Vertical, Basic Timeline,
+  Vertical Bullet List, Vertical Block List, Horizontal Bullet List, Vertical Chevron List, Numbered Title List,
+  Grouped List, Icon Circle Label List, Horizontal Picture List, Vertical Picture List, Inverted Pyramid, Horizontal
+  Hierarchy, Hierarchy List, Basic Radial, Radial Venn, Basic Matrix, Titled Matrix, Basic Venn, Opposing Ideas.
+- **One content pattern per layout**: L1 (items only), L2 (a label and one detail), L2+ (a label with sub-items), P (an
+  icon or picture per item; Lucide icons as PNG pictures), T (a tree), C (a center and items), N (a fixed count: matrix 4,
+  Venn 2 or 3, Opposing Ideas 2). Orientation belongs to the layout. The catalog gets the columns pattern, items
+  allowed, orientation, form (the fallback), prompt line and status.
+- **The presentation tree** (the points PowerPoint lays the shapes out by) is generated from each layout's definition,
+  checked against PowerPoint's own in the reference decks.
+- **Layout names**: the model may name a layout by its gallery name, `<!-- layout: Vertical Block List -->` (any case).
+  The 13 form names stay, and a form name wins over a gallery name of the same name (the colliding names are marked in
+  the catalog). With no name Kelk picks from the content, as today. An unknown name, or content that does not fit,
+  falls back to the form with a slide-check note — never a broken deck. Kelk still decides SmartArt or shapes;
+  Settings → Slides «Diagrams as SmartArt» (on by default) stays.
+- **Timeline**: the four Dots layouts, Basic Timeline for many items. Process keeps Basic Chevron (no Closed Chevron).
+  Stats stay shapes. Balance is Opposing Ideas (`balance1` is 128 KB); pros and cons stay a table in the prompt.
+- **A SmartArt style** combo box in Settings → Slides: 4 or 5 curated presets, each one SmartArt Style and one color
+  set, proposed from the owner's reference deck (Basic Block List with the five Best Match styles and the Primary
+  Theme, Colorful and Accent 1 color sets); the owner picks the default; the library's default is the page's.
+- **The preview** draws each pattern, reusing today's drawings.
+- **Checked in PowerPoint**: the owner opens every changed package before the release (`lib/docs/SLIDES.md` §9). Each
+  pull request's test decks, left to right and right to left, are a CI artifact (`slides-files`).
+
+**Logo and charts**
+
+- **The logo's backdrop**: the polarity plate below 3:1 contrast; a subtle scrim (about 20% gray, semi-transparent) that
+  follows polarity too and is placed only where it measurably raises the contrast, between 3 and 4.5:1; never both on
+  one logo. A green such as #2F8F34 on white (4.1:1) stays as it is: no backdrop raises it. A test deck of synthetic
+  logos (thin, two-tone, light, dark) on light and dark themes.
+- **The content slides' logo on each background's slide layout**; a slide keeps its own logo only with a custom color.
+- **PptxGenJS's chart XML in the schema's order**, opened in PowerPoint on both PCs (3.9.1's lesson); an Accessibility
+  Checker pass (the package's checks here, PowerPoint's Checker by the owner), reported in the release pull request.
+
+**The PowerPoint prompt and the samples**
+
+- **The prompt** (`kelk-powerpoint-prompt.md`) rebuilt as a whole for models from weak to strong; one file of at most
+  10,000 characters, its skill front matter included (the count is the text the user copies): (a) the output contract —
+  a .md file if the model can create files, otherwise only the Markdown, nothing around it; (b) the content patterns
+  with their Markdown; (c) one line per layout, from the catalog's prompt line; (d) the mix and variety rules; (e) one
+  short complete example deck from the slides sample; (f) a short self-check at the end. No rule cut or weakened.
+  Copy and Download give the same text, with a short skill front matter (name, description) on top; the prompt says
+  the deck's own front matter is separate. Kelk drops text before the deck and reports it (the report panel of text
+  coming in). `lib/docs/SLIDES.md` says the same and links the catalog; the unit test checks both.
+- **The slides samples** rewritten to follow the prompt, in fa, en and ar: the showcase of everything the slides can
+  do, the new SmartArt included, with no slide-check warnings.
+
+**Pull requests** (in this order; PR 4 may follow PR 1 at any point):
+
+1. `feat/pptx-text` — these decisions; line spacing; the Wingdings bullets; body placeholders.
+2. `feat/smartart-engine` — the build script, content patterns, the generated presentation tree, `custT`, picture
+   fills, gallery names, the fallback and its note, the preview per pattern; today's decks unchanged.
+3. `feat/smartart-layouts` — the 30 layouts, look-alikes replaced, the style setting, the test decks.
+4. `feat/pptx-logo-charts` — the scrim, the logo on the layouts, the chart XML's order, the accessibility pass.
+5. `feat/pptx-prompt-samples` — the prompt and the samples.
+6. `chore/release-3.14.0` — the release: app 3.14.0, library 4.1.0.
 
 ## Then — tables, and what 3.12.0 left
 
