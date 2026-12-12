@@ -14,6 +14,8 @@ Kelk test suites and corpora.  Open the `.html` pages from `file://` (or a local
 | **pdf-lab/** | The PDF import lab: a corpus, the PDFs 49 producer variants made of it, the scorer and inspection tools (Node + Playwright). See [`pdf-lab/README.md`](pdf-lab/README.md). |
 | **slides-suite.html** | Test runner for **PptxBuilder** (.pptx slides): every case of `slides-corpus.js` and the three slides samples (`docs/samples/slides/slides-samples.js`) — the layout each slide takes, notes, warnings, direction; the preview drawn and checked for overflowing text; the .pptx read back with JSZip (slides, title placeholders, native charts, notes slides, hidden slides, right-to-left paragraphs, the named text). `?run` runs it on load. |
 | **slides-corpus.js** | Slides test corpus — `var SLIDES_CORPUS = [...]`: Markdown decks with their expectations (layouts, notes, warnings, charts, hidden slides, text). |
+| **slides-files.js** | Builds the test decks of `slides-decks/` and the three slides samples as .pptx files, to open in PowerPoint (`node tests/slides-files.js --out DIR`); CI's *builders* job uploads them as the artifact `slides-files`. |
+| **slides-decks/** | Markdown test decks of our own text, left to right and right to left, one per thing to check by eye ([`slides-decks/README.md`](slides-decks/README.md)). |
 | **run-slides-suite.js** | Runs `slides-suite.html` headless (Node + Playwright): `node tests/run-slides-suite.js` prints every case and exits 1 on a failure. |
 | **math-modes.html** | Side-by-side comparison of MathCore rendering in inline vs display mode for every formula case. |
 

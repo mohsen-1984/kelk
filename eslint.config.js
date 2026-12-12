@@ -134,7 +134,7 @@ module.exports = [
   // ---- Browser scripts: lib/, scripts/, the test data files -----------------------------------------------------
   {
     files: ['lib/**/*.js', 'scripts/**/*.js', 'tests/*.js', 'tools/vendor/pdfjs-polyfills.js'],
-    ignores: ['tests/docx-validate.js', 'tests/pptx-validate.js', 'tests/run-slides-suite.js', 'tests/run-incoming.js'],
+    ignores: ['tests/docx-validate.js', 'tests/pptx-validate.js', 'tests/run-slides-suite.js', 'tests/run-incoming.js', 'tests/slides-files.js'],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'script',
@@ -164,7 +164,7 @@ module.exports = [
     // tests/docx-validate.js, tests/pptx-validate.js and tests/golden/: Node scripts driving tests/builder-suite.html with Playwright,
     // like the lab's
     files: ['tests/pdf-lab/scripts/**/*.js', 'tests/docx-validate.js', 'tests/pptx-validate.js', 'tests/golden/**/*.js', 'tests/run-slides-suite.js',
-      'tests/run-incoming.js', 'tests/incoming/**/*.js', 'tools/release/screenshots.js'],
+      'tests/run-incoming.js', 'tests/slides-files.js', 'tests/incoming/**/*.js', 'tools/release/screenshots.js'],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'commonjs',

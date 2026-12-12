@@ -39,6 +39,15 @@ gradients) has no faithful PowerPoint equivalent; a fixed vocabulary does.
 | `$$ … $$`, `$…$` | **PowerPoint's own equation** (OMML, editable in PowerPoint's equation editor), as in the Word output; programs that do not know them (LibreOffice, PowerPoint 2007) show the formula's picture — or, inline, its TeX. mhchem (`\ce{}`) stays a picture, or TeX inline (a warning says so) |
 | `<!-- … -->` | **speaker notes** (any comment that is not a directive; several are joined) |
 
+**Line spacing** (3.14.0) is never below 1.0 in the .pptx. A paragraph's spacing is taken against the single line of its
+tallest font — right-to-left text in the text font, code in the code font, Latin letters in the Latin font — as
+PowerPoint spaces it: the typo line when the font sets `USE_TYPO_METRICS`, else the Windows line (Vazirmatn 1.563 em,
+Vazir Code Hack 1.201, DejaVu Sans Mono 1.165; `FONT_LINES` in `pptx-builder.js`, written by
+`tools/build/build-font-lines.js` from the fonts Kelk ships). A font Kelk does not ship counts as 1.6 em for complex
+scripts and 1.35 em for Latin text and code. The layout measures every box with the line actually drawn, and the
+preview draws it too, so a title or a table cell set tighter than its font's own line gets the font's line, and a long
+code block shrinks or continues on the next slide.
+
 ## 3. Layouts
 
 Without a directive the layout follows the content (`autoLayout`, on by default):
@@ -53,6 +62,12 @@ Without a directive the layout follows the content (`autoLayout`, on by default)
 | one picture or chart with a list or paragraphs | `image` — picture at the end side |
 | lead items with icons | rows of icon, label and detail |
 | anything else | `bullets` — the text flows; a long list or table continues on the next slide (`split`) |
+
+A `bullets` slide writes its first text — a plain list and the paragraphs around it — in its layout's **body
+placeholder** (3.14.0), not in a text box: PowerPoint's outline view shows it, and Reset Slide and a change of layout
+keep it. The layout's placeholder takes the deck's list style (both bullets, the size, the color, no space before) at
+the place of the first such slide; each slide keeps its own place and size. Autofit stays off. Other layouts keep
+their text boxes.
 
 A **directive** — a comment whose first word is `layout`, `slide`, `chart` or `diagram`, followed by a
 colon — chooses explicitly. Flags are bare words, options `key=value`:
@@ -154,7 +169,7 @@ that document only.
 | `minScale` | `0.7` | text shrinks to this before a warning |
 | `numbers`, `sectionNumbers`, `notes` | `true` | slide numbers, 01/02 on sections, notes in the file |
 | `decoration` | `'auto'` | `steps`, `bar`, `none` — `auto`: the theme's (Scholarly Blue and Forest Green: steps; Minimal Mono: none; the others: bar) |
-| `bullet` | `'•'` | the list bullet (a second level takes `–` or `•`); a symbol other than • – is drawn in Segoe UI Symbol |
+| `bullet` | `'❑'` | the list bullet (a second level takes `–` or `•`; under ❑ the small square ▪). ❑ and ▪ are written as Wingdings «q» and «§», Office's own pair (3.14.0); another symbol than • – is drawn in Segoe UI Symbol |
 | `logo`, `logoSrc`, `logoFrom` | `'all'`, `null`, `'auto'` | where the logo goes (`all`, `cover`; `none` as `logoFrom: 'none'`); `logoSrc`: the page's logo; which logo: `auto` (the deck's `logo:`, else `logoSrc`), `page` (`logoSrc` only), `deck` (the deck's only), `none` |
 | `sections` | `true` | PowerPoint sections: the slides before the first section under the deck's title, then one for each `#` |
 | `smartArt` | `true` | diagrams as PowerPoint's SmartArt (below); `false`: shapes. Needs `smart-art-parts.js`, `smart-art-layouts.js` and `smart-art.js` loaded; without them, shapes |

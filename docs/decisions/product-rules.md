@@ -319,3 +319,15 @@ versions (`docs/RELEASING.md`). The release notes list the three startup budget 
   settings), direction (Kelk decides it), position, url(), styles on tr, styles of a table nested in another; one
   <p> per line, Persian and English as separate lines, colspan / rowspan allowed, widths in %, colours as hex, pictures
   as <img> with a width; the cover within one page (two at most). Short: models follow short prompts better.
+
+## 3.14.0
+
+The owner's decisions of 2026-12-11; the plan is in [`../ROADMAP.md`](../ROADMAP.md), the SmartArt architecture in
+[0015](0015-smartart-definitions.md).
+
+- **Line spacing never below 1.0** in a .pptx: the multiple is taken against the single line of the paragraph's tallest
+  font, and the boxes are measured with the line actually drawn (`lib/docs/SLIDES.md` §2, *Line spacing*).
+- **The default bullet** is the hollow square, Wingdings «q», and the second level the small filled square, Wingdings
+  «§» (Office's own pair), in the library and the page alike.
+- **Plain bullets in a real body placeholder**: a slide laid out as `bullets` writes its text in its layout's body
+  placeholder (outline view, Reset Slide, a change of layout); autofit stays off.
