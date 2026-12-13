@@ -436,6 +436,12 @@ var SLIDES_CORPUS = [
         expect: { slides: 2, bodies: [true, false] }
     },
     {
+        // 3.14.0: SmartArt sub-items shown as bulleted lines take the deck's second-level bullet (▪ under ❑)
+        name: 'smartart-sub-bullets',
+        md: '## Process\n<!-- layout: process -->\n\n1. **Plan** — set the goals\n2. **Build** — make it\n3. **Ship** — release it\n',
+        expect: { slides: 1, smartArt: 1, xml: ['<a:pPr rtl="0"><a:buFont typeface="Wingdings" panose="05000000000000000000" pitchFamily="2" charset="2"/><a:buChar char="§"/></a:pPr>'], noXml: [] }
+    },
+    {
         name: 'bullets-chosen',
         md: '---\nbullet: arrow\n---\n\n## Points\n\n- one\n',
         expect: { slides: 1, xml: ['typeface="Segoe UI Symbol"'], noXml: ['typeface="Wingdings"'] }
