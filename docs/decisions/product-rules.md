@@ -338,7 +338,7 @@ The owner's decisions of 2026-12-11; the plan is in [`../ROADMAP.md`](../ROADMAP
 - **Office's layouts only**: every graphic Kelk picks is Office's own definition (catalog «Kelk's layouts», status
   auto); a horizontal timeline of 9 to 12 items not asked vertical is Basic Timeline; a list longer than its layout
   takes stays shapes. SmartArt text takes the graphic's style colors; the highlighted item's visible shapes take the
-  accent. Where the shapes would hold the items' text at more than the title's size (24 pt), it is capped at it (custT).
+  accent. In Basic Chevron Process, labels are at most 24 pt and details 18 pt, at the largest size that keeps every word whole in the shapes (custT); the other layouts keep Office's sizes.
 - **The SmartArt style preset** (Settings → Slides, front matter `smartart-style:`): Simple, Outline, Subtle, Gradient or
   Colorful, each one SmartArt Style and one color set; the page's default is the library's.
 - **Plain bullets in a real body placeholder**: a slide laid out as `bullets` writes its text in its layout's body

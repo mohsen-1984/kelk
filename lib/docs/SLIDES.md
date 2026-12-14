@@ -201,9 +201,12 @@ item added in PowerPoint is laid out by itself. The preview shows Kelk's shapes.
 
 Each layout takes at most the items its catalog row allows; more, and the slide keeps Kelk's shapes. The text takes the
 graphic's style colors, so a style or color set chosen in PowerPoint keeps it legible. Office sizes the text to fill the
-shapes; where the shapes would hold the items at more than the title's size (24 pt), their text is capped at it
-(`custT`: a capped graphic keeps that size when items are added in PowerPoint). The shapes are estimated from the box
-and the layout's orientation, so the cap is a rule of thumb, not a measurement. The graphic's style is the deck's
+shapes, up to 65 pt; in Basic Chevron Process short items came out far larger than the slide's text, so there, as
+Kelk's own chevrons did until 3.13, the labels are at most 24 pt and the details 18 pt (× the deck's size factor). The
+size is written (`custT`: the graphic keeps it when items are added in PowerPoint) and is the largest at which every
+label and every item's details wrap word by word into the shapes the definition gives — a chevron 0.4 as tall as wide,
+its text between its points, the details 0.8 of its width under it — so a word is never broken. The other layouts keep
+Office's sizes. The graphic's style is the deck's
 **SmartArt style preset** (`smartArtStyle`, Settings → Slides): Simple, Outline, Subtle, Gradient or Colorful, each
 one of PowerPoint's SmartArt Styles and one color set ([the catalog](../../tools/smartart/CATALOG.md#kelks-styles)).
 
