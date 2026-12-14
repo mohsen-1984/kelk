@@ -54,7 +54,8 @@ A definition goes from a deck into `smart-art-parts.js` unchanged; Kelk has no d
 The 30 layouts Kelk writes (3.14.0, decision record [0015](../../docs/decisions/0015-smartart-definitions.md)): the
 source `tools/build/build-smartart.js` builds `lib/pptx/smart-art-parts.js` from — each definition copied unchanged from
 these decks, with the facts below. Kelk picks one from a slide's form and its content's pattern, or the deck names it
-(`<!-- layout: Vertical Block List -->`, any case).
+(`<!-- layout: Vertical Block List -->`, any case). The build also measures, in each layout's deck, the text boxes
+PowerPoint drew (the drawing part), which the builder uses to size the text (`lib/docs/SLIDES.md`, SmartArt).
 
 **Patterns**: **L1** items only · **L2** a label and one detail (`**Label** — detail`) · **L2+** a label with
 sub-items · **P** an icon or picture per item (`:icon-name:` before the label) · **T** a tree (nested items) · **C** a
@@ -113,7 +114,7 @@ the theme: Kelk makes accents 1 and 2 the deck's colors; Colorful also uses acce
 | outline | Outline | `quickstyle/simple1` Simple Fill | `colors/accent1_1` Colored Outline - Accent 1 |
 | subtle | Subtle | `quickstyle/simple3` Subtle Effect | `colors/accent1_2` Colored Fill - Accent 1 |
 | gradient | Gradient | `quickstyle/simple4` Moderate Effect | `colors/accent1_5` Transparent Gradient Range - Accent 1 |
-| colorful | Colorful | `quickstyle/simple1` Simple Fill | `colors/colorful2` Colorful Range - Accent Colors 2 to 3 |
+| colorful | Colorful | `quickstyle/simple1` Simple Fill | `colors/colorful1` Colorful - Accent Colors |
 
 ## Categories
 

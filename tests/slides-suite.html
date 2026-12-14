@@ -225,6 +225,15 @@ async function runCase(c) {
         const low = (fx[1].match(/<a:lnSpc>\s*<a:spcPct val="(\d+)"/g) || []).map(function (m) { return +/(\d+)"$/.exec(m)[1]; }).filter(function (v) { return v < 100000; });
         if (low.length) pp.push(fx[0].replace(/^ppt\//, '') + ': line spacing ' + (Math.min.apply(null, low) / 1000) + '%');
     });
+    // SmartArt text (3.14.0): every item and detail carries Kelk's size (custT), at most 24 pt (× the deck's size factor)
+    parts.filter(function (fx) { return /^ppt\/diagrams\/data\d+\.xml$/.test(fx[0]); }).forEach(function (fx) {
+        const pts = (fx[1].match(/<dgm:pt modelId="[^"]+">[\s\S]*?<\/dgm:pt>/g) || []).filter(function (p) { return /<a:t>[^<]/.test(p); });
+        const loose = pts.filter(function (p) { return !/custT="1"/.test(p); }).length;
+        const big = Math.max.apply(null, [0].concat(pts.map(function (p) { return Math.max.apply(null, [0].concat((p.match(/ sz="(\d+)"/g) || []).map(function (m) { return +/\d+/.exec(m)[0]; }))); })));
+        const cap = 2400 * (E.smartMul || 1);
+        if (loose) pp.push(fx[0].replace(/^ppt\//, '') + ': ' + loose + ' SmartArt texts without a size');
+        if (big > cap) pp.push(fx[0].replace(/^ppt\//, '') + ': SmartArt text at ' + big / 100 + ' pt');
+    });
     (E.xml || []).forEach(function (re) { if (!new RegExp(re).test(all)) pp.push('no XML /' + re + '/'); });
     (E.footers || []).forEach(function (want, i) { if (/type="ftr"/.test(xml[i] || '') !== want) pp.push('slide ' + (i + 1) + (want ? ': no footer' : ': a footer')); });
     (E.bodies || []).forEach(function (want, i) { if (/<p:ph type="body" idx="1"\/>/.test(xml[i] || '') !== want) pp.push('slide ' + (i + 1) + (want ? ': no body placeholder' : ': a body placeholder')); });
