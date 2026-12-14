@@ -337,13 +337,15 @@
 
     /**
      * Text coming in (3.9.0): a paste, the Paste button, an opened .md / .txt file — never typing. A quick look here;
-     * the rest (scripts/incoming.js) loads only when it finds escapes, a fence at the very start, or Markdown in the
-     * plain text of a rich clipboard.
+     * the rest (scripts/incoming.js) loads only when it finds escapes, a fence at the very start, a few lines of words
+     * before a deck, or Markdown in the plain text of a rich clipboard.
      */
     const SNIFF_ESC = /\\[#*+|<>`~_-]|&#x20;/, SNIFF_FENCE = /^\s*(?:`{3,}|~{3,})/, SNIFF_MD = /^ {0,3}(?:#{1,6}[ \t]|\|.*\|[ \t]*$|`{3,})/m;
+    // a few lines of words, then a deck's front matter, a # title or a fence (3.14.0: a model's «Here is your deck:»)
+    const SNIFF_LEAD = /^(?:[ \t]*\n)*[^\s#|>`~<*+-][^\n]*\n(?:[^\n]*\n){0,4}?(?:---[ \t]*\n[A-Za-z][\w-]*:|#[ \t]+\S|`{3,}|~{3,})/;
     K.incoming = {
         sniff: function (text, html) {
-            return !!text && (SNIFF_ESC.test(text) || SNIFF_FENCE.test(text) || (!!html && SNIFF_MD.test(text)));
+            return !!text && (SNIFF_ESC.test(text) || SNIFF_FENCE.test(text) || SNIFF_LEAD.test(text) || (!!html && SNIFF_MD.test(text)));
         },
         /** A paste's text read, repaired and put in at the cursor → { md, repaired, fixes, counts, at } (its report: Kelk.slides.checkIncoming). */
         paste: async function (text, html, rich) {

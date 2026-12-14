@@ -53,6 +53,11 @@ test('a whole text in one fence is taken out of it — ```markdown, ```, and an 
   const r = repair(built['deck-en-fenced-escaped.md']);
   assert.deepEqual(r.fixes, ['escapes', 'fence']);
   assert.equal(r.text, source('deck-en'));
+  // a model's sentence before the fence (3.14.0): dropped, then the fence
+  const s = repair(built['deck-en-sentence-before-fence.md']);
+  assert.deepEqual(s.fixes, ['lead', 'fence']);
+  assert.equal(s.text, source('deck-en'));
+  assert.equal(s.counts.lead, 'Here is the deck you asked for:');
 });
 
 test('texts that only look a little escaped or fenced stay exactly as they are', function () {
@@ -107,4 +112,21 @@ test('a deck with strong signs switches to Slides; a document or a weak deck doe
   assert.equal(deckLike('# T\n\n```md\n<!-- layout: cards -->\n```\n\n## One\n\n- a\n\n## Two\n\n- b\n\n## Three\n\n- c\n'), false);
   // a layout comment counts
   assert.equal(deckLike('# T\n\n## One\n\n<!-- layout: cards -->\n- **a** — b\n\n## Two\n\n- b\n\n## Three\n\n- c\n'), true);
+});
+
+test('a model\'s words before a deck are dropped and reported (3.14.0); a document\'s first paragraph stays', function () {
+  const front = repair('Here is your presentation:\n\n---\ntitle: X\n---\n\n# X\n\n## One\n\n- a\n');
+  assert.deepEqual(front.fixes, ['lead']);
+  assert.equal(front.counts.lead, 'Here is your presentation:');
+  assert.match(front.text, /^---\ntitle: X/);
+  const fenced = repair('Sure! Here is the deck.\n\n```markdown\n# X\n\n## One\n\n- a\n\n<!-- note -->\n```\n');
+  assert.deepEqual(fenced.fixes, ['lead', 'fence']);
+  assert.match(fenced.text, /^# X\n/);
+  const plain = repair('Here:\n\n# X\n\n## One\n\n- a\n\n<!-- note -->\n');
+  assert.deepEqual(plain.fixes, ['lead']);
+  // a document: a paragraph and a heading, no slides or notes; four lines of words; a list before: all stay
+  ['Intro paragraph of a document.\n\n# Heading\n\nText.\n', 'One.\nTwo.\nThree.\nFour.\n\n# X\n\n## A\n<!-- n -->\n',
+    '- a list\n\n# X\n\n## A\n<!-- n -->\n'].forEach(function (t) { assert.deepEqual(repair(t).fixes, [], t); });
+  // the samples start with their deck: nothing dropped
+  ['fa', 'en', 'ar'].forEach(function (l) { assert.ok(repair(fs.readFileSync(sampleFile('slides-sample', l), 'utf8')).fixes.indexOf('lead') < 0, l); });
 });
