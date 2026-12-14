@@ -329,5 +329,7 @@ The owner's decisions of 2026-12-11; the plan is in [`../ROADMAP.md`](../ROADMAP
   font, and the boxes are measured with the line actually drawn (`lib/docs/SLIDES.md` §2, *Line spacing*).
 - **The default bullet** is the hollow square, Wingdings «q», and the second level the small filled square, Wingdings
   «§» (Office's own pair), in the library and the page alike.
+- **SmartArt's bulleted lines** (an item's detail or sub-items inside its shape) take the deck's second-level bullet,
+  ▪ under the default ❑, not Office's •.
 - **Plain bullets in a real body placeholder**: a slide laid out as `bullets` writes its text in its layout's body
   placeholder (outline view, Reset Slide, a change of layout); autofit stays off.
