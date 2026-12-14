@@ -335,5 +335,11 @@ The owner's decisions of 2026-12-11; the plan is in [`../ROADMAP.md`](../ROADMAP
   is one list of the layout's pattern and number of items (the catalog's table «Kelk's layouts»); otherwise the slide
   keeps the layout's form with a slide-check note. A form name itself wins; a gallery name the catalog marks as colliding keeps the form's reading (`pyramid list`). A named
   layout's text takes the graphic's style colors; a picture layout's icons are PNG pictures.
+- **Office's layouts only**: every graphic Kelk picks is Office's own definition (catalog «Kelk's layouts», status
+  auto); a horizontal timeline of 9 to 12 items not asked vertical is Basic Timeline; a list longer than its layout
+  takes stays shapes. SmartArt text takes the graphic's style colors; the highlighted item's visible shapes take the
+  accent. Where the shapes would hold the items' text at more than the title's size (24 pt), it is capped at it (custT).
+- **The SmartArt style preset** (Settings → Slides, front matter `smartart-style:`): Simple, Outline, Subtle, Gradient or
+  Colorful, each one SmartArt Style and one color set; the page's default is the library's.
 - **Plain bullets in a real body placeholder**: a slide laid out as `bullets` writes its text in its layout's body
   placeholder (outline view, Reset Slide, a change of layout); autofit stays off.

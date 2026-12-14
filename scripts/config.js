@@ -229,7 +229,7 @@
             sheets: { src: ['lib/xlsx/xlsx-builder.js', 'scripts/sheets.js'], global: 'KelkSheets' },
             xlsx: { src: ['vendor/jszip.min_3.10.2.js', 'vendor/xlsx.full.min_0.20.3.js'], global: 'XLSX' },     // an XLSX export or import
             sheetimport: { src: ['vendor/papaparse.min_5.7.0.js', 'lib/xlsx/sheet-importer.js'], global: 'SheetImporter' },   // a CSV / XLSX import
-            pptx: { src: ['vendor/jszip.min_3.10.2.js', 'vendor/pptxgen.min_4.0.1.js', 'lib/pptx/smart-art-parts.js', 'lib/pptx/smart-art-layouts.js', 'lib/pptx/smart-art-defs.js', 'lib/pptx/smart-art-tree.js', 'lib/pptx/smart-art.js'], global: 'SmartArt' }
+            pptx: { src: ['vendor/jszip.min_3.10.2.js', 'vendor/pptxgen.min_4.0.1.js', 'lib/pptx/smart-art-parts.js', 'lib/pptx/smart-art-tree.js', 'lib/pptx/smart-art.js'], global: 'SmartArt' }
         },
 
         /** Custom header/footer until the user writes their own (↺ brings them back), by interface language. */
