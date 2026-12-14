@@ -27,6 +27,7 @@
  *   svgMax       at most this many SVG pictures (one per drawing, wherever it is placed)
  *   pngMaxKB     no PNG in ppt/media/ is larger than this many KB
  *   plates       the number of plates behind a logo (all slides)
+ *   scrims       the number of scrims behind a logo (all slides)
  *   logo         a piece of the logo's source that every logo shape has; false: no logo at all
  */
 /** A second logo (the page's: Kelk's logo in Settings), for the logo cases. */
@@ -64,11 +65,11 @@ var SLIDES_CORPUS = [
         expect: { noWarn: true, plates: 1 }
     },
     {
-        // a mid green logo (#2F8F34), the polarity rule: 3.3:1 on the dark title slide → a light plate (3.0:1 on it,
-        // over 85% of 3.3, and the hues part); 4.2:1 on white → no plate (a dark one would give 2.6:1, under 85%)
+        // a mid green logo (#2F8F34): 3.3:1 on the dark title slide, 4.2:1 on white — from 3 to 4.5:1 only a scrim, by
+        // polarity (3.14.0): a light one on the dark slide and a dark one on white would both lower it, so none
         name: 'logo-plate-mid-green',
         md: '---\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj48cGF0aCBkPSJNNDAgNCBDNjQgMjAgNzAgNTIgNDAgNzYgQzEwIDUyIDE2IDIwIDQwIDR6IiBmaWxsPSIjMkY4RjM0Ii8+PC9zdmc+\n---\n\n# Plates\n\n## One\n\n- a\n- b\n\n## Two\n\n- c\n',
-        expect: { noWarn: true, plates: 1, layoutXml: ['name="Logo plate"(?:(?!</p:sp>)[\\s\\S])*<a:srgbClr val="F1F6F4"><a:alpha val="88000"/></a:srgbClr>'] }
+        expect: { noWarn: true, plates: 0, scrims: 0 }
     },
     {
         // a dark blue logo on a dark theme: a plate on every slide
@@ -82,6 +83,14 @@ var SLIDES_CORPUS = [
         name: 'logo-plate-light-logo',
         md: '---\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj48Y2lyY2xlIGN4PSI0MCIgY3k9IjQwIiByPSIzNiIgZmlsbD0iI0Y0RjRGNCIvPjwvc3ZnPg==\n---\n\n# Plates\n\n## One\n\n- a\n- b\n\n## Two\n\n- c\n',
         expect: { noWarn: true, plates: 2, layoutXml: ['name="Logo plate"(?:(?!</p:sp>)[\\s\\S])*<a:srgbClr val="17322B"><a:alpha val="88000"/></a:srgbClr>'] }
+    },
+    {
+        // a white logo (3.14.0): 3.6:1 on a slide of its own teal → a dark scrim there (5.3:1), with the logo and the scrim
+        // on that slide, not on a layout; 1:1 on white → a dark plate (on the content layout); none on the dark title
+        name: 'logo-scrim-own-color',
+        md: '---\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4MCIgaGVpZ2h0PSI4MCIgdmlld0JveD0iMCAwIDgwIDgwIj48cGF0aCBkPSJNNDAgNCBDNjQgMjAgNzAgNTIgNDAgNzYgQzEwIDUyIDE2IDIwIDQwIDR6IiBmaWxsPSIjRkZGRkZGIi8+PC9zdmc+\n---\n\n# Scrim\n\n## Teal\n<!-- slide: bg=#3D8EB9 -->\n\n- a\n\n## Plain\n\n- b\n',
+        expect: { noWarn: true, plates: 1, scrims: 1, xml: ['name="Logo scrim"(?:(?!</p:sp>)[\\s\\S])*<a:srgbClr val="000000"><a:alpha val="20000"/></a:srgbClr>', 'name="Logo"'],
+            layoutXml: ['name="Logo plate"'] }
     },
     {
         // a logo on an opaque tile of its own (white, the drawing inside): never a plate, on white or dark slides

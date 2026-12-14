@@ -24,6 +24,9 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   (a cycle of more than eight items lost the rest).
 - **PowerPoint: a plain list is in its layout's body placeholder**, not in a text box, so the outline view, Reset Slide
   and a change of layout work with it. The layout's placeholder carries the deck's list style; autofit stays off.
+- **PowerPoint: the logo's backdrop by how far it stands out.** Under 3:1 the soft plate, as before; from 3 to 4.5:1 a
+  subtle scrim (white or black at 20%) where it raises the contrast; above that, nothing. A slide with a background
+  color of its own keeps its logo on the slide; the others' logo stays on their slide layout.
 
 ### Added
 

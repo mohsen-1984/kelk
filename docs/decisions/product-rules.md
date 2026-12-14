@@ -343,3 +343,9 @@ The owner's decisions of 2026-12-11; the plan is in [`../ROADMAP.md`](../ROADMAP
   Colorful, each one SmartArt Style and one color set; the page's default is the library's.
 - **Plain bullets in a real body placeholder**: a slide laid out as `bullets` writes its text in its layout's body
   placeholder (outline view, Reset Slide, a change of layout); autofit stays off.
+- **The logo's backdrop**, by the contrast of its outer edge with what is under it: under 3:1 the polarity plate (as
+  3.9.0); from 3 to 4.5:1 a subtle scrim, white or black at 20% by the same polarity, only where it raises the contrast
+  by a tenth; from 4.5:1 none; never both. A mid green (#2F8F34) on white (4.1:1) stays as it is.
+- **The logo on each background's slide layout**: one layout per kind of slide and background the theme names (default,
+  soft, light, dark, primary, accent) carries the logo and its backdrop; a slide with a color of its own
+  (`bg=#RRGGBB`) keeps its logo on the slide.
