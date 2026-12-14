@@ -467,6 +467,12 @@ var SLIDES_CORPUS = [
         expect: { slides: 2, smartArt: 2, noWarn: true, xml: ['csTypeId="urn:microsoft.com/office/officeart/2005/8/colors/accent1_1"', 'custT="1"', ' sz="2400"', 'layout/hProcess11"'] }
     },
     {
+        // a chevron label too long for 24 pt in its shape gets a smaller size that keeps its words whole; details ≤ 18 pt
+        name: 'smartart-chevron-fit',
+        md: '## P\n<!-- layout: process -->\n\n- **Pre-training** — predicting the next token\n- **Data** — a vast amount of text\n- **Tuning** — following instructions\n- **Answer** — token by token\n',
+        expect: { slides: 1, smartArt: 1, noWarn: true, xml: ['custT="1"', ' b="1" sz="1450"'] }
+    },
+    {
         name: 'bullets-chosen',
         md: '---\nbullet: arrow\n---\n\n## Points\n\n- one\n',
         expect: { slides: 1, xml: ['typeface="Segoe UI Symbol"'], noXml: ['typeface="Wingdings"'] }

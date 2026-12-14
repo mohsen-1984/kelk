@@ -18,8 +18,9 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 - **PowerPoint: Office's own SmartArt for every graphic Kelk picks.** Timelines (Small Dots), numbered steps (Numbered
   Dots), the pyramid (Basic Pyramid) and names with titles (Name and Title Organization Chart) are Office's layouts now,
   as the others were; Kelk's look-alikes are gone. A horizontal timeline of 9 to 12 items is Basic Timeline. The text
-  takes the graphic's style colors, so it stays legible when the style is changed in PowerPoint; text Office would
-  make larger than the slide's title is capped at the title's size. A list longer than its layout takes stays shapes
+  takes the graphic's style colors, so it stays legible when the style is changed in PowerPoint; its items stay at most 24 pt and
+  its details 18 pt, at a size that keeps every word whole in the boxes PowerPoint draws for the layout. The Colorful
+  style preset is PowerPoint's Colorful - Accent Colors. A list longer than its layout takes stays shapes
   (a cycle of more than eight items lost the rest).
 - **PowerPoint: a plain list is in its layout's body placeholder**, not in a text box, so the outline view, Reset Slide
   and a change of layout work with it. The layout's placeholder carries the deck's list style; autofit stays off.
