@@ -29,7 +29,9 @@ with PowerPoint's placeholder text only.
 | File | Role |
 |---|---|
 | `lib/pptx/smart-art.js` | Picks the graphic from the slide's content and writes its data |
-| `lib/pptx/smart-art-parts.js` | The Office definitions Kelk copies into a deck |
+| `lib/pptx/smart-art-parts.js` | The Office definitions Kelk copies into a deck (until 3.14.0's layouts are in) |
+| `lib/pptx/smart-art-defs.js` | Generated from [Kelk's layouts](#kelks-layouts) below: their definitions, unchanged, and facts |
+| `lib/pptx/smart-art-tree.js` | The presentation tree of a graphic, generated from its definition |
 | `lib/pptx/smart-art-layouts.js` | Kelk's own definitions (look-alikes under `urn:kelk/…`) |
 | `tools/smartart/*.pptx` | These decks: where a new Office definition is taken from |
 
@@ -48,6 +50,56 @@ A layout's definition goes from a deck into `smart-art-parts.js` unchanged.
 - Names follow PowerPoint's gallery. Descriptions are PowerPoint's own gallery text (© Microsoft, see
   `THIRD-PARTY-NOTICES.md`).
 - The decks carry no personal metadata: the author, *last modified by* and the change history were removed.
+
+## Kelk's layouts
+
+The 30 layouts Kelk writes (3.14.0, decision record [0015](../../docs/decisions/0015-smartart-definitions.md)): the
+source `tools/build/build-smartart.js` builds `lib/pptx/smart-art-defs.js` from — each definition copied unchanged from
+these decks, with the facts below. Kelk picks one from a slide's form and its content's pattern, or the deck names it
+(`<!-- layout: Vertical Block List -->`, any case).
+
+**Patterns**: **L1** items only · **L2** a label and one detail (`**Label** — detail`) · **L2+** a label with
+sub-items · **P** an icon or picture per item (`:icon-name:` before the label) · **T** a tree (nested items) · **C** a
+center and items (one item with its items under it) · **N** a fixed count. A layout of L2+ takes L2 and L1 content too,
+and L2 takes L1. Content the layout cannot hold — another pattern, too few or too many items — falls back to the *form*
+with a slide-check note.
+
+*Form*: the slide form drawn when SmartArt is off, in the preview, and when the content does not fit. *Status*:
+**auto** — Kelk picks it from the content; **named** — written when the deck names it. *Collides* marks a gallery name
+that starts with a form name: the form wins (`pyramid list` is the pyramid form with its `list` word).
+
+| Layout | Id | Pattern | Items | Orientation | Form | Status | Prompt line |
+|---|---|---|---|---|---|---|---|
+| Basic Block List | `2005/8/layout/default` | L2+ | 2–9 | grid | cards | auto | blocks in rows; each item's detail or sub-items inside its block |
+| Basic Chevron Process | `2005/8/layout/chevron1` | L2+ | 2–7 | horizontal | process | auto | chevrons left to right; details under each |
+| Basic Cycle | `2005/8/layout/cycle2` | L1 | 3–8 | circular | cycle | auto | items in a circle with arrows between them |
+| Basic Pyramid | `2005/8/layout/pyramid1` | L1 | 2–6 | vertical | pyramid | auto | levels of a pyramid, the first on top |
+| Pyramid List | `2005/8/layout/pyramid2` | L2 | 2–6 | vertical | pyramid | auto, collides | a pyramid with a labeled box per level |
+| Organization Chart | `2005/8/layout/orgChart1` | T | 2–30 | top-down | hierarchy | auto | a tree of boxes from one top item |
+| Name and Title Organization Chart | `2008/layout/NameandTitleOrganizationalChart` | T | 2–30 | top-down | hierarchy | auto | an organization chart, each box a **Name** — title |
+| Small Dots Horizontal | `2026/layout/SmallDotsHorizontal` | L2 | 3–10 | horizontal | timeline | auto | dated events on a line: **Date** — event |
+| Small Dots Vertical | `2026/layout/SmallDotsVertical` | L2 | 3–10 | vertical | timeline | auto | the same, top to bottom |
+| Numbered Dots Horizontal | `2026/layout/NumberedDotsHorizontal` | L2 | 3–8 | horizontal | steps | auto | numbered steps on a line |
+| Numbered Dots Vertical | `2026/layout/NumberedDotsVertical` | L2 | 3–8 | vertical | steps | auto | numbered steps, top to bottom |
+| Basic Timeline | `2005/8/layout/hProcess11` | L2 | 3–12 | horizontal | timeline | auto | many dated events on an arrow |
+| Vertical Bullet List | `2005/8/layout/vList2` | L2+ | 2–6 | vertical | cards | named | a bar per label, its points under it |
+| Vertical Block List | `2005/8/layout/vList5` | L2+ | 2–6 | vertical | cards | named | a label block beside each item's points |
+| Horizontal Bullet List | `2005/8/layout/hList1` | L2+ | 2–5 | horizontal | cards | named | columns, a heading over each column's points |
+| Vertical Chevron List | `2005/8/layout/chevron2` | L2+ | 2–6 | vertical | process | named | chevrons top to bottom, the points beside each |
+| Numbered Title List | `2024/layout/NumberedTitleList#1` | L2 | 2–6 | vertical | agenda | named | numbered titles with a line of text each |
+| Grouped List | `2005/8/layout/lProcess2` | L2+ | 2–4 | horizontal | cards | named | columns of boxes: a heading and many items each |
+| Icon Circle Label List | `2024/layout/IconCircleLabelList` | P | 2–6 | horizontal | cards | named | an icon in a circle over each label |
+| Horizontal Picture List | `2005/8/layout/pList2` | P | 2–5 | horizontal | cards | named | a picture over each item and its detail |
+| Vertical Picture List | `2005/8/layout/vList4` | P | 2–5 | vertical | cards | named | a picture beside each item and its detail |
+| Inverted Pyramid | `2005/8/layout/pyramid3` | L1 | 2–6 | vertical | funnel | named | levels narrowing downward |
+| Horizontal Hierarchy | `2005/8/layout/hierarchy2` | T | 2–20 | left to right | hierarchy | named | a tree growing to the side |
+| Hierarchy List | `2005/8/layout/hierarchy3` | T | 2–20 | top-down | hierarchy | named | top items as headings, their items listed under them |
+| Basic Radial | `2005/8/layout/radial1` | C | 1 + 2–8 | circular | cycle | named | one center item, its items around it |
+| Radial Venn | `2005/8/layout/radial3` | C | 1 + 2–6 | circular | venn | named | a center circle overlapped by its items |
+| Basic Matrix | `2005/8/layout/matrix3` | N | 4 | grid | matrix | named | exactly four quadrants |
+| Titled Matrix | `2005/8/layout/matrix1` | C | 1 + 4 | grid | matrix | named | a center title over four quadrants |
+| Basic Venn | `2005/8/layout/venn1` | N | 2–3 | circular | venn | named | two or three overlapping circles |
+| Opposing Ideas | `2009/3/layout/OpposingIdeas` | N | 2 | horizontal | columns | named | two opposing sides, points under each |
 
 ## Categories
 
