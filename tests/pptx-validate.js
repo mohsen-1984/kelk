@@ -28,9 +28,6 @@ const ALLOW = [
   { re: /^ppt\/(slides|slideLayouts|slideMasters)\/\w+\.xml: .*buSzPct', attribute 'val': \[facet 'pattern'\] The value '\d+' /,
     reason: 'PptxGenJS writes a:buSzPct val="100000" (thousandths of a percent), as PowerPoint itself does; the 2016 ' +
       'Transitional schema has the "100%" form' },
-  { re: /^ppt\/charts\/chart\d+\.xml: .*\}(axId|varyColors|invertIfNegative)': This element is not expected/,
-    reason: 'PptxGenJS\'s chart XML puts c:axId, c:varyColors and c:invertIfNegative out of the schema\'s order; PowerPoint, ' +
-      'LibreOffice and python-pptx open the charts (docs/BACKLOG.md: write them in order)' },
   { re: /^ppt\/presentation\.xml: .*\}notesMasterIdLst': This element is not expected/,
     reason: 'presentation.xml keeps PptxGenJS\'s order (sldIdLst before notesMasterIdLst) on purpose: with the schema\'s ' +
       'order PowerPoint Professional Plus 2024 offered a repair or could not read the deck (3.9.0; lib/docs/SLIDES.md §9)' }

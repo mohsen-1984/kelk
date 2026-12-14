@@ -122,6 +122,10 @@ async function runCase(c) {
         const n = model.slides.reduce(function (a, s) { return a + s.shapes.filter(function (sh) { return sh.logoPlate; }).length; }, 0);
         if (n !== E.plates) problems.push('logo plates ' + n + ' ≠ ' + E.plates);
     }
+    if (E.scrims != null) {
+        const n = model.slides.reduce(function (a, s) { return a + s.shapes.filter(function (sh) { return sh.logoScrim; }).length; }, 0);
+        if (n !== E.scrims) problems.push('logo scrims ' + n + ' ≠ ' + E.scrims);
+    }
     if (E.logo !== undefined) {
         const logos = [].concat.apply([], model.slides.map(function (s) { return s.shapes.filter(function (sh) { return sh.logo && sh.t === 'image'; }); }));
         if (E.logo === false ? logos.length : !logos.length || logos.some(function (sh) { return String(sh.src).indexOf(E.logo) < 0; })) {
@@ -224,6 +228,16 @@ async function runCase(c) {
     parts.forEach(function (fx) {
         const low = (fx[1].match(/<a:lnSpc>\s*<a:spcPct val="(\d+)"/g) || []).map(function (m) { return +/(\d+)"$/.exec(m)[1]; }).filter(function (v) { return v < 100000; });
         if (low.length) pp.push(fx[0].replace(/^ppt\//, '') + ': line spacing ' + (Math.min.apply(null, low) / 1000) + '%');
+    });
+    // charts in the schema's order (3.14.0): two axis ids per chart group, a line chart's grouping, invertIfNegative in
+    // bar series only (pptx-validate.js checks the whole schema in CI)
+    parts.filter(function (fx) { return /^ppt\/charts\/chart\d+\.xml$/.test(fx[0]); }).forEach(function (fx) {
+        (fx[1].match(/<c:(bar|line|area|radar)Chart>[\s\S]*?<\/c:\1Chart>/g) || []).forEach(function (g) {
+            const kind = /^<c:(\w+)Chart>/.exec(g)[1], tail = g.slice(g.lastIndexOf('</c:ser>'));
+            if ((tail.match(/<c:axId /g) || []).length > 2) pp.push(fx[0].replace(/^ppt\//, '') + ': ' + kind + ' chart with more than two axis ids');
+            if (kind === 'line' && !/^<c:lineChart><c:grouping /.test(g)) pp.push(fx[0].replace(/^ppt\//, '') + ': line chart without grouping');
+            if (kind !== 'bar' && /<c:invertIfNegative /.test(g)) pp.push(fx[0].replace(/^ppt\//, '') + ': invertIfNegative in a ' + kind + ' series');
+        });
     });
     // SmartArt text (3.14.0): every item and detail carries Kelk's size (custT), at most 24 pt (× the deck's size factor)
     parts.filter(function (fx) { return /^ppt\/diagrams\/data\d+\.xml$/.test(fx[0]); }).forEach(function (fx) {

@@ -150,10 +150,11 @@ otherwise from the text, BidiCore), `theme`, `primary` / `accent` (`#RRGGBB`), `
 المقدِّم), `author` and `date` (a line under it), `tagline` (the brand line at the foot of the title and
 closing slides), `logo` (a picture: on the title, section and closing slides, and at the end of every
 title row, as a letterhead; `logo` names the page's logo — in Kelk the one in Settings; one that cannot be read
-falls back to the page's logo with a warning; never recolored: a soft plate goes behind it on a slide where its
-outer edge stands out less than 4.5:1 from what is under it — light on a dark area, dark on a light one, the theme's
-light or dark color at 88%, placed when it stands out from the slide (3:1) and keeps at least 85% of the logo's
-contrast there; never for a logo on an opaque tile of its own; kept as
+falls back to the page's logo with a warning; never recolored: where its outer edge stands out less than 3:1 from
+what is under it, a soft plate goes behind it — light on a dark area, dark on a light one, the theme's light or dark
+color at 88%, placed when it stands out from the slide (3:1) and keeps at least 85% of the logo's contrast there; from
+3 to 4.5:1, a subtle scrim instead — white or black at 20%, by the same polarity, only where it raises the contrast by
+a tenth (a mid green on white stays as it is); never both, never for a logo on an opaque tile of its own; kept as
 SVG in the .pptx, with a small PNG for programs without SVG), `classification` (a small badge — «Internal», «محرمانه» — on every slide),
 `contact` (a line on the closing slide), `bullet` (`•` `○` `▪` `❖` `➢` `✓` `❑` `–`, or disc, circle, square,
 diamond, arrow, check, box, dash) and `decoration` (`steps` | `bar` | `none`: the mark beside the titles and
@@ -277,14 +278,21 @@ must keep `data-kelk-comment` (DOMPurify keeps `data-*` by default). `model.slid
 10 × 5.625 or 10 × 7.5 slide, written left to right and mirrored for a right-to-left deck); the preview
 and the .pptx are both drawn from it. Text is measured on a canvas in the bidi font and shrunk to fit.
 Titles sit in real title placeholders (slide layouts `KELK_TITLE`, `KELK_SECTION`, `KELK_CONTENT`, and
-`KELK_CONTENT_2` … where slides of a kind differ). The logo, its plate and the classification badge are the layouts'
-graphics, not the slides'; footer and slide number are real placeholders in the master, the layouts and the
+`KELK_CONTENT_2` … where slides of a kind differ). The logo, its plate or scrim and the classification badge are the
+layouts' graphics, not the slides' — one layout per kind of slide and background the theme names (3.14.0); a slide
+with a color of its own (`bg=#RRGGBB`) keeps its logo on the slide; footer and slide number are real placeholders in the master, the layouts and the
 slides (`footer=off`, `number=off` leave a slide without them), so Insert → Header & Footer works.
 The logo's alternative text is the deck's title in its language («{title} logo», «لوگوی {title}», «شعار {title}»).
-The layouts' shapes are named for the Selection Pane: `Logo`, `Logo plate`, `Classification`, `Title`, `Footer`, `Slide Number`; the logo is
+The layouts' shapes are named for the Selection Pane: `Logo`, `Logo plate`, `Logo scrim`, `Classification`, `Title`, `Footer`, `Slide Number`; the logo is
 one SVG part shared by every layout. Every picture is stored once in the file, however many slides show it (PptxGenJS
 stored one copy per slide), and an SVG keeps its drawing with a small PNG beside it for programs without SVG. **To change the logo in PowerPoint:** View → Slide Master, then on each `KELK_`
-layout right-click the logo → Change Picture; every slide follows.
+layout right-click the logo → Change Picture; every slide follows (a slide of its own color: on the slide).
+
+Charts are PptxGenJS's, written in the ECMA-376 schema's order as PowerPoint writes them (3.14.0: two axis ids per
+chart group, a line chart's grouping, invertIfNegative in bar series only, a line series' marker before its labels);
+`tests/pptx-validate.js` checks them against the schema with no exception. A table's first row is marked as its header
+(`firstRow`), as screen readers and PowerPoint's Accessibility Checker expect; pictures, charts and SmartArt carry
+alternative text and every slide a title placeholder.
 
 ## 7. Direction (BiDi) in PowerPoint
 
