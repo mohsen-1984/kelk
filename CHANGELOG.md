@@ -26,6 +26,8 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ### Added
 
+- **Settings → Slides → SmartArt style**: five presets — Simple (today's look, the default), Outline, Subtle, Gradient,
+  Colorful — each one of PowerPoint's SmartArt Styles and one color set; a deck may set its own with `smartart-style:`.
 - **PowerPoint: a SmartArt layout by its gallery name.** The layout comment may name any of the 30 layouts Kelk writes as
   PowerPoint's gallery does (`<!-- layout: Vertical Block List -->`, any case): Office's definition, copied unchanged,
   over the slide's content box, when the slide is one list of the layout's pattern; otherwise the slide keeps its form

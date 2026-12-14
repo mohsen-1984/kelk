@@ -101,7 +101,7 @@
             // PowerPoint (lib/pptx/): theme, colors ('' → the theme's), title slides, size, body text, timelines;
             // footer null → the document's title; the rest: slide numbers, speaker notes, automatic layouts, long slides split
             slides: { theme: 'modern-emerald', primary: '', accent: '', titleStyle: 'dark', aspect: '16:9', size: 'medium', timeline: 'auto',
-                      footer: null, numbers: true, notes: true, autoLayout: true, split: true, sectionNumbers: true, sections: true, smartArt: true,
+                      footer: null, numbers: true, notes: true, autoLayout: true, split: true, sectionNumbers: true, sections: true, smartArt: true, smartArtStyle: 'simple',
                       decoration: 'auto', bullet: '❑', logo: 'all', logoFrom: 'auto' },
             // Excel (lib/xlsx/: its DEFAULTS, the same values) and the Excel view's preview (previewRows)
             excel: { sheets: 'each', gap: 2, titleRow: true, direction: 'auto', zeros: true, links: true, breaks: true,
