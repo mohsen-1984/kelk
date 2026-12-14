@@ -2,7 +2,7 @@
 // The SmartArt presentation tree (lib/pptx/smart-art-tree.js, 3.14.0): for each layout Kelk writes, the tree generated
 // from its definition is the tree PowerPoint itself wrote in the reference decks (tools/smartart/*.pptx) — the same
 // presentation points (name, the data point they stand for, style label, index and count, variables) and the same
-// presOf / presParOf connections. Also the catalog's layouts in lib/pptx/smart-art-defs.js.
+// presOf / presParOf connections. Also the catalog's layouts in lib/pptx/smart-art-defs.js and the gallery's patterns.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
@@ -13,6 +13,7 @@ try { JSZip = require('jszip'); } catch (e) { JSZip = require('../../vendor/jszi
 const ROOT = path.join(__dirname, '..', '..');
 const Tree = require(path.join(ROOT, 'lib', 'pptx', 'smart-art-tree.js'));
 const Defs = require(path.join(ROOT, 'lib', 'pptx', 'smart-art-defs.js'));
+const SmartArt = require(path.join(ROOT, 'lib', 'pptx', 'smart-art.js'));
 
 const attrs = function (s) { const a = {}; s.replace(/([\w:]+)="([^"]*)"/g, function (m, k, v) { a[k] = v; return m; }); return a; };
 
@@ -104,4 +105,29 @@ test('a right-to-left graphic gets its dir variables reversed', function () {
     let k = 0;
     const t = Tree.build(d.xml, { doc: 'D', roots: [{ id: 'a', pt: 'ap', st: 'as', kids: [] }] }, { id: function () { return 'G' + (k++); }, rtl: true });
     assert.match(t.pres[0].vars, /<dgm:dir val="rev"\/>/);
+});
+
+test('a named layout takes content of its pattern and number of items, else the form stays', function () {
+    const it = function (t, o) { return Object.assign({ runs: [{ t: t }] }, o || {}); };
+    const lead = function (t, d) { return { lead: [{ t: t }], detail: [{ t: d }], runs: [{ t: t }] }; };
+    const list = function (items) { return { type: 'list', items: items }; };
+    assert.equal(SmartArt.gallery('No Such Layout', list([it('a')]), {}).why, 'unknown');
+    // L1: items only
+    assert.ok(SmartArt.gallery('basic pyramid', list([it('a'), it('b'), it('c')]), {}).nodes);
+    assert.equal(SmartArt.gallery('Basic Pyramid', list([lead('a', 'x'), lead('b', 'y')]), {}).why, 'content');
+    // L2+: a detail becomes the item's first sub-item
+    const g = SmartArt.gallery('Vertical Block List', list([lead('a', 'x'), lead('b', 'y')]), {});
+    assert.equal(g.nodes[0].kids[0].runs[0].t, 'x');
+    // count: Basic Matrix takes exactly four
+    assert.equal(SmartArt.gallery('Basic Matrix', list([it('a'), it('b'), it('c')]), {}).why, 'count');
+    // C: one item and its items
+    const c = SmartArt.gallery('Basic Radial', list([it('hub', { children: list([it('a'), it('b'), it('c')]) })]), {});
+    assert.equal(c.nodes.length, 1);
+    assert.equal(c.nodes[0].kids.length, 3);
+    // P: an icon on every item
+    assert.equal(SmartArt.gallery('Icon Circle Label List', list([it('a'), it('b')]), {}).why, 'content');
+    assert.ok(SmartArt.gallery('Icon Circle Label List', list([it('a', { icon: { name: 'star' } }), it('b', { icon: { name: 'star' } })]), {}).nodes);
+    // a title in the sibling transition (Name and Title), numbers there (Numbered Dots)
+    assert.equal(SmartArt.gallery('Name and Title Organization Chart', list([lead('Ana', 'CEO'), lead('Ben', 'CTO')]), {}).nodes[0].trans.runs[0].t, 'CEO');
+    assert.equal(SmartArt.gallery('Numbered Dots Horizontal', list([lead('a', 'x'), lead('b', 'y'), lead('c', 'z')]), {}).nodes[2].trans.runs[0].t, '3');
 });

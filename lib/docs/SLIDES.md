@@ -176,7 +176,7 @@ that document only.
 | `bullet` | `'❑'` | the list bullet (a second level takes `–` or `•`; under ❑ the small square ▪). ❑ and ▪ are written as Wingdings «q» and «§», Office's own pair (3.14.0); another symbol than • – is drawn in Segoe UI Symbol |
 | `logo`, `logoSrc`, `logoFrom` | `'all'`, `null`, `'auto'` | where the logo goes (`all`, `cover`; `none` as `logoFrom: 'none'`); `logoSrc`: the page's logo; which logo: `auto` (the deck's `logo:`, else `logoSrc`), `page` (`logoSrc` only), `deck` (the deck's only), `none` |
 | `sections` | `true` | PowerPoint sections: the slides before the first section under the deck's title, then one for each `#` |
-| `smartArt` | `true` | diagrams as PowerPoint's SmartArt (below); `false`: shapes. Needs `smart-art-parts.js`, `smart-art-layouts.js` and `smart-art.js` loaded; without them, shapes |
+| `smartArt` | `true` | diagrams as PowerPoint's SmartArt (below); `false`: shapes. Needs `smart-art-parts.js`, `smart-art-layouts.js`, `smart-art-defs.js`, `smart-art-tree.js` and `smart-art.js` loaded; without them, shapes |
 | `codeLanguage` | `true` | the language over a code block (`configure({ codeBlock: { showLanguage, fallbackLabel } })` as for the other builders) |
 | `equations` | `true` | formulas as PowerPoint equations (`false`: pictures only) |
 | `footer` | `null` | `null` → the deck's title; `''` → none |
@@ -204,6 +204,23 @@ formulas, links, struck, underlined, raised, lowered, highlighted or colored tex
 blocks, a vertical process, more than eight items on a horizontal timeline, a cycle of fewer than three. A caption
 under a process or a timeline and the text beside a cycle are text boxes. The theme's accents 1 and 2 become the
 deck's colors.
+
+**A layout by its gallery name** (3.14.0): the layout comment may name one of the SmartArt layouts Kelk writes by
+its name in PowerPoint's gallery, in any case — `<!-- layout: Vertical Block List -->`; other words may follow it
+(`smartart`, `shapes`). The 30 layouts, their content patterns, numbers of items and forms are in the catalog's table
+[Kelk's layouts](../../tools/smartart/CATALOG.md#kelks-layouts). A form name wins over a gallery name that starts with it
+(`pyramid list` is the pyramid form with its `list` word). A named layout covers the slide's content box when the slide
+is one list of its pattern — L1 items only, L2 `**Label** — detail`, L2+ sub-items too, P an icon (`:name:`) on every item,
+T a tree, C one item with its items under it, N a fixed count — and of its number of items. Otherwise the slide keeps
+the layout's form, with the slide-check note «the SmartArt layout "…" does not fit this content»; an unknown name is an
+unknown layout, as before. With SmartArt off, or `shapes` in the comment, the form is drawn, as in the preview. Its text
+takes the graphic's style colors, not Kelk's; a detail goes where the layout shows it — the title box of Name and Title
+Organization Chart, a second line in a tree's box, else a sub-item; Numbered Dots and Numbered Title List get their
+numbers. A picture layout's icons are PNG pictures in the graphic's picture places: white on a colored shape (Icon
+Circle Label List), dark elsewhere. The presentation tree of a named layout is generated from its definition
+(`smart-art-tree.js`), the same as PowerPoint writes it for every one of the 30 (tests/unit/smartart-tree.test.js). Text
+capped at a size (`custT`, a capped graphic keeps its size when items are added in PowerPoint) is the mechanism 3.14.0's
+layouts use where Office's text would grow past the title's size.
 
 **Diagrams that stay shapes** (3.10.0) are one group in the .pptx, unless an equation is on the slide; a hierarchy's
 lines are connectors glued to their boxes. What a layout draws is named for the Selection Pane («Cards 1»).

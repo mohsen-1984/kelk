@@ -331,5 +331,9 @@ The owner's decisions of 2026-12-11; the plan is in [`../ROADMAP.md`](../ROADMAP
   «§» (Office's own pair), in the library and the page alike.
 - **SmartArt's bulleted lines** (an item's detail or sub-items inside its shape) take the deck's second-level bullet,
   ▪ under the default ❑, not Office's •.
+- **A SmartArt layout by its gallery name** (`<!-- layout: Vertical Block List -->`, any case): written when the slide
+  is one list of the layout's pattern and number of items (the catalog's table «Kelk's layouts»); otherwise the slide
+  keeps the layout's form with a slide-check note. A form name wins over a gallery name that starts with it. A named
+  layout's text takes the graphic's style colors; a picture layout's icons are PNG pictures.
 - **Plain bullets in a real body placeholder**: a slide laid out as `bullets` writes its text in its layout's body
   placeholder (outline view, Reset Slide, a change of layout); autofit stays off.
