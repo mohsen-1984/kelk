@@ -257,7 +257,8 @@
                 function (e) { K.ui.toast(K.i18n.t('failed', e && e.message || ''), 'error'); });
         });
         // the two prompts (Settings → App → Markdown: lib/docs/DESIGNED.md, 3.8.0; Settings → Slides: lib/docs/SLIDES.md), each
-        // loaded on first use: copied, or saved as a .md file (3.9.0; a Blob link, so from file:// too)
+        // loaded on first use: copied, or saved as a .md file (3.9.0; a Blob link, so from file:// too), the same text
+        // (3.14.0)
         [['cover', 'coverprompt', 'kelk-cover-prompt.md'], ['slides', 'slidesprompt', 'kelk-powerpoint-prompt.md']].forEach(function (p) {
             on('#btn-' + p[0] + '-prompt', 'click', function () {
                 if (!navigator.clipboard || !navigator.clipboard.writeText) return;
@@ -266,7 +267,7 @@
                         function (e) { K.ui.toast(K.i18n.t('failed', e && e.message || ''), 'error'); });
             });
             on('#btn-' + p[0] + '-prompt-dl', 'click', function () {
-                K.libs.need(p[1]).then(function (m) { K.ui.download(m.text + '\n', 'text/markdown;charset=utf-8', p[2]); },
+                K.libs.need(p[1]).then(function (m) { K.ui.download(m.text, 'text/markdown;charset=utf-8', p[2]); },
                     function (e) { K.ui.toast(K.i18n.t('failed', e && e.message || ''), 'error'); });
             });
         });
