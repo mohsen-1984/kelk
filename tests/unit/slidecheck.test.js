@@ -18,6 +18,8 @@ test('the slides samples pass, in every language', function () {
   ['fa', 'en', 'ar'].forEach(function (l) {
     const r = check(doc('slides-sample.' + l + '.md'));
     assert.ok(r.ok, l + ': ' + JSON.stringify(r.findings));
+    // no finding at all (3.14.0): a designed table's tags and styles are not words
+    assert.deepEqual(r.findings, [], l);
     assert.ok(r.slides > 10);
   });
 });
