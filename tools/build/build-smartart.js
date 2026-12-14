@@ -79,9 +79,19 @@ async function geometry(zip, slide, rels, out) {
         if (!r || w * h < r.w * r.h) roles[d] = { w: +w.toFixed(4), h: +h.toFixed(4), comb: comb || (r ? r.comb : false) };
         else if (comb) r.comb = true;
     }
+    // a picture layout's picture slot: its width over its height, as drawn (an icon is drawn at that shape, 3.14.0)
+    const lx = await zip.file('ppt/diagrams/' + lo).async('string'), slots = {}, presName = {};
+    for (const m of lx.matchAll(/<dgm:layoutNode name="([^"]+)"[^>]*>(?:(?!<dgm:layoutNode)[\s\S])*?<dgm:shape [^>]*blipPhldr="1"/g)) slots[m[1]] = true;
+    for (const m of dx.matchAll(/<dgm:pt modelId="([^"]+)" type="pres"[^>]*>\s*<dgm:prSet [^>]*presName="([^"]+)"/g)) presName[m[1]] = m[2];
+    let pic = null;
+    for (const m of wx.matchAll(/<dsp:sp modelId="([^"]+)">([\s\S]*?)<\/dsp:sp>/g)) {
+        if (!slots[presName[m[1]]]) continue;
+        const e = /<a:xfrm[^>]*><a:off [^>]*\/><a:ext cx="(\d+)" cy="(\d+)"/.exec(m[2]), rot = /<a:xfrm rot="(-?\d+)"/.exec(m[2]);
+        if (e) { const turned = rot && Math.round(Math.abs(+rot[1]) / 5400000) % 2 === 1; pic = +(turned ? e[2] / e[1] : e[1] / e[2]).toFixed(3); break; }
+    }
     const levels = Object.keys(per).length, items = per[0] || 0, score = levels * 1000 + items;
     if (out[id] && out[id].score >= score) return;
-    out[id] = { score: score, W: +(W / 914400).toFixed(3), H: +(H / 914400).toFixed(3), per: per, roles: roles };
+    out[id] = { score: score, W: +(W / 914400).toFixed(3), H: +(H / 914400).toFixed(3), per: per, roles: roles, pic: pic };
 }
 
 /**
@@ -122,7 +132,7 @@ function free(xml) {
         if (!g) throw new Error('no reference deck has a drawing of ' + r.name);
         // the details in the item's own box when the deck's sample has none and the definition shows them there
         if (/^(L2\+?|N)$/.test(r.pattern) && g.roles[0] && !g.roles[1] && /<dgm:presOf axis="[^"]*desOrSelf"/.test(d.xml)) g.roles[0].comb = true;
-        return Object.assign({}, r, { cat: d.cat, deck: d.deck, xml: d.xml, box: { W: g.W, H: g.H, per: g.per, roles: g.roles, free: free(d.xml) } });
+        return Object.assign({}, r, { cat: d.cat, deck: d.deck, xml: d.xml, box: Object.assign({ W: g.W, H: g.H, per: g.per, roles: g.roles, free: free(d.xml) }, g.pic ? { pic: g.pic } : {}) });
     });
     const q = function (v) { return JSON.stringify(v); };
     const presets = styles();

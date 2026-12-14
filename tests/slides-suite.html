@@ -271,6 +271,17 @@ async function runCase(c) {
             if (kind !== 'bar' && /<c:invertIfNegative /.test(g)) pp.push(fx[0].replace(/^ppt\//, '') + ': invertIfNegative in a ' + kind + ' series');
         });
     });
+    // a SmartArt picture slot's icon has the slot's shape, so it is not stretched (3.14.0)
+    for (const fx of parts.filter(function (f) { return /^ppt\/diagrams\/data\d+\.xml$/.test(f[0]); })) {
+        const id = (/loTypeId="([^"]+)"/.exec(fx[1]) || [])[1], def = id && window.SmartArtParts && window.SmartArtParts.get(id);
+        const rels = zip.file(fx[0].replace('diagrams/', 'diagrams/_rels/') + '.rels');
+        if (!def || !def.box || !def.box.pic || !rels) continue;
+        for (const t of ((await rels.async('string')).match(/Target="\.\.\/media\/[^"]+\.png"/g) || [])) {
+            const b = await zip.file('ppt/media/' + /media\/([^"]+)"/.exec(t)[1]).async('uint8array');
+            const w = (b[16] << 24 | b[17] << 16 | b[18] << 8 | b[19]) >>> 0, h = (b[20] << 24 | b[21] << 16 | b[22] << 8 | b[23]) >>> 0;
+            if (Math.abs(w / h - def.box.pic) > 0.05) pp.push(fx[0].replace(/^ppt\//, '') + ': an icon ' + w + '×' + h + ' in a slot of ' + def.box.pic + ':1');
+        }
+    }
     // SmartArt text (3.14.0): every item and detail carries Kelk's size (custT), at most 24 pt (× the deck's size factor)
     parts.filter(function (fx) { return /^ppt\/diagrams\/data\d+\.xml$/.test(fx[0]); }).forEach(function (fx) {
         const pts = (fx[1].match(/<dgm:pt modelId="[^"]+">[\s\S]*?<\/dgm:pt>/g) || []).filter(function (p) { return /<a:t>[^<]/.test(p); });
@@ -305,7 +316,7 @@ async function runAll() {
     tb.innerHTML = '';
     const cases = SLIDES_CORPUS.slice();
     Object.keys(window.KelkSlideSamples || {}).forEach(function (l) {
-        cases.push({ name: 'sample-' + l, md: KelkSlideSamples[l].markdown, expect: { slides: 41, notes: 36, smartArt: 14, noWarn: true, charts: 2, eqs: 3, sections: 6, xml: ['<p:pic>'], dir: l === 'en' ? 'ltr' : 'rtl' }, sample: true });
+        cases.push({ name: 'sample-' + l, md: KelkSlideSamples[l].markdown, expect: { slides: 41, notes: 36, smartArt: 15, noWarn: true, charts: 2, eqs: 3, sections: 6, xml: ['<p:pic>'], dir: l === 'en' ? 'ltr' : 'rtl' }, sample: true });
     });
     let ok = 0, fail = 0;
     const t0 = performance.now();

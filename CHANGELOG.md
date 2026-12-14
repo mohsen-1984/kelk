@@ -27,9 +27,11 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 - **PowerPoint: the logo's backdrop by how far it stands out.** Under 3:1 the soft plate, as before; from 3 to 4.5:1 a
   subtle scrim (white or black at 20%) where it raises the contrast; above that, nothing. A slide with a background
   color of its own keeps its logo on the slide; the others' logo stays on their slide layout.
-- **PowerPoint: Venn diagrams and matrices as SmartArt.** A Venn diagram becomes Basic Venn, or Radial Venn with the
-  shared text in the center; a matrix becomes Basic Matrix. An item's label and detail share one point, the label
-  bold. Where the text would read under 12 pt, the slide keeps Kelk's shapes.
+- **PowerPoint: icon cards, Venn diagrams and matrices as SmartArt.** Cards with a Lucide icon on every item become
+  Icon Circle Label List (Horizontal Picture List when their details are long, the icon never stretched); a Venn
+  diagram becomes Basic Venn, or Radial Venn with the shared text in the center; a matrix becomes Basic Matrix. An
+  item's label and detail share one point, the label bold. Where the text would read under 12 pt, the slide keeps
+  Kelk's shapes. Pictures that SmartArt took over no longer stay in the file.
 - **PowerPoint: what the Accessibility Checker asks for.** Shapes with no text of their own (a card's background, a
   bar, a connector) are marked decorative; a diagram's group and a table get alternative text; text whose theme color
   stood out too little from what is under it (an accent on white, a tip's green) is darkened or lightened just enough

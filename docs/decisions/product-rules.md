@@ -352,9 +352,11 @@ The owner's decisions of 2026-12-11; the plan is in [`../ROADMAP.md`](../ROADMAP
 - **Charts in the schema's order**: Kelk writes PptxGenJS's chart parts as PowerPoint does — two axis ids per chart
   group, a line chart's grouping, invertIfNegative in bar series only, a line series' marker before its labels.
 - **Tables' first row is marked as their header** (`firstRow`), for screen readers and the Accessibility Checker.
-- **More forms as SmartArt**: `venn` → Basic Venn, or Radial Venn with the shared paragraph in the center; `matrix` →
-  Basic Matrix. Where a layout has no second level, an item's label and detail are one point (the label bold, the
-  detail after a line break). Kept only where the text reads at 12 pt or more; otherwise the slide keeps Kelk's shapes.
+- **More forms as SmartArt**: cards with a Lucide icon on every item → Icon Circle Label List, or Horizontal Picture
+  List when the details need more room (the icon at the picture slot's shape); `venn` → Basic Venn, or Radial Venn with
+  the shared paragraph in the center; `matrix` → Basic Matrix. Where a layout has no second level, an item's label and
+  detail are one point (the label bold, the detail after a line break). Kept only where the text reads at 12 pt or more
+  (Icon Circle Label List: 14 pt); otherwise the slide keeps Kelk's shapes.
 - **Accessibility Checker clean**: shapes with no text and connectors are marked decorative; a diagram's group takes its
   texts, a table its header row, as alternative text; every text meets WCAG's contrast (4.5:1, large text 3:1), a theme
   color short of it moved toward black or white by the least step; a designed table keeps its author's colors.

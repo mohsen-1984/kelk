@@ -55,3 +55,35 @@ A better result — together
 - **High stakes, hard to check** — medical, legal: an expert with a detail long enough that it cannot fit the quadrant at a readable size, so the slide keeps its shapes as before
 
 <!-- n -->
+
+## Cards with icons, short details
+<!-- layout: cards -->
+
+- :file-text: **One file** — each ## a slide
+- :layout-template: **Layouts** — from the content
+- :pencil-ruler: **Editable** — text and SmartArt
+- :messages-square: **Notes** — from comments
+
+<!-- n -->
+
+## Cards with icons, long details
+<!-- layout: cards -->
+
+- :file-text: **One file** — each ## a slide, a longer detail that needs a wider box than a circle label gives it
+- :layout-template: **Layouts** — from the content, a longer detail that needs a wider box than a circle label gives it
+- :pencil-ruler: **Editable** — text and SmartArt, a longer detail that needs a wider box than a circle label gives it
+- :messages-square: **Notes** — from comments, a longer detail that needs a wider box than a circle label gives it
+
+<!-- n -->
+
+## Cards with icons, six long details
+<!-- layout: cards -->
+
+- :file-text: **One file 1** — a longer detail that needs a wider box than a circle label gives it a longer detail that needs a wider box than a circle label gives it
+- :layout-template: **Layouts 2** — a longer detail that needs a wider box than a circle label gives it a longer detail that needs a wider box than a circle label gives it
+- :pencil-ruler: **Editable 3** — a longer detail that needs a wider box than a circle label gives it a longer detail that needs a wider box than a circle label gives it
+- :messages-square: **Notes 4** — a longer detail that needs a wider box than a circle label gives it a longer detail that needs a wider box than a circle label gives it
+- :rocket: **One file 5** — a longer detail that needs a wider box than a circle label gives it a longer detail that needs a wider box than a circle label gives it
+- :users: **Layouts 6** — a longer detail that needs a wider box than a circle label gives it a longer detail that needs a wider box than a circle label gives it
+
+<!-- n -->
