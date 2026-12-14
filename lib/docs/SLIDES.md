@@ -288,6 +288,10 @@ one SVG part shared by every layout. Every picture is stored once in the file, h
 stored one copy per slide), and an SVG keeps its drawing with a small PNG beside it for programs without SVG. **To change the logo in PowerPoint:** View → Slide Master, then on each `KELK_`
 layout right-click the logo → Change Picture; every slide follows (a slide of its own color: on the slide).
 
+Charts are PptxGenJS's, written in the ECMA-376 schema's order as PowerPoint writes them (3.14.0: two axis ids per
+chart group, a line chart's grouping, invertIfNegative in bar series only, a line series' marker before its labels);
+`tests/pptx-validate.js` checks them against the schema with no exception.
+
 ## 7. Direction (BiDi) in PowerPoint
 
 PowerPoint decides direction by run, not by paragraph alone: a neutral character (space, «», brackets,

@@ -27,6 +27,8 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 - **PowerPoint: the logo's backdrop by how far it stands out.** Under 3:1 the soft plate, as before; from 3 to 4.5:1 a
   subtle scrim (white or black at 20%) where it raises the contrast; above that, nothing. A slide with a background
   color of its own keeps its logo on the slide; the others' logo stays on their slide layout.
+- **PowerPoint: charts are written in the schema's order** (two axis ids per chart, a line chart's grouping, no
+  invertIfNegative outside bar charts), as PowerPoint writes them.
 
 ### Added
 

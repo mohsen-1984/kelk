@@ -349,3 +349,5 @@ The owner's decisions of 2026-12-11; the plan is in [`../ROADMAP.md`](../ROADMAP
 - **The logo on each background's slide layout**: one layout per kind of slide and background the theme names (default,
   soft, light, dark, primary, accent) carries the logo and its backdrop; a slide with a color of its own
   (`bg=#RRGGBB`) keeps its logo on the slide.
+- **Charts in the schema's order**: Kelk writes PptxGenJS's chart parts as PowerPoint does — two axis ids per chart
+  group, a line chart's grouping, invertIfNegative in bar series only, a line series' marker before its labels.
