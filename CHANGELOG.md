@@ -20,6 +20,11 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ### Added
 
+- **PowerPoint: a SmartArt layout by its gallery name.** The layout comment may name any of the 30 layouts Kelk writes as
+  PowerPoint's gallery does (`<!-- layout: Vertical Block List -->`, any case): Office's definition, copied unchanged,
+  over the slide's content box, when the slide is one list of the layout's pattern; otherwise the slide keeps its form
+  with a note in the slide check. A picture layout's icons become pictures in it. The graphic's presentation tree is
+  generated from its definition — the same as PowerPoint's own for all 30.
 - `tools/smartart/`: one reference deck made in PowerPoint for each category of its SmartArt gallery, with
   `CATALOG.md` listing every layout (description, id, definition size, the categories it shares, what Kelk writes).
   The source of the Office SmartArt definitions Kelk copies; not in the app's zip.

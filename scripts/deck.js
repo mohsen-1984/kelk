@@ -158,7 +158,7 @@
     const WARN_KEYS = [
         'sw_overflow', 'sw_directive', 'sw_layout', 'sw_chart_type', 'sw_chart_table', 'sw_chart_data',
         'sw_bullets', 'sw_alerts', 'sw_title_blocks', 'sw_stats', 'sw_image', 'sw_icon', 'sw_list_block',
-        'sw_math_inline', 'sw_layout_content', 'sw_cover', 'sw_logo'
+        'sw_math_inline', 'sw_layout_content', 'sw_cover', 'sw_logo', 'sw_smartart'
     ];
     function warnText(w) {
         const key = 'sw_' + w.code.replace(/-/g, '_');

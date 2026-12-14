@@ -26,7 +26,7 @@ pdf/             pdf-builder.js           .pdf  (own layout engine on jsPDF)
 html/            html-builder.js          .html (standalone page, fonts and images embedded)
                  preview-builder.js       a live preview on HtmlBuilder's logic and stylesheet (after HtmlBuilder)
 pptx/            pptx-builder.js          .pptx slides (PptxGenJS): a slide convention on GFM, its own layout model and preview (see docs/SLIDES.md)
-                 smart-art.js             diagrams as PowerPoint's SmartArt; smart-art-parts.js: Office's definitions, smart-art-layouts.js: Kelk's (optional)
+                 smart-art.js             diagrams as PowerPoint's SmartArt; smart-art-parts.js, smart-art-defs.js: Office's definitions, smart-art-layouts.js: Kelk's, smart-art-tree.js: the presentation tree (optional)
 xlsx/            xlsx-builder.js          .xlsx and CSV: each GFM table a sheet (SheetJS + its own styling step), and a preview
                  sheet-importer.js        .csv / .xlsx → Markdown: a heading and a table per sheet (PapaParse, SheetJS)
 core/            markdown-importer.js     .docx / HTML / pasted rich text → Markdown

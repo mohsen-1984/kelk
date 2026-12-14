@@ -525,6 +525,7 @@
             sw_list_block: 'بلوک کد یا جدول درون آیتم فهرست کنار گذاشته شد؛ آن را بعد از فهرست بیاورید',
             sw_math_inline: 'فرمولی که PowerPoint معادله‌اش را نمی‌شناسد (mhchem) به‌صورت متن TeX می‌آید',
             sw_layout_content: 'چیدمان «{0}» همهٔ محتوای این اسلاید را جا نمی‌دهد؛ چیدمان از روی محتوا انتخاب شد',
+            sw_smartart: 'چیدمان SmartArt «{0}» با این محتوا جور نیست؛ اسلاید با قالب خودش کشیده شد',
             footerOffline: 'بدون ارسال داده؛ همه‌چیز در مرورگر شما'
         },
         en: {
@@ -1046,6 +1047,7 @@
             sw_list_block: 'a code block or table inside a list item is left out — put it after the list',
             sw_math_inline: 'a formula PowerPoint cannot take as an equation (mhchem) shows as its TeX',
             sw_layout_content: 'the layout "{0}" cannot hold all of this slide — it follows the content instead',
+            sw_smartart: 'the SmartArt layout "{0}" does not fit this content — the slide keeps its form',
             footerOffline: 'No data leaves your browser'
         },
         ar: {
@@ -1557,6 +1559,7 @@
             sw_list_block: 'حُذفت كتلة شيفرة أو جدول داخل عنصر قائمة؛ ضعه بعد القائمة',
             sw_math_inline: 'صيغة لا يقبلها PowerPoint معادلةً (mhchem) تظهر نصّ TeX',
             sw_layout_content: 'التخطيط «{0}» لا يتّسع لكل محتوى الشريحة؛ اختير التخطيط من المحتوى',
+            sw_smartart: 'تخطيط SmartArt «{0}» لا يناسب هذا المحتوى؛ تبقى الشريحة بشكلها',
             footerOffline: 'لا تغادر بياناتك متصفحك'
 
         }

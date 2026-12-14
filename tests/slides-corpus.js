@@ -442,6 +442,24 @@ var SLIDES_CORPUS = [
         expect: { slides: 1, smartArt: 1, xml: ['<a:pPr rtl="0"><a:buFont typeface="Wingdings" panose="05000000000000000000" pitchFamily="2" charset="2"/><a:buChar char="§"/></a:pPr>'], noXml: [] }
     },
     {
+        // 3.14.0: a SmartArt layout named by its gallery name (any case), its tree generated from the definition
+        name: 'smartart-named',
+        md: '## Plan\n<!-- layout: vertical BLOCK list -->\n\n- **Scope** — what is in\n  - the parts\n- **Time** — when it ends\n',
+        expect: { slides: 1, smartArt: 1, noWarn: true, xml: ['loTypeId="urn:microsoft.com/office/officeart/2005/8/layout/vList5"', 'presName="parentText"'] }
+    },
+    {
+        // content the named layout cannot hold: the form stays, with a note
+        name: 'smartart-named-unfit',
+        md: '## Four\n<!-- layout: Basic Matrix -->\n\n- one\n- two\n- three\n',
+        expect: { slides: 1, warn: ['smartart'], noXml: ['layout/matrix3'] }
+    },
+    {
+        // a gallery name the catalog marks as colliding keeps the form's reading: pyramid with its list word
+        name: 'smartart-form-wins',
+        md: '## Levels\n<!-- layout: pyramid list -->\n\n- **Top** — few\n- **Middle** — some\n- **Base** — many\n',
+        expect: { slides: 1, smartArt: 1, noWarn: true, xml: ['layout/pyramid2'] }
+    },
+    {
         name: 'bullets-chosen',
         md: '---\nbullet: arrow\n---\n\n## Points\n\n- one\n',
         expect: { slides: 1, xml: ['typeface="Segoe UI Symbol"'], noXml: ['typeface="Wingdings"'] }

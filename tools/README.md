@@ -34,5 +34,5 @@ build/build-shapes.js ──→ lib/pdf-import/shapes.js
 
 labs/pdf-lab.html ← used by tests/pdf-lab/scripts/*.js
 
-smartart/*.pptx ──→ lib/pptx/smart-art-parts.js (a layout's definition, copied unchanged)
+smartart/*.pptx + CATALOG.md ──→ lib/pptx/smart-art-defs.js (Kelk's layouts, copied unchanged: build/build-smartart.js)
 ```

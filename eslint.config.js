@@ -51,6 +51,8 @@ const KELK_LIB = {
   SmartArt: 'readonly',
   SmartArtLayouts: 'readonly',
   SmartArtParts: 'readonly',
+  SmartArtDefs: 'readonly',
+  SmartArtTree: 'readonly',
   WordHtmlBuilder: 'readonly',
   XlsxBuilder: 'readonly',
   SheetImporter: 'readonly',
