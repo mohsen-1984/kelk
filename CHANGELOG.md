@@ -28,7 +28,8 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   subtle scrim (white or black at 20%) where it raises the contrast; above that, nothing. A slide with a background
   color of its own keeps its logo on the slide; the others' logo stays on their slide layout.
 - **PowerPoint: charts are written in the schema's order** (two axis ids per chart, a line chart's grouping, no
-  invertIfNegative outside bar charts), as PowerPoint writes them.
+  invertIfNegative outside bar charts), as PowerPoint writes them; tables mark their first row as the header, for screen
+  readers and the Accessibility Checker.
 
 ### Added
 

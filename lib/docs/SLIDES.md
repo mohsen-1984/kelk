@@ -290,7 +290,9 @@ layout right-click the logo → Change Picture; every slide follows (a slide of 
 
 Charts are PptxGenJS's, written in the ECMA-376 schema's order as PowerPoint writes them (3.14.0: two axis ids per
 chart group, a line chart's grouping, invertIfNegative in bar series only, a line series' marker before its labels);
-`tests/pptx-validate.js` checks them against the schema with no exception.
+`tests/pptx-validate.js` checks them against the schema with no exception. A table's first row is marked as its header
+(`firstRow`), as screen readers and PowerPoint's Accessibility Checker expect; pictures, charts and SmartArt carry
+alternative text and every slide a title placeholder.
 
 ## 7. Direction (BiDi) in PowerPoint
 

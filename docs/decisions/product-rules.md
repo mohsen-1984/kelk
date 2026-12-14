@@ -351,3 +351,4 @@ The owner's decisions of 2026-12-11; the plan is in [`../ROADMAP.md`](../ROADMAP
   (`bg=#RRGGBB`) keeps its logo on the slide.
 - **Charts in the schema's order**: Kelk writes PptxGenJS's chart parts as PowerPoint does — two axis ids per chart
   group, a line chart's grouping, invertIfNegative in bar series only, a line series' marker before its labels.
+- **Tables' first row is marked as their header** (`firstRow`), for screen readers and the Accessibility Checker.
