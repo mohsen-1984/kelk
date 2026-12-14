@@ -80,7 +80,8 @@ release is never re-uploaded under the same number: a fix after it is a patch. T
 - [ ] `node tools/build/build-icons.js`, `node tools/build/build-samples.js`, `node tests/pdf-lab/scripts/build-corpus-js.js`
       (CI's *freshness* job fails on a stale one).
 - [ ] `tools/check/size-budget.json`: the startup size, and why it changed.
-- [ ] A pull request to `main` with every CI check green: tooling (lint, version, strings, unit tests), builders
+- [ ] A pull request to `main`, titled `chore(release): x.y.z` ([Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/),
+      as `CONTRIBUTING.md` says), with every CI check green: tooling (lint, version, strings, unit tests), builders
       (goldens, OOXML), lab (the gate: corpus, fuzz, metamorphic, golden, held-out), size, links, accessibility,
       freshness. `node tests/run-slides-suite.js` for the slides.
 - [ ] A PDF import change: the lab's gate passed with no file worse — the numbers go into the CHANGELOG.

@@ -1,4 +1,5 @@
-<!-- Title: <type>(<scope>): <summary> — e.g. feat(pptx): numbered card lists as SmartArt (CONTRIBUTING.md) -->
+<!-- Title: <type>(<scope>): <summary>, as Conventional Commits 1.0.0 asks (https://www.conventionalcommits.org/en/v1.0.0/;
+     the types and scopes in CONTRIBUTING.md) — e.g. feat(pptx): numbered card lists as SmartArt -->
 
 ## What it does
 
