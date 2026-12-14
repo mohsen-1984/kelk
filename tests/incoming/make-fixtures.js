@@ -84,7 +84,8 @@ function build() {
     out['deck-fa-remark-crlf.md'] = remark(read('deck-fa.md')).replace(/\n/g, '\r\n');
     out['deck-en-fenced-bare.md'] = '```\n' + read('deck-en.md') + '```\n';
     out['deck-en-fenced-escaped.md'] = remark('```markdown\n' + read('deck-en.md') + '```\n');
-    out['keep-sentence-before-fence.md'] = 'Here is the deck you asked for:\n\n```markdown\n' + read('deck-en.md') + '```\n';
+    // a model's sentence before its fenced deck: dropped since 3.14.0 (kept in 3.9.0)
+    out['deck-en-sentence-before-fence.md'] = 'Here is the deck you asked for:\n\n```markdown\n' + read('deck-en.md') + '```\n';
     Object.keys(KEEP).forEach(function (k) { out[k + '.md'] = KEEP[k]; });
     return out;
 }

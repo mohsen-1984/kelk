@@ -43,9 +43,10 @@ This slide holds four cards with Lucide icons: the icon's name, between colons, 
 | `pyramid`, `pyramid list` | A pyramid | Levels |
 | `hierarchy` | An organization chart | A tree, people |
 | `blocks` | A block list | Short facts |
+| A gallery name | Any of 30 layouts | `Vertical Block List`, `Basic Radial`, `Hierarchy List` |
 
 <!--
-Each word goes into a layout comment under the slide's title. In the .pptx these slides are PowerPoint's own SmartArt: click one, add an item, and it arranges itself. The preview shows Kelk's own shapes. The deck uses every one of them.
+Each word goes into a layout comment under the slide's title. In the .pptx these slides are PowerPoint's own SmartArt: click one, add an item, and it arranges itself. The preview shows Kelk's own shapes. The deck uses every one of them. A layout may also be named as PowerPoint's gallery names it — any of the 30 in the PowerPoint prompt — when the slide is one list that fits it.
 -->
 
 ## The road ahead
@@ -332,20 +333,19 @@ Hallucination comes with predicting tokens: the model builds a sentence that sou
 <!-- Blocks are for short facts with no order: a Basic Block List in PowerPoint. -->
 
 ## Risks
-<!-- layout: hierarchy -->
+<!-- layout: Hierarchy List -->
 
-- **Risks of generative AI**
-  - **Accuracy**
-    - **Hallucination**
-    - **Outdated knowledge**
-  - **Privacy**
-    - **Personal data**
-    - **Trade secrets**
-  - **Fairness**
-    - **Bias**
-    - **Unequal access**
+- **Accuracy**
+  - Hallucination
+  - Outdated knowledge
+- **Privacy**
+  - Personal data
+  - Trade secrets
+- **Fairness**
+  - Bias
+  - Unequal access
 
-<!-- The tree comes from a nested list: each level of the list is a level of the tree. -->
+<!-- Three kinds of risk, each with two examples. The layout is named as PowerPoint's gallery names it, Hierarchy List: the top items become headings, their items are listed under them. -->
 
 ## Which data may go in?
 <!-- layout: pyramid list -->
@@ -401,6 +401,29 @@ The same kind of list as a timeline, this time vertical. The AI Act is the first
 - **Review** — compare the result with the goal
 
 <!-- A cycle: the items around a circle, an arrow from each stage to the next. -->
+
+## Habits of good use
+<!-- layout: Vertical Block List -->
+
+- **Before** — give the context
+  - say who the answer is for
+- **During** — ask for sources
+- **After** — check facts and figures
+  - say that AI helped
+
+<!-- Three moments of a request, each with its habits. A layout named by its gallery name, Vertical Block List: a label block beside each item's points. -->
+
+## Five values at the center
+<!-- layout: Basic Radial -->
+
+- **Responsible use**
+  - Accuracy
+  - Privacy
+  - Fairness
+  - Transparency
+  - Human judgment
+
+<!-- One item with its items under it: Basic Radial puts the first in the center and the others around it. -->
 
 ## Levels of AI literacy
 <!-- layout: pyramid -->

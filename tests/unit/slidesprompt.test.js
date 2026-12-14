@@ -1,7 +1,8 @@
 'use strict';
-// The slides prompt (scripts/slidesprompt.js, Settings → Slides → «Copy the PowerPoint prompt»): at most 6,000
-// characters (the owner, 2026-12-02), and it names the same themes, layouts, charts and logo forms as lib/docs/SLIDES.md
-// and lib/pptx/pptx-builder.js (docs/RELEASING.md's checklist).
+// The slides prompt (scripts/slidesprompt.js, Settings → Slides → «Copy the PowerPoint prompt» or «Download …»): at
+// most 10,000 characters with its skill front matter (the owner, 2026-12-11), and it names the same themes, layouts,
+// charts and logo forms as lib/docs/SLIDES.md and lib/pptx/pptx-builder.js, and every SmartArt layout of the catalog
+// with its prompt line (docs/RELEASING.md's checklist).
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
@@ -19,8 +20,38 @@ const listAfter = function (re) {
   return m[1].split(/,\s*/).map(function (s) { return s.trim(); }).filter(Boolean);
 };
 
-test('the slides prompt is at most 6,000 characters', function () {
-  assert.ok(prompt.length <= 6000, prompt.length + ' characters');
+test('the slides prompt is at most 10,000 characters, its skill front matter included', function () {
+  assert.ok(prompt.length <= 10000, prompt.length + ' characters');
+});
+
+test('it opens with a skill front matter (name, description) and says the deck has its own', function () {
+  assert.match(prompt, /^---\nname: [a-z-]+\ndescription: .+\n---\n/);
+  assert.match(prompt, /the deck has its own front matter/);
+});
+
+test('the output contract, the example deck and the self-check are there', function () {
+  assert.match(prompt, /If you can create files, write the deck to one \.md file; otherwise output only the Markdown/);
+  assert.match(prompt, /\nExample \(/);
+  assert.match(prompt, /\nSelf-check before you answer\n/);
+});
+
+test('every SmartArt layout of the catalog, with its pattern, item count and prompt line', function () {
+  const parts = require(path.join(ROOT, 'lib', 'pptx', 'smart-art-parts.js'));
+  parts.LAYOUTS.forEach(function (d) {
+    const line = '- ' + d.name + ' (' + d.pattern + ', ' + (d.min === d.max ? d.min : d.min + '-' + d.max) + '): ' + d.prompt;
+    assert.ok(prompt.indexOf(line + '\n') >= 0, 'the prompt has: ' + line);
+  });
+  const named = (prompt.match(/<!-- layout: ([A-Z][a-z][^>]*?) -->/g) || []).map(function (m) { return /layout: (.*) -->/.exec(m)[1]; });
+  named.forEach(function (n) { assert.ok(parts.get(n), 'a catalog layout: ' + n); });
+});
+
+test('Copy and Download give the same text (scripts/main.js), and lib/docs/SLIDES.md says so and links the catalog', function () {
+  const main = fs.readFileSync(path.join(ROOT, 'scripts', 'main.js'), 'utf8');
+  assert.match(main, /navigator\.clipboard\.writeText\(m\.text\)/);
+  assert.match(main, /K\.ui\.download\(m\.text, /);
+  assert.match(doc, /at most 10,000 characters/);
+  assert.match(doc, /tools\/smartart\/CATALOG\.md#kelks-layouts/);
+  assert.match(doc, /dropped when it comes into Kelk/);
 });
 
 test('the themes: the prompt names every theme, and lib/docs/SLIDES.md too', function () {

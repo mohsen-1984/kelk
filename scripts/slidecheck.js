@@ -40,7 +40,8 @@
     const SLIDE_KEYS = ['theme', 'tagline', 'presenter', 'classification', 'aspect', 'decoration', 'bullet', 'contact'];
 
     function words(s) {
-        const t = s.replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')            // a link's text, not its target
+        const t = s.replace(/<\/?[A-Za-z][^>]*>/g, ' ')                    // a designed table's tags and styles (3.14.0)
+            .replace(/!?\[([^\]]*)\]\([^)]*\)/g, '$1')                    // a link's text, not its target
             .replace(/^\s*\|?\s*:?-{3,}.*$/gm, ' ')                     // a table's rule row
             .replace(/[#>*_`|~\-:[\]()!]/g, ' ');
         const m = t.match(/[\p{L}\p{N}][\p{L}\p{N}\p{M}‌‍'’.-]*/gu);

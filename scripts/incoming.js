@@ -150,10 +150,35 @@
         return documentLike(inner) ? inner + '\n' : null;
     }
 
+    /**
+     * A model's words before a deck (3.14.0: «Here is your presentation:»): at most three lines of prose (no heading, list,
+     * table, quote or comment; 300 characters), then the deck — its front matter, or a # title with ## slides and a
+     * comment (a note or a layout) after it, or a fence that wraps it whole (unwrap). → { text: the deck on, dropped }.
+     */
+    function lead(t) {
+        const lines = t.split('\n');
+        let at = -1;
+        for (let i = 0; i < lines.length && i < 8; i++) {
+            const l = lines[i];
+            if ((/^---[ \t]*$/.test(l) && /^[A-Za-z][\w-]*:/.test(lines[i + 1] || '')) || /^ {0,3}#[ \t]+\S/.test(l) || /^ {0,3}(?:`{3,}|~{3,})/.test(l)) { at = i; break; }
+            if (/^ {0,3}(?:#{2,6}[ \t]|[-*+][ \t]|\d{1,9}[.)][ \t]|>|\||<!--|---)/.test(l)) return null;
+        }
+        if (at <= 0) return null;
+        const before = lines.slice(0, at).map(function (l) { return l.trim(); }).filter(Boolean), dropped = before.join(' ');
+        if (!before.length || before.length > 3 || dropped.length > 300) return null;
+        const rest = lines.slice(at).join('\n');
+        if (/^ {0,3}(?:`{3,}|~{3,})/.test(lines[at])) return unwrap(rest) != null ? { text: rest, dropped: dropped } : null;
+        const front = /^---[ \t]*\n[\s\S]*?\n---[ \t]*(?:\n|$)/.test(rest);
+        const deck = /^ {0,3}#[ \t]+\S/m.test(rest) && /^ {0,3}##[ \t]+\S/m.test(rest) && /<!--/.test(rest);
+        return front || deck ? { text: rest, dropped: dropped } : null;
+    }
+
     function repair(text) {
         const given = String(text == null ? '' : text);
         let t = given.replace(/\r\n?/g, '\n');
         const fixes = [];
+        const l = lead(t);
+        if (l) { t = l.text; fixes.push('lead'); }
         let u = unwrap(t);
         if (u != null) { t = u; fixes.push('fence'); }
         const counts = escaped(signs(t.split('\n'), lineMap(t.split('\n')))) ? signs(t.split('\n'), lineMap(t.split('\n'))).kinds : null;
@@ -163,7 +188,8 @@
             // an escaped wrapper (\`\`\`markdown … \`\`\`) is a fence only now
             if (fixes.indexOf('fence') < 0 && (u = unwrap(t)) != null) { t = u; fixes.push('fence'); }
         }
-        return { text: fixes.length ? t : given, fixes: fixes, counts: fixes.indexOf('escapes') >= 0 ? counts : null };
+        const all = Object.assign({}, fixes.indexOf('escapes') >= 0 ? counts : null, l ? { lead: l.dropped } : null);
+        return { text: fixes.length ? t : given, fixes: fixes, counts: Object.keys(all).length ? all : null };
     }
 
     /**
@@ -206,6 +232,7 @@
             in_cComment: '{0} توضیح (comment)',
             in_cTrail: '{0} خط با \\ در پایان',
             in_fFence: 'بلوک کدی که همهٔ متن در آن آمده بود برداشته شد',
+            in_fLead: 'نوشتهٔ پیش از اسلایدها برداشته شد: «{0}»',
             in_fPlain: 'خودِ متن مارک‌داون چسبانده شد، نه نسخهٔ قالب‌بندی‌شده‌ای که کنارش در کلیپ‌بورد بود',
             in_fDeck: 'نشانه‌های ارائه (deck):',
             in_rKeys: 'کلیدهای front matter: {0}',
@@ -234,6 +261,7 @@
             in_cComment: '{0} comments',
             in_cTrail: '{0} lines ending in \\',
             in_fFence: 'The code block the whole text came in was taken away',
+            in_fLead: 'The words before the deck were taken away: «{0}»',
             in_fPlain: 'The Markdown itself was pasted, not the formatted copy beside it on the clipboard',
             in_fDeck: 'A slide deck\'s signs:',
             in_rKeys: 'front matter keys: {0}',
@@ -262,6 +290,7 @@
             in_cComment: '{0} تعليق (comment)',
             in_cTrail: '{0} سطر ينتهي بـ \\',
             in_fFence: 'أُزيلت كتلة الشيفرة التي جاء النص كله داخلها',
+            in_fLead: 'أُزيل الكلام الذي سبق الشرائح: «{0}»',
             in_fPlain: 'لُصق نص الماركداون نفسه، لا النسخة المنسَّقة التي معه في الحافظة',
             in_fDeck: 'علامات العرض التقديمي (deck):',
             in_rKeys: 'مفاتيح front matter: {0}',
@@ -276,7 +305,7 @@
         }
     };
     /** the keys, each written in full: the repairs, the counts of escaped signs */
-    const FIX = { escapes: 'in_fEscapes', fence: 'in_fFence', plain: 'in_fPlain' };
+    const FIX = { escapes: 'in_fEscapes', fence: 'in_fFence', plain: 'in_fPlain', lead: 'in_fLead' };
     const TITLE = { Both: 'in_tBoth', Slides: 'in_tSlides', Repaired: 'in_tRepaired' }, BRIEF = { Both: 'in_bBoth', Slides: 'in_bSlides', Repaired: 'in_bRepaired' };
     const COUNT = { heading: 'in_cHeading', list: 'in_cList', row: 'in_cRow', comment: 'in_cComment', trail: 'in_cTrail' };
 
@@ -316,8 +345,9 @@
         return (function () {
             const out = [];
             fixes.forEach(function (f) {
-                if (f !== 'escapes') { out.push(t(FIX[f])); return; }
                 const c = info.counts || {};
+                if (f === 'lead') { const d = String(c.lead || ''); out.push(t(FIX.lead, d.length > 80 ? d.slice(0, 79) + '…' : d)); return; }
+                if (f !== 'escapes') { out.push(t(FIX[f])); return; }
                 const parts = Object.keys(COUNT).filter(function (k) { return c[k]; }).map(function (k) { return t(COUNT[k], c[k]); });
                 out.push(t(FIX.escapes, parts.join(sep())));
             });

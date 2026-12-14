@@ -63,8 +63,9 @@ release is never re-uploaded under the same number: a fix after it is a patch. T
 - [ ] `docs/ROADMAP.md`: the release's section out (it is in the CHANGELOG now), the next one up to date;
       `docs/BACKLOG.md`: done items out, new findings in, priorities (High / Medium / Optional) still true;
       `docs/decisions/`: a record for each architecture or process decision the release took.
-- [ ] Settings → Slides prompt (`scripts/slidesprompt.js`, at most 6,000 characters) and `lib/docs/SLIDES.md` say the same
-      convention (`tests/unit/slidesprompt.test.js` checks the limit and the lists: themes, layouts, charts, logo forms).
+- [ ] Settings → Slides prompt (`scripts/slidesprompt.js`, at most 10,000 characters with its skill front matter) and
+      `lib/docs/SLIDES.md` say the same convention (`tests/unit/slidesprompt.test.js` checks the limit and the lists:
+      themes, layouts, charts, logo forms, the catalog's SmartArt layouts).
 - [ ] Settings → App → Markdown cover prompt (`scripts/coverprompt.js`) and `lib/docs/DESIGNED.md` say the same convention
       (its section «The prompt» holds the prompt word for word: `tests/unit/designed.test.js` checks it).
 

@@ -33,6 +33,15 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ### Added
 
+- **The PowerPoint prompt, rebuilt** (Settings → Slides → «Copy the PowerPoint prompt» or «Download …»: the same text):
+  for weak and strong models alike, at most 10,000 characters, with a skill's front matter so the file can be added as a
+  skill. It says what to output (a .md file, or only the Markdown), the content patterns, one line per SmartArt layout
+  Kelk writes, the mix and variety rules, a short example deck and a self-check.
+- **The slides samples** (fa, en, ar) show SmartArt layouts named by their gallery name — Vertical Block List, Basic
+  Radial, Hierarchy List — and pass the slide check with no note: a designed table's tags no longer count as words.
+- **A model's words before its deck are dropped** when the text comes in (a paste, an opened .md): a few lines such as
+  «Here is your presentation:» before the deck's front matter, its # title or a fence around it. The report of the text
+  coming in quotes what was taken away; Undo brings it back.
 - **Settings → Slides → SmartArt style**: five presets — Simple (today's look, the default), Outline, Subtle, Gradient,
   Colorful — each one of PowerPoint's SmartArt Styles and one color set; a deck may set its own with `smartart-style:`.
 - **PowerPoint: a SmartArt layout by its gallery name.** The layout comment may name any of the 30 layouts Kelk writes as
