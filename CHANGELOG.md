@@ -15,11 +15,19 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   default and the library's change together; a bullet chosen in Settings or in a deck's front matter stays.
 - **PowerPoint: SmartArt's bulleted lines take the deck's second-level bullet** — ▪ under the default ❑ — instead of
   Office's •, in Basic Block List, Basic Chevron Process, Pyramid List and Basic Cycle.
+- **PowerPoint: Office's own SmartArt for every graphic Kelk picks.** Timelines (Small Dots), numbered steps (Numbered
+  Dots), the pyramid (Basic Pyramid) and names with titles (Name and Title Organization Chart) are Office's layouts now,
+  as the others were; Kelk's look-alikes are gone. A horizontal timeline of 9 to 12 items is Basic Timeline. The text
+  takes the graphic's style colors, so it stays legible when the style is changed in PowerPoint; text Office would
+  make larger than the slide's title is capped at the title's size. A list longer than its layout takes stays shapes
+  (a cycle of more than eight items lost the rest).
 - **PowerPoint: a plain list is in its layout's body placeholder**, not in a text box, so the outline view, Reset Slide
   and a change of layout work with it. The layout's placeholder carries the deck's list style; autofit stays off.
 
 ### Added
 
+- **Settings → Slides → SmartArt style**: five presets — Simple (today's look, the default), Outline, Subtle, Gradient,
+  Colorful — each one of PowerPoint's SmartArt Styles and one color set; a deck may set its own with `smartart-style:`.
 - **PowerPoint: a SmartArt layout by its gallery name.** The layout comment may name any of the 30 layouts Kelk writes as
   PowerPoint's gallery does (`<!-- layout: Vertical Block List -->`, any case): Office's definition, copied unchanged,
   over the slide's content box, when the slide is one list of the layout's pattern; otherwise the slide keeps its form

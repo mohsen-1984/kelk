@@ -101,7 +101,7 @@
             // PowerPoint (lib/pptx/): theme, colors ('' → the theme's), title slides, size, body text, timelines;
             // footer null → the document's title; the rest: slide numbers, speaker notes, automatic layouts, long slides split
             slides: { theme: 'modern-emerald', primary: '', accent: '', titleStyle: 'dark', aspect: '16:9', size: 'medium', timeline: 'auto',
-                      footer: null, numbers: true, notes: true, autoLayout: true, split: true, sectionNumbers: true, sections: true, smartArt: true,
+                      footer: null, numbers: true, notes: true, autoLayout: true, split: true, sectionNumbers: true, sections: true, smartArt: true, smartArtStyle: 'simple',
                       decoration: 'auto', bullet: '❑', logo: 'all', logoFrom: 'auto' },
             // Excel (lib/xlsx/: its DEFAULTS, the same values) and the Excel view's preview (previewRows)
             excel: { sheets: 'each', gap: 2, titleRow: true, direction: 'auto', zeros: true, links: true, breaks: true,
@@ -229,7 +229,7 @@
             sheets: { src: ['lib/xlsx/xlsx-builder.js', 'scripts/sheets.js'], global: 'KelkSheets' },
             xlsx: { src: ['vendor/jszip.min_3.10.2.js', 'vendor/xlsx.full.min_0.20.3.js'], global: 'XLSX' },     // an XLSX export or import
             sheetimport: { src: ['vendor/papaparse.min_5.7.0.js', 'lib/xlsx/sheet-importer.js'], global: 'SheetImporter' },   // a CSV / XLSX import
-            pptx: { src: ['vendor/jszip.min_3.10.2.js', 'vendor/pptxgen.min_4.0.1.js', 'lib/pptx/smart-art-parts.js', 'lib/pptx/smart-art-layouts.js', 'lib/pptx/smart-art-defs.js', 'lib/pptx/smart-art-tree.js', 'lib/pptx/smart-art.js'], global: 'SmartArt' }
+            pptx: { src: ['vendor/jszip.min_3.10.2.js', 'vendor/pptxgen.min_4.0.1.js', 'lib/pptx/smart-art-parts.js', 'lib/pptx/smart-art-tree.js', 'lib/pptx/smart-art.js'], global: 'SmartArt' }
         },
 
         /** Custom header/footer until the user writes their own (↺ brings them back), by interface language. */

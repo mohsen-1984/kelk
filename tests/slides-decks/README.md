@@ -6,5 +6,7 @@ samples, as the artifact `slides-files`: on a pull request, open *Checks* → *b
 
 | File | What it shows |
 |---|---|
+| **smartart-auto-ltr.md**, **smartart-auto-rtl.md** | Every graphic Kelk picks from a slide's form (3.14.0): Office's layouts, the text cap at the title's size (short process items), the highlighted dot, Basic Timeline for 10 items. |
+| **smartart-style-*.md** | The five SmartArt style presets (front matter `smartart-style:`), the same five graphics in each, right to left: to choose the default. |
 | **smartart-named-ltr.md**, **smartart-named-rtl.md** | Each of the 30 SmartArt layouts named by its gallery name, with content of its pattern (3.14.0): the tree generated from its definition, pictures in the picture layouts. Pyramid List is read as the pyramid form with its `list` word (marked as colliding in the catalog: the same graphic). |
 | **text-ltr.md**, **text-rtl.md** | Line spacing (titles, lists, table cells, code, the quote mark), the Wingdings bullets of both levels, plain lists in the layout's body placeholder (3.14.0). |

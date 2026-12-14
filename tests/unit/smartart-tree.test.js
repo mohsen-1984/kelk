@@ -2,7 +2,7 @@
 // The SmartArt presentation tree (lib/pptx/smart-art-tree.js, 3.14.0): for each layout Kelk writes, the tree generated
 // from its definition is the tree PowerPoint itself wrote in the reference decks (tools/smartart/*.pptx) — the same
 // presentation points (name, the data point they stand for, style label, index and count, variables) and the same
-// presOf / presParOf connections. Also the catalog's layouts in lib/pptx/smart-art-defs.js and the gallery's patterns.
+// presOf / presParOf connections. Also the catalog's layouts in lib/pptx/smart-art-parts.js and the gallery's patterns.
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('fs');
@@ -12,7 +12,7 @@ try { JSZip = require('jszip'); } catch (e) { JSZip = require('../../vendor/jszi
 
 const ROOT = path.join(__dirname, '..', '..');
 const Tree = require(path.join(ROOT, 'lib', 'pptx', 'smart-art-tree.js'));
-const Defs = require(path.join(ROOT, 'lib', 'pptx', 'smart-art-defs.js'));
+const Defs = require(path.join(ROOT, 'lib', 'pptx', 'smart-art-parts.js'));
 const SmartArt = require(path.join(ROOT, 'lib', 'pptx', 'smart-art.js'));
 
 const attrs = function (s) { const a = {}; s.replace(/([\w:]+)="([^"]*)"/g, function (m, k, v) { a[k] = v; return m; }); return a; };

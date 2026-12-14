@@ -173,10 +173,11 @@ that document only.
 | `minScale` | `0.7` | text shrinks to this before a warning |
 | `numbers`, `sectionNumbers`, `notes` | `true` | slide numbers, 01/02 on sections, notes in the file |
 | `decoration` | `'auto'` | `steps`, `bar`, `none` — `auto`: the theme's (Scholarly Blue and Forest Green: steps; Minimal Mono: none; the others: bar) |
+| `smartArtStyle` | `'simple'` | SmartArt's style preset: `simple`, `outline`, `subtle`, `gradient`, `colorful` (3.14.0, [the presets](../../tools/smartart/CATALOG.md#kelks-styles)); front matter `smartart-style:` |
 | `bullet` | `'❑'` | the list bullet (a second level takes `–` or `•`; under ❑ the small square ▪). ❑ and ▪ are written as Wingdings «q» and «§», Office's own pair (3.14.0); another symbol than • – is drawn in Segoe UI Symbol |
 | `logo`, `logoSrc`, `logoFrom` | `'all'`, `null`, `'auto'` | where the logo goes (`all`, `cover`; `none` as `logoFrom: 'none'`); `logoSrc`: the page's logo; which logo: `auto` (the deck's `logo:`, else `logoSrc`), `page` (`logoSrc` only), `deck` (the deck's only), `none` |
 | `sections` | `true` | PowerPoint sections: the slides before the first section under the deck's title, then one for each `#` |
-| `smartArt` | `true` | diagrams as PowerPoint's SmartArt (below); `false`: shapes. Needs `smart-art-parts.js`, `smart-art-layouts.js`, `smart-art-defs.js`, `smart-art-tree.js` and `smart-art.js` loaded; without them, shapes |
+| `smartArt` | `true` | diagrams as PowerPoint's SmartArt (below); `false`: shapes. Needs `smart-art-parts.js`, `smart-art-tree.js` and `smart-art.js` loaded; without them, shapes |
 | `codeLanguage` | `true` | the language over a code block (`configure({ codeBlock: { showLanguage, fallbackLabel } })` as for the other builders) |
 | `equations` | `true` | formulas as PowerPoint equations (`false`: pictures only) |
 | `footer` | `null` | `null` → the deck's title; `''` → none |
@@ -185,18 +186,26 @@ that document only.
 | `labels` | by language | `{ rtl: { continued, image, agenda, part, presenter, intro }, ar: {…}, ltr: {…} }` — `ar` for an Arabic deck |
 | `icons` | — | `function (name) → the inner markup of a 24×24 SVG` (Kelk passes Lucide; without it `:name:` icons warn) |
 
-**SmartArt** (3.10.0): in the .pptx these slides are SmartArt graphics, so an item added in PowerPoint is laid out by
-itself. The preview shows Kelk's shapes.
+**SmartArt** (3.10.0; Office's own layouts only since 3.14.0): in the .pptx these slides are SmartArt graphics, so an
+item added in PowerPoint is laid out by itself. The preview shows Kelk's shapes.
 
 | Slide | Graphic |
 |---|---|
-| `timeline` | dots on a line, horizontal or vertical; the `highlight=N` item in the accent color |
-| `timeline numbered`, `steps` | numbered circles on a line |
-| `process` | Office's Basic Chevron Process, its text at most 24 and 18 pt |
-| `cycle` | Office's Basic Cycle |
-| `pyramid` | a pyramid, each detail in a block beside its level; `pyramid list`: Office's Pyramid List |
-| `hierarchy` | Office's Organization Chart; names and titles (`- **Name** — title`) when every item has a detail, or with `hierarchy titles` |
-| `blocks` (or `cards blocks`) | Office's Basic Block List; plain `cards` stay shapes |
+| `timeline` | Small Dots Horizontal, or Vertical; Basic Timeline for 9 to 12 items not asked vertical; the `highlight=N` item's shapes in the accent color |
+| `timeline numbered`, `steps` | Numbered Dots Horizontal, or Vertical |
+| `process` | Basic Chevron Process |
+| `cycle` | Basic Cycle |
+| `pyramid` | Basic Pyramid, each detail beside its level; `pyramid list`: Pyramid List |
+| `hierarchy` | Organization Chart; Name and Title Organization Chart (`- **Name** — title`) when every item has a detail, or with `hierarchy titles` |
+| `blocks` (or `cards blocks`) | Basic Block List; plain `cards` stay shapes |
+
+Each layout takes at most the items its catalog row allows; more, and the slide keeps Kelk's shapes. The text takes the
+graphic's style colors, so a style or color set chosen in PowerPoint keeps it legible. Office sizes the text to fill the
+shapes; where the shapes would hold the items at more than the title's size (24 pt), their text is capped at it
+(`custT`: a capped graphic keeps that size when items are added in PowerPoint). The shapes are estimated from the box
+and the layout's orientation, so the cap is a rule of thumb, not a measurement. The graphic's style is the deck's
+**SmartArt style preset** (`smartArtStyle`, Settings → Slides): Simple, Outline, Subtle, Gradient or Colorful, each
+one of PowerPoint's SmartArt Styles and one color set ([the catalog](../../tools/smartart/CATALOG.md#kelks-styles)).
 
 `smartart` or `shapes` in the layout comment (`<!-- layout: process shapes -->`) chooses for one slide, whatever the
 option says. Shapes stay where SmartArt could not hold everything: icons (but on a hierarchy, which draws none),

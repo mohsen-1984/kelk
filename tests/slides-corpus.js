@@ -361,7 +361,7 @@ var SLIDES_CORPUS = [
     {
         name: 'smartart-more',               // one slide for each graphic; nothing of the text is lost
         md: '## T1\n<!-- layout: timeline horizontal highlight=2 -->\n\n- **1402** — شروع\n- **1403** — آزمایش\n\nعنوان زیر خط زمان\n\n## T2\n<!-- layout: timeline vertical -->\n\n- **1402** — شروع\n- **1403** — آزمایش\n\n## T3\n<!-- layout: timeline numbered horizontal -->\n\n- **گام یک** — شروع\n- **گام دو** — پایان\n\n## T4\n<!-- layout: timeline numbered vertical -->\n\n- **گام یک** — شروع\n- **گام دو** — پایان\n\n## S\n\n1. **الف** — یک\n2. **ب** — دو\n3. **پ** — سه\n\n## P1\n<!-- layout: pyramid -->\n\n- **راهبرد** — هدف\n- **عملیات** — اجرا\n\n## P2\n<!-- layout: pyramid list -->\n\n- **راهبرد** — هدف\n- **عملیات** — اجرا\n\n## B\n<!-- layout: blocks -->\n\n- **کیفیت** — خوب\n  - زیرمورد\n- **زمان** — کم\n\n## N\n<!-- layout: hierarchy -->\n\n- **مریم** — مدیر\n  - **Ali** — CTO\n  - **سارا** — مالی\n',
-        expect: { slides: 9, smartArt: 9, noWarn: true, text: ['عنوان زیر خط زمان', 'آزمایش', 'زیرمورد', 'CTO', 'راهبرد'], xml: ['urn:kelk/smartart/timeline"', 'timeline-vertical"', 'smartart/steps"', 'steps-vertical"', 'smartart/pyramid"', 'layout/pyramid2"', 'layout/default"', 'smartart/names"', '<a:schemeClr val="accent2"/>'] }
+        expect: { slides: 9, smartArt: 9, noWarn: true, text: ['عنوان زیر خط زمان', 'آزمایش', 'زیرمورد', 'CTO', 'راهبرد'], xml: ['layout/SmallDotsHorizontal"', 'layout/SmallDotsVertical"', 'layout/NumberedDotsHorizontal"', 'layout/NumberedDotsVertical"', 'layout/pyramid1"', 'layout/pyramid2"', 'layout/default"', 'layout/NameandTitleOrganizationalChart"', '<a:schemeClr val="accent2"/>'], noXml: ['urn:kelk/'] }
     },
     {
         name: 'smartart-ltr-dark',
@@ -458,6 +458,13 @@ var SLIDES_CORPUS = [
         name: 'smartart-form-wins',
         md: '## Levels\n<!-- layout: pyramid list -->\n\n- **Top** — few\n- **Middle** — some\n- **Base** — many\n',
         expect: { slides: 1, smartArt: 1, noWarn: true, xml: ['layout/pyramid2'] }
+    },
+    {
+        // 3.14.0: a deck's SmartArt style preset; short items capped at the title's size; ten dated items: Basic Timeline
+        name: 'smartart-preset-cap-long',
+        md: '---\nsmartart-style: outline\n---\n\n## Steps\n<!-- layout: process -->\n\n- **Plan**\n- **Do**\n- **Check**\n\n## Years\n<!-- layout: timeline -->\n\n' +
+            [1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(function (i) { return '- **' + (2000 + i) + '** — event ' + i; }).join('\n') + '\n',
+        expect: { slides: 2, smartArt: 2, noWarn: true, xml: ['csTypeId="urn:microsoft.com/office/officeart/2005/8/colors/accent1_1"', 'custT="1"', ' sz="2400"', 'layout/hProcess11"'] }
     },
     {
         name: 'bullets-chosen',
