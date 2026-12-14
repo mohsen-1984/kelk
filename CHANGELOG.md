@@ -46,7 +46,8 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   for weak and strong models alike, at most 10,000 characters, with a skill's front matter so the file can be added as a
   skill. It says what to output (a .md file, or only the Markdown), the content patterns, one line per SmartArt layout
   Kelk writes, the mix and variety rules, a short example deck and a self-check. It and the cover prompt open with one
-  line saying what Kelk is, with its link, as Kelk is not well known.
+  line saying what Kelk is, with its link, as Kelk is not well known. One count per form (its SmartArt layout's),
+  `<br>` allowed in table cells, Opposing Ideas told apart from a table, and the mix in the self-check.
 - **The slides samples** (fa, en, ar) show SmartArt layouts named by their gallery name — Vertical Block List, Basic
   Radial, Hierarchy List — and pass the slide check with no note: a designed table's tags no longer count as words.
 - **A model's words before its deck are dropped** when the text comes in (a paste, an opened .md): a few lines such as

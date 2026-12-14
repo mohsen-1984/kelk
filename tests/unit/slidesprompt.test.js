@@ -99,10 +99,27 @@ test('the layout words the prompt offers are in lib/docs/SLIDES.md: timeline num
   assert.ok(prompt.indexOf('**Name** — title') >= 0);
 });
 
-test('both prompts open by saying what Kelk is, with its link', function () {
+test('the skill is kelk-powerpoint, and both prompts open by saying what Kelk is, with its link', function () {
+  assert.match(prompt, /^---\nname: kelk-powerpoint\n/);
   const line = /\nKelk \(https:\/\/github\.com\/mohsen-1984\/kelk\) is a free tool that runs in the browser[^\n]*\n/;
   assert.match(prompt, line);
   const cover = {};
   new Function('window', fs.readFileSync(path.join(ROOT, 'scripts', 'coverprompt.js'), 'utf8'))(cover);
   assert.match('\n' + cover.KelkCoverPrompt.text, line);
+});
+
+test('one number per thing: a form\'s item count is its SmartArt layout\'s, and the mix is in the self-check', function () {
+  const parts = require(path.join(ROOT, 'lib', 'pptx', 'smart-art-parts.js'));
+  const range = function (n) { const d = parts.get(n); return d.min + ' to ' + d.max; };
+  assert.ok(prompt.indexOf('<!-- layout: timeline numbered --> (' + range('Numbered Dots Horizontal') + ' items)') >= 0, 'timeline numbered');
+  assert.equal(range('Numbered Dots Horizontal'), range('Numbered Dots Vertical'));
+  assert.ok(prompt.indexOf('Short facts with no order (' + range('Basic Block List') + ')') >= 0, 'blocks');
+  assert.equal(range('Icon Circle Label List'), '2 to 6');
+  assert.match(prompt, /Two to six parallel ideas/);
+  assert.match(prompt, /a plain list of 3 to 6 bullets/);
+  assert.match(prompt, /Bullet lists: at most 6 items/);
+  assert.doesNotMatch(prompt, /3 to 5/);
+  assert.match(prompt, /<br> in a table cell is fine/);
+  assert.match(prompt, /Two sides that share no attributes → Opposing Ideas/);
+  assert.match(prompt.slice(prompt.indexOf('Self-check')), /At least four forms in 10 slides; no form three times in a row/);
 });
