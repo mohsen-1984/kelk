@@ -208,8 +208,9 @@ deck's colors.
 **A layout by its gallery name** (3.14.0): the layout comment may name one of the SmartArt layouts Kelk writes by
 its name in PowerPoint's gallery, in any case — `<!-- layout: Vertical Block List -->`; other words may follow it
 (`smartart`, `shapes`). The 30 layouts, their content patterns, numbers of items and forms are in the catalog's table
-[Kelk's layouts](../../tools/smartart/CATALOG.md#kelks-layouts). A form name wins over a gallery name that starts with it
-(`pyramid list` is the pyramid form with its `list` word). A named layout covers the slide's content box when the slide
+[Kelk's layouts](../../tools/smartart/CATALOG.md#kelks-layouts). A form name itself wins over a gallery name; a gallery name
+the catalog marks as colliding keeps the form's reading (`pyramid list` is the pyramid form with its `list` word, the
+same graphic). A named layout covers the slide's content box when the slide
 is one list of its pattern — L1 items only, L2 `**Label** — detail`, L2+ sub-items too, P an icon (`:name:`) on every item,
 T a tree, C one item with its items under it, N a fixed count — and of its number of items. Otherwise the slide keeps
 the layout's form, with the slide-check note «the SmartArt layout "…" does not fit this content»; an unknown name is an

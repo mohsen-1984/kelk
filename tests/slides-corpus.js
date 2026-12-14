@@ -454,7 +454,7 @@ var SLIDES_CORPUS = [
         expect: { slides: 1, warn: ['smartart'], noXml: ['layout/matrix3'] }
     },
     {
-        // a form name wins over a gallery name that starts with it: pyramid with its list word
+        // a gallery name the catalog marks as colliding keeps the form's reading: pyramid with its list word
         name: 'smartart-form-wins',
         md: '## Levels\n<!-- layout: pyramid list -->\n\n- **Top** — few\n- **Middle** — some\n- **Base** — many\n',
         expect: { slides: 1, smartArt: 1, noWarn: true, xml: ['layout/pyramid2'] }

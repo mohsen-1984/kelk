@@ -66,7 +66,8 @@ with a slide-check note.
 
 *Form*: the slide form drawn when SmartArt is off, in the preview, and when the content does not fit. *Status*:
 **auto** — Kelk picks it from the content; **named** — written when the deck names it. *Collides* marks a gallery name
-that starts with a form name: the form wins (`pyramid list` is the pyramid form with its `list` word).
+that is already a form's own reading: the form wins (`pyramid list` is the pyramid form with its `list` word, the same
+graphic). A form name itself always wins over a gallery name.
 
 | Layout | Id | Pattern | Items | Orientation | Form | Status | Prompt line |
 |---|---|---|---|---|---|---|---|

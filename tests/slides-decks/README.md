@@ -6,5 +6,5 @@ samples, as the artifact `slides-files`: on a pull request, open *Checks* → *b
 
 | File | What it shows |
 |---|---|
-| **smartart-named-ltr.md**, **smartart-named-rtl.md** | Each of the 30 SmartArt layouts named by its gallery name, with content of its pattern (3.14.0): the tree generated from its definition, pictures in the picture layouts. Pyramid List is the pyramid form with its `list` word (a form name wins). |
+| **smartart-named-ltr.md**, **smartart-named-rtl.md** | Each of the 30 SmartArt layouts named by its gallery name, with content of its pattern (3.14.0): the tree generated from its definition, pictures in the picture layouts. Pyramid List is read as the pyramid form with its `list` word (marked as colliding in the catalog: the same graphic). |
 | **text-ltr.md**, **text-rtl.md** | Line spacing (titles, lists, table cells, code, the quote mark), the Wingdings bullets of both levels, plain lists in the layout's body placeholder (3.14.0). |

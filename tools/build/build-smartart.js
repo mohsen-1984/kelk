@@ -76,7 +76,7 @@ function rows() {
     const builder = path.join(root, 'lib', 'pptx', 'pptx-builder.js'), bsrc = fs.readFileSync(builder, 'utf8');
     const re = /(\/\/ smartart-names:begin[^\n]*\n)[\s\S]*?([ \t]*\/\/ smartart-names:end)/;
     if (!re.test(bsrc)) throw new Error('pptx-builder.js: no smartart-names markers');
-    const names = defs.map(function (d) { return '        ' + q(d.name.toLowerCase()).replace(/"/g, '\'') + ': \'' + d.form + '\''; }).join(',\n');
+    const names = defs.map(function (d) { return '        ' + q(d.name.toLowerCase()).replace(/"/g, '\'') + ': { form: \'' + d.form + '\'' + (d.collides ? ', collides: true' : '') + ' }'; }).join(',\n');
     const bout = bsrc.replace(re, function (m, a, b) { return a + names + '\n' + b; });
     if (bout !== bsrc) fs.writeFileSync(builder, bout);
     const old = fs.existsSync(out) ? fs.readFileSync(out, 'utf8') : '';
