@@ -199,6 +199,14 @@ item added in PowerPoint is laid out by itself. The preview shows Kelk's shapes.
 | `pyramid` | Basic Pyramid, each detail beside its level; `pyramid list`: Pyramid List |
 | `hierarchy` | Organization Chart; Name and Title Organization Chart (`- **Name** — title`) when every item has a detail, or with `hierarchy titles` |
 | `blocks` (or `cards blocks`) | Basic Block List; plain `cards` stay shapes |
+| `venn` | Basic Venn; Radial Venn when a paragraph follows the list (what they share, in the center circle) |
+| `matrix` | Basic Matrix (four labeled items) |
+
+In the last two, the layout has no second level apart from its items, so an item's label and its detail are one
+point: the label bold, the detail after a line break. Such a graphic is kept only where its text reads at 12 pt or more
+at the size below; otherwise the slide keeps Kelk's shapes. The test decks
+`smartart-forms-ltr/rtl` show each case, and the slides files build them a second time with SmartArt off
+(`…-shapes.pptx`), to compare.
 
 Each layout takes at most the items its catalog row allows; more, and the slide keeps Kelk's shapes. The text takes the
 graphic's style colors, so a style or color set chosen in PowerPoint keeps it legible. Office sizes the text to fill the
