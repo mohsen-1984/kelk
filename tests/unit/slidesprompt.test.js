@@ -98,3 +98,11 @@ test('the layout words the prompt offers are in lib/docs/SLIDES.md: timeline num
   });
   assert.ok(prompt.indexOf('**Name** — title') >= 0);
 });
+
+test('both prompts open by saying what Kelk is, with its link', function () {
+  const line = /\nKelk \(https:\/\/github\.com\/mohsen-1984\/kelk\) is a free tool that runs in the browser[^\n]*\n/;
+  assert.match(prompt, line);
+  const cover = {};
+  new Function('window', fs.readFileSync(path.join(ROOT, 'scripts', 'coverprompt.js'), 'utf8'))(cover);
+  assert.match('\n' + cover.KelkCoverPrompt.text, line);
+});

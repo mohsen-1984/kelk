@@ -8,6 +8,7 @@
     'use strict';
     global.KelkCoverPrompt = {
         text: [
+            'Kelk (https://github.com/mohsen-1984/kelk) is a free tool that runs in the browser, on the user\'s device, turning Markdown into Word, PDF and PowerPoint; no need to visit it.',
             'Add a cover page to this document, in Markdown for Kelk (it converts Markdown to Word, PDF and HTML).',
             '',
             'Put the cover at the very start: one or more HTML tables with inline style="" on the table and its cells.',

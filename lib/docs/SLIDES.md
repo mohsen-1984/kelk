@@ -365,7 +365,8 @@ IntersectionObserver). `markOverflow(el)` accepts the whole preview or one `.kel
 For AI models, Kelk's Settings → Slides → «Copy the PowerPoint prompt» (or «Download …», a .md file: the same text) gives
 this convention as one English prompt for models weak and strong (`scripts/slidesprompt.js`, loaded on the first click;
 at most 10,000 characters, 3.14.0). It opens with a skill's front matter (`name`, `description`), so the same file can be
-added as a skill; the deck's own front matter is separate. It holds: the output contract (a .md file when the model can
+added as a skill; the deck's own front matter is separate. Its first line says what Kelk is, with the link to its
+repository (a model need not visit it), as the cover prompt's does. It holds: the output contract (a .md file when the model can
 create files, otherwise only the Markdown, nothing around it), the content patterns and their Markdown, one line per
 SmartArt layout from the [catalog](../../tools/smartart/CATALOG.md#kelks-layouts)'s prompt line, the mix and variety
 rules, a short complete example deck and a self-check. Text a model writes before the deck (a «Here is your deck:»)
