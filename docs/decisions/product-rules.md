@@ -352,3 +352,6 @@ The owner's decisions of 2026-12-11; the plan is in [`../ROADMAP.md`](../ROADMAP
 - **Charts in the schema's order**: Kelk writes PptxGenJS's chart parts as PowerPoint does — two axis ids per chart
   group, a line chart's grouping, invertIfNegative in bar series only, a line series' marker before its labels.
 - **Tables' first row is marked as their header** (`firstRow`), for screen readers and the Accessibility Checker.
+- **Accessibility Checker clean**: shapes with no text and connectors are marked decorative; a diagram's group takes its
+  texts, a table its header row, as alternative text; every text meets WCAG's contrast (4.5:1, large text 3:1), a theme
+  color short of it moved toward black or white by the least step; a designed table keeps its author's colors.

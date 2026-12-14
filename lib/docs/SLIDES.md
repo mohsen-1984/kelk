@@ -292,7 +292,11 @@ Charts are PptxGenJS's, written in the ECMA-376 schema's order as PowerPoint wri
 chart group, a line chart's grouping, invertIfNegative in bar series only, a line series' marker before its labels);
 `tests/pptx-validate.js` checks them against the schema with no exception. A table's first row is marked as its header
 (`firstRow`), as screen readers and PowerPoint's Accessibility Checker expect; pictures, charts and SmartArt carry
-alternative text and every slide a title placeholder.
+alternative text and every slide a title placeholder. A shape with no text of its own (a card's background, a bar, a
+dot, a connector) is marked decorative; a diagram's group takes its texts as alternative text, a table its header row.
+Every text's color stands out from what is under it by WCAG's ratio — 4.5:1, or 3:1 for large text (18 pt, or 14 pt
+bold): a theme color short of it is moved toward black on a light area or toward white on a dark one, by the least
+step that reaches it. A designed table keeps its author's colors.
 
 ## 7. Direction (BiDi) in PowerPoint
 
