@@ -5,6 +5,12 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ## [Unreleased]
 
+### Fixed
+
+- **PowerPoint: Basic Radial, Radial Venn and Titled Matrix drawn as shapes kept only their center** (SmartArt off,
+  or a graphic that does not fit): a list of one item with its items under it now draws the center and every item
+  round it, or the four cells under their title.
+
 ## [3.14.0] — 2026-12-15
 
 ### Added
