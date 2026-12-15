@@ -17,6 +17,13 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ## [3.14.0] — 2026-12-15
 
+Kelk 3.14.0 makes decks a person can edit by hand in PowerPoint, with PowerPoint's own SmartArt wherever the content
+allows.
+
+Checked: in PowerPoint's Accessibility Checker the English and Persian samples pass color contrast, table headers,
+slide titles and sections. Left: «Check reading order» on 36 slides, 2 missing alt texts and 1 merged cell (a designed
+table's colspan). Before this release the samples had 120 missing alt texts and 8 low-contrast texts.
+
 ### Added
 
 - **The PowerPoint prompt, rebuilt** (Settings → Slides → «Copy the PowerPoint prompt» or «Download …»: the same text):

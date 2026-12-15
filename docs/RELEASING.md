@@ -56,14 +56,18 @@ release is never re-uploaded under the same number: a fix after it is a patch. T
 
 ## 3. Words
 
-- [ ] `CHANGELOG.md`: `## [x.y.z] — YYYY-MM-DD` with the day the release is published; concise release notes
-      (Added / Changed / Fixed), not a work log.
+- [ ] `CHANGELOG.md`: `## [x.y.z] — YYYY-MM-DD` with the day the release is published, then one sentence on what the
+      release is about and, when something was measured for it, a paragraph `Checked: …` (the PDF lab's numbers,
+      PowerPoint's Accessibility Checker on the samples), then its sections: concise release notes, not a work log.
 - [ ] `README.md`, all three languages in step: features, figures (lab size, scores), download names, screenshots'
       alt text.
 - [ ] `docs/samples/document/about-kelk-and-samples.{en,fa,ar}.md` and `docs/samples/slides/slides-sample.{en,fa,ar}.md` when a feature changed, then
       `node tools/build/build-samples.js`.
 - [ ] `lib/README.md`, `lib/docs/SLIDES.md`, `lib/docs/PDFIMPORT.md`, `lib/docs/LATEX.md`: the API and the numbers they quote.
-- [ ] `docs/ROADMAP.md`: the release's section out (it is in the CHANGELOG now), the next one up to date;
+- [ ] `docs/ROADMAP.md`, in the release PR itself, so `main` is right the day it is published: the release's section
+      out (it is in the CHANGELOG now); what it left open goes to `docs/BACKLOG.md` under «Left from x.y.z», with its
+      priority; the next section is marked «(next)», and its number is written when its session starts. A patch release
+      has no section of its own: what it leaves goes to the backlog the same way.
       `docs/BACKLOG.md`: done items out, new findings in, priorities (High / Medium / Optional) still true;
       `docs/decisions/`: a record for each architecture or process decision the release took.
 - [ ] Settings → Slides prompt (`scripts/slidesprompt.js`, at most 10,000 characters with its skill front matter) and
@@ -88,6 +92,12 @@ release is never re-uploaded under the same number: a fix after it is a patch. T
       (goldens, OOXML), lab (the gate: corpus, fuzz, metamorphic, golden, held-out), size, links, accessibility,
       freshness. `node tests/run-slides-suite.js` for the slides.
 - [ ] A PDF import change: the lab's gate passed with no file worse — the numbers go into the CHANGELOG.
+- [ ] A PowerPoint change: the owner runs PowerPoint's Accessibility Checker (Review → Check Accessibility, «Show only
+      issues on current slide» off) on `slides-sample-en.pptx` and `slides-sample-fa.pptx` from the release PR's
+      artifact `slides-files`, with SmartArt on and off (`…-shapes.pptx`); what passes and what is left goes into the
+      CHANGELOG's `Checked:` paragraph, what is left into the backlog.
+- [ ] `node tools/release/notes.js x.y.z --out notes.md`: the release notes, given in the release PR's text marked as
+      for after the merge.
 
 ## 6. Publishing (the owner)
 
@@ -118,9 +128,13 @@ On GitHub's web pages, click by click:
 To look at the zips **before** publishing: **Actions** → *release* → **Run workflow** (branch `main`) → when it
 finishes, its page → *Artifacts* → `release-zips`.
 
-**Release notes format.** The notes are the release's section of `CHANGELOG.md`, copied as it is (its
-`### Added`, `### Changed`, `### Fixed` …), with one sentence on top saying what the release is about, a line
-naming the library's version when it changed, and the downloads below:
+**Release notes format.** The notes are made, not typed: `node tools/release/notes.js x.y.z [--out FILE]` writes them
+from the release's section of `CHANGELOG.md` (3.14.1; `tests/unit/release-notes.test.js` checks it). GitHub turns
+every newline of a release's text into a line break, so each paragraph and each list entry is one line there: the
+script joins the CHANGELOG's lines, which stay wrapped at 120 characters. In order: the section's opening sentence and
+its `Checked:` paragraph, a line naming the library's version when it changed (`lib/CHANGELOG.md`'s heading
+«(Kelk x.y.z)»), the sections as they are (`### Added`, `### Changed`, `### Fixed` …), and the downloads, N counted in
+`tests/pdf-lab/pdf/`:
 
 ```text
 Downloads:
