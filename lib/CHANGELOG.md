@@ -6,6 +6,14 @@ Until 4.0.0 the library's files carried the app's version: see the app's [`CHANG
 
 ## [Unreleased]
 
+## [4.1.1] — 2026-12-15 (Kelk 3.14.1)
+
+### Fixed
+
+- `PptxBuilder`: a list of one item with its items under it (Basic Radial, Radial Venn, Titled Matrix) drawn as shapes
+  keeps every item; text over a see-through shape takes the contrast of the shape over the slide; charts have
+  alternative text.
+
 ## [4.1.0] — 2026-12-15 (Kelk 3.14.0)
 
 ### Added
