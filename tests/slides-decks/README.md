@@ -4,6 +4,10 @@ Markdown decks of our own text that `tests/slides-files.js` turns into .pptx fil
 a check by eye in PowerPoint (`lib/docs/SLIDES.md` §9). CI's *builders* job uploads them, with the three slides
 samples, as the artifact `slides-files`: on a pull request, open *Checks* → *builders* → *Summary* → *Artifacts*.
 
+The SmartArt decks (`smartart-named-*`, `smartart-forms-*`) and the samples are built twice, the second time with
+SmartArt off (`…-shapes.pptx`), and each must hold every list item's text — its label and its detail — in its slides or
+its SmartArt (3.14.1): a lost one fails the run, as a layout drawn as shapes once kept only its center.
+
 | File | What it shows |
 |---|---|
 | **smartart-auto-ltr.md**, **smartart-auto-rtl.md** | Every graphic Kelk picks from a slide's form (3.14.0): Office's layouts, the text cap at the title's size (short process items), the highlighted dot, Basic Timeline for 10 items. |
