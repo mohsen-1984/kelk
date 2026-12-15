@@ -61,7 +61,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 60
     steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with: { lfs: false, persist-credentials: false }
 
       - name: Base commit
@@ -81,14 +81,14 @@ jobs:
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
 
       # a force-pushed-away commit may be gone: then head is compared with baseline.json
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         id: base_checkout
         if: steps.base.outputs.sha != ''
         continue-on-error: true
         with: { ref: '${{ steps.base.outputs.sha }}', path: base, lfs: false, persist-credentials: false }
 
       # npm's download cache (~/.npm), keyed on package-lock.json
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5.0.0
         with: { node-version: 22, cache: npm, cache-dependency-path: package-lock.json }
 
       - name: Playwright version (from the lockfile)
@@ -98,7 +98,7 @@ jobs:
           echo "playwright=$v" | tee -a "$GITHUB_OUTPUT"
 
       - name: Cache (Playwright's Chromium)
-        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+        uses: actions/cache@caa296126883cff596d87d8935842f9db880ef25 # v5.1.0
         with:
           path: ~/.cache/ms-playwright
           key: pdf-lab-ubuntu-24.04-playwright-${{ steps.versions.outputs.playwright }}
@@ -343,7 +343,7 @@ jobs:
 
       - name: Upload the baseline candidate
         if: ${{ !cancelled() && steps.baseline.outcome == 'success' }}
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: baseline-candidate
           path: ${{ runner.temp }}/baseline-candidate.json
@@ -352,7 +352,7 @@ jobs:
       # (held-out results stay out of the artifact: its files are read only as means — the gate's log has them)
       - name: Results
         if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6.0.0
         with:
           name: pdf-lab-results
           path: |

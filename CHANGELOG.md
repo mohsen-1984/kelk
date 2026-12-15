@@ -5,6 +5,15 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ## [Unreleased]
 
+## [3.14.1] — 2026-12-15
+
+Kelk 3.14.1 fixes PowerPoint decks drawn with Kelk's own shapes and two findings of the Accessibility Checker.
+
+Checked: in PowerPoint's Accessibility Checker the English and Persian samples, with SmartArt on and off, pass color
+contrast, alternative text, table headers, slide titles and sections. Left: «Check reading order» (37 slides with
+SmartArt, 34 without) and 1 merged cell (a designed table's colspan). Every list text of the SmartArt test decks and
+the samples is in the .pptx, with SmartArt on and off.
+
 ### Fixed
 
 - **PowerPoint: Basic Radial, Radial Venn and Titled Matrix drawn as shapes kept only their center** (SmartArt off,
@@ -16,6 +25,13 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   which the Accessibility Checker reported.
 
 ## [3.14.0] — 2026-12-15
+
+Kelk 3.14.0 makes decks a person can edit by hand in PowerPoint, with PowerPoint's own SmartArt wherever the content
+allows.
+
+Checked: in PowerPoint's Accessibility Checker the English and Persian samples pass color contrast, table headers,
+slide titles and sections. Left: «Check reading order» on 36 slides, 2 missing alt texts and 1 merged cell (a designed
+table's colspan). Before this release the samples had 120 missing alt texts and 8 low-contrast texts.
 
 ### Added
 
