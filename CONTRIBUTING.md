@@ -36,7 +36,7 @@ Node as in `package.json` (`engines`); `npm ci` installs the dev dependencies.
 
 | Command | What it checks |
 |---|---|
-| `npm run lint` | ESLint |
+| `npm run lint` | [ESLint](https://eslint.org/) with the rules of `eslint.config.js` |
 | `npm test` | Unit tests (`tests/unit/`) |
 | `npm run check:version` | The app's and the library's versions agree everywhere |
 | `npm run check:i18n` | The interface strings in fa / en / ar against their use |
@@ -108,10 +108,13 @@ owner chose to publish them with attribution, accepting that a takedown may be n
 
 A release's scope is agreed before its work starts and written in `docs/ROADMAP.md`; an item found on the way goes to
 `docs/BACKLOG.md` (with its priority) unless it belongs to the release. A decision that shapes the architecture or the
-process gets a record in `docs/decisions/` (the next number; a later record supersedes it); a decision on how a feature
-behaves goes into `docs/decisions/product-rules.md` and into the feature's document in `lib/docs/`.
+process gets a record in `docs/decisions/` in the [MADR](https://adr.github.io/madr/) form of an Architecture
+Decision Record (ADR): context, decision, consequences (the next number; a later record supersedes it); a decision on
+how a feature behaves goes into `docs/decisions/product-rules.md` and into the feature's document in `lib/docs/`.
 
 ## Releases
 
-Versions, the CHANGELOG's format, the release notes and the steps: [`docs/RELEASING.md`](docs/RELEASING.md). The
-owner publishes, and only after the release pull request is merged.
+Versions follow [Semantic Versioning 2.0.0](https://semver.org/), the app's and the library's each its own; the
+CHANGELOGs follow [Keep a Changelog 1.1.0](https://keepachangelog.com/en/1.1.0/). What raises which part, the release
+notes and the steps: [`docs/RELEASING.md`](docs/RELEASING.md). The owner publishes, and only after the release pull
+request is merged.

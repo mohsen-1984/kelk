@@ -26,7 +26,10 @@ too, so its version follows its own changes: a release may raise one, the other 
 **Which part to raise:**
 
 - **major** — a change that breaks existing use of the public API: an existing document reads differently, stored
-  settings are lost, a documented method, option or file is removed, renamed or moved;
+  settings are lost, a documented method or option is removed, renamed or moved, or a page that loads the library's
+  files as `lib/README.md` listed them stops working (a required file removed, renamed or moved, or a new one
+  required). An optional file whose absence the library works without may be dropped in a minor release, under
+  *Removed* (4.1.0: `smart-art-layouts.js`);
 - **minor** — new functionality, backward compatible: a format, a setting, a layout, an import case;
 - **patch** — backward-compatible fixes only.
 
