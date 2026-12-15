@@ -247,12 +247,16 @@ async function runCase(c) {
         model.slides.forEach(function (S) {
             S.shapes.forEach(function (sh, i) {
                 if (sh.t !== 'text' || !sh.paras) return;
-                let under = typeof sh.fill === 'string' && !sh.transparency ? sh.fill : null;
-                for (let j = i - 1; !under && j >= 0; j--) {
-                    const u = S.shapes[j], cx = sh.x + sh.w / 2, cy = sh.y + sh.h / 2;
-                    if ((u.t === 'shape' || u.t === 'text') && typeof u.fill === 'string' && !u.transparency && cx >= u.x && cx <= u.x + u.w && cy >= u.y && cy <= u.y + u.h) under = u.fill;
+                // the slide, then every filled shape under the text's middle; a transparent fill blended over it
+                let under = S.bg;
+                const cx = sh.x + sh.w / 2, cy = sh.y + sh.h / 2;
+                for (let j = 0; j <= i; j++) {
+                    const u = S.shapes[j];
+                    if ((u.t === 'shape' || u.t === 'text') && typeof u.fill === 'string' && cx >= u.x && cx <= u.x + u.w && cy >= u.y && cy <= u.y + u.h) {
+                        const a = u.transparency ? 1 - u.transparency / 100 : 1;
+                        under = [0, 2, 4].map(function (k) { const t = parseInt(u.fill.slice(k, k + 2), 16), b = parseInt(under.slice(k, k + 2), 16); return ('0' + Math.round(t * a + b * (1 - a)).toString(16)).slice(-2); }).join('').toUpperCase();
+                    }
                 }
-                under = under || S.bg;
                 sh.paras.forEach(function (p) {
                     if (!p.color || !/[\p{L}\p{N}]/u.test(p.runs.map(function (r) { return r.t; }).join(''))) return;
                     if (ratio(p.color, under) < (p.size >= 18 || (p.bold && p.size >= 14) ? 3 : 4.5) - 0.01) low++;
