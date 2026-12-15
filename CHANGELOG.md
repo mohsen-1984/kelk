@@ -12,6 +12,8 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   round it, or the four cells under their title.
 - **PowerPoint: text over a see-through shape** (a Venn diagram's circles) is colored for the shape and the slide
   under it together; 3.14.0 read only the slide, and the Venn's labels came out faint.
+- **PowerPoint: charts have alternative text** (their title, series and categories); PptxGenJS wrote an empty one,
+  which the Accessibility Checker reported.
 
 ## [3.14.0] — 2026-12-15
 

@@ -234,9 +234,9 @@ async function runCase(c) {
     parts.filter(function (fx) { return /^ppt\/(slides|slideLayouts|slideMasters)\/\w+\.xml$/.test(fx[0]); }).forEach(function (fx) {
         const bare = (fx[1].match(/<p:(sp|cxnSp|grpSp|graphicFrame)>[\s\S]*?<\/p:\1>/g) || []).filter(function (m) {
             const c = /<p:cNvPr [^>]*>(?:<a:extLst>[\s\S]*?<\/p:cNvPr>)?/.exec(m)[0];
-            if (/descr=|decorative/.test(c) || /<p:ph\b/.test(m)) return false;
+            if (/descr="[^"]|decorative/.test(c) || /<p:ph\b/.test(m)) return false;
             if (/^<p:sp>/.test(m) && /<a:t>[^<]/.test(m)) return false;
-            return !/^<p:graphicFrame>/.test(m) || m.indexOf('<a:tbl>') >= 0;
+            return true;                                   // a chart, a table, a SmartArt: alternative text too (3.14.1)
         }).length;
         if (bare) pp.push(fx[0].replace(/^ppt\//, '') + ': ' + bare + ' shapes with no alternative text');
     });
