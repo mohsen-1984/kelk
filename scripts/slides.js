@@ -121,6 +121,7 @@
         /** The toggle, the panes, the primary export button and the name box follow the view. */
         applyView: function () {
             const v = this.view();
+            document.body.classList.toggle('view-document', v === 'document');
             document.body.classList.toggle('view-slides', v === 'slides');
             document.body.classList.toggle('view-excel', v === 'excel');
             K.$$('[data-view]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-view') === v)); });

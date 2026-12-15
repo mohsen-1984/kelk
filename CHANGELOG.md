@@ -33,6 +33,9 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ### Changed
 
+- **Settings: the Markdown settings are in the Document group** (designed tables, the cover's section, the cover
+  prompt), no longer in App, as they shape the outputs; the Document group is marked in the Document view, as Slides
+  and Excel are in theirs.
 - **PowerPoint: line spacing is never below single.** Titles and table cells were written at 0.91 and code at 0.81 of
   the font's own line; the spacing is now taken against the line of the paragraph's tallest font, never below 1.0, and
   every box is measured with the line actually drawn, so nothing overflows (the preview follows).

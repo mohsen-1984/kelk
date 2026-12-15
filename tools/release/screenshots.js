@@ -49,7 +49,7 @@ const show = (page, sel, text) => page.evaluate(([s, t]) => {
 }, [sel, text]).then(() => wait(page, 1200));
 
 const SHOTS = {
-  /** The about document with its cover; App settings → Markdown. */
+  /** The about document with its cover; Settings → Document → Markdown (3.14.0; in App settings before). */
   app: async (b, l) => { const p = await app(b, l); await group(p, 'gMarkdown'); return [p, 'kelk-' + l]; },
   /** The slides sample at its timeline; Settings → Slides. */
   slides: async (b, l) => {

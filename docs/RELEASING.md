@@ -66,7 +66,7 @@ release is never re-uploaded under the same number: a fix after it is a patch. T
 - [ ] Settings → Slides prompt (`scripts/slidesprompt.js`, at most 10,000 characters with its skill front matter) and
       `lib/docs/SLIDES.md` say the same convention (`tests/unit/slidesprompt.test.js` checks the limit and the lists:
       themes, layouts, charts, logo forms, the catalog's SmartArt layouts).
-- [ ] Settings → App → Markdown cover prompt (`scripts/coverprompt.js`) and `lib/docs/DESIGNED.md` say the same convention
+- [ ] Settings → Document → Markdown cover prompt (`scripts/coverprompt.js`) and `lib/docs/DESIGNED.md` say the same convention
       (its section «The prompt» holds the prompt word for word: `tests/unit/designed.test.js` checks it).
 
 ## 4. Pictures

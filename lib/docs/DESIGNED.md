@@ -2,7 +2,7 @@
 
 Kelk 3.8.0. HTML written inside the Markdown — a table with a `style` on itself or its cells, a page break, a cover —
 comes out the same in the preview and in every export. This file is the convention; the cover prompt
-(Settings → App → Markdown → «Copy the cover prompt», or «Download the cover prompt» as a .md file, `scripts/coverprompt.js`) says the same in a few lines, and its
+(Settings → Document → Markdown → «Copy the cover prompt», or «Download the cover prompt» as a .md file, `scripts/coverprompt.js`) says the same in a few lines, and its
 text is the last section here, word for word. The API (`designedTables`, `coverSection`, `BidiCore.designHtml`) is in
 [`README.md`](../README.md); what is left to do is in [`docs/BACKLOG.md`](../../docs/BACKLOG.md).
 
@@ -89,7 +89,7 @@ page, with a little room to spare.
 
 ## Settings and the library
 
-| Settings → App → Markdown | Library option | Default | Off |
+| Settings → Document → Markdown | Library option | Default | Off |
 |---|---|---|---|
 | Accept HTML styling: designed tables and page breaks | `designedTables` (`setDesignedTables`) | on | tables are drawn like GFM tables and page breaks are ignored, in the preview and every export |
 | Cover: a section of its own, no header/footer, page numbers from after the cover | `coverSection` (`setCoverSection`) | on | the cover's break is a plain page break; the header/footer and the numbering run through the whole document |
