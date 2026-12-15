@@ -234,9 +234,9 @@ async function runCase(c) {
     parts.filter(function (fx) { return /^ppt\/(slides|slideLayouts|slideMasters)\/\w+\.xml$/.test(fx[0]); }).forEach(function (fx) {
         const bare = (fx[1].match(/<p:(sp|cxnSp|grpSp|graphicFrame)>[\s\S]*?<\/p:\1>/g) || []).filter(function (m) {
             const c = /<p:cNvPr [^>]*>(?:<a:extLst>[\s\S]*?<\/p:cNvPr>)?/.exec(m)[0];
-            if (/descr=|decorative/.test(c) || /<p:ph\b/.test(m)) return false;
+            if (/descr="[^"]|decorative/.test(c) || /<p:ph\b/.test(m)) return false;
             if (/^<p:sp>/.test(m) && /<a:t>[^<]/.test(m)) return false;
-            return !/^<p:graphicFrame>/.test(m) || m.indexOf('<a:tbl>') >= 0;
+            return true;                                   // a chart, a table, a SmartArt: alternative text too (3.14.1)
         }).length;
         if (bare) pp.push(fx[0].replace(/^ppt\//, '') + ': ' + bare + ' shapes with no alternative text');
     });
@@ -247,12 +247,16 @@ async function runCase(c) {
         model.slides.forEach(function (S) {
             S.shapes.forEach(function (sh, i) {
                 if (sh.t !== 'text' || !sh.paras) return;
-                let under = typeof sh.fill === 'string' && !sh.transparency ? sh.fill : null;
-                for (let j = i - 1; !under && j >= 0; j--) {
-                    const u = S.shapes[j], cx = sh.x + sh.w / 2, cy = sh.y + sh.h / 2;
-                    if ((u.t === 'shape' || u.t === 'text') && typeof u.fill === 'string' && !u.transparency && cx >= u.x && cx <= u.x + u.w && cy >= u.y && cy <= u.y + u.h) under = u.fill;
+                // the slide, then every filled shape under the text's middle; a transparent fill blended over it
+                let under = S.bg;
+                const cx = sh.x + sh.w / 2, cy = sh.y + sh.h / 2;
+                for (let j = 0; j <= i; j++) {
+                    const u = S.shapes[j];
+                    if ((u.t === 'shape' || u.t === 'text') && typeof u.fill === 'string' && cx >= u.x && cx <= u.x + u.w && cy >= u.y && cy <= u.y + u.h) {
+                        const a = u.transparency ? 1 - u.transparency / 100 : 1;
+                        under = [0, 2, 4].map(function (k) { const t = parseInt(u.fill.slice(k, k + 2), 16), b = parseInt(under.slice(k, k + 2), 16); return ('0' + Math.round(t * a + b * (1 - a)).toString(16)).slice(-2); }).join('').toUpperCase();
+                    }
                 }
-                under = under || S.bg;
                 sh.paras.forEach(function (p) {
                     if (!p.color || !/[\p{L}\p{N}]/u.test(p.runs.map(function (r) { return r.t; }).join(''))) return;
                     if (ratio(p.color, under) < (p.size >= 18 || (p.bold && p.size >= 14) ? 3 : 4.5) - 0.01) low++;
