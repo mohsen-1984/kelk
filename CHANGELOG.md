@@ -5,7 +5,7 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ## [Unreleased]
 
-## [3.14.0] — 2026-12-14
+## [3.14.0] — 2026-12-15
 
 ### Added
 

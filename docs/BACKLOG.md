@@ -42,7 +42,7 @@ References such as «Left from 3.1», «High» or «Infrastructure» name sectio
 
 ## Left from the releases
 
-**Left from 3.14.0** (released 2026-12-14):
+**Left from 3.14.0** (released 2026-12-15):
 
 - **A two-item Venn with details stays shapes** (the samples' «People and machines»): Radial Venn's circles around the
   center are small, and the details read under 12 pt there (medium). A layout with room for both, or details shown in

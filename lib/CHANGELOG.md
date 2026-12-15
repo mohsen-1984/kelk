@@ -6,7 +6,7 @@ Until 4.0.0 the library's files carried the app's version: see the app's [`CHANG
 
 ## [Unreleased]
 
-## [4.1.0] — 2026-12-14 (Kelk 3.14.0)
+## [4.1.0] — 2026-12-15 (Kelk 3.14.0)
 
 ### Added
 
