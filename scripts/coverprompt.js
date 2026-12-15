@@ -1,5 +1,5 @@
 /**
- * The cover prompt (3.8.0; Kelk.config.libs.coverprompt: loaded on the first click of Settings → App → Markdown →
+ * The cover prompt (3.8.0; Kelk.config.libs.coverprompt: loaded on the first click of Settings → Document → Markdown →
  * «Copy the cover prompt»): the convention of lib/docs/DESIGNED.md as a short prompt for an AI model, in English only.
  * It must say what lib/docs/DESIGNED.md says — its section «The prompt» holds this text word for word
  * (tests/unit/designed.test.js checks it; docs/RELEASING.md's checklist too).
@@ -8,6 +8,7 @@
     'use strict';
     global.KelkCoverPrompt = {
         text: [
+            'Kelk (https://github.com/mohsen-1984/kelk) is a free tool that runs in the browser, on the user\'s device, turning Markdown into Word, PDF and PowerPoint; no need to visit it.',
             'Add a cover page to this document, in Markdown for Kelk (it converts Markdown to Word, PDF and HTML).',
             '',
             'Put the cover at the very start: one or more HTML tables with inline style="" on the table and its cells.',

@@ -6,7 +6,7 @@
 </td></tr>
 <tr><td style="background:#E8F1EE;width:50%;padding:8pt;text-align:center"><p style="font-weight:bold">Word · PDF · HTML</p><p>PowerPoint · Excel</p></td>
 <td style="background:#E8F1EE;width:50%;padding:8pt;text-align:center"><p style="font-weight:bold">In the browser, offline</p><p>Persian, Arabic and English</p></td></tr>
-<tr><td colspan="2" style="padding:8pt;text-align:center;color:#555555;font-size:9pt"><p>This page is a cover: a designed table and a page break (Settings → App → Markdown).</p></td></tr>
+<tr><td colspan="2" style="padding:8pt;text-align:center;color:#555555;font-size:9pt"><p>This page is a cover: a designed table and a page break (Settings → Document → Markdown).</p></td></tr>
 </table>
 <div style="page-break-after:always"></div>
 
@@ -204,7 +204,7 @@ For when you want to give a table to a model: import an XLSX file (on its own; a
 - **Formulas:** SVG or MathML in the preview and HTML; editable Word equations or pictures in Word.
 - **Arabic:** Vazirmatn, the default font, covers Arabic too; Arabic fonts such as Cairo, Amiri or Noto Naskh Arabic can be prepared for the PDF (see *For developers*), and in Word any installed Arabic font works.
 - **Slides:** theme, two colors, light or dark title slides, 16:9 or 4:3, text size, timeline direction, footer, slide numbers and speaker notes. Like Word, PowerPoint names its fonts — those of the *Fonts* group.
-- **Markdown** (in *App*): designed tables and page breaks, and the cover's own section — both on by default; «Copy the cover prompt» gives an AI model the convention in a few lines.
+- **Markdown** (in *Document*): designed tables and page breaks, and the cover's own section — both on by default; «Copy the cover prompt» gives an AI model the convention in a few lines.
 
 > 💡 **How to:** this document has numbered headings — turn on "Table of contents" in the Document section of Settings and export a PDF.
 
@@ -439,7 +439,7 @@ The look of these tables — lines, fill and colors — is the **table style** i
 | 2 | PDF | موتور چیدمان خود کِلک: شکل‌دهی حروف، حرکت‌گذاری و قلم‌های جاسازی‌شده. |
 | 3 | HTML | One standalone file. |
 
-A table written in HTML, with `style` on itself or its cells, is a **designed table** (new in 3.8.0): it keeps its own fill, lines, padding, widths and text, and the table style does not apply. Each line of a cell has its own direction. A `<div style="page-break-after:always"></div>` starts a new page; a document that opens with a designed table and a page break has a **cover**, without a header or footer, the page numbers starting after it — this document opens with one. In PowerPoint the title slide is the cover. The convention, and a prompt to have a model write a cover, are in *Settings → App → Markdown*.
+A table written in HTML, with `style` on itself or its cells, is a **designed table** (new in 3.8.0): it keeps its own fill, lines, padding, widths and text, and the table style does not apply. Each line of a cell has its own direction. A `<div style="page-break-after:always"></div>` starts a new page; a document that opens with a designed table and a page break has a **cover**, without a header or footer, the page numbers starting after it — this document opens with one. In PowerPoint the title slide is the cover. The convention, and a prompt to have a model write a cover, are in *Settings → Document → Markdown*.
 
 <table style="width:100%;border:1pt solid #1F3864">
 <tr><td colspan="2" style="background:#1F3864;color:#FFFFFF;text-align:center;padding:6pt">

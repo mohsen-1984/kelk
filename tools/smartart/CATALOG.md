@@ -88,17 +88,17 @@ graphic). A form name itself always wins over a gallery name.
 | Vertical Chevron List | `2005/8/layout/chevron2` | L2+ | 2–6 | vertical | process | named | chevrons top to bottom, the points beside each |
 | Numbered Title List | `2024/layout/NumberedTitleList#1` | L2 | 2–6 | vertical | agenda | named | numbered titles with a line of text each |
 | Grouped List | `2005/8/layout/lProcess2` | L2+ | 2–4 | horizontal | cards | named | columns of boxes: a heading and many items each |
-| Icon Circle Label List | `2024/layout/IconCircleLabelList` | P | 2–6 | horizontal | cards | named | an icon in a circle over each label |
-| Horizontal Picture List | `2005/8/layout/pList2` | P | 2–5 | horizontal | cards | named | a picture over each item and its detail |
+| Icon Circle Label List | `2024/layout/IconCircleLabelList` | P | 2–6 | horizontal | cards | auto | an icon in a circle over each label |
+| Horizontal Picture List | `2005/8/layout/pList2` | P | 2–5 | horizontal | cards | auto | a picture over each item and its detail |
 | Vertical Picture List | `2005/8/layout/vList4` | P | 2–5 | vertical | cards | named | a picture beside each item and its detail |
 | Inverted Pyramid | `2005/8/layout/pyramid3` | L1 | 2–6 | vertical | funnel | named | levels narrowing downward |
 | Horizontal Hierarchy | `2005/8/layout/hierarchy2` | T | 2–20 | left to right | hierarchy | named | a tree growing to the side |
 | Hierarchy List | `2005/8/layout/hierarchy3` | T | 2–20 | top-down | hierarchy | named | top items as headings, their items listed under them |
 | Basic Radial | `2005/8/layout/radial1` | C | 1 + 2–8 | circular | cycle | named | one center item, its items around it |
-| Radial Venn | `2005/8/layout/radial3` | C | 1 + 2–6 | circular | venn | named | a center circle overlapped by its items |
-| Basic Matrix | `2005/8/layout/matrix3` | N | 4 | grid | matrix | named | exactly four quadrants |
+| Radial Venn | `2005/8/layout/radial3` | C | 1 + 2–6 | circular | venn | auto | a center circle overlapped by its items |
+| Basic Matrix | `2005/8/layout/matrix3` | N | 4 | grid | matrix | auto | exactly four quadrants |
 | Titled Matrix | `2005/8/layout/matrix1` | C | 1 + 4 | grid | matrix | named | a center title over four quadrants |
-| Basic Venn | `2005/8/layout/venn1` | N | 2–3 | circular | venn | named | two or three overlapping circles |
+| Basic Venn | `2005/8/layout/venn1` | N | 2–3 | circular | venn | auto | two or three overlapping circles |
 | Opposing Ideas | `2009/3/layout/OpposingIdeas` | N | 2 | horizontal | columns | named | two opposing sides, points under each |
 
 ## Kelk's styles
@@ -122,14 +122,14 @@ In the gallery's order.
 
 | Category | What it shows | Typical use | Layouts | Shared with | Kelk | Deck |
 |---|---|---|---|---|---|---|
-| [List](#list) | Items that are not in a sequence, side by side or stacked, often with a heading and sub-items. | Key points, features, categories, a heading with its details. | 42 | Process, Hierarchy, Pyramid | 2 auto, 9 named | [`smartart-list.pptx`](smartart-list.pptx) |
+| [List](#list) | Items that are not in a sequence, side by side or stacked, often with a heading and sub-items. | Key points, features, categories, a heading with its details. | 42 | Process, Hierarchy, Pyramid | 4 auto, 7 named | [`smartart-list.pptx`](smartart-list.pptx) |
 | [Process](#process) | Steps that follow each other, with arrows or chevrons showing the direction. | Workflows, procedures, stages of a project, a plan. | 51 | List, Timeline, Cycle | 2 auto, 1 named | [`smartart-process.pptx`](smartart-process.pptx) |
-| [Cycle](#cycle) | Stages that come back to the start, or parts around a central idea. | Recurring processes (PDCA, a life cycle), parts of a whole around a hub. | 17 | Process, Matrix | 1 auto, 2 named | [`smartart-cycle.pptx`](smartart-cycle.pptx) |
+| [Cycle](#cycle) | Stages that come back to the start, or parts around a central idea. | Recurring processes (PDCA, a life cycle), parts of a whole around a hub. | 17 | Process, Matrix | 2 auto, 1 named | [`smartart-cycle.pptx`](smartart-cycle.pptx) |
 | [Hierarchy](#hierarchy) | A tree: one item above others, levels below. | Organization charts, reporting lines, decision trees, a breakdown of a topic. | 15 | List | 2 auto, 2 named | [`smartart-hierarchy.pptx`](smartart-hierarchy.pptx) |
-| [Relationship](#relationship) | How ideas connect, overlap, balance or oppose each other. | Venn diagrams, opposing forces, converging or diverging ideas. | 40 | List, Process, Cycle, Hierarchy, Pyramid, Matrix | 6 named | [`smartart-relationship.pptx`](smartart-relationship.pptx) |
-| [Matrix](#matrix) | Parts of a whole in quadrants. | 2×2 comparisons, four aspects of one topic. | 4 | Cycle | 2 named | [`smartart-matrix.pptx`](smartart-matrix.pptx) |
+| [Relationship](#relationship) | How ideas connect, overlap, balance or oppose each other. | Venn diagrams, opposing forces, converging or diverging ideas. | 40 | List, Process, Cycle, Hierarchy, Pyramid, Matrix | 2 auto, 4 named | [`smartart-relationship.pptx`](smartart-relationship.pptx) |
+| [Matrix](#matrix) | Parts of a whole in quadrants. | 2×2 comparisons, four aspects of one topic. | 4 | Cycle | 1 auto, 1 named | [`smartart-matrix.pptx`](smartart-matrix.pptx) |
 | [Pyramid](#pyramid) | Levels that grow or shrink from top to bottom. | Priorities, foundations and what builds on them, proportions. | 4 | List | 2 auto, 1 named | [`smartart-pyramid.pptx`](smartart-pyramid.pptx) |
-| [Picture](#picture) | Layouts built around pictures, with short text. | Photos or icons with captions, teams, products. | 37 | List, Process, Hierarchy | 3 named | [`smartart-picture.pptx`](smartart-picture.pptx) |
+| [Picture](#picture) | Layouts built around pictures, with short text. | Photos or icons with captions, teams, products. | 37 | List, Process, Hierarchy | 2 auto, 1 named | [`smartart-picture.pptx`](smartart-picture.pptx) |
 | [Timeline](#timeline) | Events in time order on a line. | Milestones, history, a roadmap, dated plans. | 9 | Process | 5 auto | [`smartart-timeline.pptx`](smartart-timeline.pptx) |
 | [Meet The Team](#meet-the-team) | Photos with a name and a role. | Introducing people. | 4 | — | — | [`smartart-meet-the-team.pptx`](smartart-meet-the-team.pptx) |
 | [Text Card](#text-card) | Text in cards with a number, an icon, a picture or a quote. | Numbered key points, quotes, short descriptions. | 11 | — | 1 named | [`smartart-text-card.pptx`](smartart-text-card.pptx) |

@@ -42,6 +42,23 @@ References such as «Left from 3.1», «High» or «Infrastructure» name sectio
 
 ## Left from the releases
 
+**Left from 3.14.0** (released 2026-12-15):
+
+- **A two-item Venn with details stays shapes** (the samples' «People and machines»): Radial Venn's circles around the
+  center are small, and the details read under 12 pt there (medium). A layout with room for both, or details shown in
+  the center's text, to try.
+- **Emoji cards stay shapes**: an emoji is no picture for Icon Circle Label List; drawing it as one is possible (low).
+- **`timeline numbered` with 7 or 8 items** crowds Kelk's own shapes (the preview, and the .pptx with SmartArt off);
+  the prompt gives the SmartArt layout's count, 3 to 8 (low).
+- **PowerPoint's Accessibility Checker on the 3.14.0 samples** (en and fa alike): contrast, table headers, slide
+  titles and sections pass. Left: *Check reading order* on 36 slides — the shape order is the drawing order (a band is
+  drawn before the title it sits under), so putting the title first needs another way to keep it on top (medium);
+  *Missing alt text* 2 — likely the icons inside a SmartArt picture layout, whose data model has no alternative text of
+  its own; to confirm by clicking them (low); *Use of merged cells* 1 — the designed table's `colspan`, the author's
+  choice (none).
+- **SmartArt sizes are measured, not seen**: each layout's text boxes come from one reference slide, scaled by its
+  orientation; PowerPoint's own layout may give more or less room for other counts (`smartart-all` decks to watch).
+
 **Left from 3.10.0** (released 2026-12-08):
 
 - **SmartArt for the funnel** (the owner asked for more SmartArt, 2026-12-08): it stays grouped shapes; matrix and Venn

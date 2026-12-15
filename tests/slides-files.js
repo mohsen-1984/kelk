@@ -34,6 +34,10 @@ function args() {
     await page.goto('file://' + path.join(__dirname, 'slides-suite.html'));
     await page.waitForFunction(function () { return typeof window.runCase === 'function' && window.KelkSlideSamples; });
     const samples = await page.evaluate(function () { return Object.keys(window.KelkSlideSamples); });
+    // the SmartArt forms decks also with SmartArt off, to compare with Kelk's shapes (3.14.0)
+    decks.filter(function (d) { return /^smartart-forms-/.test(d.name); }).forEach(function (d) {
+        decks.push({ name: d.name + '-shapes', md: d.md, config: { slides: { smartArt: false } } });
+    });
     const all = decks.concat((o.only ? [] : samples).map(function (l) { return { name: 'slides-sample-' + l, sample: l }; }));
     let fail = 0;
     for (const d of all) {
@@ -41,7 +45,7 @@ function args() {
             const r = await page.evaluate(async function (d) {
                 await Promise.all([document.fonts.load('400 16px Vazirmatn'), document.fonts.load('700 16px Vazirmatn')]).catch(function () {});
                 const md = d.sample ? window.KelkSlideSamples[d.sample].markdown : d.md;
-                const res = await window.runCase({ name: d.name, md: md, expect: {} });
+                const res = await window.runCase({ name: d.name, md: md, config: d.config, expect: {} });
                 const bytes = new Uint8Array(await res.blob.arrayBuffer());
                 let bin = '';
                 for (let i = 0; i < bytes.length; i += 0x8000) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));

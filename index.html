@@ -216,7 +216,7 @@
             </div>
             <div class="pane-body" id="pane-body">
 
-                <details class="group">
+                <details class="group" id="document-group">
                     <summary><i data-lucide="file-text"></i><span data-i18n="gDocument"></span></summary>
                     <div class="fields">
                         <div class="field"><span class="label-row"><label for="f-title" data-i18n="docTitle"></label>
@@ -240,6 +240,17 @@
                             <label class="check"><input type="checkbox" data-setting="toc.enabled"><span data-i18n="tocEnabled"></span></label>
                             <label class="field"><span data-i18n="tocLevels"></span>
                                 <select data-setting="toc.levels"><option value="1">H1</option><option value="2">H1–H2</option><option value="3">H1–H3</option></select></label>
+                        </div>
+
+                        <div class="sub-head" data-i18n="gMarkdown"></div>
+                        <label class="check"><input type="checkbox" data-ui="markdown.designedTables"><span data-i18n="designedTables"></span></label>
+                        <div class="field"><span class="hint" data-i18n="designedTablesHint"></span></div>
+                        <label class="check"><input type="checkbox" data-ui="markdown.coverSection"><span data-i18n="coverSection"></span></label>
+                        <div class="field"><span class="hint" data-i18n="coverSectionHint"></span></div>
+                        <div class="field"><span class="hint" data-i18n="coverPromptHint"></span></div>
+                        <div class="btn-row">
+                            <button class="btn soft" id="btn-cover-prompt" type="button"><i data-lucide="sparkles"></i><span data-i18n="coverPrompt"></span></button>
+                            <button class="btn soft" id="btn-cover-prompt-dl" type="button"><i data-lucide="download"></i><span data-i18n="coverPromptDl"></span></button>
                         </div>
                     </div>
                 </details>
@@ -297,7 +308,7 @@
                     </div>
                 </details>
 
-                <details class="group">
+                <details class="group" id="text-group">
                     <summary><i data-lucide="pilcrow"></i><span data-i18n="gText"></span></summary>
                     <div class="fields">
                         <!-- paragraphs (and list items: alignment) in every output; template textAlign / lineHeight -->
@@ -322,7 +333,7 @@
                     </div>
                 </details>
 
-                <details class="group">
+                <details class="group" id="code-group">
                     <summary><i data-lucide="code"></i><span data-i18n="gCode"></span></summary>
                     <div class="fields">
                         <label class="check"><input type="checkbox" data-setting="code.showLanguage"><span data-i18n="showLanguage"></span></label>
@@ -339,7 +350,7 @@
                     </div>
                 </details>
 
-                <details class="group">
+                <details class="group" id="quote-group">
                     <summary><i data-lucide="text-quote"></i><span data-i18n="gQuote"></span></summary>
                     <div class="fields">
                         <div class="sub-head label-row"><span data-i18n="quoteBar"></span>
@@ -357,7 +368,7 @@
                     </div>
                 </details>
 
-                <details class="group">
+                <details class="group" id="table-group">
                     <summary><i data-lucide="table"></i><span data-i18n="gTable"></span></summary>
                     <div class="fields">
                         <label class="field"><span data-i18n="tableWidth"></span>
@@ -412,7 +423,7 @@
                     </div>
                 </details>
 
-                <details class="group">
+                <details class="group" id="math-group">
                     <summary><i data-lucide="sigma"></i><span data-i18n="gMath"></span></summary>
                     <div class="fields">
                         <div class="field"><span class="hint" dir="auto" data-i18n="mathHint"></span></div>
@@ -425,7 +436,7 @@
                     </div>
                 </details>
 
-                <details class="group">
+                <details class="group" id="page-group">
                     <summary><i data-lucide="file-cog"></i><span data-i18n="gPageHeader"></span></summary>
                     <div class="fields">
                         <div class="field"><span class="hint" data-i18n="exportsOnly"></span></div>
@@ -691,17 +702,6 @@
         </div>
         <div class="field"><span class="hint" data-i18n="fileSeparatorHint"></span></div>
         <div class="field"><span class="hint" data-i18n="pdfTextHint"></span></div>
-
-        <div class="sub-head" data-i18n="gMarkdown"></div>
-        <label class="check"><input type="checkbox" data-ui="markdown.designedTables"><span data-i18n="designedTables"></span></label>
-        <div class="field"><span class="hint" data-i18n="designedTablesHint"></span></div>
-        <label class="check"><input type="checkbox" data-ui="markdown.coverSection"><span data-i18n="coverSection"></span></label>
-        <div class="field"><span class="hint" data-i18n="coverSectionHint"></span></div>
-        <div class="field"><span class="hint" data-i18n="coverPromptHint"></span></div>
-        <div class="btn-row">
-            <button class="btn soft" id="btn-cover-prompt" type="button"><i data-lucide="sparkles"></i><span data-i18n="coverPrompt"></span></button>
-            <button class="btn soft" id="btn-cover-prompt-dl" type="button"><i data-lucide="download"></i><span data-i18n="coverPromptDl"></span></button>
-        </div>
 
         <div class="sub-head" data-i18n="gBackup"></div>
         <div class="btn-row">

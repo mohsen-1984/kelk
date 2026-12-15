@@ -158,7 +158,9 @@ var SLIDES_CORPUS = [
     },
     {
         // each picture written once (3.9.0): a logo on every slide and the same icon on many cards were stored again each time
+        // (Kelk's own icon cards: SmartArt off, as icon cards are SmartArt since 3.14.0)
         name: 'pictures-once',
+        config: { slides: { smartArt: false } },
         md: '---\nlogo: data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTYwIj48cmVjdCB4PSIxMCIgeT0iMTAiIHdpZHRoPSIxMDAiIGhlaWdodD0iMTQwIiByeD0iMTgiIGZpbGw9IiMyRjhGMzQiLz48Y2lyY2xlIGN4PSI2MCIgY3k9IjcwIiByPSIzMCIgZmlsbD0iI0ZGRkZGRiIvPjxwYXRoIGQ9Ik0zMCAxMzBoNjAiIHN0cm9rZT0iI0ZGRkZGRiIgc3Ryb2tlLXdpZHRoPSI4Ii8+PC9zdmc+\n---\n\n# Pictures\n## Slide 1\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n\n## Slide 2\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n\n## Slide 3\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n\n## Slide 4\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n\n## Slide 5\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n\n## Slide 6\n\n<!-- layout: cards -->\n\n- :rocket: **One** — a\n- :rocket: **Two** — b\n- :leaf: **Three** — c\n',
         expect: { slides: 7, mediaOnce: true, mediaMax: 8, svg: true, svgMax: 4, pngMaxKB: 20 }
     },

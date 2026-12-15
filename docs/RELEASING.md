@@ -26,7 +26,10 @@ too, so its version follows its own changes: a release may raise one, the other 
 **Which part to raise:**
 
 - **major** — a change that breaks existing use of the public API: an existing document reads differently, stored
-  settings are lost, a documented method, option or file is removed, renamed or moved;
+  settings are lost, a documented method or option is removed, renamed or moved, or a page that loads the library's
+  files as `lib/README.md` listed them stops working (a required file removed, renamed or moved, or a new one
+  required). An optional file whose absence the library works without may be dropped in a minor release, under
+  *Removed* (4.1.0: `smart-art-layouts.js`);
 - **minor** — new functionality, backward compatible: a format, a setting, a layout, an import case;
 - **patch** — backward-compatible fixes only.
 
@@ -66,7 +69,7 @@ release is never re-uploaded under the same number: a fix after it is a patch. T
 - [ ] Settings → Slides prompt (`scripts/slidesprompt.js`, at most 10,000 characters with its skill front matter) and
       `lib/docs/SLIDES.md` say the same convention (`tests/unit/slidesprompt.test.js` checks the limit and the lists:
       themes, layouts, charts, logo forms, the catalog's SmartArt layouts).
-- [ ] Settings → App → Markdown cover prompt (`scripts/coverprompt.js`) and `lib/docs/DESIGNED.md` say the same convention
+- [ ] Settings → Document → Markdown cover prompt (`scripts/coverprompt.js`) and `lib/docs/DESIGNED.md` say the same convention
       (its section «The prompt» holds the prompt word for word: `tests/unit/designed.test.js` checks it).
 
 ## 4. Pictures
@@ -80,7 +83,8 @@ release is never re-uploaded under the same number: a fix after it is a patch. T
 - [ ] `node tools/build/build-icons.js`, `node tools/build/build-samples.js`, `node tests/pdf-lab/scripts/build-corpus-js.js`
       (CI's *freshness* job fails on a stale one).
 - [ ] `tools/check/size-budget.json`: the startup size, and why it changed.
-- [ ] A pull request to `main` with every CI check green: tooling (lint, version, strings, unit tests), builders
+- [ ] A pull request to `main`, titled `chore(release): x.y.z` ([Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/),
+      as `CONTRIBUTING.md` says), with every CI check green: tooling (lint, version, strings, unit tests), builders
       (goldens, OOXML), lab (the gate: corpus, fuzz, metamorphic, golden, held-out), size, links, accessibility,
       freshness. `node tests/run-slides-suite.js` for the slides.
 - [ ] A PDF import change: the lab's gate passed with no file worse — the numbers go into the CHANGELOG.

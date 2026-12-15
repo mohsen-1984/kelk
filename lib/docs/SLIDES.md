@@ -199,6 +199,15 @@ item added in PowerPoint is laid out by itself. The preview shows Kelk's shapes.
 | `pyramid` | Basic Pyramid, each detail beside its level; `pyramid list`: Pyramid List |
 | `hierarchy` | Organization Chart; Name and Title Organization Chart (`- **Name** — title`) when every item has a detail, or with `hierarchy titles` |
 | `blocks` (or `cards blocks`) | Basic Block List; plain `cards` stay shapes |
+| `cards` with a Lucide icon on every item | Icon Circle Label List; Horizontal Picture List when the details are too long for it (5 items at most); the icon drawn at the picture slot's shape, so it is never stretched |
+| `venn` | Basic Venn; Radial Venn when a paragraph follows the list (what they share, in the center circle) |
+| `matrix` | Basic Matrix (four labeled items) |
+
+In the last three, the layout has no second level apart from its items, so an item's label and its detail are one
+point: the label bold, the detail after a line break. Such a graphic is kept only where its text reads at 12 pt or more
+(14 pt for Icon Circle Label List) at the size below; otherwise the slide keeps Kelk's shapes. The test decks
+`smartart-forms-ltr/rtl` show each case, and the slides files build them a second time with SmartArt off
+(`…-shapes.pptx`), to compare.
 
 Each layout takes at most the items its catalog row allows; more, and the slide keeps Kelk's shapes. The text takes the
 graphic's style colors, so a style or color set chosen in PowerPoint keeps it legible. Office sizes the text to fill the
@@ -216,7 +225,8 @@ that does not fit even at 8 pt (long words in a layout's most items) is written 
 one of PowerPoint's SmartArt Styles and one color set ([the catalog](../../tools/smartart/CATALOG.md#kelks-styles)).
 
 `smartart` or `shapes` in the layout comment (`<!-- layout: process shapes -->`) chooses for one slide, whatever the
-option says. Shapes stay where SmartArt could not hold everything: icons (but on a hierarchy, which draws none),
+option says. Shapes stay where SmartArt could not hold everything: icons (but on a hierarchy, which draws none, and
+icon cards above; an emoji is no picture),
 formulas, links, struck, underlined, raised, lowered, highlighted or colored text, sub-items outside a hierarchy or
 blocks, a vertical process, more than eight items on a horizontal timeline, a cycle of fewer than three. A caption
 under a process or a timeline and the text beside a cycle are text boxes. The theme's accents 1 and 2 become the
@@ -292,7 +302,11 @@ Charts are PptxGenJS's, written in the ECMA-376 schema's order as PowerPoint wri
 chart group, a line chart's grouping, invertIfNegative in bar series only, a line series' marker before its labels);
 `tests/pptx-validate.js` checks them against the schema with no exception. A table's first row is marked as its header
 (`firstRow`), as screen readers and PowerPoint's Accessibility Checker expect; pictures, charts and SmartArt carry
-alternative text and every slide a title placeholder.
+alternative text and every slide a title placeholder. A shape with no text of its own (a card's background, a bar, a
+dot, a connector) is marked decorative; a diagram's group takes its texts as alternative text, a table its header row.
+Every text's color stands out from what is under it by WCAG's ratio — 4.5:1, or 3:1 for large text (18 pt, or 14 pt
+bold): a theme color short of it is moved toward black on a light area or toward white on a dark one, by the least
+step that reaches it. A designed table keeps its author's colors.
 
 ## 7. Direction (BiDi) in PowerPoint
 
@@ -350,8 +364,11 @@ IntersectionObserver). `markOverflow(el)` accepts the whole preview or one `.kel
 
 For AI models, Kelk's Settings → Slides → «Copy the PowerPoint prompt» (or «Download …», a .md file: the same text) gives
 this convention as one English prompt for models weak and strong (`scripts/slidesprompt.js`, loaded on the first click;
-at most 10,000 characters, 3.14.0). It opens with a skill's front matter (`name`, `description`), so the same file can be
-added as a skill; the deck's own front matter is separate. It holds: the output contract (a .md file when the model can
+at most 10,000 characters, 3.14.0). It opens with a skill's front matter (`name: kelk-powerpoint`, `description`), so the
+same file can be added as a skill; the deck's own front matter is separate. Its first line says what Kelk is, with the
+link to its repository (a model need not visit it), as the cover prompt's does. Each form's item count is its SmartArt
+layout's, from the catalog (`timeline numbered` 3 to 8, `blocks` 2 to 9, `cards` 2 to 6); a plain list has 3 to 6 bullets;
+`<br>` in a table cell is plain GFM and allowed. It holds: the output contract (a .md file when the model can
 create files, otherwise only the Markdown, nothing around it), the content patterns and their Markdown, one line per
 SmartArt layout from the [catalog](../../tools/smartart/CATALOG.md#kelks-layouts)'s prompt line, the mix and variety
 rules, a short complete example deck and a self-check. Text a model writes before the deck (a «Here is your deck:»)

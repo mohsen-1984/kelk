@@ -2,7 +2,7 @@
 
 Kelk 3.8.0. HTML written inside the Markdown — a table with a `style` on itself or its cells, a page break, a cover —
 comes out the same in the preview and in every export. This file is the convention; the cover prompt
-(Settings → App → Markdown → «Copy the cover prompt», or «Download the cover prompt» as a .md file, `scripts/coverprompt.js`) says the same in a few lines, and its
+(Settings → Document → Markdown → «Copy the cover prompt», or «Download the cover prompt» as a .md file, `scripts/coverprompt.js`) says the same in a few lines, and its
 text is the last section here, word for word. The API (`designedTables`, `coverSection`, `BidiCore.designHtml`) is in
 [`README.md`](../README.md); what is left to do is in [`docs/BACKLOG.md`](../../docs/BACKLOG.md).
 
@@ -89,7 +89,7 @@ page, with a little room to spare.
 
 ## Settings and the library
 
-| Settings → App → Markdown | Library option | Default | Off |
+| Settings → Document → Markdown | Library option | Default | Off |
 |---|---|---|---|
 | Accept HTML styling: designed tables and page breaks | `designedTables` (`setDesignedTables`) | on | tables are drawn like GFM tables and page breaks are ignored, in the preview and every export |
 | Cover: a section of its own, no header/footer, page numbers from after the cover | `coverSection` (`setCoverSection`) | on | the cover's break is a plain page break; the header/footer and the numbering run through the whole document |
@@ -102,6 +102,7 @@ builder directly gets the same subset and options as the app's.
 The text «Copy the cover prompt» copies (`scripts/coverprompt.js`), word for word:
 
 ```text
+Kelk (https://github.com/mohsen-1984/kelk) is a free tool that runs in the browser, on the user's device, turning Markdown into Word, PDF and PowerPoint; no need to visit it.
 Add a cover page to this document, in Markdown for Kelk (it converts Markdown to Word, PDF and HTML).
 
 Put the cover at the very start: one or more HTML tables with inline style="" on the table and its cells.

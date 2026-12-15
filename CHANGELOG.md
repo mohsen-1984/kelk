@@ -5,8 +5,37 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ## [Unreleased]
 
+## [3.14.0] — 2026-12-15
+
+### Added
+
+- **The PowerPoint prompt, rebuilt** (Settings → Slides → «Copy the PowerPoint prompt» or «Download …»: the same text):
+  for weak and strong models alike, at most 10,000 characters, with a skill's front matter so the file can be added as a
+  skill. It says what to output (a .md file, or only the Markdown), the content patterns, one line per SmartArt layout
+  Kelk writes, the mix and variety rules, a short example deck and a self-check. It and the cover prompt open with one
+  line saying what Kelk is, with its link, as Kelk is not well known. One count per form (its SmartArt layout's),
+  `<br>` allowed in table cells, Opposing Ideas told apart from a table, and the mix in the self-check.
+- **The slides samples** (fa, en, ar) show SmartArt layouts named by their gallery name — Vertical Block List, Basic
+  Radial, Hierarchy List — and pass the slide check with no note: a designed table's tags no longer count as words.
+- **A model's words before its deck are dropped** when the text comes in (a paste, an opened .md): a few lines such as
+  «Here is your presentation:» before the deck's front matter, its # title or a fence around it. The report of the text
+  coming in quotes what was taken away; Undo brings it back.
+- **Settings → Slides → SmartArt style**: five presets — Simple (today's look, the default), Outline, Subtle, Gradient,
+  Colorful — each one of PowerPoint's SmartArt Styles and one color set; a deck may set its own with `smartart-style:`.
+- **PowerPoint: a SmartArt layout by its gallery name.** The layout comment may name any of the 30 layouts Kelk writes as
+  PowerPoint's gallery does (`<!-- layout: Vertical Block List -->`, any case): Office's definition, copied unchanged,
+  over the slide's content box, when the slide is one list of the layout's pattern; otherwise the slide keeps its form
+  with a note in the slide check. A picture layout's icons become pictures in it. The graphic's presentation tree is
+  generated from its definition — the same as PowerPoint's own for all 30.
+- `tools/smartart/`: one reference deck made in PowerPoint for each category of its SmartArt gallery, with
+  `CATALOG.md` listing every layout (description, id, definition size, the categories it shares, what Kelk writes).
+  The source of the Office SmartArt definitions Kelk copies; not in the app's zip.
+
 ### Changed
 
+- **Settings: the Markdown settings are in the Document group** (designed tables, the cover's section, the cover
+  prompt), no longer in App, as they shape the outputs; the Document group is marked in the Document view, as Slides
+  and Excel are in theirs.
 - **PowerPoint: line spacing is never below single.** Titles and table cells were written at 0.91 and code at 0.81 of
   the font's own line; the spacing is now taken against the line of the paragraph's tallest font, never below 1.0, and
   every box is measured with the line actually drawn, so nothing overflows (the preview follows).
@@ -27,31 +56,18 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 - **PowerPoint: the logo's backdrop by how far it stands out.** Under 3:1 the soft plate, as before; from 3 to 4.5:1 a
   subtle scrim (white or black at 20%) where it raises the contrast; above that, nothing. A slide with a background
   color of its own keeps its logo on the slide; the others' logo stays on their slide layout.
+- **PowerPoint: icon cards, Venn diagrams and matrices as SmartArt.** Cards with a Lucide icon on every item become
+  Icon Circle Label List (Horizontal Picture List when their details are long, the icon never stretched); a Venn
+  diagram becomes Basic Venn, or Radial Venn with the shared text in the center; a matrix becomes Basic Matrix. An
+  item's label and detail share one point, the label bold. Where the text would read under 12 pt, the slide keeps
+  Kelk's shapes. Pictures that SmartArt took over no longer stay in the file.
+- **PowerPoint: what the Accessibility Checker asks for.** Shapes with no text of their own (a card's background, a
+  bar, a connector) are marked decorative; a diagram's group and a table get alternative text; text whose theme color
+  stood out too little from what is under it (an accent on white, a tip's green) is darkened or lightened just enough
+  to read (WCAG 4.5:1, large text 3:1). A designed table keeps its author's colors.
 - **PowerPoint: charts are written in the schema's order** (two axis ids per chart, a line chart's grouping, no
   invertIfNegative outside bar charts), as PowerPoint writes them; tables mark their first row as the header, for screen
   readers and the Accessibility Checker.
-
-### Added
-
-- **The PowerPoint prompt, rebuilt** (Settings → Slides → «Copy the PowerPoint prompt» or «Download …»: the same text):
-  for weak and strong models alike, at most 10,000 characters, with a skill's front matter so the file can be added as a
-  skill. It says what to output (a .md file, or only the Markdown), the content patterns, one line per SmartArt layout
-  Kelk writes, the mix and variety rules, a short example deck and a self-check.
-- **The slides samples** (fa, en, ar) show SmartArt layouts named by their gallery name — Vertical Block List, Basic
-  Radial, Hierarchy List — and pass the slide check with no note: a designed table's tags no longer count as words.
-- **A model's words before its deck are dropped** when the text comes in (a paste, an opened .md): a few lines such as
-  «Here is your presentation:» before the deck's front matter, its # title or a fence around it. The report of the text
-  coming in quotes what was taken away; Undo brings it back.
-- **Settings → Slides → SmartArt style**: five presets — Simple (today's look, the default), Outline, Subtle, Gradient,
-  Colorful — each one of PowerPoint's SmartArt Styles and one color set; a deck may set its own with `smartart-style:`.
-- **PowerPoint: a SmartArt layout by its gallery name.** The layout comment may name any of the 30 layouts Kelk writes as
-  PowerPoint's gallery does (`<!-- layout: Vertical Block List -->`, any case): Office's definition, copied unchanged,
-  over the slide's content box, when the slide is one list of the layout's pattern; otherwise the slide keeps its form
-  with a note in the slide check. A picture layout's icons become pictures in it. The graphic's presentation tree is
-  generated from its definition — the same as PowerPoint's own for all 30.
-- `tools/smartart/`: one reference deck made in PowerPoint for each category of its SmartArt gallery, with
-  `CATALOG.md` listing every layout (description, id, definition size, the categories it shares, what Kelk writes).
-  The source of the Office SmartArt definitions Kelk copies; not in the app's zip.
 
 ## [3.13.0] — 2026-12-10
 

@@ -6,6 +6,31 @@ Until 4.0.0 the library's files carried the app's version: see the app's [`CHANG
 
 ## [Unreleased]
 
+## [4.1.0] — 2026-12-15 (Kelk 3.14.0)
+
+### Added
+
+- `PptxBuilder`: the option `smartArtStyle` (`simple`, `outline`, `subtle`, `gradient`, `colorful`) and front matter
+  `smartart-style:`; a layout comment may name any of the 30 SmartArt layouts of `tools/smartart/CATALOG.md` by its
+  gallery name; venn, matrix and icon cards become SmartArt where their text reads at 12 pt or more.
+- `pptx/smart-art-tree.js` (`SmartArtTree`): a graphic's presentation tree generated from its layout's definition. Load
+  it before `smart-art.js` (`README.md`, load order); without it, or without `smart-art-parts.js`, slides keep Kelk's
+  shapes.
+- `.pptx` accessibility: shapes with no text marked decorative, alternative text on diagrams' groups and tables, tables'
+  header row marked, text colors meeting WCAG's contrast.
+
+### Changed
+
+- `pptx/smart-art-parts.js` (`SmartArtParts`) holds Office's definitions of the 30 layouts, copied unchanged, and the
+  style presets; Kelk's own look-alike definitions are gone.
+- Line spacing in a .pptx is never below 1.0; the default bullet is Wingdings ❑ with ▪ on the second level; a plain
+  list is in its layout's body placeholder; charts are written in the schema's order.
+
+### Removed
+
+- `pptx/smart-art-layouts.js` (optional in 4.0.0): Kelk's look-alike layouts. A page that still loads it gets a
+  missing file; nothing else changes.
+
 ## [4.0.0] — 2026-12-10 (Kelk 3.13.0)
 
 ### Added
