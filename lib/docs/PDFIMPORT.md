@@ -2056,6 +2056,20 @@ text, a dash read before a number goes after it («طبقه 3- پلاک», `_das
 cell (the owner's decision). The builders show a signed number in right-to-left text as written, «-14.5», one
 left-to-right isolate (`BidiCore.findIsolateRanges`): the preview, Word, `.docx`, PDF; PowerPoint not yet.
 
+**Boxes under a table, and a box with a title bar** (3.15.0). A table's last row with no rule under it stops at a rule of
+its own (`order.rowBesideFenced`): an invoice's payment and totals boxes, side by side under the items, had made the
+items' last row. A framed box whose first line is bold over a rule across it is a box with a title bar, no quote
+(`order.boxTitleBar`).
+
+**A drawn diagram and a bar chart** (3.15.0). A box holding drawn shapes (paths an em square or larger: a diagram's panel,
+its pictures and arrows), or with an arrow at its edge, is no quote (`order.boxDrawing`): the drawing step makes the
+whole drawing one picture, its labels in the alt text. Three bars or more of one width on one base line over grid rules
+are a bar chart (`order.drawnBarChart`): the drawing takes its axis numbers, categories, legend (4 em under it, its
+swatches no bullets) and top rules within 3 em; a bold caption over it stays.
+
+**A table framed in thick rules** (3.15.0, `regions.tableThickRules`). A filled rectangle up to 3.5 pt thick and ten times
+as long, the table's own rules ending on it along its length, is a rule at the edge they reach: Word's 2.2-pt frame.
+
 ## 7a. Confidence and the fallback ladder
 
 After a page is laid out and diagnosed (§2d), `_ladder` (`lib/pdf-import/ladder.js`) gives it a **confidence**
