@@ -75,8 +75,8 @@ another lab file is dropped and goes to the backlog with its lab file):
 7. `fix/pdf-import-form-regions` — boxes and regions:
    - an invoice: the totals box beside a payment box with a title bar, two signatures and a line under both:
      `chrome-form--invoice-boxes-fa` (the totals came after the signatures, the payment box cut and quoted);
-   - a decree: two signers side by side (a table of two columns, as `pdffactory-decree--decree-fields-fa` expects: to be
-     approved by the owner), a total's label and amount in cells of their own, two numbered fields on one line;
+   - a decree: two signers side by side (a table of two columns, as `pdffactory-decree--decree-fields-fa` expects; the owner,
+     2026-12-16, with the footnote number at its word's end and «☐» for a drawn check box), a total's label and amount in cells of their own, two numbered fields on one line;
    - a policy's cards: `chrome-form--insurance-cards-fa` (its last card a quote), `chrome-form--colon-card-fa` (a postal
      code on the next heading's baseline), a value's wrapped line out of its table, an address line opening «10،» read
      as a list item;

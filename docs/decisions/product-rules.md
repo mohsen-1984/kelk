@@ -360,3 +360,16 @@ The owner's decisions of 2026-12-11; the plan is in [`../ROADMAP.md`](../ROADMAP
 - **Accessibility Checker clean**: shapes with no text and connectors are marked decorative; a diagram's group takes its
   texts, a table its header row, as alternative text; every text meets WCAG's contrast (4.5:1, large text 3:1), a theme
   color short of it moved toward black or white by the least step; a designed table keeps its author's colors.
+
+## 3.15.0
+
+The owner's decisions of 2026-12-16; the plan is in [`../ROADMAP.md`](../ROADMAP.md).
+
+- **A font no reading takes is reported not readable and offered to OCR**: the two notes stand together.
+- **A page whose text is drawn as shapes**, or whose text is pictures under a title of its own, is read with OCR as a
+  page that is one picture (Settings → Scanned pages: «Ask» offers «Read with OCR» for it).
+- **Two signers side by side** come as a table of two columns; **a footnote number** stays at the end of its word
+  («مجوزها⁶»), a word is never cut; **a check box drawn as an empty square** before its label comes as «☐».
+- **A nested quote** needs a mark drawn for each level (a bar, a frame, a background) or the structure tree; in a
+  document, an indent alone makes one level at most.
+

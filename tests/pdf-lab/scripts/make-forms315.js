@@ -121,11 +121,16 @@ h2{font-size:12pt;margin:0 0 4px}table{border-collapse:collapse}th{text-align:st
   const PIC = ['1- در صورت وقوع حادثه، راننده باید در کوتاه ترین زمان به نزدیک ترین شعبه بیمه خبر دهد.',
     '2- خسارت تنها با گزارش کارشناس بیمه و مدارک کامل پرداخت می‌شود.', '3- بیمه گذار باید هر تغییر در نشانی خود را به بیمه گر اطلاع دهد.',
     '4- مدت اعتبار این بیمه نامه یک سال است و پس از آن باید تمدید شود.'];
-  await page.setViewportSize({ width: 700, height: 420 });
-  await page.goto(fileUrl(doc('pic', 'body{font-size:15pt;line-height:2;padding:20px}', PIC.map((t) => `<p style="margin:0">${t}</p>`).join(''))));
-  await page.evaluate(() => document.fonts.ready);
-  const png = path.join(tmp, 'pic.png'); await page.screenshot({ path: png });
-  await page.goto(fileUrl(doc('picture-page-fa', 'h2{font-size:14pt}img{width:100%}.pb{break-before:page}', `<h1>شرایط بیمه نامه</h1><p>${P1}</p><h2 class="pb">اهم شرایط بیمه نامه</h2><img src="${fileUrl(png)}">`)));
+  // (two pictures, each half of the text, one under the other: together they cover most of the page, as a leaflet
+  // scanned in parts)
+  await page.setViewportSize({ width: 700, height: 470 });
+  const shots = [];
+  for (const [k, part] of [PIC.slice(0, 2), PIC.slice(2)].entries()) {
+    await page.goto(fileUrl(doc('pic' + k, 'body{font-size:15pt;line-height:2.4;padding:30px 20px}', part.map((t) => `<p style="margin:0 0 14px">${t}</p>`).join(''))));
+    await page.evaluate(() => document.fonts.ready);
+    const png = path.join(tmp, 'pic' + k + '.png'); await page.screenshot({ path: png }); shots.push(png);
+  }
+  await page.goto(fileUrl(doc('picture-page-fa', 'h2{font-size:14pt;margin:0 0 6px}img{width:100%;display:block}.pb{break-before:page}', `<h1>شرایط بیمه نامه</h1><p>${P1}</p><h2 class="pb">اهم شرایط بیمه نامه</h2>${shots.map((f) => `<img src="${fileUrl(f)}">`).join('')}`)));
   await page.evaluate(() => Promise.all([document.fonts.ready].concat(Array.from(document.images).map((i) => i.decode()))));
   await page.pdf({ path: pdfPath('chrome-form--picture-page-fa.pdf'), preferCSSPageSize: true, printBackground: true });
   fs.writeFileSync(path.join(LAB, 'corpus', 'picture-page-fa.md'), ['# شرایط بیمه نامه', P1, '## اهم شرایط بیمه نامه'].concat(PIC).join('\n\n') + '\n');

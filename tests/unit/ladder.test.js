@@ -59,6 +59,10 @@ test('ladderDecide — full, simplified, textContent, ocr, and the failures', fu
   // a caption or a page number under the picture is text: no OCR
   assert.equal(D({ glyphs: 8, picShare: 0.95, words: 2 }).mode, 'full');
   assert.equal(D({ glyphs: 2, picShare: 0.95, words: 1 }).mode, 'full');
+  // text drawn as shapes — no glyph, many small painted paths (3.15.0): OCR too; a few shapes are a drawing, no text
+  assert.deepEqual(D({ glyphs: 0, picShare: 0, shapes: 439 }), { mode: 'ocr', why: ['textAsShapes'] });
+  assert.equal(D({ glyphs: 0, picShare: 0, shapes: 40 }).mode, 'full');
+  assert.equal(D({ glyphs: 30, picShare: 0, shapes: 439, words: 6 }).mode, 'full');
   // failures go a rung down in auto and safe; 'full' never demotes (the caller's last resort, as before the ladder)
   assert.deepEqual(D(clean({ failed: 'layout' })), { mode: 'simplified', why: ['layoutFailed'] });
   assert.deepEqual(D(clean({ failed: 'extract' }), 'safe'), { mode: 'textContent', why: ['extractFailed'] });

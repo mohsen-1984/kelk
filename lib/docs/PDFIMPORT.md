@@ -1183,9 +1183,17 @@ small letters unread (208 glyphs): no font of the file names them, and no print 
 
 **One verdict per font** (3.12.0, `_fontNote`, `_fontVerdicts` after `_trustReport`). A font's name can stand for
 several subsets in several states, and the report had named one font read, approximate and not readable at once. Each
-font now stays in its most cautious note only: `garbledText`, then `fontOcr`, then `fontApprox`, then read
-(`cidLayout` and `fontprintRead`, one level: they say how it was read, not how well). A note left with no font goes;
+font now stays in its most cautious note only: `garbledText` and `fontOcr` (one level since 3.15.0: the offer to read a
+font with OCR is what can be done about its verdict, and 3.12.0 had dropped it — the report no longer offered «Read with
+OCR» for a font no reading took), then `fontApprox`, then read (`cidLayout` and `fontprintRead`, one level: they say how
+it was read, not how well). A note left with no font goes;
 one that keeps some is written again for them, with their pages. A list of more than six fonts says how many more.
+
+**A Type 3 font nothing names** (3.15.0, `_trustType3Unnamed`). A PostScript driver downloads a TrueType font as Type 3
+and Distiller keeps it: its glyphs outlines named by numbers («/2», «/i255»), no ToUnicode. pdf.js gives their codes as
+text — ASCII signs, which the judge reads as Latin with odd words, not as no language. A font whose words are odd is
+garbled (`unnamed`) when its program names no character; a Type 3 font is no program the importer opens, so its
+dictionaries are read instead: a Type 3 font with no ToUnicode whose Differences name no character (three names or more).
 
 **The judge's Persian pairs** (3.12.0). Our own text is small: it had never written «انرژی», and a report set in a
 font read right was judged garbled for its «رژ» and «ژی». The Persian pairs now take the language model's frequent
@@ -1978,7 +1986,11 @@ structure tree disagrees with (`_treeVote`, from 3 votes; 0.15), gaps between a 
 
 **OCR (3.4; before the layout from 3.6, `options.ocr` `'read'`).** The pages that are one picture and no text — the
 `ocr` rung's own test, on the page as read (`_ladOcrWants`: at most `ladOcrMaxGlyphs` glyphs, a picture covering
-`ladOcrPicShare` of the page) — are read right after `read`, before the fonts (`_ladOcrRead`, called by
+`ladOcrPicShare` of the page; from 3.15.0 also a page whose text is drawn as shapes — no glyph and `ladOcrShapesMin` small
+painted paths or more, a print driver's outlines — and a title over pictures of text: pictures whose union covers
+`ladOcrPicTextShare` (0.4) of the page, at most `ladOcrPicTextMax` glyphs (`_ladOcrPart`; OCR's words over the
+page's own glyphs are dropped, and so are the pictures its words came from; not read, the page keeps its text and the
+report offers OCR) — are read right after `read`, before the fonts (`_ladOcrRead`, called by
 `fromArrayBuffer`), so the progress runs forward: the step `ocrLoad` while the engine starts (`_ladOcrLoad`:
 `options.loadOcr`, the app's `Kelk.libs.need('pdfocr')`; else script tags beside `ladder.js`, `require` under Node),
 then `ocr`, named by its page and line — `hooks.onStage('ocr', k + i / L, n, [page, i + 1, L])`. `options.ocrPages`

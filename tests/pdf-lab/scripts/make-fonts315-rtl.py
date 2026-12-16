@@ -264,8 +264,9 @@ def cell4(text, xr, y, size, bold):
     t = FACES['NB' if bold else 'N']; cm, up, gs = t.getBestCmap(), t['head'].unitsPerEm, t.getGlyphSet()
     us = drawn(None, text); x = xr - sum(t['hmtx'][cm[u]][0] * size / up for u in us); ops = []
     for u in us:
-        pen = PathPen(gs, size / up, x, y); gs[cm[u]].draw(pen); ops += pen.ops; x += t['hmtx'][cm[u]][0] * size / up
-    if ops: D.ops.append('\n'.join(ops) + '\nf')
+        pen = PathPen(gs, size / up, x, y); gs[cm[u]].draw(pen); x += t['hmtx'][cm[u]][0] * size / up
+        if pen.ops: ops.append('\n'.join(pen.ops) + '\nf')      # (each glyph a path filled on its own, as the driver draws it)
+    if ops: D.ops.append('\n'.join(ops))
 slip(MEAS, 1, T4, cell4, rule3)
 D.write(out('foxit-print--outline-text-fa.pdf'), b'Foxit PDF Editor Printer Version 2026.2', 'outline-text-fa')
 corpus('outline-text-fa.md', slip_md(T4))
