@@ -54,6 +54,8 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   table, no longer give the table a last row; a box with a title bar is no quote.
 - **PDF import: Word's drawn diagram and a bar chart come as one picture**, their labels in its alt text. The diagram
   had come as quotes of its labels, the chart as its numbers line by line and its grid rules as «---».
+- **PDF import: a Word table framed in thick rules keeps its first and last columns** (a 2.2-pt frame drawn as pieces
+  of fill had no column edges).
 
 
 ## [3.14.1] — 2026-12-15
