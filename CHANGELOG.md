@@ -24,6 +24,11 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 - **PDF import: text drawn as shapes, and pictures of text under a title, go to OCR.** A print driver that draws every
   letter as an outline, with no font, gave an empty page with no word. Such a page is now read with OCR, or kept as one
   picture with «Read with OCR» offered; so is a page of pictures of text under a title of its own, its title kept.
+- **PDF import: a Type 3 font with no names is read from the shapes of its glyphs.** The payslip that came in as ASCII
+  signs now gives its text, read approximately as a font Kelk does not know (the report says so), and it is no longer laid
+  out as code. On the lab's payslip in a face Kelk has never seen, 82 % of the words come right.
+- **PDF import: a glyph the file does not name is read from its shape when it is near one.** A «ؤ» that was left out is now
+  read; a glyph whose shape is not near enough is still left out and counted in the report.
 
 ## [3.14.1] — 2026-12-15
 
