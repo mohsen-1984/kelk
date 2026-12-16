@@ -13,6 +13,15 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   The lab now also counts the words an import gives twice (`dup`), and its gate fails a file whose count rises: one lab
   form already gave its header fields twice.
 
+### Fixed
+
+- **PDF import: «Read with OCR» offered again for a font no reading takes.** A font Kelk cannot read was named not readable,
+  and since 3.12.0 the import report no longer offered to read it with OCR. It does again: the old title fonts of a cover
+  read right with it.
+- **PDF import: a Type 3 font that names nothing is reported.** A PostScript driver's Type 3 fonts, their glyphs named
+  by numbers and no ToUnicode, came in as ASCII signs with no warning (a payslip printed through Distiller). They are
+  now reported not readable, and the page's confidence falls.
+
 ## [3.14.1] — 2026-12-15
 
 Kelk 3.14.1 fixes PowerPoint decks drawn with Kelk's own shapes and two findings of the Accessibility Checker.

@@ -1,7 +1,7 @@
 /**
  * One verdict per font in the import report (lib/pdf-import/trust.js, _fontNote and _fontVerdicts, 3.12.0): a font named
  * in several notes stays in its most cautious one; a note left with no font goes; the two notes of a font read right are
- * one level.
+ * one level, and so are a font not readable and the offer to read it with OCR (3.15.0).
  */
 'use strict';
 
@@ -28,8 +28,8 @@ test('a font named in several notes stays in its most cautious one', function ()
     x._fontNote('garbledText', ['Symbols', 'TitleBold'], say('garbled'), [5]);
     x._approx = { fonts: ['HeadRegular', 'DisplayBold'] };
     x._fontVerdicts();
-    assert.deepEqual(x.messages, ['layout: SerifA', 'ocr: DisplayBold', 'approx: HeadRegular', 'garbled: Symbols, TitleBold']);
-    assert.deepEqual(Array.from(x._notePages.fontOcr), [3], 'the pages of the fonts it keeps');
+    assert.deepEqual(x.messages, ['layout: SerifA', 'ocr: DisplayBold, TitleBold', 'approx: HeadRegular', 'garbled: Symbols, TitleBold']);
+    assert.deepEqual(Array.from(x._notePages.fontOcr), [2, 3], 'not readable and the offer to read it with OCR are one level (3.15.0)');
     assert.deepEqual(Array.from(x._notePages.fontApprox), [4]);
     assert.deepEqual(x._approx.fonts, ['HeadRegular']);
 });
