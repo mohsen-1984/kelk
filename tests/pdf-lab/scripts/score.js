@@ -102,8 +102,13 @@ function score(srcMd, gotMd, opts) {
   let hit = 0; sw.forEach((w) => { const n = bag.get(w) || 0; if (n) { hit++; bag.set(w, n - 1); } });
   const a = structure(srcMd), b = structure(gotMd);
   const cells = (ts) => ts.reduce((acc, t, ti) => acc.concat(t.reduce((x, row, ri) => x.concat(row.map((c, ci) => ri + '/' + ci + ':' + c)), [])), []);
+  // dup: the words the output gives more often than the source does — of the words the source has at all, so text read
+  // twice is told from garbage (3.15.0: a payslip's header fields came both as a paragraph and as a list). A share of the
+  // source's words, outside the total; the gate fails a file whose dup rises
+  const srcN = new Map(); sw.forEach((w) => srcN.set(w, (srcN.get(w) || 0) + 1));
+  let dup = 0; bag.forEach((n, w) => { if (n > 0 && srcN.has(w)) dup += n; });
   const r = {
-    recall: sw.length ? hit / sw.length : 1, order: lcsRatio(sw, gw), extra: gw.length / Math.max(1, sw.length),
+    recall: sw.length ? hit / sw.length : 1, order: lcsRatio(sw, gw), extra: gw.length / Math.max(1, sw.length), dup: sw.length ? dup / sw.length : 0,
     headings: f1(a.headings, b.headings), lists: f1(a.items, b.items),
     tables: a.tables.length || b.tables.length ? f1(cells(a.tables), cells(b.tables)) * Math.min(1, a.tables.length ? Math.min(a.tables.length, b.tables.length) / Math.max(a.tables.length, b.tables.length) : 0) : undefined,
     code: f1(a.code.join('\n').split('\n'), b.code.join('\n').split('\n')),

@@ -21,6 +21,8 @@
 //           files are few and each stands for a producer)
 //   pic     the share of a file's text lying under a figure the importer cropped (r.quality) rising: text stays text
 //   mix     Markdown lines holding a picture and words (run-import.js) rising: text wins over pictures
+//   dup     the share of the source's words the output gives more often than the source (score.js) rising more than
+//           TOL_DUP: text read once comes once (3.15.0)
 //   links   the links found with their words and address (run-import.js) dropping, per file
 //   markup  inline markup the Markdown lost (markup.js: bold, italic, strike, code a CommonMark parser no longer
 //           finds) rising — on any corpus file, or summed over a fuzz split. A count; it should be 0
@@ -58,6 +60,7 @@ const { LAB, OUT, labPdfs, heldSplit } = require('./env.js');
 const rulesLib = require('./rules.js');
 
 const TOL_FILE = 0.005, TOL_MEAN = 0.010, TOL_HARD = 0.030;      // 0.5, 1 and 3 points of 100
+const TOL_DUP = 0.005;                                             // words given twice: half a word in a hundred (3.15.0)
 const { compareGolden, TOL_GOLDEN } = require('./gate-golden.js');   // 0.5 point, per golden file (the golden part, pure)
 const METRICS = ['recall', 'order', 'headings', 'lists', 'tables', 'code', 'quotes', 'total'];
 const CORPUS_EXTRA = ['rtl', 'zwnj', 'yehKaf', 'digits', 'brackets'];   // right-to-left details (score.js), corpus only
@@ -90,6 +93,7 @@ function load(dir) {
       const o = { error: r.error || null, markup: r.markup || 0 };
       if (typeof r.pic === 'number') o.pic = r.pic;
       if (typeof r.mix === 'number') o.mix = r.mix;
+      if (typeof r.dup === 'number') o.dup = +r.dup.toFixed(4);
       METRICS.concat(CORPUS_EXTRA, [LINKS]).forEach((k) => { if (typeof r[k] === 'number') o[k] = +r[k].toFixed(4); });
       run.corpus[r.name] = o;
     });
@@ -172,6 +176,7 @@ if (base && base.corpus) {
     const b = base.corpus[n], c = cur.corpus[n];
     if ((c.mix || 0) > ((b && b.mix) || 0)) fails.push('corpus: ' + n + ' lines with a picture and words ' + ((b && b.mix) || 0) + ' → ' + c.mix + ' (text wins over pictures)');
     if (b && typeof b.pic === 'number' && (c.pic || 0) > b.pic + 0.005) fails.push('corpus: ' + n + ' text under a cropped figure ' + p1((b && b.pic) || 0) + ' → ' + p1(c.pic) + ' (text must stay text)');
+    if (b && typeof b.dup === 'number' && (c.dup || 0) > b.dup + TOL_DUP) fails.push('corpus: ' + n + ' words given twice ' + p1(b.dup) + ' → ' + p1(c.dup) + ' (text read once comes once)');
     if ((c.markup || 0) > ((b && b.markup) || 0)) fails.push('corpus: ' + n + ' loses inline markup in its Markdown: ' + ((b && b.markup) || 0) + ' → ' + c.markup);
   });
   if (rose.length) notes.push('corpus, better: ' + rose.map(([n, b, c]) => n + ' ' + p1(b) + ' → ' + p1(c)).join(', '));
