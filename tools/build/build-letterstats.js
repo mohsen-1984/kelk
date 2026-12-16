@@ -13,7 +13,8 @@
  * must find and its accuracy is measured on: in the stats, the answer would help pick the letters and flatter the score.
  * 3.3's font files (tests/pdf-lab/scripts/make-cff33.py: the CFF programs, Word's ت, the tatweel ToUnicode) are left out
  * the same way, for good (the owner's decision, 2026-11-21), and so are 3.4's and 3.6's scans and 3.5's decipherment
- * files (tests/pdf-lab/scripts/make-decipher35.py), and 3.12.0's font and table files (tests/pdf-lab/scripts/make-fonts312-rtl.py, make-tables312-rtl.py).
+ * files (tests/pdf-lab/scripts/make-decipher35.py), and 3.12.0's font and table files (tests/pdf-lab/scripts/make-fonts312-rtl.py, make-tables312-rtl.py),
+ * and 3.15.0's (make-fonts315-rtl.py, make-tables315-rtl.py, make-forms315.js).
  */
 'use strict';
 const fs = require('fs'), path = require('path');
@@ -32,7 +33,10 @@ const MEASURED = ['glyph-index-fa.md', 'renumbered-en.md', 'unknown-serif-fa.md'
   'decipher-titr-small-fa.md', 'decipher-titr-large-fa.md',
   'decipher-titr-alone-fa.md',
   'lead-brackets-fa.md', 'cidmap-zwnj-fa.md', 'tracked-spaces-fa.md', 'oo-clusters-fa.md', 'symbol-bullets-fa.md', 'glyph-names-fa.md',
-  'cid-layout-fa.md', 'unread-glyphs-fa.md', 'lam-alef-split-fa.md', 'grouped-head-fa.md', 'row-labels-fa.md'];
+  'cid-layout-fa.md', 'unread-glyphs-fa.md', 'lam-alef-split-fa.md', 'grouped-head-fa.md', 'row-labels-fa.md',
+  'symbol-few-fa.md', 'wingdings-bullets-fa.md', 'type3-payslip-fa.md', 'outline-text-fa.md', 'rotated-heads-fa.md', 'footnote-heading-fa.md',
+  'decree-fields-fa.md', 'shape-diagram-fa.md', 'wrapped-cells-fa.md', 'slip-tagged-mid-fa.md', 'slip-tagged-top-fa.md', 'slip-plain-mid-fa.md',
+  'slip-tagged-even-fa.md', 'invoice-boxes-fa.md', 'insurance-cards-fa.md', 'picture-page-fa.md'];
 const files = [];
 const take = (dir, re, lang) => fs.readdirSync(path.join(root, dir)).filter((f) => re.test(f) && !(dir === 'tests/pdf-lab/corpus' && MEASURED.indexOf(f) >= 0)).sort().forEach((f) => files.push([path.join(root, dir, f), lang(f)]));
 const byName = (f) => /[-.]fa\.md$/.test(f) ? 'fa' : /[-.]ar\.md$/.test(f) ? 'ar' : 'en';

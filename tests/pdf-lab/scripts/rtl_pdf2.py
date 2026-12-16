@@ -98,7 +98,10 @@ class Doc2:
             bb = src.font['head']; box = tuple(round(v * 1000 / src.upem) for v in (bb.xMin, bb.yMin, bb.xMax, bb.yMax))
             adv = lambda g: round(src.font['hmtx'][src.font.getGlyphName(g)][0] * 1000 / src.upem)
             if isinstance(F, Renum):
-                prog = F.program(); ff = obj(stream(prog, '/Length1 %d' % len(prog)))
+                prog = F.program()
+                if getattr(F, 'plain', False):        # (pdfFactory's: the program not compressed, its /Length an indirect object after it)
+                    ff = obj(b'<< /Length1 %d /Length %d 0 R >>\nstream\n' % (len(prog), len(objs) + 2) + prog + b'\nendstream'); obj('%d' % len(prog))
+                else: ff = obj(stream(prog, '/Length1 %d' % len(prog)))
                 if self.notembedded:                  # (/H drawn in a font the file names and does not embed, its descriptor right before the embedded one's)
                     w = [278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278] + [556] * 10 + [278]
                     desc = obj('<< /Type /FontDescriptor /FontName /%s /Flags 32 /FontBBox [-200 -250 1100 950] /ItalicAngle 0 /Ascent 905 /Descent -212 /CapHeight 716 /StemV 80 >>' % self.notembedded)

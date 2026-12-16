@@ -35,7 +35,7 @@ const MEASURED = ['glyph-index-fa.md', 'renumbered-en.md', 'unknown-serif-fa.md'
   'decipher-short-fa.md', 'decipher-hollow-fa.md', 'decipher-cyrillic-ru.md', 'decipher-cross-fa.md',
   'decipher-ocr-terms-fa.md', 'decipher-ocr-digits-fa.md',
   'decipher-titr-small-fa.md', 'decipher-titr-large-fa.md',
-  'decipher-titr-alone-fa.md'];
+  'decipher-titr-alone-fa.md', 'type3-payslip-fa.md', 'outline-text-fa.md'];
 const fold = (t) => t.normalize('NFKC').replace(/[ً-ٰٟـ]/g, '').replace(/[يى]/g, 'ی').replace(/ك/g, 'ک');
 
 /** the letter pairs of the lab's expected Markdown (as tools/build/build-letterstats.js counts them: seen twice or more) */

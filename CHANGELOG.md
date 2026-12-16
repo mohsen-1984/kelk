@@ -5,6 +5,14 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ## [Unreleased]
 
+### Added
+
+- **The PDF lab's 3.15.0 files**: sixteen PDFs of our own — payslips, an invoice, a decree, a policy's cards, a picture
+  page, turned table heads, OpenOffice's numbered headings and footnotes, Word's drawn diagram, Symbol and Wingdings
+  bullets, a Type 3 font of outlines, text drawn as outlines — all but two failing on purpose until this release's fixes.
+  The lab now also counts the words an import gives twice (`dup`), and its gate fails a file whose count rises: one lab
+  form already gave its header fields twice.
+
 ## [3.14.1] — 2026-12-15
 
 Kelk 3.14.1 fixes PowerPoint decks drawn with Kelk's own shapes and two findings of the Accessibility Checker.
