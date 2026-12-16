@@ -43,7 +43,8 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   the rule stay two; a paragraph set out past a list no longer runs on in its last item.
 - **PDF import: a decree's form reads whole.** The line before a last word wrapped alone is one line, not cut into
   cells; check boxes drawn as squares come as «☐» beside their labels.
-
+- **PDF import: a payslip's table whose row wraps on one side reads row by row.** Earnings beside deductions, one
+  deduction over two lines and the other cells centred on it: the table came as one row of every line.
 
 ## [3.14.1] — 2026-12-15
 
