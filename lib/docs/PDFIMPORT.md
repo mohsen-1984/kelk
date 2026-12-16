@@ -1209,6 +1209,29 @@ within `trustUnreadShapeDist` (0.15) and nearer than the next by `trustUnreadSha
 counted as before. On the lab's file a «ؤ» is read; its tanwin is not (no shape of a mark is near enough). The lab's font
 is B Mitra, one of the faces the shapes are made from: on a font Kelk does not know, the distances are larger.
 
+**Glyph names written as strings, and Wingdings' bullets** (3.15.0, `glyphNameText`). A post table of format 2 may write a
+standard Macintosh name out as a string rather than give its number: pdfFactory's Symbol subset names its bullet «bullet»
+so, and read by number only it named nothing — the bullet came «∑», Mac Roman's 0xB7, and a second-level list ran into
+one item. The 258 standard names are known by name too (`MAC_STD`). Wingdings' list bullets as Jaws PDF Creator's
+subsets name them («budleafsw», «square4», «head2right», «xrhombus» …) are known, and their signs (❦ ■ ➢ ❖ …) are list
+bullets.
+
+**A lam-alef drawn as two glyphs** (3.15.0, `_lamAlefSplit`). Word 2016 draws B Nazanin's lam-alef as a lam form and a
+final alef beside it, the lam on the left, so the page's order reads the alef first («کالس» for «کلاس»). The glyphs' own
+forms (the file's text, else the font program's cmap) allow one order only: a medial lam cannot follow an alef, and a
+final alef with no letter joined on its right starts no word. Such a pair — the lam's nearest neighbour on its right is
+the final alef — is read lam, then alef.
+
+**A font whose spaces another font draws** (3.15.0, `lines.zwnjFromGap`). Jaws PDF Creator draws a line's letters in
+one font subset and its spaces in another, and leaves some gaps with no space drawn (before a lone «و»). With no space
+of its own, the letters' font measured the undrawn-ZWNJ gap against one em, and every word gap became a ZWNJ
+(«عبارات‌و»). The line's own spaces are now the measure where the font has none.
+
+**A nameless Type 3 font's widths** (3.15.0). A driver gives every glyph of such a font the width «1» — an em at the
+font size — and sets each by a matrix of its own. Its glyphs take their ink's width (a glyph with no ink a quarter em),
+stretched to the next glyph on the baseline within 0.7 em; with an em for each glyph, letters lay over each other and
+every word gap fell under a space.
+
 **The judge's Persian pairs** (3.12.0). Our own text is small: it had never written «انرژی», and a report set in a
 font read right was judged garbled for its «رژ» and «ژی». The Persian pairs now take the language model's frequent
 pairs too (`tools/build/build-letterstats.js`: a share of 1/10,000 of its pairs or more; the model's frozen text holds none

@@ -246,7 +246,9 @@ Found with the scan report PR (a real scan in the app, 2026-11-24), left for lat
   - **wkhtmltopdf's ZWNJs** (`zwnj` 0 in `wk-rtl--fa-*`): a space laid over the letter before it, the next letter
     ending where that letter starts, the letters drawn joined across it (Qt shapes through the ZWNJ). Read as a ZWNJ
     and kept, `wk-rtl--fa-article` 58 → 76 and `--fa-brackets` 78 → 97, but the golden held-out mean fell 86.0 →
-    84.8: dropped under agreement 12, another sign is needed.
+    84.8: dropped under agreement 12, another sign is needed. 3.15.0 tried the space laid over the letter before it,
+    its neighbours touching, kept as a ZWNJ: no file changed (the ZWNJ is dropped later, between forms that join) —
+    still another sign is needed; lab files `wk-rtl--fa-*`.
   - **wkhtmltopdf's lines run together** (`wk-rtl--fa-article`): two lines' glyphs interleaved — a layout matter.
   - A blank glyph of no advance in a renumbered font read as a ZWNJ after a letter that never joins («بر‌گ»): no lab
     file shows it (a renumbered B Nazanin Bold came back right) — a lab file first, from a real case.

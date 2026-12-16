@@ -29,6 +29,13 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   out as code. On the lab's payslip in a face Kelk has never seen, 82 % of the words come right.
 - **PDF import: a glyph the file does not name is read from its shape when it is near one.** A «ؤ» that was left out is now
   read; a glyph whose shape is not near enough is still left out and counted in the report.
+- **PDF import: bullets of Symbol and Wingdings read as list bullets.** A Symbol bullet named «bullet» came «∑» and its
+  list's second level ran into one item; Wingdings bullets came «�» and their list a table. Both are lists again.
+- **PDF import: a lam-alef drawn as two glyphs reads in the right order** («کلاس», not «کالس»), as Word 2016 draws it
+  in B Nazanin.
+- **PDF import: word spaces no longer turn into ZWNJs** where the letters and the spaces are in two fonts (Jaws PDF
+  Creator: hundreds of words ran together before «و»), nor in a Type 3 font that gives every glyph one width.
+
 
 ## [3.14.1] — 2026-12-15
 
