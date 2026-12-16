@@ -50,6 +50,8 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 - **PDF import and exports: numbers in right-to-left text.** «<15 mg/l» no longer reads «<mg/l 15»; «3-» in text no
   longer reads «-3»; a cell's «Summer: …», «Winter: …» lines stay apart; a signed number «-14.5» shows as written in
   the preview, Word, .docx and PDF exports.
+- **PDF import: an invoice's boxes under its items.** The payment box and the totals box, side by side under the
+  table, no longer give the table a last row; a box with a title bar is no quote.
 
 
 ## [3.14.1] — 2026-12-15
