@@ -2032,6 +2032,30 @@ between turned lines are dropped); the first turned line is the one the text's t
 at the line's start side, is «☐» where it is drawn: «جانباز ☐ رزمنده ☐ آزاده ☐» (the owner's decision). A box at the start
 side, text only after it, is a task list's (`_pbMarkers`).
 
+**A payslip's row wrapped on one side** (3.15.0, `_tableRowWrapped`). Earnings beside deductions in one ruled band, a line
+per item: a deduction wrapped over two lines, and the other cells of its row centred between them, stopped the split into
+rows (the centred lines are a header's mark), and the table came as one row of every line. Two lines of one cell, with
+the other cells' lines at their middle in two cells or more and none at their own baselines, are one item: its three
+baselines one row.
+
+**A form's field wrapped over three lines** (3.15.0, order `_formRows`). Three «label: value» fields to a line, one value
+wrapped over three lines and centred on its row: its first line stands a pitch above the row, alone. That row of one pair
+counts toward the form when its value goes on in the row under it (a piece of no label right under it), and a piece of no
+label at a form row's start, under such a field, is its value's next line (`order.formValueWrapped`). The header had come
+as pieces of two tables.
+
+**A preamble's pairs once** (3.15.0, `regions.preambleTitleTwice`). A table's title row and its preamble of pairs could
+read the same line: a title paragraph whose words are all the list's goes.
+
+**A cell's «label:» lines** (3.15.0, `regions.cellLabelLines`). A cell whose lines each open with a short label and its
+colon («Summer: >5.0», «Winter: >7.5») keeps its lines, as a cell's list items do.
+
+**Numbers in right-to-left text** (3.15.0). A measure's known unit read before its number goes after it («<15 mg/l», not
+«<mg/l 15», `_unitAfterNumber`; «pH» leads its number and is not one), in lines and in a right-to-left table's cells. In
+text, a dash read before a number goes after it («طبقه 3- پلاک», `_dashAfterNumber`): a minus is read only in a number
+cell (the owner's decision). The builders show a signed number in right-to-left text as written, «-14.5», one
+left-to-right isolate (`BidiCore.findIsolateRanges`): the preview, Word, `.docx`, PDF; PowerPoint not yet.
+
 ## 7a. Confidence and the fallback ladder
 
 After a page is laid out and diagnosed (§2d), `_ladder` (`lib/pdf-import/ladder.js`) gives it a **confidence**

@@ -87,7 +87,13 @@ another lab file is dropped and goes to the backlog with its lab file):
      tables (cells a word space apart), Chrome's browser-default style (tables lost in Persian and Arabic), two columns
      over a table and the fuzz files' two-column tables. These have their lab files already; each is tried, and one
      that would lower another file goes back to the backlog with that file named.
-   - `distiller-word--wrapped-cells-fa` (Word's ruled table of wrapped cells through Distiller, read right today) is a guard.
+   - `distiller-word--wrapped-cells-fa` (Word's ruled table of wrapped cells through Distiller, read right today) is a guard;
+   - moved from PR 5 (the owner, 2026-12-16): Word's drawn diagram and a bar chart as one picture
+     (`word-shapes--shape-diagram-fa`, `word-report--chart-fa`; Word drawings read right elsewhere — `word-rich`'s
+     process diagram — so the difference is what to find), and the print driver's lines that come in pieces, the false
+     nested quotes of two samples (a lab file made from them);
+   - the decree's check boxes both ways (the owner, 2026-12-16): one row with each label before its box, one with each
+     label after it, read where drawn (`pdffactory-decree--decree-fields-fa`, its expected text changed with it).
 8. `chore/release-3.15.0` — the versions, the two changelogs, the release notes, `baseline.json`.
 
 **Not in 3.15.0**, each with its reason:
