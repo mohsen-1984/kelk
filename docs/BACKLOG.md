@@ -19,10 +19,9 @@ References such as «Left from 3.1», «High» or «Infrastructure» name sectio
 
 **Medium**
 
-- PDF import: put the calibrated thresholds to use (1,007 registered, none switched to calibrated yet); fonts with no
-  ToUnicode at all (3.2 reads a renumbered TrueType program by its shapes; CFF and Type 3 programs not yet — CFF
-  in 3.3); Persian digits that share a glyph with Arabic-Indic ones come back Arabic-Indic; bordered form boxes
-  as tables
+- PDF import: put the calibrated thresholds to use (1,007 registered, none switched to calibrated yet); Persian digits that
+  share a glyph with Arabic-Indic ones come back Arabic-Indic (Type 3 programs with no ToUnicode and bordered form boxes as
+  tables: placed in 3.15.0)
 - Text kept safe: the pictures move to IndexedDB in 3.7 (item 3 above); left here: the text, still in `localStorage`
   (≈ 5 MB), and recovery snapshots (Clear and a crash can be undone after a reload)
 - Accessibility and editor: Tab no longer traps the keyboard in the editor; quieter statistics for screen readers;
@@ -106,44 +105,19 @@ References such as «Left from 3.1», «High» or «Infrastructure» name sectio
   a desktop, different enough to cross a check's limits) — OCR's release (`ROADMAP.md`).
 - **GitHub Pages** still serves `main` (High below).
 
-**Left from 3.11.0** (the owner's samples of the 3.11.0 session; each has its lab file, and a rule that lowers another file is
-dropped). The next session on tables starts here:
+**Left from 3.11.0** and **Tables: what the 3.11.0 session did not reach**: placed in 3.15.0 (`ROADMAP.md`, pull requests
+5 to 7), but for:
 
-- a tinted band holding a section's bold title and its text is read as a quote (`chrome-form--band-title-fa`; its score barely
-  moves: compare the Markdown);
-- a card of «label :» fields: an address centred beside its lines and a postal code on the next heading's baseline run into the
-  card's table (`chrome-form--colon-card-fa`, 88.9 on structure);
-- an invoice's totals box beside a payment box, a line of signatures under both: the page is cut into columns first and the
-  totals come after the signatures (a real invoice; a lab file of our own did not reproduce it: make one from that file's
-  geometry first);
-- text that runs round two pictures loses its order where the lines narrow beside the first (a real two-column report);
-- a decree's signature block, two people side by side with their titles, comes as one paragraph;
-- a payslip whose label wraps (`chrome-form--payslip-wrap-fa`, 90.6);
-- two-column text over a table; LibreOffice's HTML tables and Chrome's browser-default style, right to left (their corpus files);
-- a number and its unit typed in a right-to-left cell («<15 mg/l» comes «<mg/l 15», `chrome-form--numbers-signs-fa` 98.1); lines
-  of one cell kept apart (`<br>`, `chrome-form--lab-result-en` 97.6); × ÷ and a star by a number are left as read;
-- the second reading: a column with a name and no values is no fault yet (one file of a 1,500-file dev draw, 70.0 → 68.0);
-- how a negative number in a right-to-left table is shown: written «-14.5» (the owner, 2026-12-08), the preview draws its minus
-  at the right; look at the preview and each export;
-- image-only pages (a scanned lab result): OCR's release (`ROADMAP.md`).
+- *needs a sample*: text that runs round two pictures loses its order where the lines narrow beside the first (a real
+  two-column report; no lab file of ours reproduces it yet, and the sample was not in 3.15.0's session);
+- a picture in a table cell («From the metamorphic net and the coverage matrix» below), tables inside quotes and bare
+  HTML tables whose cells hold inline code («Layout» below): tables, but none of 3.15.0's samples has them.
 
-**Tables: what the 3.11.0 session did not reach** (its own session was 3.11.0, with the owner's samples; the lists below are its
-items not done yet, beside «Left from 3.11.0» above):
+**Needs a sample** (3.15.0: the items below wait for a file that shows them; each names the lab file that holds it, if any):
 
-- «Left from 3.0»: a table's outer double rules come out «---» around it (`word-report--span-header-fa`); a bar chart
-  drawn of rules and bars as one picture (`word-report--chart-fa`).
-- «Right-to-left borderless tables, what is left»: `zebra` right to left, cells wrapping onto two or three lines,
-  two-column pages, a short page's header row breaking off as headings.
-- «High»: right-to-left fuzz tables (the weakest with quotes); Chrome's browser-default style losing tables in Persian
-  and Arabic («From the right-to-left corpus» below).
-- «Digits and form boxes» and «Medium»: bordered form boxes as tables.
-- «Layout» below: tagged tables the geometry did not make a table; tables inside quotes; bare HTML tables whose cells
-  hold inline code; rotated (vertical) table heads.
-- «From the right-to-left corpus» below: LibreOffice HTML tables whose cells stand a word space apart.
-- «Left from real files» below: a title over a ruled table stays a paragraph.
-- «From the metamorphic net and the coverage matrix» below: a picture in a table cell.
-- «Infrastructure» below: two columns — the rows at a table's ends, small headings beside a table's rows; the fuzz
-  files' two-column tables (a zebra table cut by the column break, a wrapped row cut by a page break).
+- a drawn ZWNJ before «ی» after a letter that never joins forward, with no ZWNJ of the shapes after it («پا‌یه»): the rule
+  that drops it would also drop Foxit's own «نوآور‌ی» — the source's habit has to be told apart first (no lab file);
+- text that runs round two pictures (above).
 
 **Open from 3.6**
 

@@ -35,18 +35,26 @@ const KELK = require('./env.js').KELK, OUT = require('./env.js').OUT;
   const split = require('./env.js').heldSplit();
   const held = new Set(split.heldout.map((x) => x.name));
   const where = {}; pdfs.forEach((x) => { if (held.has(x.name) === realHeldout) where[x.name] = x.file; });
+  // a lab file read a second time with other options (3.15.0): an expect.json entry with `of` (the lab file) and `options`
+  // (the importer's, over the lab's own) is a row of its own, named by its key — «driver-print~ask--decipher-titr-alone-fa»
+  // reads that file with Settings → Scanned pages «Ask» (ocr: 'picture', the default), where the lab reads with OCR on
+  const opts = {};
+  if (!realHeldout) {
+    const ex = JSON.parse(fs.readFileSync(path.join(LAB, 'expect.json'), 'utf8')).files || {};
+    Object.keys(ex).filter((k) => ex[k].of && where[ex[k].of + '.pdf']).forEach((k) => { where[k + '.pdf'] = where[ex[k].of + '.pdf']; opts[k + '.pdf'] = ex[k].options || {}; });
+  }
   const files = Object.keys(where).sort().filter((f) => !filter || filter.test(f));
   const rows = [], rules = {};      // r.rules per file (lib/pdf-import/thresholds.js) → _rules.json, read by rules.js and gate.js
   for (const f of files) {
     const b64 = fs.readFileSync(where[f]).toString('base64');
     const t0 = Date.now();
-    const r = await page.evaluate(async ({ b64, mode }) => {
+    const r = await page.evaluate(async ({ b64, mode, more }) => {
       const bin = atob(b64), u = new Uint8Array(bin.length);
       for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
       try {
         // pictures kept, each as a short name (the crops themselves are not scored, where they land is); a page that is
         // one picture read with OCR (3.4: the lab runs with OCR on)
-        const r = await PdfImporter.create({ images: 'markdown', onImage: (src, o) => 'img-' + o.page + '-' + o.index, ocr: 'read', mode }).fromArrayBuffer(u.buffer);
+        const r = await PdfImporter.create(Object.assign({ images: 'markdown', onImage: (src, o) => 'img-' + o.page + '-' + o.index, ocr: 'read', mode }, more)).fromArrayBuffer(u.buffer);
         const q = (r.quality && r.quality.pages) || [];
         const cov = q.reduce((a, x) => [a[0] + x.covered, a[1] + x.glyphs], [0, 0]);
         return { markdown: r.markdown, html: r.html, messages: r.messages, pic: cov[1] ? cov[0] / cov[1] : 0, rules: r.rules, ladder: r.report && r.report.summary,
@@ -56,7 +64,7 @@ const KELK = require('./env.js').KELK, OUT = require('./env.js').OUT;
             .concat((r.report.ocr || []).some((x) => x.lines > 0) ? ['ocrRead'] : [])
             .concat([...new Set([].concat(...(r.report.ocr || []).map((x) => x.notes)))].filter((n) => n !== 'failed').map((n) => 'ocr' + n[0].toUpperCase() + n.slice(1))) : null };
       } catch (e) { return { error: e.stack || String(e) }; }
-    }, { b64, mode });
+    }, { b64, mode, more: opts[f] || {} });
     const ms = Date.now() - t0;
     const name = f.replace(/\.pdf$/, '');
     if (r.error) { rows.push({ name, error: r.error.split('\n')[0] }); if (!realHeldout) console.log(name, 'ERROR', r.error.slice(0, 300)); continue; }

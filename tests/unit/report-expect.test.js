@@ -46,3 +46,10 @@ test('report: a crashed file and a file missing from the run are not this check\
   assert.deepEqual(r.fails, []);
   assert.match(r.notes[0], /absent is not in this run/);
 });
+
+test('report: a code `known` as a fault does not fail `never`, and a note says when it is gone', function () {
+  const e = { never: ['garbledText'], files: { garbled: { known: ['garbledText'], pending: 'fix' }, clean: { known: ['garbledText'], pending: 'fix' } } };
+  const r = checkExpect(rows.filter((x) => x.name !== 'wk-rtl--x'), e);
+  assert.deepEqual(r.fails, []);
+  assert.ok(r.notes.some((n) => /clean is no longer reported garbledText — take it off `known`/.test(n)));
+});
