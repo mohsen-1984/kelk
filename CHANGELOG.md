@@ -45,6 +45,8 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   cells; check boxes drawn as squares come as «☐» beside their labels.
 - **PDF import: a payslip's table whose row wraps on one side reads row by row.** Earnings beside deductions, one
   deduction over two lines and the other cells centred on it: the table came as one row of every line.
+- **PDF import: a payslip's header of fields reads as a list** when one value wraps over three lines (it came as pieces
+  of two tables), and a form's row of pairs no longer comes twice, as a paragraph and as a list.
 
 ## [3.14.1] — 2026-12-15
 
