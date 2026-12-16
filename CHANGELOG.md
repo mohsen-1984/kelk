@@ -41,6 +41,9 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 - **PDF import: numbered headings, footnotes and lists as OpenOffice draws them.** «4.2.1.» no longer reads «.4.2.1»; a
   footnote mark inside a word goes to its end («مجوزها⁶»); marks in Persian digits become superscripts; two notes under
   the rule stay two; a paragraph set out past a list no longer runs on in its last item.
+- **PDF import: a decree's form reads whole.** The line before a last word wrapped alone is one line, not cut into
+  cells; check boxes drawn as squares come as «☐» beside their labels.
+
 
 ## [3.14.1] — 2026-12-15
 
