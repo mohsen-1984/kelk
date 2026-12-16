@@ -311,6 +311,25 @@ Found with the scan report PR (a real scan in the app, 2026-11-24), left for lat
 English PDFs from other programs: done for Chromium / Edge, wkhtmltopdf, LibreOffice (Writer, Calc, Impress,
 HTML), pandoc, Kelk (corpus scores 97–100; what is left is lost in the PDFs themselves — `lib/docs/PDFIMPORT.md` §9).
 
+**Nested quotes by indent alone** (3.15.0, dropped). The rule «in a document, an indent alone makes one level of quote at
+most» lost the nested quote of four web pages that draw it by indent alone (`chrome-plain-hf--features`,
+`chrome-rtl-plain-hf--fa-features`, `wk-plain-hf--features`, `ocr-tesseract--features`: quotes 100 → 0), and was dropped.
+Another sign would tell a document's set-in text from a web page's nested quote; the false nested quotes of the 3.15.0
+samples came from a line drawn in pieces, not from this rule.
+
+**Two rules tried in 3.15.0 and dropped** (lab file `oo-writer--footnote-heading-fa`, its two lines still wrong):
+- a Persian paragraph's last line with more Latin letters than Persian ones is read left to right and becomes a paragraph
+  of its own («⁵.را تشکیل می‌دهند Matrix و …»). Giving such a line the direction of the line above it, where it starts
+  at the same edge, mended it, and broke list items of the samples into lines: dropped. Another sign is needed;
+- a paragraph set in to a list's text column, under an item's short last line, runs on in the item after a line break.
+  Breaking there when the line under it runs to the far side mended it, and split real items from their body (a short
+  bold label, then its text): dropped.
+
+**A tinted section read as a quote** (3.15.0, dropped; lab file `chrome-form--band-title-fa`). A tint across the text's
+column, no frame, no bar, no icon, opening with a short bold title, was read as a section: the designed cover's title
+band (golden `designed-cover`, `designed-cover-full`) then came out a heading with its line «A1 تا A2» reversed, and the
+chapters a level down. Dropped; a cover's band and a section's band need telling apart.
+
 **Producers still to test** (files needed — none of these programs runs in the build environment)
 
 - A Word file with real SmartArt (the lab's `.docx` holds a drawn diagram instead), through Word "Save as PDF" and

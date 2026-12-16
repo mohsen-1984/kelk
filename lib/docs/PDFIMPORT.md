@@ -1396,6 +1396,20 @@ baselines or more, a vertical band no glyph touches, with ink on both sides in n
 no drawn space inside, is a column boundary — except when what stands left of it is a list marker
 alone on most rows (a bullet list makes exactly such a band).
 
+**A number's period read first** (3.15.0, `_leadNumberDot`). OpenOffice and LibreOffice draw a heading's or a list's
+number with its period as one left-to-right run at the line's right, «4.2.1.»; read from the right, the period came first,
+«.4.2.1 نرم‌افزار». No right-to-left line starts with a period before a number and a space, or before a number alone on its
+line: the period goes after the number.
+
+**A footnote mark inside a word** (3.15.0, `_supInWord`). OpenOffice set a heading's mark between two of its word's letters
+(«مجوز⁶ها»); between two Arabic-script letters, a raised mark goes to the word's end («مجوزها⁶»: the owner's decision).
+Raised marks in Persian or Arabic-Indic digits («۶») are superscripts too (`_raisedDigits`): only 0–9 were.
+
+**A justified line of few words** (3.15.0, `wideJust`). A sentence whose last word wraps alone onto the next line stretches
+the line before over the column: five words, gaps of 8 em, past the 5 em of a justified gap, and the line came out cut into
+cells. Its gaps are word gaps when they are all alike, the line has the two edges of the line above, and the line under it
+is shorter and starts where it does.
+
 ## 6a. Page furniture: what every page carries
 
 A letterhead deeper than the band (a government letter's logo with its number, date, time and attachment fields, down
@@ -1504,6 +1518,11 @@ cells) have rules that end with them in the margin: in the top band, a ruled lin
 three lines of it is a running head (`headTable`). And a line with no ink on a running head's baseline (a lone
 zero-width ZWNJ Word drew between the header's two runs) goes with it — in the top and bottom bands only: in
 the body an inkless glyph is the end of a line. `chrome-headtable` (`make-headtable.js`) is the lab's.
+
+**A table's cell in a side zone** (3.15.0, `lines.sideCellRuled`). A landscape table's first and last columns lie in the
+side zones, and their cells repeat on every page of a report (its branch names, a turned head): they were taken for a side
+panel. A line with a column rule on each side of it and text across one of them on its row — within 2 em up or down for
+turned text, whose row is its cell's height — is a cell. A panel kept apart from the body by one rule stays a panel.
 
 ## 7. Regions: what is drawn around the text
 
@@ -2001,6 +2020,17 @@ or more) alone in its row, or a short label (40 or fewer) and such a text, follo
 when a line's words run across that edge (`crossed`): Chrome breaks a merged cell's bottom border at every column,
 which `ruleBreak` had read as cells. Lab: `chrome-form--form`, `--form-fa`
 (`make-form.js`); a Persian Aspose.Words invoice read its values as headings and its pairs column by column.
+
+**Text turned a quarter in a cell** (3.15.0, `_cellTurned`). A report's narrow column heads are turned a quarter and read
+bottom to top; their glyphs came one to a line across the row, a cell's text a letter of each turned line, and the bold
+font was judged garbled. A cell whose glyphs are all turned a quarter is laid flat: each turned line (its glyphs on one
+vertical baseline) a line, its glyphs in order along it, a gap of an eighth of an em a space (the spaces the line step put
+between turned lines are dropped); the first turned line is the one the text's top faces.
+
+**A check box drawn as a square** (3.15.0, `_pbBoxShapes`). A form's options with a stroked square beside each word
+(pdfFactory) came out as the words alone. A small square, stroked and empty or filled white, inside a line's band and not
+at the line's start side, is «☐» where it is drawn: «جانباز ☐ رزمنده ☐ آزاده ☐» (the owner's decision). A box at the start
+side, text only after it, is a task list's (`_pbMarkers`).
 
 ## 7a. Confidence and the fallback ladder
 
@@ -2525,6 +2555,12 @@ list item's text never runs on left of its marker (right of it in right-to-left
 text): a line that starts there ends the item — wkhtmltopdf's paragraph after a list was glued to the
 last item. A list item's text column, line by line from its marker, is marked (`qcont`) so that its
 wrapped lines are never taken for a quote.
+
+**Where a list ends** (3.15.0). A paragraph set out past the list's outermost marker is not an item's continuation (an
+item's text never runs there): a paragraph under a list, set in less than it, had run on in its last item.
+
+**A note's mark on the baseline** (3.15.0, `blocks.noteMarkOnBase`). In a note under the rule, a smaller number at the line's
+start, before a space, is the note's mark even on the baseline («⁶ Licenses»): two notes had run into one.
 
 ### 8.6 Quotes, code, hyphens
 
