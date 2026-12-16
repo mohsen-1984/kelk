@@ -334,6 +334,17 @@ chapters a level down. Dropped; a cover's band and a section's band need telling
 written in right-to-left text; PowerPoint has no isolate here, and whether it honours an embedding (LRE … PDF) around
 the number is to be checked in PowerPoint itself before it is added.
 
+**Not reached in 3.15.0** (each with its lab file; planned for the release, not tried):
+- Distiller's table with no column rules, its labels two lines, a double rule under the header in pieces:
+  `distiller-table--row-labels-fa` (52.0) — its numbers run together, part of them in a quote.
+- A grouped header cell over two columns, cut in two at their rule (`word-table--grouped-head-fa`, «تح | صیلات»), and a
+  header cell over two header rows split between them («سابقه کار» over «(سال)»).
+- The print driver's lines that come in pieces, each set in a little: the false nested quotes of two samples (a lab
+  file is to be made from them: the pieces' geometry, our own text).
+- Right to left: zebra tables, cells of two or three lines, a short page's header row breaking off, LibreOffice's HTML
+  tables, Chrome's browser-default style, two columns over a table, the fuzz files' two-column tables (lab files in
+  place).
+
 **Producers still to test** (files needed — none of these programs runs in the build environment)
 
 - A Word file with real SmartArt (the lab's `.docx` holds a drawn diagram instead), through Word "Save as PDF" and

@@ -176,12 +176,18 @@ F = [('4', 'نام خانوادگی:', 'رستگار'), ('5', 'نام:', 'نیل
 for i in range(0, len(F), 3):
     for k, (n, l, v) in enumerate(F[i:i + 3]): field(n, l, v, R - 10 - k * 170, y)
     y -= 20
+# check boxes both ways (the owner, 2026-12-16): each box after its label (left of the word, as the sample has it), then
+# each box before its label (right of the word)
 x = field('10', 'وضعیت ایثارگری:', '', R - 10, y)
 for k, l in enumerate(['جانباز', 'رزمنده', 'آزاده']):
     a, _ = C.line(1, l, y, 11, x - 30 - k * 70, 'N'); C.rect(1, a - 12, y - 1, 8, 8)
 y -= 20
-field('11', 'سنوات خدمت قابل قبول:', '12 سال و 3 ماه', R - 10, y); field('12', 'محل خدمت:', 'شهرستان یزد', R - 300, y); y -= 26
-S1 = ('13- شرح حکم: بر پایه مصوبه هیئت مدیره و آیین‌نامه استخدامی شرکت، حقوق و مزایای شما به شرح جدول زیر تعیین '
+x = field('11', 'نوع استخدام:', '', R - 10, y)
+for k, l in enumerate(['رسمی', 'پیمانی', 'قراردادی']):
+    a, b = C.line(1, l, y, 11, x - 30 - k * 80, 'N'); C.rect(1, b + 4, y - 1, 8, 8)
+y -= 20
+field('12', 'سنوات خدمت قابل قبول:', '12 سال و 3 ماه', R - 10, y); field('13', 'محل خدمت:', 'شهرستان یزد', R - 300, y); y -= 26
+S1 = ('14- شرح حکم: بر پایه مصوبه هیئت مدیره و آیین‌نامه استخدامی شرکت، حقوق و مزایای شما به شرح جدول زیر تعیین '
       'و از تاریخ اجرای این حکم قابل محاسبه و پرداخت می باشد.')
 ls = C.wrap(S1.rsplit(' ', 1)[0], 11, 'N', W - 40) + [S1.rsplit(' ', 1)[1]]       # (the last word alone on the last line)
 for k, l in enumerate(ls):
@@ -215,7 +221,7 @@ C.write(out('pdffactory-decree--decree-fields-fa.pdf'), b'pdfFactory Pro 5.01', 
 md_tb = md_table([['14- حقوق و فوق العاده‌ها', '', 'امتیاز', 'مبلغ (ریال)']] + [[a, b, c, d] for a, b, c, d in TB] + [[TOT[0], '', '', TOT[1]]])
 corpus('decree-fields-fa.md', '\n\n'.join([
     '# حکم کارگزینی کارکنان قراردادی',
-    '\n'.join('- %s- %s **%s**' % f for f in F) + '\n- 10- وضعیت ایثارگری: ☐ جانباز ☐ رزمنده ☐ آزاده\n- 11- سنوات خدمت قابل قبول: **12 سال و 3 ماه**\n- 12- محل خدمت: **شهرستان یزد**',
+    '\n'.join('- %s- %s **%s**' % f for f in F) + '\n- 10- وضعیت ایثارگری: جانباز ☐ رزمنده ☐ آزاده ☐\n- 11- نوع استخدام: ☐ رسمی ☐ پیمانی ☐ قراردادی\n- 12- سنوات خدمت قابل قبول: **12 سال و 3 ماه**\n- 13- محل خدمت: **شهرستان یزد**',
     S1, md_tb, '15- تاریخ اجرای حکم: 1404/01/01', md_table([[s[0] for s in SIG], ['**%s**' % s[1] for s in SIG], [s[2] for s in SIG], [s[3] for s in SIG]])]) + '\n')
 
 # ---- 4. word-shapes--shape-diagram-fa ----------------------------------------------------------------------------------
@@ -226,16 +232,29 @@ P7 = 'سامانه آرشیو صدا از بخش‌های زیر ساخته می
 P8 = 'نسخه پشتیبان هر شب روی نوار ذخیره می‌شود و هر ماه یک نسخه از آن به ساختمان دیگری برده می‌شود.'
 C.line(1, T4, 780, 16, R, 'T')
 y = C.para(1, P7, 750, 13, R, M, 'N')
+# drawn as Word draws its shapes (as the sample has them): each box filled, then stroked in a darker tone; the pictures in
+# the control room as filled paths; each connector a filled arrow, not a stroked line
 OR = '0.85 0.33 0.10 rg'
-C.rect(1, 120, 420, 360, 150, fill=OR, stroke=False)
-for (x, yy, w, h, l1, l2) in [(150, 450, 110, 70, 'Mixer', 'میز صدا'), (330, 450, 120, 70, 'Ingest Server', 'ورود داده'),
+def box(x, yy, w, h, fill=OR):
+    C.rect(1, x, yy, w, h, fill=fill, stroke=False)
+    C.op(1, 'q 0.61 0.2 0.05 RG 0.75 w %.2f %.2f %.2f %.2f re S Q' % (x, yy, w, h))
+def poly(pts, fill='0 g'):
+    C.op(1, 'q %s %s h f Q' % (fill, ' '.join('%.2f %.2f %s' % (x, yy, 'm' if k == 0 else 'l') for k, (x, yy) in enumerate(pts))))
+def arrow(a, b, c, d):
+    import math
+    L = math.hypot(c - a, d - b); ux, uy = (c - a) / L, (d - b) / L; nx, ny = -uy * 1.5, ux * 1.5; hx, hy = c - ux * 8, d - uy * 8
+    poly([(a + nx, b + ny), (hx + nx, hy + ny), (hx + 2.5 * nx, hy + 2.5 * ny), (c, d), (hx - 2.5 * nx, hy - 2.5 * ny), (hx - nx, hy - ny), (a - nx, b - ny)])
+box(120, 420, 360, 150)
+poly([(170, 530), (200, 545), (230, 530), (230, 500), (200, 485), (170, 500)], '0.3 0.3 0.3 rg')   # a server's picture
+poly([(395, 530), (425, 545), (455, 530), (455, 500), (425, 485), (395, 500)], '0.3 0.3 0.3 rg')
+for (x, yy, w, h, l1, l2) in [(150, 440, 110, 40, 'Mixer', 'میز صدا'), (330, 440, 120, 40, 'Ingest Server', 'ورود داده'),
                               (240, 320, 110, 60, 'NAS', 'ذخیره سازی')]:
-    C.rect(1, x, yy, w, h, fill='0.85 g'); C.line(1, l1, yy + h - 20, 10, 0, 'L', ltr=True, center=x + w / 2); C.line(1, l2, yy + 16, 11, 0, 'N', center=x + w / 2)
+    box(x, yy, w, h, '0.85 g'); C.line(1, l1, yy + h - 16, 10, 0, 'L', ltr=True, center=x + w / 2); C.line(1, l2, yy + 6, 11, 0, 'N', center=x + w / 2)
 C.line(1, 'اتاق کنترل', 535, 11, 0, 'N', center=300)
 for (x, yy, l) in [(70, 640, 'میکروفون ها'), (420, 640, 'میکروفون ها'), (60, 250, 'نسخه اینترنت'), (400, 250, 'نوار LTO')]:
-    C.rect(1, x, yy, 90, 26, fill=OR, stroke=False); C.line(1, l, yy + 9, 11, 0, 'N', center=x + 45)
-for (a, b, c, d) in [(115, 640, 190, 520), (465, 640, 400, 520), (295, 450, 295, 380), (240, 330, 150, 276), (350, 330, 430, 276), (260, 485, 330, 485)]:
-    C.rule(1, a, b, c, d, lw=1)
+    box(x, yy, 90, 26); C.line(1, l, yy + 9, 11, 0, 'N', center=x + 45)
+for (a, b, c, d) in [(115, 640, 190, 572), (465, 640, 400, 572), (295, 440, 295, 382), (240, 320, 150, 278), (350, 320, 430, 278), (260, 460, 328, 460)]:
+    arrow(a, b, c, d)
 C.para(1, P8, 200, 13, R, M, 'N')
 C.write(out('word-shapes--shape-diagram-fa.pdf'), b'Microsoft\xae Word 2010', 'shape-diagram-fa')
 corpus('shape-diagram-fa.md', '# %s\n\n%s\n\n%s\n' % (T4, P7, P8))
