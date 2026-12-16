@@ -38,6 +38,9 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 - **PDF import: column heads turned a quarter read as words.** A report's narrow heads, read bottom to top, came one
   letter at a time and made the font look garbled (a confidence under 0.5); a landscape table's first and last columns,
   the same on every page, were dropped as a side panel.
+- **PDF import: numbered headings, footnotes and lists as OpenOffice draws them.** «4.2.1.» no longer reads «.4.2.1»; a
+  footnote mark inside a word goes to its end («مجوزها⁶»); marks in Persian digits become superscripts; two notes under
+  the rule stay two; a paragraph set out past a list no longer runs on in its last item.
 
 ## [3.14.1] — 2026-12-15
 
