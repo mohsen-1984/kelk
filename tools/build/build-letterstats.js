@@ -36,7 +36,7 @@ const MEASURED = ['glyph-index-fa.md', 'renumbered-en.md', 'unknown-serif-fa.md'
   'cid-layout-fa.md', 'unread-glyphs-fa.md', 'lam-alef-split-fa.md', 'grouped-head-fa.md', 'row-labels-fa.md',
   'symbol-few-fa.md', 'wingdings-bullets-fa.md', 'type3-payslip-fa.md', 'outline-text-fa.md', 'rotated-heads-fa.md', 'footnote-heading-fa.md',
   'decree-fields-fa.md', 'shape-diagram-fa.md', 'wrapped-cells-fa.md', 'slip-tagged-mid-fa.md', 'slip-tagged-top-fa.md', 'slip-plain-mid-fa.md',
-  'slip-tagged-even-fa.md', 'invoice-boxes-fa.md', 'insurance-cards-fa.md', 'picture-page-fa.md'];
+  'slip-tagged-even-fa.md', 'invoice-boxes-fa.md', 'insurance-cards-fa.md', 'picture-page-fa.md', 'space-font-fa.md'];
 const files = [];
 const take = (dir, re, lang) => fs.readdirSync(path.join(root, dir)).filter((f) => re.test(f) && !(dir === 'tests/pdf-lab/corpus' && MEASURED.indexOf(f) >= 0)).sort().forEach((f) => files.push([path.join(root, dir, f), lang(f)]));
 const byName = (f) => /[-.]fa\.md$/.test(f) ? 'fa' : /[-.]ar\.md$/.test(f) ? 'ar' : 'en';

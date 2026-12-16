@@ -9,10 +9,14 @@
 #     cmap, the glyphs named «budleafsw», «square4», «head2right», «xrhombus», no ToUnicode — for a list's bullets in a
 #     table of contents: the bullets come U+FFFD and the list a table of two columns;
 #   · distiller-type3--type3-payslip-fa: a payslip printed from a web page through a PostScript driver and Distiller — the
-#     whole page in one Type 3 font whose glyphs are outlines, named by numbers («/2», «/3»), with no ToUnicode: the
-#     text comes as ASCII signs, and the import report says nothing (no garbledText). The outlines are FreeSerif's, a face
+#     whole page in one Type 3 font whose glyphs are outlines, named by numbers («/2», «/3»), every width «1», each glyph
+#     set by its own matrix, with no ToUnicode: the text comes as ASCII signs, and the import report says nothing (no
+#     garbledText); read by its outlines (3.15.0), its one width made every word gap a ZWNJ. The outlines are FreeSerif's, a face
 #     Kelk's readers must not know (never in shapes.js, fontprints or the feature model's calibration: it is the lab's
 #     unknown face), so its reading measures a font Kelk does not know;
+#   · jaws-spaces--space-font-fa: Jaws PDF Creator's lines, the letters in one font subset and the word spaces in another,
+#     no space drawn before a lone «و»: with no space of its own, the letters' font made every such gap a ZWNJ
+#     («عبارات‌و»; 3.15.0); «عائله» guards the lam-alef rule (a narrow «ئ» between its lam and its alef);
 #   · foxit-print--outline-text-fa: a payslip a print driver drew as outlines — no font at all, every glyph a filled path:
 #     nothing is read and the report says only noText; it should be read with OCR as a page that is one picture is
 #     (FreeSerif's outlines too).
@@ -136,6 +140,36 @@ C.para(1, END2, y - 8, 13, R, M, 'N')
 C.write(out('jaws-names--wingdings-bullets-fa.pdf'), b'Jaws PDF Creator v2.11', 'wingdings-bullets-fa')
 corpus('wingdings-bullets-fa.md', '# %s\n\n%s\n\n%s\n\n%s\n' % (T2, I2, '\n'.join('- ' + t for _, t in L2), END2))
 
+# ---- 5. jaws-spaces--space-font-fa -------------------------------------------------------------------------------------
+class JawsSp(Fa):
+    """Jaws PDF Creator's line: its letters in one font subset, its word spaces drawn in another — but no space drawn
+    before a «و» standing alone: the gap is left empty (the line's other spaces say how wide a space is)"""
+    def put(self, page, gl, x, y, size, f, extra=0.0, **kw):
+        if f != 'N': return super().put(page, gl, x, y, size, f, extra, **kw)
+        gl = list(gl); i = 0
+        while i < len(gl):
+            c, n = gl[i]
+            if c == 0x20:
+                left = ''.join(nm for _, nm in gl[:i]).rstrip().split(' ')[-1]
+                adv = self.fonts['S'].adv(0x20, size) + extra
+                if left != 'و': super().put(page, [(0x20, ' ')], x, y, size, 'S')
+                x += adv; i += 1; continue
+            j = i
+            while j < len(gl) and gl[j][0] != 0x20: j += 1
+            x = super().put(page, gl[i:j], x, y, size, f, 0.0, **kw); i = j
+        return x
+T5 = 'ماده 4: تعهدات طرفین'
+P5 = ['پیمانکار متعهد است که خدمات موضوع قرارداد را با کیفیت و در زمان تعیین شده و مطابق برنامه زمانی پیوست انجام دهد و '
+      'گزارش پیشرفت کار را هر ماه و در پایان هر مرحله به کارفرما و ناظر طرح تحویل دهد.',
+      'کارفرما متعهد است که اطلاعات و مدارک لازم و دسترسی به محل اجرای کار را در اختیار پیمانکار قرار دهد و پرداخت‌ها '
+      'را طبق جدول پیوست و پس از تایید ناظر انجام دهد و کمک هزینه عائله مندی کارکنان پیمانکار به عهده کارفرما نیست.']
+C = JawsSp({'T': Font(TITR, 'EXZDVW++B-Titr,Bold'), 'N': Font(NAZ, 'JMVSEX++B-Nazanin'), 'S': Font(NAZ, 'JMVSEY+B-Nazanin')})
+C.line(1, T5, 770, 16, R, 'T')
+y = 735
+for p_ in P5: y = C.para(1, p_, y, 13, R, M, 'N') - 10
+C.write(out('jaws-spaces--space-font-fa.pdf'), b'Jaws PDF Creator v2.11', 'space-font-fa')
+corpus('space-font-fa.md', '# %s\n\n%s\n' % (T5, '\n\n'.join(P5)))
+
 # ---- the payslip both outline files draw -------------------------------------------------------------------------------
 class PathPen(BasePen):
     """a glyph's outline → PDF path operators, scaled by s and moved to (x, y) (quadratic curves as cubic ones)"""
@@ -195,8 +229,8 @@ def slip(C, page, title, cell, rule):
 # ---- 3. distiller-type3--type3-payslip-fa -------------------------------------------------------------------------------
 class Type3:
     """one Type 3 font for a page, as a PostScript driver downloads a TrueType font and Distiller keeps it: each glyph an
-    outline (B Nazanin's or B Nazanin Bold's) in a CharProc, named by a number, «1 0 -10 -10 10 10 d1» as its metrics,
-    the widths in /Widths, no ToUnicode"""
+    outline in a CharProc, named by a number, «1 0 -10 -10 10 10 d1» as its metrics, every width in /Widths «1» (the
+    pen moved by each glyph's own matrix), no ToUnicode"""
     def __init__(self, faces):
         self.faces = {k: TTFont(p) for k, p in faces.items()}; self.codes = {}
     def code(self, face, u):
@@ -226,7 +260,7 @@ class Doc3:
             cp = obj('<< %s >>' % ' '.join('/%d %d 0 R' % (c, r) for c, r in sorted(procs.items())))
             enc = obj('<< /Type /Encoding /Differences [0 /i255 %s] >>' % ' '.join('%d /%d' % (c, c) for c in sorted(procs)))
             f = obj('<< /Type /Font /Subtype /Type3 /Name /T1 /FontBBox [-1 -1 2 2] /FontMatrix [1 0 0 1 0 0] /CharProcs %d 0 R /Encoding %d 0 R '
-                    '/FirstChar 0 /LastChar %d /Widths [%s] /Resources << >> >>' % (cp, enc, last, ' '.join('%.5f' % widths.get(c, 0) for c in range(last + 1))))
+                    '/FirstChar 0 /LastChar %d /Widths [%s] /Resources << >> >>' % (cp, enc, last, ' '.join('1' for c in range(last + 1))))
             res = '/Font << /T1 %d 0 R >>' % f
         c = obj(stream('\n'.join(self.ops).encode()))
         pages = len(objs) + 2
@@ -250,8 +284,11 @@ def drawn(face_of, text):
 T3 = 'صورت حساب حقوق و مزایا - مهر 1405'
 D = Doc3(); F3 = Type3({'N': SERIF, 'NB': SERIFB})
 def cell3(text, xr, y, size, bold):
+    # (each glyph set by a matrix of its own, «/T1 1 Tf», as the driver writes them: the font's widths, all «1», never move
+    # the pen)
     face = 'NB' if bold else 'N'; us = drawn(face, text); w = sum(F3.adv(face, u, size) for u in us); x = xr - w
-    D.ops.append('BT /T1 %.2f Tf %.3f %.3f Td <%s> Tj ET' % (size, x, y, ''.join('%02X' % F3.code(face, u) for u in us)))
+    for u in us:
+        D.ops.append('BT /T1 1 Tf %.2f 0 0 %.2f %.3f %.3f Tm <%02X> Tj ET' % (size, size, x, y, F3.code(face, u))); x += F3.adv(face, u, size)
 def rule3(x0, y0, x1, y1): D.ops.append('0.6 w %.2f %.2f m %.2f %.2f l S' % (x0, y0, x1, y1))
 slip(MEAS, 1, T3, cell3, rule3)
 D.write(out('distiller-type3--type3-payslip-fa.pdf'), b'Acrobat Distiller 24.0 (Windows)', 'type3-payslip-fa', F3)
