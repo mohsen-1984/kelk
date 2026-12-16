@@ -226,16 +226,29 @@ P7 = 'سامانه آرشیو صدا از بخش‌های زیر ساخته می
 P8 = 'نسخه پشتیبان هر شب روی نوار ذخیره می‌شود و هر ماه یک نسخه از آن به ساختمان دیگری برده می‌شود.'
 C.line(1, T4, 780, 16, R, 'T')
 y = C.para(1, P7, 750, 13, R, M, 'N')
+# drawn as Word draws its shapes (as the sample has them): each box filled, then stroked in a darker tone; the pictures in
+# the control room as filled paths; each connector a filled arrow, not a stroked line
 OR = '0.85 0.33 0.10 rg'
-C.rect(1, 120, 420, 360, 150, fill=OR, stroke=False)
-for (x, yy, w, h, l1, l2) in [(150, 450, 110, 70, 'Mixer', 'میز صدا'), (330, 450, 120, 70, 'Ingest Server', 'ورود داده'),
+def box(x, yy, w, h, fill=OR):
+    C.rect(1, x, yy, w, h, fill=fill, stroke=False)
+    C.op(1, 'q 0.61 0.2 0.05 RG 0.75 w %.2f %.2f %.2f %.2f re S Q' % (x, yy, w, h))
+def poly(pts, fill='0 g'):
+    C.op(1, 'q %s %s h f Q' % (fill, ' '.join('%.2f %.2f %s' % (x, yy, 'm' if k == 0 else 'l') for k, (x, yy) in enumerate(pts))))
+def arrow(a, b, c, d):
+    import math
+    L = math.hypot(c - a, d - b); ux, uy = (c - a) / L, (d - b) / L; nx, ny = -uy * 1.5, ux * 1.5; hx, hy = c - ux * 8, d - uy * 8
+    poly([(a + nx, b + ny), (hx + nx, hy + ny), (hx + 2.5 * nx, hy + 2.5 * ny), (c, d), (hx - 2.5 * nx, hy - 2.5 * ny), (hx - nx, hy - ny), (a - nx, b - ny)])
+box(120, 420, 360, 150)
+poly([(170, 530), (200, 545), (230, 530), (230, 500), (200, 485), (170, 500)], '0.3 0.3 0.3 rg')   # a server's picture
+poly([(395, 530), (425, 545), (455, 530), (455, 500), (425, 485), (395, 500)], '0.3 0.3 0.3 rg')
+for (x, yy, w, h, l1, l2) in [(150, 440, 110, 40, 'Mixer', 'میز صدا'), (330, 440, 120, 40, 'Ingest Server', 'ورود داده'),
                               (240, 320, 110, 60, 'NAS', 'ذخیره سازی')]:
-    C.rect(1, x, yy, w, h, fill='0.85 g'); C.line(1, l1, yy + h - 20, 10, 0, 'L', ltr=True, center=x + w / 2); C.line(1, l2, yy + 16, 11, 0, 'N', center=x + w / 2)
+    box(x, yy, w, h, '0.85 g'); C.line(1, l1, yy + h - 16, 10, 0, 'L', ltr=True, center=x + w / 2); C.line(1, l2, yy + 6, 11, 0, 'N', center=x + w / 2)
 C.line(1, 'اتاق کنترل', 535, 11, 0, 'N', center=300)
 for (x, yy, l) in [(70, 640, 'میکروفون ها'), (420, 640, 'میکروفون ها'), (60, 250, 'نسخه اینترنت'), (400, 250, 'نوار LTO')]:
-    C.rect(1, x, yy, 90, 26, fill=OR, stroke=False); C.line(1, l, yy + 9, 11, 0, 'N', center=x + 45)
-for (a, b, c, d) in [(115, 640, 190, 520), (465, 640, 400, 520), (295, 450, 295, 380), (240, 330, 150, 276), (350, 330, 430, 276), (260, 485, 330, 485)]:
-    C.rule(1, a, b, c, d, lw=1)
+    box(x, yy, 90, 26); C.line(1, l, yy + 9, 11, 0, 'N', center=x + 45)
+for (a, b, c, d) in [(115, 640, 190, 572), (465, 640, 400, 572), (295, 440, 295, 382), (240, 320, 150, 278), (350, 320, 430, 278), (260, 460, 328, 460)]:
+    arrow(a, b, c, d)
 C.para(1, P8, 200, 13, R, M, 'N')
 C.write(out('word-shapes--shape-diagram-fa.pdf'), b'Microsoft\xae Word 2010', 'shape-diagram-fa')
 corpus('shape-diagram-fa.md', '# %s\n\n%s\n\n%s\n' % (T4, P7, P8))

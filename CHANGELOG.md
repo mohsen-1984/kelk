@@ -52,6 +52,8 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   the preview, Word, .docx and PDF exports.
 - **PDF import: an invoice's boxes under its items.** The payment box and the totals box, side by side under the
   table, no longer give the table a last row; a box with a title bar is no quote.
+- **PDF import: Word's drawn diagram and a bar chart come as one picture**, their labels in its alt text. The diagram
+  had come as quotes of its labels, the chart as its numbers line by line and its grid rules as «---».
 
 
 ## [3.14.1] — 2026-12-15
