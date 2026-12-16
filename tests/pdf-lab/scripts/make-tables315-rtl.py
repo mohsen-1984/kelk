@@ -68,6 +68,8 @@ class Fa(Doc2):
 T1 = '3. شمار کتاب‌های امانت داده شده در هر شعبه'
 P1 = ('جدول زیر شمار کتاب‌های امانت داده شده را در هر شعبه کتابخانه به تفکیک موضوع نشان می‌دهد. شعبه‌ها به ترتیب '
       'سال گشایش آمده‌اند و ستون آخر جمع هر ردیف است.')
+P1B = ('جدول زیر شمار عضوهای تازه هر شعبه را در یک سال به همان تفکیک موضوعی نشان می‌دهد که هر عضو در فرم عضویت '
+       'برگزیده است.')    # (a paragraph of its own: one the same on both pages, high on the page, is a letterhead's)
 H1 = ['ردیف', 'نام شعبه', 'سال گشایش', 'داستان و رمان کودکان', 'تاریخ و جغرافیای ایران', 'دانش و فناوری روز', 'هنرهای تجسمی و نمایشی',
       'زبان‌های خارجی و فرهنگ‌نامه', 'دین و فلسفه و اخلاق', 'شعر و ادبیات کهن', 'جمع امانت‌های سال']
 R1 = [['1', 'شعبه مرکزی', '1352', '4210', '1830', '2240', '960', '1410', '880', '1325', '12855'],
@@ -78,9 +80,9 @@ R1 = [['1', 'شعبه مرکزی', '1352', '4210', '1830', '2240', '960', '1410'
       ['6', 'شعبه فرودگاه', '1398', '1340', '510', '920', '300', '1680', '210', '330', '5290']]
 C = Fa({'T': Font(TITR, 'KXRWUN+BNazaninBold'), 'N': Font(NAZ, 'OECLHX+BNazanin'), 'H': Font(NAZB, 'PPTQNK+BNazanin')}, w=841.89, h=595.28)
 pages = []
-for page, (t, sub) in enumerate([(T1, R1), ('4. شمار عضوهای تازه در هر شعبه', [r[:3] + [str(int(v) // 7) for v in r[3:]] for r in R1])], 1):
+for page, (t, para, sub) in enumerate([(T1, P1, R1), ('4. شمار عضوهای تازه در هر شعبه', P1B, [r[:3] + [str(int(v) // 7) for v in r[3:]] for r in R1])], 1):
     C.cline(page, t, 545, 15, 60, 780, 'T')
-    y = C.para(page, P1, 515, 12, 780, 720, 'N') - 6
+    y = C.para(page, para, 515, 12, 780, 720, 'N') - 6
     x1, x0 = 780, 60; widths = [40, 110, 60] + [62] * 7 + [70]; xs = [x1]
     for w in widths: xs.append(xs[-1] - w)
     top, hb = y, y - 120
@@ -96,9 +98,9 @@ for page, (t, sub) in enumerate([(T1, R1), ('4. شمار عضوهای تازه �
         C.rule(page, xs[-1], yy, x1, yy); yy -= 22
         for k, v in enumerate(r): C.cline(page, v, yy + 7, 11, xs[k + 1], xs[k], 'N')
     C.rule(page, xs[-1], yy, x1, yy); C.rule(page, x1, top, x1, yy)
-    pages.append((t, [H1] + sub))
+    pages.append((t, para, [H1] + sub))
 C.write(out('quartz-word--rotated-heads-fa.pdf'), b'Mac OS X 10.10.5 Quartz PDFContext', 'rotated-heads-fa')
-corpus('rotated-heads-fa.md', '\n\n'.join('# %s\n\n%s\n\n%s' % (t, P1, md_table(rows)) for t, rows in pages) + '\n')
+corpus('rotated-heads-fa.md', '\n\n'.join('# %s\n\n%s\n\n%s' % (t, para, md_table(rows)) for t, para, rows in pages) + '\n')
 
 # ---- 2. oo-writer--footnote-heading-fa ---------------------------------------------------------------------------------
 R, M = 530, 465
@@ -116,7 +118,8 @@ P2 = ('در این بخش ابزارها و منابعی که برای ساخت 
       'با کارفرما هماهنگ می‌شود و فهرست نهایی آن‌ها در پیوست قرارداد می‌آید.')
 L2 = ['زبان برنامه‌نویسی PHP 8.2', 'بانک اطلاعاتی MariaDB 10.11', 'سرویس‌دهنده وب nginx 1.24']
 P3 = ('در خصوص فناوری‌های زیرساخت سامانه، توجه به این نکته ضروری است که این فناوری‌ها زیرساخت سامانه‌های پرکاربرد مانند '
-      'Mastodon، Nextcloud و Matrix را تشکیل می‌دهند.')
+      'Mastodon و Nextcloud و Matrix را تشکیل می‌دهند.')    # (no «،» between the Latin names: visual() reverses word by word,
+                                                            # where the bidi algorithm keeps «Mastodon، Nextcloud» one run)
 P4 = 'همه کدهای تحویلی در یکی از چارچوب‌های زیر خواهند بود و پیمانکار مجوز هر کدام را جداگانه تحویل می‌دهد:'
 P5 = ('در پایان این بند تصریح می‌شود که کارفرما برای به کار گرفتن هیچ بخشی از سامانه ناچار به خرید مجوز تازه نخواهد بود '
       'و این امر برای پشتیبانی سال‌های آینده بسیار مهم است.')

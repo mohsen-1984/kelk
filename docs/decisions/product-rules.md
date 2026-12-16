@@ -369,7 +369,10 @@ The owner's decisions of 2026-12-16; the plan is in [`../ROADMAP.md`](../ROADMAP
 - **A page whose text is drawn as shapes**, or whose text is pictures under a title of its own, is read with OCR as a
   page that is one picture (Settings → Scanned pages: «Ask» offers «Read with OCR» for it).
 - **Two signers side by side** come as a table of two columns; **a footnote number** stays at the end of its word
-  («مجوزها⁶»), a word is never cut; **a check box drawn as an empty square** before its label comes as «☐».
+  («مجوزها⁶»), a word is never cut; **a check box drawn as an empty square** comes as «☐» where it is drawn (beside its label: after it in the
+  samples, «جانباز ☐»).
 - **A nested quote** needs a mark drawn for each level (a bar, a frame, a background) or the structure tree; in a
-  document, an indent alone makes one level at most.
+  document, an indent alone makes one level at most. Measured on `features.md` as agreed, the rule lost the nested quote
+  of four web pages drawn by indent alone, and was dropped (`docs/BACKLOG.md`); the false nested quotes of the samples
+  come from lines drawn in pieces.
 
