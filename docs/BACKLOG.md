@@ -330,6 +330,10 @@ column, no frame, no bar, no icon, opening with a short bold title, was read as 
 band (golden `designed-cover`, `designed-cover-full`) then came out a heading with its line «A1 تا A2» reversed, and the
 chapters a level down. Dropped; a cover's band and a section's band need telling apart.
 
+**A signed number in a right-to-left PowerPoint slide** (3.15.0). The preview, Word, .docx and PDF show «-14.5» as
+written in right-to-left text; PowerPoint has no isolate here, and whether it honours an embedding (LRE … PDF) around
+the number is to be checked in PowerPoint itself before it is added.
+
 **Producers still to test** (files needed — none of these programs runs in the build environment)
 
 - A Word file with real SmartArt (the lab's `.docx` holds a drawn diagram instead), through Word "Save as PDF" and
