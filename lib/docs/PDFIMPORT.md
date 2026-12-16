@@ -1195,6 +1195,20 @@ text — ASCII signs, which the judge reads as Latin with odd words, not as no l
 garbled (`unnamed`) when its program names no character; a Type 3 font is no program the importer opens, so its
 dictionaries are read instead: a Type 3 font with no ToUnicode whose Differences name no character (three names or more).
 
+**A Type 3 font read by its outlines** (3.15.0, `_t3Font`). Such a font has no program to open, but each glyph is a
+content stream of paths (its CharProc). The arbiter keeps it as a font of its own: its glyphs read off the CharProcs
+(`m l c v y h re`, an inline image — a bitmap glyph — gives nothing), scaled by the FontMatrix to 1000 units an em, for
+the shapes (`shape.js fromOutlines`) and for the decipherment (as `glyphfeat.js`'s face). From there it is read as any font
+Kelk does not know (§1.9): the reading is approximate and the report says so. A driver gives every such glyph the width 1
+and sets each word by its own matrix: such a font is no monospace font (`extract.fontMonoType3`), its text no code block.
+
+**A glyph no reading names, read by its shape** (3.15.0, `_unreadByShape`). In a font whose program the arbiter read, a
+glyph left unnamed by every other reading (3.12.0 dropped and counted it, `unreadGlyphs`) is drawn as a shape and ranked
+against the shapes Kelk ships, among the characters of its neighbours' script; its nearest character is taken when it is
+within `trustUnreadShapeDist` (0.15) and nearer than the next by `trustUnreadShapeGap` (0.05). Else it stays unread and is
+counted as before. On the lab's file a «ؤ» is read; its tanwin is not (no shape of a mark is near enough). The lab's font
+is B Mitra, one of the faces the shapes are made from: on a font Kelk does not know, the distances are larger.
+
 **The judge's Persian pairs** (3.12.0). Our own text is small: it had never written «انرژی», and a report set in a
 font read right was judged garbled for its «رژ» and «ژی». The Persian pairs now take the language model's frequent
 pairs too (`tools/build/build-letterstats.js`: a share of 1/10,000 of its pairs or more; the model's frozen text holds none
