@@ -39,6 +39,16 @@ test('glyphNameText: Arabic names by letter and form, signs and digits', functio
 
 test('glyphNameText: Wingdings names only in a Wingdings font', function () {
   assert.equal(name('checkbld', true), '✔');
-  assert.equal(name('square4', true), '');
+  assert.equal(name('square4', true), '■', 'a list bullet Jaws names so (3.15.0)');
+  assert.equal(name('budleafsw', true), '❦');
+  assert.equal(name('arrowdbldown', true), '', 'a name Kelk does not know');
   assert.equal(name('checkbld'), '');
+});
+
+test('glyphNameText: a standard Macintosh name written as a string (3.15.0)', function () {
+  assert.equal(name('bullet'), '•', 'pdfFactory\'s Symbol subset writes «bullet» out');
+  assert.equal(name('periodcentered'), '·');
+  assert.equal(name(135), '•', 'and by its number, as before');
+  assert.equal(name('.notdef'), '');
+  assert.equal(name('nonmarkingreturn'), '');
 });
