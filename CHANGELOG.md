@@ -21,6 +21,9 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 - **PDF import: a Type 3 font that names nothing is reported.** A PostScript driver's Type 3 fonts, their glyphs named
   by numbers and no ToUnicode, came in as ASCII signs with no warning (a payslip printed through Distiller). They are
   now reported not readable, and the page's confidence falls.
+- **PDF import: text drawn as shapes, and pictures of text under a title, go to OCR.** A print driver that draws every
+  letter as an outline, with no font, gave an empty page with no word. Such a page is now read with OCR, or kept as one
+  picture with «Read with OCR» offered; so is a page of pictures of text under a title of its own, its title kept.
 
 ## [3.14.1] — 2026-12-15
 
