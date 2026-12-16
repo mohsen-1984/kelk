@@ -35,7 +35,9 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   in B Nazanin.
 - **PDF import: word spaces no longer turn into ZWNJs** where the letters and the spaces are in two fonts (Jaws PDF
   Creator: hundreds of words ran together before «و»), nor in a Type 3 font that gives every glyph one width.
-
+- **PDF import: column heads turned a quarter read as words.** A report's narrow heads, read bottom to top, came one
+  letter at a time and made the font look garbled (a confidence under 0.5); a landscape table's first and last columns,
+  the same on every page, were dropped as a side panel.
 
 ## [3.14.1] — 2026-12-15
 
