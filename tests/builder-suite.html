@@ -154,7 +154,11 @@
     const hb = configure(HtmlBuilder.create(), 'html', toc);
     if (c.setup) c.setup(hb);
     const page = new DOMParser().parseFromString(await hb.addFromHtml(html).toHtml(), 'text/html');
-    const a = sig(page.querySelector('article.doc') || page.body);
+    // the document: a designed cover (div.kelk-cover, before the header since 3.15.0) and the article
+    const docOf = page.querySelector('article.doc'), coverOf = page.querySelector('div.kelk-cover');
+    const both = page.createElement('div');
+    [coverOf, docOf].forEach(function (x) { if (x) both.appendChild(x.cloneNode(true)); });
+    const a = sig(docOf ? both : page.body);
 
     const pb = configure(PreviewBuilder.create(), 'html', toc);
     if (c.setup) c.setup(pb);
