@@ -313,6 +313,7 @@ When your answer contains mathematical, scientific or chemical formulas, write t
   \int_0^1 x^2\,dx = \frac{1}{3}
   $$
 - Chemistry: use the mhchem notation, e.g. $\ce{2H2 + O2 -> 2H2O}$
+- Put any non-Latin words (e.g. Persian or Arabic) inside \text{...}, never directly in math mode, e.g. $\text{مساحت} = \pi r^2$
 - Never put formulas in code blocks or inline code (no backticks), and do not escape their backslashes.
 - Write amounts of money as plain text, e.g. 5 USD, so a dollar sign is never read as a formula.
 ```

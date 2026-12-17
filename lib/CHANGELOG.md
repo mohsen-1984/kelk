@@ -6,6 +6,15 @@ Until 4.0.0 the library's files carried the app's version: see the app's [`CHANG
 
 ## [Unreleased]
 
+### Changed
+
+- `HtmlBuilder`: a designed cover (`data-kelk-cover="end"`) goes into a `div.kelk-cover` before the header, with
+  `margin-bottom: 4rem` and, in print, `break-after: page`.
+
+### Fixed
+
+- `DocxBuilder`, `WordHtmlBuilder`: a link in a table row with a text color (a striped or dark row) keeps the link color.
+
 ## [4.1.1] — 2026-12-15 (Kelk 3.14.1)
 
 ### Fixed

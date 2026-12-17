@@ -306,7 +306,9 @@ versions (`docs/RELEASING.md`). The release notes list the three startup budget 
     header/footer.
   - PDF: no header/footer on the cover's pages; numbering restarts at 1 after the cover; {pages} counts only the pages
     after it; the table of contents' page numbers follow the restarted numbering.
-  - HTML, PPTX, XLSX: nothing beyond the page break.
+  - HTML (3.15.0, the owner's decision): the cover comes before the header, in a `div.kelk-cover` with a gap below it
+    (`margin-bottom: 4rem`, not `<br>`) and `break-after: page` for print.
+  - PPTX, XLSX: nothing beyond the page break.
   - Off: the break stays a plain page break; the header/footer and the numbering run through the whole document as
     today.
   - Goldens: the cover cases with the setting on and off, and a check of the DOCX section properties (2 sections,

@@ -78,7 +78,8 @@ cover.
 | DOCX | a section of its own, with no header/footer; a next-page section break; the body's section has its own header/footer and numbers its pages from 1 (`w:pgNumType w:start="1"`); there `{page}` is PAGE and `{pages}` SECTIONPAGES |
 | DOC | `WordSection1` (the cover, no header/footer), Word's section break, `WordSection2` (the header/footer, `mso-page-numbers:1`) |
 | PDF | no header/footer on the cover's pages; the body's pages numbered from 1, `{pages}` counting only them |
-| HTML, XLSX | the page break only |
+| HTML | the cover in a `div.kelk-cover` before the header (3.15.0), `margin-bottom: 4rem` on screen and `break-after: page` in print |
+| XLSX | the page break only |
 | PPTX | left out, with a warning (the title slide is the deck's cover); page breaks mean nothing on slides |
 
 A table of contents opens the body, after the cover, and its page numbers follow the restarted numbering.

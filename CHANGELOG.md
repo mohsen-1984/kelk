@@ -12,9 +12,21 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   bullets, a Type 3 font of outlines, text drawn as outlines — all but two failing on purpose until this release's fixes.
   The lab now also counts the words an import gives twice (`dup`), and its gate fails a file whose count rises: one lab
   form already gave its header fields twice.
+- **Settings → Formulas: Copy prompt and Download prompt**, as in the Cover and Slides panes: a short prompt that has an
+  AI model write formulas in LaTeX the way Kelk renders them. It is the one version: About Kelk's prompt is now the same
+  text, word for word, in all three languages.
+
+### Changed
+
+- **HTML export: the cover comes before the header.** With a header and footer on, the header came above the cover; it
+  now starts the document after it. The cover keeps a 4rem gap below it on screen, and starts a page of its own in print.
+- **The file name box selects its text when it gets focus**, so a new name replaces the old one; a later click places
+  the cursor as usual.
 
 ### Fixed
 
+- **DOCX and DOC export: links in a striped table row keep the link color.** A striped row's text color painted its
+  links black; they now look like every other link, as in the PDF and HTML exports.
 - **PDF import: «Read with OCR» offered again for a font no reading takes.** A font Kelk cannot read was named not readable,
   and since 3.12.0 the import report no longer offered to read it with OCR. It does again: the old title fonts of a cover
   read right with it.
