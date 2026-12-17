@@ -443,6 +443,15 @@ CORPUS.push({ name: 'nested-fence-frames', md: "متن آغاز.\n\n````md\nنم
   });
 })();
 
+// links in a striped table: every row's links take the link color, not the row's text color (3.15.0)
+CORPUS.push({ name: 'table-stripes-links', md:
+`| Site | Link |
+|------|------|
+| one | [Kelk](https://example.com/one) |
+| two | [Kelk](https://example.com/two) |
+| three | [Kelk](https://example.com/three) |
+`, setup: function (b) { b.setTableStyle({ lines: 'grid', fill: 'header-stripes' }); } });
+
 // code and quote colors (Settings → Code / Quotes: template options) — a dark language bar
 CORPUS.push({ name: 'colors-code-quote', md:
 `متن پیش از کد:

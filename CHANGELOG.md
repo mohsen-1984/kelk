@@ -5,6 +5,15 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ## [Unreleased]
 
+## [3.15.0] — 2026-12-17
+
+Kelk 3.15.0 reads the tables and fonts of digitally born PDFs better — payslips, invoices, decrees, reports from Word,
+OpenOffice and print drivers — and adds a formula prompt to Settings → Formulas.
+
+Checked: the PDF import lab, 344 PDFs, against 3.14.1: the corpus mean 93.8 → 94.9 (21 files better, 0 worse), the
+golden set 93.4 → 93.5, the held-out set 93.0 (unchanged), the fuzz sets 90.4 (dev, unchanged) and 89.2 → 89.3
+(held-out); the transform checks unchanged.
+
 ### Added
 
 - **The PDF lab's 3.15.0 files**: sixteen PDFs of our own — payslips, an invoice, a decree, a policy's cards, a picture
@@ -12,9 +21,21 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   bullets, a Type 3 font of outlines, text drawn as outlines — all but two failing on purpose until this release's fixes.
   The lab now also counts the words an import gives twice (`dup`), and its gate fails a file whose count rises: one lab
   form already gave its header fields twice.
+- **Settings → Formulas: Copy prompt and Download prompt**, as in the Cover and Slides panes: a short prompt that has an
+  AI model write formulas in LaTeX the way Kelk renders them. It is the one version: About Kelk's prompt is now the same
+  text, word for word, in all three languages.
+
+### Changed
+
+- **HTML export: the cover comes before the header.** With a header and footer on, the header came above the cover; it
+  now starts the document after it. The cover keeps a 4rem gap below it on screen, and starts a page of its own in print.
+- **The file name box selects its text when it gets focus**, so a new name replaces the old one; a later click places
+  the cursor as usual.
 
 ### Fixed
 
+- **DOCX and DOC export: links in a striped table row keep the link color.** A striped row's text color painted its
+  links black; they now look like every other link, as in the PDF and HTML exports.
 - **PDF import: «Read with OCR» offered again for a font no reading takes.** A font Kelk cannot read was named not readable,
   and since 3.12.0 the import report no longer offered to read it with OCR. It does again: the old title fonts of a cover
   read right with it.
@@ -58,7 +79,7 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   of fill had no column edges).
 
 
-## [3.14.1] — 2026-12-15
+## [3.15.0] — 2026-12-15
 
 Kelk 3.14.1 fixes PowerPoint decks drawn with Kelk's own shapes and two findings of the Accessibility Checker.
 

@@ -20,8 +20,8 @@ References such as «Left from 3.1», «High» or «Infrastructure» name sectio
 **Medium**
 
 - PDF import: put the calibrated thresholds to use (1,007 registered, none switched to calibrated yet); Persian digits that
-  share a glyph with Arabic-Indic ones come back Arabic-Indic (Type 3 programs with no ToUnicode and bordered form boxes as
-  tables: placed in 3.15.0)
+  share a glyph with Arabic-Indic ones come back Arabic-Indic; bordered form boxes as tables (not reached in 3.15.0; Type 3
+  programs with no ToUnicode: done in 3.15.0)
 - Text kept safe: the pictures move to IndexedDB in 3.7 (item 3 above); left here: the text, still in `localStorage`
   (≈ 5 MB), and recovery snapshots (Clear and a crash can be undone after a reload)
 - Accessibility and editor: Tab no longer traps the keyboard in the editor; quieter statistics for screen readers;
@@ -40,6 +40,21 @@ References such as «Left from 3.1», «High» or «Infrastructure» name sectio
   quality is checked.
 
 ## Left from the releases
+
+**Left from 3.15.0** (released 2026-12-17; tables planned for the release and not reached, each with its lab file;
+medium):
+
+- Distiller's table with no column rules, its labels two lines, a double rule under the header in pieces:
+  `distiller-table--row-labels-fa` (52.0) — its numbers run together, part of them in a quote.
+- A grouped header cell over two columns, cut in two at their rule (`word-table--grouped-head-fa`, «تح | صیلات»), and a
+  header cell over two header rows split between them («سابقه کار» over «(سال)»).
+- The print driver's lines that come in pieces, each set in a little: the false nested quotes of two samples (a lab
+  file is to be made from them: the pieces' geometry, our own text).
+- Right to left: zebra tables, cells of two or three lines, a short page's header row breaking off, LibreOffice's HTML
+  tables, Chrome's browser-default style, two columns over a table, the fuzz files' two-column tables (lab files in
+  place).
+- **A signed number in a right-to-left PowerPoint slide** and the ideas 3.15.0 tried and dropped (nested quotes by
+  indent alone, a tinted section as a quote, two rules of `oo-writer--footnote-heading-fa`): «PDF import» below.
 
 **Left from 3.14.0** (released 2026-12-15):
 
@@ -105,8 +120,8 @@ References such as «Left from 3.1», «High» or «Infrastructure» name sectio
   a desktop, different enough to cross a check's limits) — OCR's release (`ROADMAP.md`).
 - **GitHub Pages** still serves `main` (High below).
 
-**Left from 3.11.0** and **Tables: what the 3.11.0 session did not reach**: placed in 3.15.0 (`ROADMAP.md`, pull requests
-5 to 7), but for:
+**Left from 3.11.0** and **Tables: what the 3.11.0 session did not reach**: done in 3.15.0, or left with it above, but
+for:
 
 - *needs a sample*: text that runs round two pictures loses its order where the lines narrow beside the first (a real
   two-column report; no lab file of ours reproduces it yet, and the sample was not in 3.15.0's session);
@@ -262,8 +277,6 @@ Found with the scan report PR (a real scan in the app, 2026-11-24), left for lat
     (`word-labels--labels-fa`, 88.0) — it took a real `#### Small print` for one in seven *features* files;
   - a bracket pair of Latin content belonging to the Latin run on its left («Web (Web Writing)», `word-lines--heads-fa`
     99.8) — `rtl-basic`'s reading wins when the glyphs cannot tell;
-  - a bar chart drawn of rules and bars as one picture (`word-report--chart-fa`, 80.0) — it took
-    `wk-github--report`'s «## Project status» and its progress bars for one;
   - smaller: a table's outer double rules come out «---» around it (`word-report--span-header-fa`); the mail's rule
     under its subtitle is lost; a page whose largest heading is an `h2` comes back `#`.
 
@@ -333,17 +346,6 @@ chapters a level down. Dropped; a cover's band and a section's band need telling
 **A signed number in a right-to-left PowerPoint slide** (3.15.0). The preview, Word, .docx and PDF show «-14.5» as
 written in right-to-left text; PowerPoint has no isolate here, and whether it honours an embedding (LRE … PDF) around
 the number is to be checked in PowerPoint itself before it is added.
-
-**Not reached in 3.15.0** (each with its lab file; planned for the release, not tried):
-- Distiller's table with no column rules, its labels two lines, a double rule under the header in pieces:
-  `distiller-table--row-labels-fa` (52.0) — its numbers run together, part of them in a quote.
-- A grouped header cell over two columns, cut in two at their rule (`word-table--grouped-head-fa`, «تح | صیلات»), and a
-  header cell over two header rows split between them («سابقه کار» over «(سال)»).
-- The print driver's lines that come in pieces, each set in a little: the false nested quotes of two samples (a lab
-  file is to be made from them: the pieces' geometry, our own text).
-- Right to left: zebra tables, cells of two or three lines, a short page's header row breaking off, LibreOffice's HTML
-  tables, Chrome's browser-default style, two columns over a table, the fuzz files' two-column tables (lab files in
-  place).
 
 **Producers still to test** (files needed — none of these programs runs in the build environment)
 

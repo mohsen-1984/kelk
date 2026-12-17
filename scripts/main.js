@@ -256,10 +256,11 @@
             navigator.clipboard.writeText(text).then(function () { K.ui.toast(K.i18n.t('copied')); },
                 function (e) { K.ui.toast(K.i18n.t('failed', e && e.message || ''), 'error'); });
         });
-        // the two prompts (Settings → App → Markdown: lib/docs/DESIGNED.md, 3.8.0; Settings → Slides: lib/docs/SLIDES.md), each
+        // the three prompts (Settings → App → Markdown: lib/docs/DESIGNED.md, 3.8.0; Settings → Slides: lib/docs/SLIDES.md;
+        // Settings → Formulas, 3.15.0), each
         // loaded on first use: copied, or saved as a .md file (3.9.0; a Blob link, so from file:// too), the same text
         // (3.14.0)
-        [['cover', 'coverprompt', 'kelk-cover-prompt.md'], ['slides', 'slidesprompt', 'kelk-powerpoint-prompt.md']].forEach(function (p) {
+        [['cover', 'coverprompt', 'kelk-cover-prompt.md'], ['slides', 'slidesprompt', 'kelk-powerpoint-prompt.md'], ['math', 'mathprompt', 'kelk-formula-prompt.md']].forEach(function (p) {
             on('#btn-' + p[0] + '-prompt', 'click', function () {
                 if (!navigator.clipboard || !navigator.clipboard.writeText) return;
                 K.libs.need(p[1]).then(function (m) { return navigator.clipboard.writeText(m.text); })

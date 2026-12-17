@@ -8,7 +8,7 @@
     'use strict';
 
     K.config = {
-        version: '3.14.1',
+        version: '3.15.0',
         repoUrl: 'https://github.com/mohsen-1984/kelk',   // the footer link (hidden when empty)
         storagePrefix: 'kelk.',
         maxFileMB: 20,                  // the default of Settings → App → Largest file to import (ui.importer.maxMB)
@@ -219,6 +219,7 @@
             docBuilder: { src: 'lib/word/word-html-builder.js', global: 'WordHtmlBuilder' },
             fileinfo: { src: 'scripts/fileinfo.js', global: 'KelkFileInfo' },          // the import report's file information
             coverprompt: { src: 'scripts/coverprompt.js', global: 'KelkCoverPrompt' }, // Settings → App → Markdown's cover prompt (3.8.0)
+            mathprompt: { src: 'scripts/mathprompt.js', global: 'KelkMathPrompt' }, // Settings → Formulas' formula prompt (3.15.0)
             slidesprompt: { src: 'scripts/slidesprompt.js', global: 'KelkSlidesPrompt' }, // Settings → Slides' PowerPoint prompt (3.9.0; 3.14.0)
             // OCR in the import report (3.4): its section, «Read with OCR» and its page range, their words — with the PDF importer
             ocrreport: { src: 'scripts/ocrreport.js', global: 'KelkOcrReport' },

@@ -179,6 +179,10 @@
                 navigator.clipboard.writeText(text).then(function () { K.ui.toast(K.i18n.t('nameCopied', text)); }, function () {});
             };
             stem.addEventListener('mousedown', function () { stem._wasFocused = document.activeElement === stem; });
+            // (on focus its whole text is selected, to be typed over; the click that gave the focus keeps the selection —
+            // its mouseup would place the caret —, later clicks place the caret: 3.15.0)
+            stem.addEventListener('focus', function () { stem.select(); });
+            stem.addEventListener('mouseup', function (e) { if (!stem._wasFocused) e.preventDefault(); });
             stem.addEventListener('click', function () { if (!stem._wasFocused) copy((stem.value || stem.placeholder) + (K.$('#nb-ext') ? K.$('#nb-ext').textContent : '')); });
             const fname = K.$('#st-file-name');
             if (fname) { fname.style.cursor = 'copy'; fname.addEventListener('click', function () { copy(fname.textContent); }); }
