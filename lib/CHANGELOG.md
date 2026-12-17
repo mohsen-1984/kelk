@@ -6,6 +6,14 @@ Until 4.0.0 the library's files carried the app's version: see the app's [`CHANG
 
 ## [Unreleased]
 
+## [4.2.0] — 2026-12-17 (Kelk 3.15.0)
+
+### Added
+
+- `PdfImporter`: a Type 3 font with no ToUnicode and glyphs named by numbers is read from its glyphs' shapes (marked
+  approximate in the report); a glyph no reading names is read from its shape when one is near enough; a page whose text
+  is drawn as outlines, or is a picture of text under a title, goes to OCR or is offered to it.
+
 ### Changed
 
 - `HtmlBuilder`: a designed cover (`data-kelk-cover="end"`) goes into a `div.kelk-cover` before the header, with
@@ -14,6 +22,11 @@ Until 4.0.0 the library's files carried the app's version: see the app's [`CHANG
 ### Fixed
 
 - `DocxBuilder`, `WordHtmlBuilder`: a link in a table row with a text color (a striped or dark row) keeps the link color.
+- `PdfImporter`: the tables, fonts and forms of the app's 3.15.0 notes (`CHANGELOG.md`): Symbol and Wingdings bullets,
+  a lam-alef drawn as two glyphs, word spaces in a font of their own, turned column heads, OpenOffice's numbered headings
+  and footnotes, payslip rows and header fields, invoice boxes, Word's drawn diagrams and bar charts, thick table frames.
+- `BidiCore.findIsolateRanges`: a signed number («-14.5») and a number with its unit stay as written in right-to-left
+  text, in every builder that uses it.
 
 ## [4.1.1] — 2026-12-15 (Kelk 3.14.1)
 

@@ -5,6 +5,15 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
 
 ## [Unreleased]
 
+## [3.15.0] — 2026-12-17
+
+Kelk 3.15.0 reads the tables and fonts of digitally born PDFs better — payslips, invoices, decrees, reports from Word,
+OpenOffice and print drivers — and adds a formula prompt to Settings → Formulas.
+
+Checked: the PDF import lab, 344 PDFs, against 3.14.1: the corpus mean 93.8 → 94.9 (21 files better, 0 worse), the
+golden set 93.4 → 93.5, the held-out set 93.0 (unchanged), the fuzz sets 90.4 (dev, unchanged) and 89.2 → 89.3
+(held-out); the transform checks unchanged.
+
 ### Added
 
 - **The PDF lab's 3.15.0 files**: sixteen PDFs of our own — payslips, an invoice, a decree, a policy's cards, a picture
@@ -70,7 +79,7 @@ All notable changes to Kelk. Dates are those of the release tags. Versions are t
   of fill had no column edges).
 
 
-## [3.14.1] — 2026-12-15
+## [3.15.0] — 2026-12-15
 
 Kelk 3.14.1 fixes PowerPoint decks drawn with Kelk's own shapes and two findings of the Accessibility Checker.
 
